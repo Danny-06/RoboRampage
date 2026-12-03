@@ -2,9 +2,10 @@
 
 Date: 3 December 2026. Ruffle nightly 2026-12-02, web and desktop builds, from `.tools/ruffle/`.
 
-**Result: the original does not get past its loading screen in Ruffle without the Miniclip portal.** No video
-or screenshots of play were recorded, so `reference/` stays empty. Tiers 1, 2 and 4 of PLAN.md carry the
-reference for now. The routes that remain are at the end.
+**Result: the original does not get past its loading screen in Ruffle without the Miniclip portal.** It does
+run in the owner's Flash Player 30 projector, once its folder is trusted (third projector run, below). Main menu and
+gameplay captures from that run are in `reference/projector/`. No video was recorded yet. The routes that remain
+are at the end.
 
 ## Setup
 
@@ -141,6 +142,122 @@ is not affected.
 
 To remove it later (elevated PowerShell):
 `Remove-NetFirewallRule -DisplayName "RoboRampage: block Flash Player v30"`.
+
+## Second projector run, 3 December 2026 (firewall rule in place)
+
+Started on the owner's word ("Now try running again").
+
+**Before the run:**
+- `python -I -u tools/import_originals.py verify .`: 36 of 36 files match.
+- Snapshot of `%APPDATA%\Macromedia\Flash Player\` and `HKCU\Software\Macromedia\FlashPlayer`, kept in
+  `.tools/flashplayer/run2/`:
+  - files with sizes, times and hashes;
+  - registry value names with hashes of their data (the values themselves are not printed).
+- Backups: `settings.sol` and an export of the registry key. `settings.sol` matched the hash from before the first
+  run, so the first undo held.
+- Connection watch every 250 ms.
+
+**Start.** The projector was started with the SWF path as one plain argument. It opened the SWF:
+- the window took the 600×600 stage;
+- the game was added to the recent-files list.
+
+**What happened.**
+- The stage stayed black, the SWF's background colour (`[SWF(backgroundColor="#000000")]`).
+- The process stayed nearly idle: about 0.03 s of CPU per second.
+- It had no other window, so no dialog was waiting.
+- Under Control, Play and Rewind were greyed out.
+- The projector was closed after about 3 minutes.
+
+**Cause, found by reading the code and the SWF.**
+- The SWF's FileAttributes tag has `UseNetwork` set (flags 0x19). A SWF opened from disk in the standalone player
+  therefore runs in the *local-with-networking* sandbox, which may not read local files.
+- Start-up begins in `MiniclipGameManager.onAddedToStage`. It creates the root `BlackBox`, which loads
+  `component.txt` from next to the SWF with a `URLLoader`.
+  - A missing file is handled (`onConfigError` → `_run`).
+  - A sandbox violation is not: `URLLoader.load` throws a `SecurityError` at once.
+- The release player shows no uncaught errors, so start-up stops silently:
+  - `GAME_READY` never fires;
+  - `ScreenContainer.init` and `Main.init` never run;
+  - nothing but the black background is drawn.
+- This is an inference: the release player gives no trace. It fits:
+  - the idle CPU;
+  - no saved data being written (`PersistencyManager` never ran);
+  - Ruffle desktop, which does not apply this sandbox, getting further.
+- The first run's white stage was probably the same stall, seen before the window first painted.
+
+**Changes outside the project, left in place for now:**
+- `settings.sol` was rewritten again: 995 bytes, sha256 `448c4cae…bd22`. The backup is
+  `.tools/flashplayer/run2/settings.sol.before`.
+- Registry: one new recent-files entry for the game SWF as `RecentMovie1`. The owner's two entries moved to
+  `RecentMovie2`–`3`.
+- No `RevocationCacheFile.dat` and no saved game data.
+
+**Outside connections: none seen.** The first run connected to three Akamai addresses on opening the SWF.
+- That fits the firewall rule blocking them.
+- But a connection blocked before it opens may never show in the watch. So this does not prove the rule works.
+
+**Fix for the next run (needs the owner's word).** A Flash Player trust file is a one-line text file in
+`%APPDATA%\Macromedia\Flash Player\#Security\FlashPlayerTrust\` that names the game's folder. It puts the SWF in
+the local-trusted sandbox, so it can read its own files. The alternative is a copy of the SWF in `.tools/` with
+`UseNetwork` cleared. That changes nothing outside the project, but it is no longer byte-identical to the original.
+
+## Third projector run, 3 December 2026: the game runs
+
+Started on the owner's word ("Yes, add trust file").
+
+**Before the run:**
+- originals verified (36 of 36);
+- snapshot, `settings.sol` backup and registry export in `.tools/flashplayer/run3/`;
+- connection watch running.
+
+**Trust file.** `%APPDATA%\Macromedia\Flash Player\#Security\FlashPlayerTrust\roborampage.cfg`:
+- 64 bytes, UTF-8 without BOM, sha256 `1c6c55e1…d944`;
+- one line naming `F:\development\RoboRampage\original\site\games\robo-rampage\es`;
+- the `#Security\FlashPlayerTrust` folders did not exist before; they were created for it.
+
+**What happened.** The diagnosis from the second run held: with the folder trusted, the game starts.
+
+1. About 6 s after start the projector was busy (4 s of CPU) and the **main menu** showed. It looked complete:
+   title, robot, PLAY, HIGH SCORES, DOWNLOAD WALLPAPERS, PLAY MORE GAMES, CREDITS, Miniclip logo, award badge,
+   sound button.
+2. PLAY was pressed. Nothing else was clicked. The game screen opened with:
+   - the HUD: ENERGY bar, `0 FT` height, `MINIGUN ∞`;
+   - "WELCOME TO ROBO RAMPAGE!";
+   - the yellow robot on the scrap floor.
+3. With nobody playing, enemies reached the robot. It flashed red as it took damage and was destroyed within about
+   15 s.
+4. The game then showed the **"PREPARING" loading screen** and stayed on it for at least 10 s.
+   - Reading of the code: after game over the game opens its `Highscores` screen, which uses `LoadingScreen` as its
+     graphic. It waits for the online high-score service, and the offline `MiniclipServices` stand-in never
+     answers.
+   - Whether a game-over screen showed briefly before it was not seen: there was no capture between 10 s and 18 s.
+5. The projector was closed about 2 minutes after start.
+
+**Captures** in `reference/projector/`:
+- `01-main-menu.png`;
+- `02-game-start.png`, `03-game-5s.png`, `04-game-10s.png`, `05-game-18s.png`;
+- `06-after-game-28s.png`.
+
+They are captures of the window's client area. They are 750×750, not 600×600: Windows scales the projector's window
+by the display's 125 % setting. That makes them good references for layout and content, but not pixel-exact.
+
+**Saved data.** The game wrote one file:
+- `%APPDATA%\Macromedia\Flash Player\#SharedObjects\DW6BU8QT\localhost\development\RoboRampage\original\site\games\robo-rampage\es\roborampage_original.swf\RoboRampage.sol`;
+- 65 bytes, AMF3, written at game over;
+- contents: `playCount` = 1, `playerHighscore` = 0;
+- a copy is in `reference/projector/RoboRampage-after-first-game.sol`.
+
+So Flash Player on Windows keeps `"RoboRampage"` (`PersistencyManager`) and `"roboRampage"` (`GameWrapper`) in one
+file, and both fields end up in it. This answers the open question in `docs/data-formats.md` section 2.
+
+**Other changes outside the project:**
+- `settings.sol` was rewritten again (1,018 bytes).
+- New: `macromedia.com\support\flashplayer\sys\#local\settings.sol`, 108 bytes. The folder already existed.
+- New: the `#SharedObjects\…\localhost\development\…` folder chain for the save file.
+- Registry: no change. The game was already `RecentMovie1` from the second run.
+
+**Outside connections: none seen.** The firewall rule still is not proven to block, for the reason given under the
+second run.
 
 ## Routes that remain (each needs your word)
 

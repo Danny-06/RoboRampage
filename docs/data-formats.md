@@ -194,9 +194,9 @@ The game uses two local SharedObjects, with names that differ only in case:
 | `"RoboRampage"` | `PersistencyManager` | `playCount` | games started on this computer. Read for `Statistics`, increased by `ScrapAttackGameScreen` when a game completes. No explicit `flush()`, so Flash writes it when the player closes. |
 | `"roboRampage"` | `GameWrapper.start` | `playerHighscore` | best score (height). `flush()` after every write. |
 
-- Open question for the reference run: whether Flash and Ruffle keep two names that differ only in case as separate
-  files. Windows file names ignore case. The port will use two distinct `localStorage` keys either way, since the
-  fields do not overlap.
+- Flash Player 30 on Windows keeps both names in **one** file, `RoboRampage.sol`. After one game (third projector
+  run, `docs/reference-run.md`) it held both fields: `playCount` 1 and `playerHighscore` 0. Ruffle was not checked.
+  The port will use two distinct `localStorage` keys either way, since the fields do not overlap.
 - `GameWrapper.setPlayerScore`: when the score passes the stored `playerHighscore` (the stored value must exist, and
   the previous score must not be 0), the game plays `VOICE_NEW_HEIGHT_RECORD`, shows "NEW HEIGHT RECORD!" once, and
   writes and flushes the new value.
