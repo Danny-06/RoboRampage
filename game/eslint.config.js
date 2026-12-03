@@ -4,7 +4,8 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist/', 'test-results/', 'playwright-report/']),
+  // src/vendor: third-party code kept as it was taken (README.md there).
+  globalIgnores(['dist/', 'test-results/', 'playwright-report/', 'src/vendor/']),
   {
     // Rules that need type information (unbound methods, forgotten awaits) catch whole classes of
     // ActionScript-to-TypeScript porting mistakes, so every TypeScript file is linted with types.
@@ -15,6 +16,11 @@ export default defineConfig([
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
+    },
+    rules: {
+      // The Flash layer takes parameters of Flash's signatures that it does not use (useWeakReference, ...):
+      // they are named with a leading underscore.
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
   {

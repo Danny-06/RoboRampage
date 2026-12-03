@@ -105,3 +105,16 @@ come in Phase 5.
 - Frame scripts (`stop()` at the last frame of 4 boss clips; the spike loops them).
 - Sound, input, and performance on a real GPU.
 - WebGPU: the spike used WebGL only.
+
+## D2. The Flash display list is our own tree; each object owns a PixiJS container
+
+- **Made:** 3 December 2026, Phase 4, inside D1 (an implementation choice, not a change of plan).
+- **What:** `game/src/flash/display/` keeps Flash's display list itself: the child list, depths, names, events,
+  bounds and hit tests are ours, and each display object owns a PixiJS `Container` (`view`) that only draws. The
+  views are re-ordered to match the child list; masks, clip depths, filters, blend modes and colour transforms
+  are set on the views (`game/src/runtime/render/effects.ts`).
+- **Why:** Flash's rules (twips for `x` and `y`, rotation and scale read back from the matrix, `getBounds`,
+  event phases, `clipDepth` masks, hit tests by bounds) can be written and unit-tested without a renderer, and
+  the game code never sees PixiJS. Subclassing PixiJS's own classes would have mixed its rules with Flash's.
+- **Cost:** two trees to keep in step (one place does it: `DisplayObjectContainer._syncViews`), and a little
+  more memory per object.

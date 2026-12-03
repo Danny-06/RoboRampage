@@ -1,0 +1,104 @@
+// Browser input to Flash events. Events are collected as they come and delivered at the start of the next tick
+// (step 1 of the frame sequence, docs/architecture.md), so game code always sees them at the same point.
+//
+// Keys: Flash's keyCode is the Windows virtual-key code; the browser's legacy keyCode has the same values for the
+// keys the game reads (letters, digits, arrows, space, shift, control, delete, page down), with `code` as a
+// fallback. Held keys repeat their keyDown, as in Flash. Keys the game uses are kept from scrolling the page.
+// Pointer: positions in stage pixels (the canvas may be scaled by CSS); a release outside the canvas still ends
+// a press that started on it.
+import { KeyboardEvent as FlashKeyboardEvent } from '../flash/events/KeyboardEvent';
+import type { Stage } from '../flash/display/Stage';
+import { unlockAudio } from './audio/audio';
+
+type Pending = (stage: Stage) => void;
+const queue: Pending[] = [];
+
+/** Keys whose browser default (scrolling, focus moves) is stopped. */
+const KEEP = new Set([32, 33, 34, 35, 36, 37, 38, 39, 40, 9]);
+
+const CODE_FALLBACK: Record<string, number> = {
+  Space: 32,
+  ArrowLeft: 37,
+  ArrowUp: 38,
+  ArrowRight: 39,
+  ArrowDown: 40,
+  ShiftLeft: 16,
+  ShiftRight: 16,
+  ControlLeft: 17,
+  ControlRight: 17,
+  Delete: 46,
+  PageDown: 34,
+  PageUp: 33,
+  Enter: 13,
+  Escape: 27,
+};
+
+/** The Flash keyCode of a browser key event. */
+export function flashKeyCode(e: Pick<KeyboardEvent, 'keyCode' | 'code'>): number {
+  if (e.keyCode) return e.keyCode;
+  const m = /^Key([A-Z])$/.exec(e.code) ?? /^Digit([0-9])$/.exec(e.code);
+  if (m) return m[1].charCodeAt(0);
+  return CODE_FALLBACK[e.code] ?? 0;
+}
+
+/** The Flash charCode: the character typed, 0 for keys that type none. */
+export function flashCharCode(e: Pick<KeyboardEvent, 'key'>): number {
+  return e.key.length === 1 ? e.key.charCodeAt(0) : e.key === 'Enter' ? 13 : 0;
+}
+
+/** Starts listening on the canvas and the window. Returns a function that stops it. */
+export function attachInput(
+  canvas: HTMLCanvasElement,
+  stageSize: () => { width: number; height: number },
+): () => void {
+  const toStage = (e: PointerEvent) => {
+    const r = canvas.getBoundingClientRect();
+    const { width, height } = stageSize();
+    return { x: ((e.clientX - r.left) * width) / r.width, y: ((e.clientY - r.top) * height) / r.height };
+  };
+  let pressed = false;
+  const onMove = (e: PointerEvent) => {
+    const p = toStage(e);
+    queue.push((s) => s._pointerMove(p.x, p.y));
+  };
+  const onDown = (e: PointerEvent) => {
+    if (e.button !== 0) return;
+    unlockAudio();
+    pressed = true;
+    const p = toStage(e);
+    queue.push((s) => s._pointerDown(p.x, p.y));
+    e.preventDefault();
+  };
+  const onUp = (e: PointerEvent) => {
+    if (e.button !== 0 || !pressed) return;
+    pressed = false;
+    const p = toStage(e);
+    queue.push((s) => s._pointerUp(p.x, p.y));
+  };
+  const onKey = (e: KeyboardEvent) => {
+    unlockAudio();
+    const code = flashKeyCode(e);
+    if (KEEP.has(code)) e.preventDefault();
+    const type = e.type === 'keydown' ? FlashKeyboardEvent.KEY_DOWN : FlashKeyboardEvent.KEY_UP;
+    const char = flashCharCode(e);
+    const { shiftKey, ctrlKey, altKey } = e;
+    queue.push((s) => s._key(type, code, char, shiftKey, ctrlKey, altKey));
+  };
+  canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('keydown', onKey);
+  window.addEventListener('keyup', onKey);
+  return () => {
+    canvas.removeEventListener('pointermove', onMove);
+    canvas.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('keydown', onKey);
+    window.removeEventListener('keyup', onKey);
+  };
+}
+
+/** Delivers the input collected since the last tick, in order. */
+export function deliverInput(stage: Stage): void {
+  for (const fn of queue.splice(0)) fn(stage);
+}

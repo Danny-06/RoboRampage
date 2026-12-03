@@ -1,5 +1,6 @@
 // Flash's per-object effects on PixiJS: blend modes, colour transforms and the glow filter.
 import {
+  type BLEND_MODES,
   BlendModeFilter,
   ColorMatrixFilter,
   type Container,
@@ -13,16 +14,18 @@ import {
   UniformGroup,
   extensions,
 } from 'pixi.js';
-import type { ColorTransform8, Glow } from './format';
+import type { ColorTransform } from '../../flash/geom/ColorTransform';
 
-// Overlay is one of PixiJS's "advanced" blend modes. Its add-on only ships as a script for the global build, so
-// the one mode the game uses is registered here, on PixiJS's blend template.
-//
-// PixiJS's own overlay treats both (premultiplied) inputs as straight colour over an opaque backdrop. Over a
-// transparent backdrop, inside a sprite drawn on its own or into a render texture, that turns it dark. This is
-// the W3C compositing formula instead, in premultiplied terms:
-//   colour = front·(1 − αb) + back·(1 − αf) + αf·αb·overlay(Cb, Cf),  alpha = αf + αb·(1 − αf)
-// Over an opaque backdrop it gives the same result as before.
+// Blend modes drawn by a filter instead of the GPU's blend unit, with the W3C compositing formulas in
+// premultiplied terms. Over a transparent backdrop (a sprite drawn on its own, a render texture, an empty part of
+// the stage) Flash keeps the source where there is no backdrop; the GPU's multiply and PixiJS's own overlay do not
+// (overlay turns dark, multiply draws nothing). Over an opaque backdrop all three agree.
+//   colour = front·(1 − αb) + back·(1 − αf) + αf·αb·B(Cb, Cf),  alpha = αf + αb·(1 − αf)
+const UNPREMULTIPLY = `
+  vec3 unpremultiply(vec4 c) {
+    return c.a > 0.0 ? c.rgb / c.a : vec3(0.0);
+  }`;
+
 class OverlayBlend extends BlendModeFilter {
   static extension = { name: 'overlay', type: ExtensionType.BlendMode };
   constructor() {
@@ -32,9 +35,7 @@ class OverlayBlend extends BlendModeFilter {
           float overlay(float base, float blend) {
             return (base < 0.5) ? (2.0 * base * blend) : (1.0 - 2.0 * (1.0 - base) * (1.0 - blend));
           }
-          vec3 unpremultiply(vec4 c) {
-            return c.a > 0.0 ? c.rgb / c.a : vec3(0.0);
-          }`,
+          ${UNPREMULTIPLY}`,
         main: `
           vec3 cb = unpremultiply(back);
           vec3 cf = unpremultiply(front);
@@ -46,52 +47,104 @@ class OverlayBlend extends BlendModeFilter {
   }
 }
 
+// Registered under its own name: under PixiJS's 'multiply' the object is also drawn with the GPU's multiply into
+// the filter's empty buffer, which leaves it black (the parity self-test gave 0 for 48).
+class MultiplyBlend extends BlendModeFilter {
+  static extension = { name: 'flash-multiply', type: ExtensionType.BlendMode };
+  constructor() {
+    super({
+      gl: {
+        functions: '',
+        main: `
+          vec3 rgb = front.rgb * (1.0 - back.a) + back.rgb * (1.0 - front.a) + front.rgb * back.rgb;
+          finalColor = vec4(rgb, blendedAlpha) * uBlend;`,
+      },
+    });
+  }
+}
+
+class LightenBlend extends BlendModeFilter {
+  static extension = { name: 'lighten', type: ExtensionType.BlendMode };
+  constructor() {
+    super({
+      gl: {
+        functions: '',
+        main: `
+          vec3 rgb = front.rgb * (1.0 - back.a) + back.rgb * (1.0 - front.a) + max(front.rgb * back.a, back.rgb * front.a);
+          finalColor = vec4(rgb, blendedAlpha) * uBlend;`,
+      },
+    });
+  }
+}
+
 let registered = false;
-/** Registers the overlay blend mode. The renderer must be created with `useBackBuffer: true` for it. */
+/** Registers the blend filters. The renderer must be created with `useBackBuffer: true` for them. */
 export function registerEffects(): void {
   if (registered) return;
-  extensions.add(OverlayBlend);
+  extensions.add(OverlayBlend, MultiplyBlend, LightenBlend);
   registered = true;
 }
 
-type BlendName = 'inherit' | 'multiply' | 'screen' | 'add' | 'overlay';
+/** A PixiJS blend mode name, including the ones registered here. */
+export type BlendName = BLEND_MODES;
+const FLASH_MULTIPLY = 'flash-multiply' as BLEND_MODES;
 
 /**
- * SWF blend mode numbers to PixiJS names. Only the ones the game's SWFs use (asset_convert BLEND_OK).
+ * SWF blend mode numbers (PlaceObject3) to PixiJS names: the ones the game's SWFs use (asset_convert BLEND_OK).
  * Normal is 'inherit', not 'normal': in Flash a clip's blend mode applies to everything inside it, and in PixiJS
  * a child only takes its parent's mode while its own is 'inherit'. An explicit 'normal' on the shape inside a
  * screen-blended clip drew the HUD bars' flames as an opaque block (found by the parity test).
  */
-const BLEND: Record<number, BlendName> = {
+const SWF_BLEND: Record<number, BlendName> = {
   0: 'inherit',
   1: 'inherit',
-  3: 'multiply',
+  2: 'inherit', // layer
+  3: FLASH_MULTIPLY,
   4: 'screen',
+  5: 'lighten',
   8: 'add',
   13: 'overlay',
 };
 
-export function blendName(n: number | undefined): BlendName {
+export function blendNameFromSwf(n: number | undefined): BlendName {
   if (n === undefined) return 'inherit';
-  const name = BLEND[n];
+  const name = SWF_BLEND[n];
   if (!name) throw new Error(`blend mode ${n} is not supported`);
   return name;
 }
 
+/** flash.display.BlendMode strings to PixiJS names. The game's code sets ADD and LIGHTEN (API census). */
+const FLASH_BLEND: Record<string, BlendName> = {
+  normal: 'inherit',
+  layer: 'inherit',
+  multiply: FLASH_MULTIPLY,
+  screen: 'screen',
+  lighten: 'lighten',
+  add: 'add',
+  overlay: 'overlay',
+};
+
+export function blendNameFromFlash(s: string): BlendName {
+  const name = FLASH_BLEND[s];
+  if (!name) throw new Error(`blend mode '${s}' is not supported`);
+  return name;
+}
+
 /**
- * Applies a colour transform. Flash concatenates colour transforms down the display tree and applies them to
- * each shape; PixiJS's tint and alpha are inherited the same way, so a transform that only multiplies by at most
- * 1 is exact as tint and alpha. Anything else needs a filter, which draws the object as one group.
- * Returns the filter, or null.
+ * Applies a colour transform to a PixiJS object. Flash concatenates colour transforms down the display tree and
+ * applies them to each shape; PixiJS's tint and alpha are inherited the same way, so a transform that only
+ * multiplies by at most 1 is exact as tint and alpha. Anything else needs a filter, which draws the object as one
+ * group. Returns the filter, or null.
  */
-export function applyColorTransform(o: Container, cx: ColorTransform8 | undefined): Filter | null {
-  o.alpha = 1;
-  o.tint = 0xffffff;
+export function colorTransformFilter(view: Container, cx: ColorTransform | null): Filter | null {
+  view.alpha = 1;
+  view.tint = 0xffffff;
   if (!cx) return null;
-  const [rm, gm, bm, am, ra, ga, ba, aa] = cx;
+  const [rm, gm, bm, am, ra, ga, ba, aa] = cx.toArray();
   if (ra === 0 && ga === 0 && ba === 0 && aa === 0 && rm <= 1 && gm <= 1 && bm <= 1 && am <= 1) {
-    o.tint = (Math.round(rm * 255) << 16) | (Math.round(gm * 255) << 8) | Math.round(bm * 255);
-    o.alpha = Math.max(0, am);
+    const c = (v: number) => Math.round(Math.max(0, v) * 255);
+    view.tint = (c(rm) << 16) | (c(gm) << 8) | c(bm);
+    view.alpha = Math.max(0, am);
     return null;
   }
   const f = new ColorMatrixFilter();
@@ -189,15 +242,27 @@ class BoxPass extends Filter {
   }
 }
 
+/** A glow as the timeline format stores it (`format.ts` Glow) and GlowFilter hands it over. */
+export interface GlowParams {
+  type: 'glow';
+  color: [number, number, number, number];
+  blurX: number;
+  blurY: number;
+  strength: number;
+  passes: number;
+  inner: boolean;
+  knockout: boolean;
+}
+
 /**
  * Flash's GlowFilter: the source's alpha box-blurred `passes` times (blurX by blurY), times strength, in the glow
  * colour, under the source (outer), inside it (inner), or alone (knockout).
  */
-export class GlowFilter extends Filter {
+export class FlashGlowFilter extends Filter {
   private readonly box = new BoxPass();
-  private readonly glow: Glow;
+  private readonly glow: GlowParams;
 
-  constructor(glow: Glow) {
+  constructor(glow: GlowParams) {
     const c = glow.color;
     super({
       glProgram: GlProgram.from({ vertex: FILTER_VERT, fragment: GLOW_FRAG, name: 'flash-glow' }),

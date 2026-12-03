@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test';
+import { watchProblems } from './problems';
 
 /** Position and size of an element on the page, rounded to whole pixels. */
 async function roundedBox(locator: Locator): Promise<number[] | null> {
@@ -7,17 +8,7 @@ async function roundedBox(locator: Locator): Promise<number[] | null> {
 }
 
 test('boots with a 600x600 stage that fits the window, without errors', async ({ page }) => {
-  const problems: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error' || message.type() === 'warning') {
-      problems.push(`console ${message.type()}: ${message.text()}`);
-    }
-  });
-  page.on('pageerror', (error) => problems.push(`uncaught error: ${error.message}`));
-  page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
-  page.on('response', (response) => {
-    if (response.status() >= 400) problems.push(`HTTP ${response.status()}: ${response.url()}`);
-  });
+  const problems = watchProblems(page);
 
   await page.setViewportSize({ width: 900, height: 700 });
   await page.goto('/');

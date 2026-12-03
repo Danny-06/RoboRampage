@@ -145,7 +145,54 @@ Other things happen outside this order:
   - award timing (`RoboMe.step`, `GameWrapper.reviewAwardsOnEnemyKilled`).
 
 To check: the order in which Flash fires `ENTER_FRAME` listeners on different display objects, and when `Timer`
-events fire relative to frames. Section 11 lists what the port assumes.
+events fire relative to frames. Section 11 lists what the port assumes. Phase 4 looked these up; see "Flash's
+frame sequence" below.
+
+### Flash's frame sequence (looked up in Phase 4, 3 December 2026)
+
+Source: Adobe's ActionScript 3.0 reference, pages `flash/events/Event`, `flash/display/DisplayObject`,
+`flash/display/MovieClip`, `flash/utils/Timer`, `flash/utils` (package functions) and
+`flash/events/EventDispatcher` on help.adobe.com. **Documented** below means stated on those pages.
+**Assumed** means not stated there; the runtime does it this way and it is to be checked against the projector if
+a difference shows up.
+
+Documented:
+
+- `enterFrame`: "Dispatched when the playhead is entering a new frame." It is a broadcast event: it goes to
+  every display object with a listener, **including those not on the display list**. It does not bubble.
+- `frameConstructed` comes after the constructors of the frame's display objects have run and before frame
+  scripts; `exitFrame` comes when the playhead leaves the frame, after the frame scripts.
+- `added` comes before `addedToStage`, `removed` before `removedFromStage`. `added` and `removed` bubble;
+  `addedToStage` and `removedFromStage` do not. `activate` and `deactivate` are broadcast, without capture or
+  bubble phase.
+- Listeners: higher priority first; equal priority in the order they were added. Adding the same listener again
+  does not change its priority. A listener added during a dispatch does not run in the current phase; one removed
+  during a dispatch still runs for that dispatch. Capture listeners run only in the capture phase; others in the
+  target and bubble phases.
+- `Timer`: events come "at slightly offset intervals" depending on the frame rate; the example is an 80 ms timer
+  at 10 fps that fires close to every 100 ms. "Timer frequency is limited to 60 frames per second." `stop()` then
+  `start()` runs the remaining repetitions.
+- `getTimer()`: integer milliseconds since the virtual machine started. `setTimeout` runs a function once after
+  a delay in milliseconds and returns an id for `clearTimeout`.
+
+Assumed (the runtime's order of one tick):
+
+1. Input events that arrived since the last tick, in arrival order.
+2. Timers and timeouts whose time has come, in the order of their due time; each at most once per tick.
+3. Every playing clip moves its playhead (`currentFrame` changes).
+4. `enterFrame` to every listener, in the order the objects first registered for it.
+5. The new frames' children are placed, moved and removed.
+6. Frame scripts (in this game only `stop()` on a last frame).
+7. Render.
+
+In the runtime this is `runTick` in `game/src/runtime/player.ts`. Step 1 also delivers the events that browser
+callbacks queued since the last tick (a sound ending, a file loaded: `game/src/runtime/later.ts`), after the
+input events. A clip created during a tick shows its first frame at that tick's render and moves on from the next
+tick. Steps 3 and 5 walk the stage's whole tree, so clips inside any container play.
+
+`frameConstructed` and `exitFrame` are not used by the game and not implemented. `gotoAndStop` and `gotoAndPlay`
+build the target frame at once. A clip off the display list does not play (Flash keeps playing it until it is
+garbage-collected; `docs/deviations.md`).
 
 ### Pause (`GameWrapper`)
 

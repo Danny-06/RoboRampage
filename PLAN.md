@@ -12,8 +12,8 @@ from a read-only inventory of the SWF files; what Phase 1 measured is under Phas
 | 1 | Extract and decompile | Gate passed 3 December 2026 (results under Phase 1 in section 7, details in `docs/extraction.md`). The Box2D comparison is done too: Box2DFlash 2.1a with two changed methods (`reports/box2d/`). `extracted/` is committed as the baseline. Phase 1 is complete |
 | 2 | Understand the game, decide the stack | Gate passed 3 December 2026: you confirmed the architecture notes, the port map and the stack (`docs/decisions.md` D1). Step 1, the reference run: blocked in Ruffle by the portal, but the original runs in your Flash projector once its folder is trusted; first captures in `reference/projector/` (`docs/reference-run.md`). Results under Phase 2 in section 7 |
 | 3 | Asset pipeline | Gate passed 3 December 2026 (results under Phase 3 in section 7, details in `docs/asset-pipeline.md`) |
-| 4 | Runtime foundation | Not started |
-| 5 | Vertical slice (first playable) | Not started |
+| 4 | Runtime foundation | Gate passed 3 December 2026: unit tests green, test page `game/asset-test.html` played (results under Phase 4 in section 7) |
+| 5 | Vertical slice (first playable) | Started 3 December 2026 |
 | 6 | Port the rest | Not started |
 | 7 | Portal replacements and screens | Not started |
 | 8 | Parity QA and hardening | Not started |
@@ -335,6 +335,17 @@ When the library is vendored (Phase 4):
 5. `@types/box2d`: use as it is. Where the port needs one of the members it describes wrongly or not at
    all (listed in `reports/box2d-types/box2d-types.md`), correct that line in a vendored copy of the file
    instead of casting around it.
+
+**Vendored, 3 December 2026 (Phase 4):** `game/src/vendor/box2dweb/` (how it was made: its `README.md`).
+
+- Items 1 and 2: the four edits, then the fifth (all 45 fields start at 0 or false), by
+  `tools/box2dweb_vendor.py`; the file is an ES module and carries a notice under the zlib text that it is
+  altered (step 3, the licence).
+- Item 3: `game/tests/unit/box2d.test.ts`, 31 tests: the 23 `b2Settings` constants, mixing, the starting
+  values, and the game's two changes. Each change test fails (or hangs) on the unedited library; checked.
+- Item 4: `b2DebugDraw` not wired up (not needed by the released game).
+- Item 5: `@types/box2d` copied unchanged; no line needed correcting yet.
+- Still open: behaviour against the original (equal code is not equal results); Phase 5 compares the feel.
 
 ### 4.7 Portal replacements
 
@@ -686,6 +697,61 @@ behaviour and the trap list. Physics library vendored with a constants test. Fix
 with a name-to-class registry. A development overlay showing frame rate, tick count and any error.
 
 **Gate:** unit tests green; a test page plays one clip from each asset SWF with its labels and named children.
+
+**Result, 3 December 2026: gate passed** (you played the test page the same day). `npm run check` passes: typecheck, lint, format,
+no import cycles (76 modules), 125 unit tests, 2 smoke tests.
+
+- **Test page (the gate):** `game/asset-test.html` (`npm run dev`, then `http://127.0.0.1:5317/asset-test.html`).
+  One cell per SWF, 16 in all, each with a clip made through the registry (`getDefinitionByName`) and played by
+  the game loop. The panel lists the clip's labels and its named children two levels down, and checks them: a
+  label takes a fresh copy to its frame, a named child is reachable by `getChildByName` and as a property. Any
+  symbol of the SWF can be put in the cell; the audio SWF has no clips, its 78 sounds play from buttons. The
+  smoke test `tests/smoke/asset-test.spec.ts` checks all of it in headless Chromium.
+  - Result: 16 of 16 SWFs load, 234 classes registered (the 234 linkage names), all 80 sounds decoded, every
+    label and named child checked passes, no errors.
+  - Few clips have labels: of the 16 shown, only `MainHud.buttonPause` has any (`pause`, `play`).
+- **Flash layer** (`game/src/flash/`, to the API census): events (capture, bubble, priorities, broadcast
+  `enterFrame`), display list (twips, matrix, bounds, masks, hit tests, buttons), geometry, timeline player,
+  drawing (`Graphics`), `Bitmap` and `BitmapData` (in a 2D canvas: `fillRect`, `copyPixels`, `draw`,
+  `applyFilter` with `ColorMatrixFilter`), text fields with embedded fonts, sound (Flash's sample window, 32
+  channels), `Timer`, `getTimer`, `setTimeout` and `dateNow` on the game clock, `SharedObject` on
+  `localStorage`, keyboard and mouse, `Loader`, `URLLoader`, `ApplicationDomain`, the Adobe tweens
+  (`game/src/fl/`). What the game uses but the layer leaves out calls `stub()` and shows on the overlay.
+- **Physics:** box2dweb vendored with the game's changes (4.6, "Vendored").
+- **Game loop** (`game/src/runtime/player.ts`): fixed 60 ticks a second in the order of
+  `docs/architecture.md` ("Flash's frame sequence"), at most 4 ticks per animation frame (DV2).
+- **Asset registry** (`game/src/runtime/assets.ts`): each loaded SWF's symbols registered under their names; a
+  game class registered first is linked to its symbol (`docs/port-conventions.md`, "Classes linked to a library
+  symbol"), every other symbol gets a generic class.
+- **Development overlay** (`game/src/runtime/overlay.ts`): frame rate, tick, error count and the latest error,
+  stubs used. On in `npm run dev`, or with `?dev` on the built game.
+- **Checked in the browser:** embedded bitmaps have their pixels; `fillRect`, `copyPixels`, the colour-matrix
+  filter and `draw` give the expected pixels; `letterSpacing` narrows text by the amount set. Trap 20: the
+  development server and the production build both turn fields into assignments after `super()`, so a field
+  without an initialiser stays unset.
+- **Parity test** run again on the moved player: 258 sprites, 4,700 frames, no errors, the same score groups
+  as before. Text fields are drawn now; `LoadingScreen` went from 77.0 to 70.1 in this run (cause not traced).
+- **Carried over from Phase 2:** Flash's frame sequence looked up (`docs/architecture.md`); port conventions
+  written (`docs/port-conventions.md`) and the import-cycle check added to `npm run check`.
+- **Carried over from Phase 3:** multiply blend over transparent pixels now goes through its own filter; text
+  fields, button states and the per-frame order are in the player. Still open: which pixel Flash picks for
+  unsmoothed bitmaps (needs the projector).
+- **Assumed, not documented by Adobe** (to check against the projector if a difference shows):
+  - the order of one tick (`docs/architecture.md`);
+  - a click over a shape inside a container goes to the nearest ancestor that takes mouse events;
+  - `Sound.play(start, loops)` plays `max(1, loops)` times (the game passes only 0 and 16777215);
+  - `Security.sandboxType` is `localTrusted`;
+  - `BitmapData` truncates rectangles and points to whole pixels; `draw` ignores the source's visibility;
+  - `Loader` sends one progress event at the end (`bytesLoaded = bytesTotal = 1`);
+  - `antiAliasType` is kept but changes nothing in the drawing.
+- **DV3** (a clip off the display list does not play): confirmed by you (`docs/deviations.md`).
+- **Seen when you played the page:** the enemy symbols (Blimp, CrazyGun, DroneBopper, InsaneSaw, RoboMe) show
+  every pose at once. That is the original asset: each stacks all its pose clips in one frame, and the game's
+  sprite controllers (`CrazyGunSpriteCtrl.setDisplayObject`) take them apart and show one at a time.
+- **Decision D2** (our own display tree, PixiJS only draws) is recorded in `docs/decisions.md`.
+- **Headless Chromium** prints a GL driver warning ("GPU stall due to ReadPixels") from its own software
+  compositor; the page calls `readPixels` zero times. The smoke tests ignore that one message
+  (`tests/smoke/problems.ts`).
 
 ### Phase 5: vertical slice
 

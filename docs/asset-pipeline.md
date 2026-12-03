@@ -218,8 +218,9 @@ node game/node_modules/vite/bin/vite.js build --config game/vite.parity.config.t
 node tools/asset_parity.mjs [swf url ...]
 ```
 
-- **What it runs:** the timeline player in `game/src/runtime/timeline/` (`library.ts`, `movieclip.ts`,
-  `effects.ts`), the code the game will use, on PixiJS 8.23.0. The page is `game/tests/parity/`.
+- **What it runs:** the timeline player the game uses, on PixiJS 8.23.0: `game/src/runtime/timeline/library.ts`,
+  `game/src/flash/display/` (`MovieClip.ts` and the display objects) and `game/src/runtime/render/effects.ts`
+  (moved there from `runtime/timeline/` in Phase 4). The page is `game/tests/parity/`.
 - **Score** of a frame: the mean per-pixel difference, premultiplied, 0–255, over the pixels either image
   covers. The decompiler crops each render to the sprite's bounds over its timeline, so the offset is searched
   once per sprite (within 3 px of the content centres). A sprite's score is the mean over its frames.

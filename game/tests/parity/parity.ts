@@ -13,9 +13,11 @@ import {
   Sprite,
   Texture,
 } from 'pixi.js';
-import { applyColorTransform, registerEffects } from '../../src/runtime/timeline/effects';
+import { advanceTree, constructTree, MovieClip, nextTickStamp } from '../../src/flash/display/MovieClip';
+import { ColorTransform } from '../../src/flash/geom/ColorTransform';
+import { blendNameFromFlash, colorTransformFilter, registerEffects } from '../../src/runtime/render/effects';
+import { prepareForRender } from '../../src/runtime/render/prepare';
 import { SwfLibrary } from '../../src/runtime/timeline/library';
-import { MovieClip } from '../../src/runtime/timeline/movieclip';
 
 let renderer: Renderer;
 let lib: SwfLibrary;
@@ -61,6 +63,7 @@ async function loadPng(url: string): Promise<Img> {
 
 /** Renders `root` at (ox, oy) into a w × h image. Pixels come back premultiplied (checked by selfTest). */
 function renderAt(root: Container, ox: number, oy: number, w: number, h: number): Img {
+  prepareForRender();
   const holder = new Container();
   holder.addChild(root);
   root.position.set(ox, oy);
@@ -169,6 +172,20 @@ function sheet(images: Img[], w: number, h: number): string {
 
 const MARGIN = 64;
 
+/** A clip of the library, as a timeline would make it. */
+function clipOf(id: number): MovieClip {
+  const o = lib.create(id);
+  if (!(o instanceof MovieClip)) throw new Error(`character ${id} is not a sprite`);
+  return o;
+}
+
+/** One frame of a clip that is not on a stage: Flash's frame order for a timeline (docs/architecture.md). */
+function step(clip: MovieClip): void {
+  nextTickStamp();
+  advanceTree(clip);
+  constructTree(clip);
+}
+
 interface FrameScore {
   f: number;
   mean: number;
@@ -180,37 +197,43 @@ async function runSprite(id: number, frameUrls: string[]) {
   const t0 = performance.now();
   const before = lib.stats.textFields;
   // Pass 1: the union of the local bounds over the frames.
-  let root = new MovieClip(lib, id);
+  let root = clipOf(id);
   let minX = Infinity;
   let minY = Infinity;
   let maxX = -Infinity;
   let maxY = -Infinity;
   for (let f = 0; f < frameUrls.length; f++) {
-    if (f > 0) root.tick();
-    const b = root.getLocalBounds();
+    if (f > 0) step(root);
+    const b = root.getBounds(root);
     if (b.width > 0 || b.height > 0) {
-      minX = Math.min(minX, b.minX);
-      minY = Math.min(minY, b.minY);
-      maxX = Math.max(maxX, b.maxX);
-      maxY = Math.max(maxY, b.maxY);
+      minX = Math.min(minX, b.left);
+      minY = Math.min(minY, b.top);
+      maxX = Math.max(maxX, b.right);
+      maxY = Math.max(maxY, b.bottom);
     }
   }
-  root.destroy({ children: true });
+  root.view.destroy({ children: true });
   if (!isFinite(minX)) [minX, minY, maxX, maxY] = [0, 0, 1, 1];
   // Pass 2: render each frame with a margin, find the offset on the first frame with content, compare.
-  root = new MovieClip(lib, id);
+  root = clipOf(id);
   const frames: FrameScore[] = [];
   let off: { dx: number; dy: number } | null = null;
   let first: Record<string, number> | null = null;
   let worst: { f: number; mean: number; image: string } | null = null;
   for (let f = 0; f < frameUrls.length; f++) {
-    if (f > 0) root.tick();
+    if (f > 0) step(root);
     const exp = await loadPng(frameUrls[f]);
     const W = exp.width + 2 * MARGIN;
     const H = exp.height + 2 * MARGIN;
     const padX = Math.max(0, Math.round((exp.width - (maxX - minX)) / 2));
     const padY = Math.max(0, Math.round((exp.height - (maxY - minY)) / 2));
-    const got = renderAt(root, -Math.floor(minX) + padX + MARGIN, -Math.floor(minY) + padY + MARGIN, W, H);
+    const got = renderAt(
+      root.view,
+      -Math.floor(minX) + padX + MARGIN,
+      -Math.floor(minY) + padY + MARGIN,
+      W,
+      H,
+    );
     if (!off) {
       const eb = alphaBox(exp);
       const gb = alphaBox(got);
@@ -266,8 +289,8 @@ async function runSprite(id: number, frameUrls: string[]) {
       worst = { f: f + 1, mean: d.mean, image: sheet([exp, cropImg, mapImg], exp.width, exp.height) };
     }
   }
-  const stopped = root.playing ? null : root.frame + 1;
-  root.destroy({ children: true });
+  const stopped = root.isPlaying ? null : root.currentFrame;
+  root.view.destroy({ children: true });
   return {
     id,
     frames,
@@ -286,10 +309,10 @@ function checkStops(): { id: number; stop: number[]; frameAfter: number; frames:
   lib.scripts = true;
   for (const [key, ch] of Object.entries(lib.doc.chars)) {
     if (ch.t !== 'sprite' || !ch.stop) continue;
-    const clip = new MovieClip(lib, Number(key));
-    for (let i = 0; i < clip.totalFrames + 5; i++) clip.tick();
-    out.push({ id: Number(key), stop: ch.stop, frameAfter: clip.frame, frames: clip.totalFrames });
-    clip.destroy({ children: true });
+    const clip = clipOf(Number(key));
+    for (let i = 0; i < clip.totalFrames + 5; i++) step(clip);
+    out.push({ id: Number(key), stop: ch.stop, frameAfter: clip.currentFrame - 1, frames: clip.totalFrames });
+    clip.view.destroy({ children: true });
   }
   lib.scripts = saved;
   return out;
@@ -305,7 +328,7 @@ function selfTest(): Record<string, unknown> {
     const stage = new Container();
     stage.addChild(new Graphics().rect(0, 0, 4, 4).fill(0xc0c0c0));
     const top = new Graphics().rect(0, 0, 4, 4).fill(0x404040);
-    top.blendMode = mode;
+    top.blendMode = blendNameFromFlash(mode);
     stage.addChild(top);
     blends[mode] = renderAt(stage, 0, 0, 4, 4).data[0];
     stage.destroy({ children: true });
@@ -324,7 +347,7 @@ function selfTest(): Record<string, unknown> {
     stage.addChild(new Graphics().rect(0, 0, 4, 4).fill(0xc0c0c0));
     const holder = new Container();
     holder.addChild(new Graphics().rect(0, 0, 4, 4).fill(0x404040));
-    holder.blendMode = mode;
+    holder.blendMode = blendNameFromFlash(mode);
     stage.addChild(holder);
     onContainer[mode] = renderAt(stage, 0, 0, 4, 4).data[0];
     stage.destroy({ children: true });
@@ -332,7 +355,7 @@ function selfTest(): Record<string, unknown> {
   // Flash colour transform that keeps alpha and replaces the colour with orange (the HUD bars use it).
   const box = new Container();
   box.addChild(new Graphics().rect(0, 0, 4, 4).fill(0x2080c0));
-  const cf = applyColorTransform(box, [0, 0, 0, 1, 255, 51, 0, 0]);
+  const cf = colorTransformFilter(box, new ColorTransform(0, 0, 0, 1, 255, 51, 0, 0));
   box.filters = cf ? [cf] : null;
   const orange = Array.from(renderAt(box, 0, 0, 4, 4).data.slice(0, 4));
   box.destroy({ children: true });
@@ -349,7 +372,7 @@ function selfTest(): Record<string, unknown> {
     sp.tint = 0x404040;
     shape.addChild(sp);
     clip.addChild(shape);
-    clip.blendMode = mode;
+    clip.blendMode = blendNameFromFlash(mode);
     stage.addChild(clip);
     nested[mode] = renderAt(stage, 0, 0, 4, 4).data[0];
     stage.destroy({ children: true });
@@ -360,7 +383,7 @@ function selfTest(): Record<string, unknown> {
     const stage = new Container();
     const back = new Container();
     back.addChild(new Graphics().rect(0, 0, 4, 4).fill(0x2080c0));
-    const f = applyColorTransform(back, [0, 0, 0, 1, 255, 51, 0, 0]);
+    const f = colorTransformFilter(back, new ColorTransform(0, 0, 0, 1, 255, 51, 0, 0));
     back.filters = f ? [f] : null;
     stage.addChild(back);
     const clip = new Container();
@@ -369,7 +392,7 @@ function selfTest(): Record<string, unknown> {
     sp.height = 4;
     sp.tint = 0x404040;
     clip.addChild(sp);
-    clip.blendMode = mode;
+    clip.blendMode = blendNameFromFlash(mode);
     stage.addChild(clip);
     overFiltered[mode] = Array.from(renderAt(stage, 0, 0, 4, 4).data.slice(0, 4));
     stage.destroy({ children: true });
@@ -395,15 +418,16 @@ declare global {
 function probe(id: number): string[] {
   const saved = new Set(lib.disabled);
   lib.disabled.add('mask');
-  const clip = new MovieClip(lib, id);
-  const b = clip.getLocalBounds();
+  const clip = clipOf(id);
+  const b = clip.getBounds(clip);
   const w = Math.ceil(b.width) + 8;
   const h = Math.ceil(b.height) + 8;
   const shots: Img[] = [];
-  const kids = clip.children.slice();
+  const kids = Array.from({ length: clip.numChildren }, (_, i) => clip.getChildAt(i));
+  const shown = kids.map((ch) => ch.visible);
   for (let k = 1; k <= kids.length; k++) {
-    kids.forEach((ch, i) => (ch.visible = i < k && ch.label !== '__hidden'));
-    const img = renderAt(clip, -b.minX + 4, -b.minY + 4, w, h);
+    kids.forEach((ch, i) => (ch.visible = i < k && shown[i]));
+    const img = renderAt(clip.view, -b.left + 4, -b.top + 4, w, h);
     const straight = new Uint8ClampedArray(img.data.length);
     for (let i = 0; i < img.data.length; i += 4) {
       const a = img.data[i + 3];
@@ -412,7 +436,7 @@ function probe(id: number): string[] {
     }
     shots.push({ data: straight, width: w, height: h });
   }
-  clip.destroy({ children: true });
+  clip.view.destroy({ children: true });
   lib.disabled = saved;
   return shots.map((s) => sheet([s], w, h));
 }

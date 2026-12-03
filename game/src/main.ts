@@ -1,4 +1,6 @@
 import './style.css';
+import { Player } from './runtime/player';
+import { attachOverlay } from './runtime/overlay';
 import { STAGE_HEIGHT, STAGE_WIDTH, fitStage } from './stage';
 
 const element = document.getElementById('stage');
@@ -21,3 +23,16 @@ function layout(): void {
 
 window.addEventListener('resize', layout);
 layout();
+
+// The game itself is ported from Phase 5 on; until then the loop runs an empty stage.
+async function start(): Promise<void> {
+  const player = await Player.create({
+    canvas,
+    width: STAGE_WIDTH,
+    height: STAGE_HEIGHT,
+    background: 0x000000,
+  });
+  if (import.meta.env.DEV || new URLSearchParams(location.search).has('dev')) attachOverlay(player);
+  player.start();
+}
+void start();

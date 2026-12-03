@@ -11,6 +11,17 @@ export default defineConfig({
   // Relative asset paths, so the built game runs from any folder of a web server.
   base: './',
   resolve: { alias: pixiAlias },
+  // The game, and the asset test page of Phase 4 (src/asset-test.ts), which the smoke tests also open.
+  build: {
+    // PixiJS alone is about 850 kB minified; the game is one page that needs all of it at start.
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, 'index.html'),
+        'asset-test': path.resolve(import.meta.dirname, 'asset-test.html'),
+      },
+    },
+  },
   // Fixed address and ports: the smoke tests and the comparison tooling rely on them.
   server: { host: '127.0.0.1', port: 5317, strictPort: true },
   preview: { host: '127.0.0.1', port: 5318, strictPort: true },
