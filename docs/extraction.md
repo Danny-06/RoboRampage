@@ -18,6 +18,7 @@ All commands from the project folder. Python needs no packages.
 | Size of the decompiled source | `python -I -u tools/source_size.py extracted reports/decompile-health` | a few seconds |
 | Self-test of the checks | `python -I -u tools/selftest_phase1_checks.py . extracted .tools/scratch/selftest reports/selftest` | 5 min |
 | Box2D against Box2DFlash 2.1a | `python -I -u tools/box2d_compare.py . .tools/box2dflash/2.1a/Source reports/box2d .tools/scratch/box2d` | a few seconds |
+| The JavaScript library against the game's Box2D | `python -I -u tools/box2dweb_compare.py . .tools/box2dflash/2.1a/Source .tools/box2dweb/2.1.0-b/package/box2d.js reports/box2dweb .tools/scratch/box2dweb` | a few seconds |
 
 `extract` refuses to write into a folder that is not empty. To make `extracted/` again, extract into a new
 folder and compare, or delete `extracted/` first. The baseline log is `reports/extract/extract-log.txt`; the
@@ -167,6 +168,33 @@ its source:
   with the value it has anyway (`null`, `0`, `NaN`, `false`).
 - A method with an inner function is shown with its parameters copied into named variables and the inner
   function defined first.
+
+## The JavaScript library (box2dweb) against the game's Box2D
+
+Done after Phase 1, for PLAN.md 4.6. `tools/box2dweb_compare.py` compares `box2d.js` of `box2dweb` 2.1.0-b
+(`.tools/box2dweb/`, see `docs/toolchain.md`) with the game's Box2D. The game's side is the Box2DFlash 2.1a
+source with the game's two changes applied, which the comparison above showed to be the code in the game.
+Nothing is run; both sides are read as text. Result in `reports/box2dweb/box2dweb-vs-game.md`:
+
+- 781 of 786 method bodies are the same code, statement by statement and with the same grouping of
+  operations (711 of them with every bracket as written). No difference in classes, methods, parameters and
+  default values. 80 of 81 number constants are the same.
+- Four edits to `box2d.js` make the rest the same: the game's two changes, one method where the library is
+  not the 2.1a code (`b2DynamicTree.RayCast`), and one constant that is NaN in the library because it is
+  worked out before the constant it reads is set (`b2_polygonRadius`, which nothing reads). The edits are
+  in `tools/box2dweb_differences.json`; the tool applies them to a copy and compares again.
+- The library gives 45 fields of type int, uint or Boolean no starting value where the game starts them at
+  0 or false. Four counters are never set and are NaN in the library. For the others the comparison cannot
+  tell whether they are set before they are first read.
+- `b2DebugDraw` is replaced in the library (HTML canvas) and not compared; `b2OBB` is missing and unused.
+
+What the converter that made `box2d.js` does, and the tool undoes before comparing: `this.` in front of
+fields, no types, starting values of fields in a function of their own, default values of parameters as
+`if (p === undefined) p = value;`, `var x = 0;` for number variables declared without a value, `parseInt`
+where a value goes into an int, `(x instanceof T ? x : null)` for `x as T`, `this.__super.f.call(this, ...)`
+for `super.f(...)`, an index loop for `for each`, and a pair of brackets around every negative value.
+
+The tool tests itself with 12 planted faults in a copy of `box2d.js`; all are reported.
 
 ## Notes on the decompiler's command line
 

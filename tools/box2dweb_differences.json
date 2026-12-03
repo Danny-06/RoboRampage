@@ -1,0 +1,164 @@
+{
+ "about": "What is known about the differences between box2dweb (box2d.js) and the Box2D in the game. Read by tools/box2dweb_compare.py, which says what each part means (load_known). The line numbers are those of box2d.js of the npm package box2dweb 2.1.0-b.",
+ "library_edits": [
+  {
+   "class": "Box2D.Dynamics.Contacts.b2ContactFactory",
+   "member": "method Create",
+   "what": "The first change of the game: after looking for a recycled contact under (shape type of A, shape type of B), look a second time under (type of B, type of A) and hand that one out with the two fixtures swapped; the contact that is made new comes from that second entry too. The library has the 2.1a code. This decides which fixture a contact reports as A and which as B.",
+   "edits": [
+    {
+     "line": 6872,
+     "expect": "}",
+     "replace": [
+      "      }",
+      "      reg = this.m_registers[type2][type1];",
+      "      if (reg.pool) {",
+      "         c = reg.pool;",
+      "         reg.pool = c.m_next;",
+      "         reg.poolCount--;",
+      "         c.Reset(fixtureB, fixtureA);",
+      "         return c;",
+      "      }"
+     ]
+    },
+    {
+     "line": 6877,
+     "expect": "c.Reset(fixtureA, fixtureB);",
+     "replace": [
+      "            c.Reset(fixtureB, fixtureA);"
+     ]
+    },
+    {
+     "line": 6882,
+     "expect": "c.Reset(fixtureB, fixtureA);",
+     "replace": [
+      "            c.Reset(fixtureA, fixtureB);"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "Box2D.Dynamics.b2World",
+   "member": "method SolveTOI",
+   "what": "The second change of the game: count the rounds of the time-of-impact loop that run to their end and leave the loop once the count is above 2,000. The library has the 2.1a code, without a limit.",
+   "edits": [
+    {
+     "line": 6296,
+     "expect": "for (;;) {",
+     "replace": [
+      "      var toiRounds = 0;",
+      "      for (;;) {"
+     ]
+    },
+    {
+     "line": 6460,
+     "expect": "this.m_contactManager.FindNewContacts();",
+     "replace": [
+      "         this.m_contactManager.FindNewContacts();",
+      "         if (++toiRounds > 2000) {",
+      "            break;",
+      "         }"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "Box2D.Collision.b2DynamicTree",
+   "member": "method RayCast",
+   "what": "Here the library is not the 2.1a code. After the callback has returned the new largest fraction, the game (and 2.1a) always recomputes the box around the rest of the ray. The library does so only if the fraction is above 0, so a callback that returns a negative number leaves the box as it was. Where this comes from is not known: a later revision of Box2DFlash than the 2.1a archive, or a change made for box2dweb. The game does not call this method: its only ray casts are b2Fixture.RayCast (ExplosionRayCast), which go straight to the shape. The edit puts the 2.1a code back, so that the two are the same should that change.",
+   "edits": [
+    {
+     "line": 1582,
+     "expect": "if (maxFraction > 0.0) {",
+     "replace": [
+      "            {"
+     ]
+    }
+   ]
+  },
+  {
+   "constant": "b2Settings.b2_polygonRadius",
+   "what": "The library sets b2_polygonRadius = 2.0 * b2_linearSlop one line before it sets b2_linearSlop, so the result is 2.0 * undefined = NaN. In the game the compiler worked the constant out: 0.01. Nothing reads this constant, neither Box2D nor the game, so the NaN has no effect. The edit swaps the two lines.",
+   "edits": [
+    {
+     "line": 3688,
+     "expect": "Box2D.Common.b2Settings.b2_polygonRadius = 2.0 * b2Settings.b2_linearSlop;",
+     "replace": [
+      "      Box2D.Common.b2Settings.b2_linearSlop = 0.005;"
+     ]
+    },
+    {
+     "line": 3689,
+     "expect": "Box2D.Common.b2Settings.b2_linearSlop = 0.005;",
+     "replace": [
+      "      Box2D.Common.b2Settings.b2_polygonRadius = 2.0 * b2Settings.b2_linearSlop;"
+     ]
+    }
+   ]
+  }
+ ],
+ "read": [
+  {
+   "class": "Box2D.Collision.b2DynamicTreeBroadPhase",
+   "member": "method UpdatePairs",
+   "reason": "The game writes the function QueryCallback inside the loop over the moved proxies; the library puts it in front of the loop. The function is the same on both sides, and it reads the variable queryProxy when it is called, not when it is made, so every call sees the proxy of the current round, as in the game. The rest of the method is the same.",
+   "sequence": [
+    "after \"0 V1 = 0\": game \"V1 = 0 V1 < m_moveBuffer length\", library \"\"",
+    "after \"< m_moveBuffer length V2\": game \"= m_moveBuffer V1\", library \"==\"",
+    "after \"= m_moveBuffer V1 V3\": game \"== V2\", library \"\"",
+    "after \"m_pairCount V4 proxyA =\": game \"\", library \"V2 <\"",
+    "after \"V4 proxyA = V3\": game \"<\", library \"\"",
+    "after \"V3 < V2 V3\": game \"V2\", library \"\"",
+    "after \"V2 V4 proxyB =\": game \"\", library \"V2 >=\"",
+    "after \"V4 proxyB = V3\": game \">=\", library \"\"",
+    "after \"V3 >= V2 V3\": game \"V2\", library \"\"",
+    "after \"V3 V2 m_pairCount ++\": game \"\", library \"V1 = 0 V1 < m_moveBuffer length V3 = m_moveBuffer V1\"",
+    "after \"V5 = m_tree GetFatAABB\": game \"V2\", library \"V3\""
+   ]
+  },
+  {
+   "class": "Box2D.Common.Math.b2Mat22",
+   "member": "constructor",
+   "reason": "The game writes col1.x = col2.y = 1.0; the library calls SetIdentity(), which sets col1.x = 1, col2.x = 0, col1.y = 0, col2.y = 1. The two values it sets to 0 are 0 already, because col1 and col2 are new b2Vec2() at that point. Same result. Where this comes from is not known: a later revision of Box2DFlash than the 2.1a archive, or a change made for box2dweb.",
+   "sequence": [
+    "after \"\": game \"col1 x = col2 y = 1\", library \"SetIdentity\""
+   ]
+  }
+ ],
+ "accepted": [
+  {
+   "item": "missing class Box2D.Collision.b2OBB",
+   "reason": "The library has no b2OBB. In the game it is only the type of the first parameter of b2PolygonShape.ComputeOBB; nothing in Box2D makes a b2OBB or calls ComputeOBB, and the game's own code does not name either. ComputeOBB itself is in the library and its body is the same."
+  },
+  {
+   "item": "replaced class b2DebugDraw",
+   "reason": "box2d.js defines b2DebugDraw twice. The second definition, at the end of the file, replaces the first and draws on an HTML canvas where the game's class draws on a Flash Sprite. It is not compared: debug drawing is not physics, and the port needs a drawing class of its own anyway. The game has code that uses it (GameWrapper makes a b2DebugDraw and calls DrawDebugData); whether that code runs in the released game is a question for Phase 2."
+  }
+ ],
+ "whole_numbers_read": [
+  {
+   "class": "Box2D.Collision.Shapes.b2PolygonShape",
+   "member": "method SetAsVector",
+   "target": "m_vertexCount",
+   "reason": "vertexCount is a parameter of type Number that goes into the int field m_vertexCount. The game cuts a fraction off, the library keeps it. It matters only if a caller hands over a count that is not a whole number. Inside Box2D the count is only handed through. The game's own code calls SetAsArray or SetAsVector in four places: three give no count, one gives the length of a list."
+  },
+  {
+   "class": "Box2D.Collision.b2Distance",
+   "member": "static method Distance",
+   "target": "b2_gjkMaxIters",
+   "reason": "The value is the larger of two whole numbers, so there is no fraction to cut off. It is a counter that nothing decides by."
+  },
+  {
+   "class": "Box2D.Collision.b2TimeOfImpact",
+   "member": "static method TimeOfImpact",
+   "target": "b2_toiMaxRootIters",
+   "reason": "The value is the larger of two whole numbers, so there is no fraction to cut off. It is a counter that nothing decides by."
+  },
+  {
+   "class": "Box2D.Collision.b2TimeOfImpact",
+   "member": "static method TimeOfImpact",
+   "target": "b2_toiMaxIters",
+   "reason": "The value is the larger of two whole numbers, so there is no fraction to cut off. It is a counter that nothing decides by."
+  }
+ ]
+}

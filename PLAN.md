@@ -248,35 +248,61 @@ the SWF, because browsers do not loop MP3 seamlessly on their own. Playback goes
 3. Check the licence of the exact copy that gets vendored (upstream Box2D is zlib-licensed; one npm repackaging
    lists a different licence).
 
-**State after Phase 1.** The first half of step 2 is done (`reports/box2d/box2d-vs-upstream.md`): the game's
-Box2D is Box2DFlash 2.1a with two changed methods and nothing else. Steps 1 and 3 and the carrying over are
-still to do, at the latest in Phase 4, where the library is vendored.
+**State, 3 December 2026: steps 1 and 2 are done, as comparisons of text. Nothing has been run or vendored.**
 
-`box2dweb` 2.1.0-b and `@types/box2d` 0.0.39 are downloaded into `.tools/` for that comparison
-(`docs/toolchain.md`); they are not installed into `game/`. A first look, by reading the two methods in
-`package/box2d.js`, not a full comparison: `box2dweb` has **neither** change. Its `b2ContactFactory.Create`
-looks into one pool only and its `SolveTOI` loop has no limit, as in 2.1a. So both changes have to be carried
-over. Its version string is "2.1alpha", as in the game.
+- Step 2, first half (Phase 1, `reports/box2d/box2d-vs-upstream.md`): the game's Box2D is Box2DFlash 2.1a
+  with two changed methods and nothing else.
+- Steps 1 and 2, the library (`reports/box2dweb/box2dweb-vs-game.md`, made by `tools/box2dweb_compare.py`):
+  `box2dweb` 2.1.0-b, downloaded into `.tools/` (`docs/toolchain.md`), against the game's code.
+  - **781 of 786 method bodies are the same code**, statement by statement and with the same grouping of
+    operations. Classes, base classes, methods, parameters and their default values: no difference.
+    80 of 81 number constants are the same.
+  - **Four edits to `box2d.js` make the library's code the code of the game.** They are in
+    `tools/box2dweb_differences.json` as line edits; the tool applies them to a copy and finds nothing left
+    but two bodies that are the same code written differently (read by eye). The four:
+    1. `b2ContactFactory.Create`: the game's first change (table below). The library has the 2.1a code.
+    2. `b2World.SolveTOI`: the game's second change. The library has the 2.1a code.
+    3. `b2DynamicTree.RayCast`: here the library is **not** 2.1a. It recomputes the box around the rest of
+       the ray only if the callback returned a fraction above 0; the game always does. The game does not
+       call this method (its ray casts are `b2Fixture.RayCast`), so this one is for sameness, not for
+       behaviour.
+    4. `b2Settings.b2_polygonRadius` is NaN in the library (it is worked out one line before the constant
+       it reads is set) and 0.01 in the game. Nothing reads it, so no effect; the edit swaps two lines.
+  - **Not in the code, but in how JavaScript starts values:** the library gives 45 fields of type int, uint
+    or Boolean no starting value where the game starts them at 0 or false. Four of them are never set at
+    all and are NaN in the library where the game counts: `b2Distance.b2_gjkCalls`, `b2_gjkIters`,
+    `b2DynamicTreeBroadPhase.m_proxyCount`, `b2ContactRegister.poolCount`. They are counters; nothing
+    decides by them. For the other 41 the comparison cannot tell whether they are set before they are first
+    read; the report lists how each is read. **This is the open risk of adopting the library**, and the
+    place where a test against the original is needed (Phase 4).
+  - `b2DebugDraw` is replaced in the library by a version for the HTML canvas and is not compared. The
+    game has code that uses it (`GameWrapper`); whether that runs in the released game is a Phase 2 question.
+    `b2OBB` is missing in the library and used by nothing.
+  - The comparison reported all 12 faults planted in a copy of `box2d.js`.
+- Step 3, the licence: `box2dweb`'s `package.json` says "other"; its README and the top of `box2d.js` carry
+  the zlib notice. Changed copies have to be marked as changed. Still to do when the copy is vendored.
+- **Not compared: `@types/box2d`**, and no behaviour. Equal code is not equal results: the maths functions
+  of the browser may differ from Flash's in the last digit.
 
-The two changes, which the JavaScript library must have when it is adopted:
+The game's two changes, which the vendored library must have (edits 1 and 2 above):
 
 | Method | What the game does differently from 2.1a | Why it matters for the port |
 |---|---|---|
 | `b2ContactFactory.Create` | After looking for a recycled contact under (shape type of A, shape type of B), it looks a second time under (type of B, type of A) and hands that one out with the two fixtures swapped. The contact made new when both pools are empty comes from that second entry too | Read from the code, not tested: for two shapes of **different** types the result is the one 2.1a gives, only recycled contacts are found in more cases. For two shapes of the **same** type a new contact gets its fixtures in the opposite order to 2.1a, and a recycled one in 2.1a's order. Which fixture is A and which is B reaches the game: `WorldContactListener` passes `GetFixtureA()` and `GetFixtureB()` on in that order. So the library has to behave the same |
 | `b2World.SolveTOI` | It counts the rounds of the time-of-impact loop that run to their end, and leaves the loop once the count is above 2,000. 2.1a has no limit | A guard against a frame that never ends. Without it the port could hang where the original does not; with a different limit a frame of that kind would end in another state |
 
-For each of the two, in this order:
+When the library is vendored (Phase 4):
 
-1. Look whether the JavaScript library already has it. Its source may be a later revision than the 2.1a
-   archive; where these changes come from is not known.
-2. If not, make the change in the vendored copy, marked as a change (the zlib licence asks that altered
-   versions are marked), exactly as the report gives it: as line edits to the upstream file.
-3. A test for each that fails without the change: for `Create`, the order of the fixtures of new and of
-   recycled contacts for same-type and mixed-type pairs; for `SolveTOI`, that the loop ends at the limit.
-
-Step 1 of the list at the top can reuse the Phase 1 tools: `tools/swfread.py` reads the classes, members and
-constants of the game's copy from the bytes of the SWF, and `tools/box2d_compare.py` shows how they were
-compared with the ActionScript source.
+1. Take `box2d.js` of `box2dweb` 2.1.0-b with the four edits of `tools/box2dweb_differences.json` applied,
+   marked as changed (the zlib licence asks that altered versions are marked). `tools/box2dweb_compare.py`
+   writes exactly the copy it compared and found equal when called with `--write-edited <new file>`.
+2. Decide what to do about the fields without a starting value: either give all 45 their 0 or false in the
+   vendored copy (a fifth, mechanical edit, which makes the question go away), or show by test that it does
+   not matter. The first is the safer one.
+3. A test for each of the game's two changes that fails without it: for `Create`, the order of the fixtures
+   of new and of recycled contacts for same-type and mixed-type pairs; for `SolveTOI`, that the loop ends
+   at the limit. And the constants test already planned.
+4. `b2DebugDraw`: only if Phase 2 shows that the game uses it.
 
 ### 4.7 Portal replacements
 
