@@ -11,7 +11,7 @@ from a read-only inventory of the SWF files; what Phase 1 measured is under Phas
 | 0 | Project setup and safety net | Done 3 December 2026: gate passed (results under Phase 0 in section 7, details in `docs/toolchain.md`) |
 | 1 | Extract and decompile | Gate passed 3 December 2026 (results under Phase 1 in section 7, details in `docs/extraction.md`). The Box2D comparison is done too: Box2DFlash 2.1a with two changed methods (`reports/box2d/`). `extracted/` is committed as the baseline. Phase 1 is complete |
 | 2 | Understand the game, decide the stack | Gate passed 3 December 2026: you confirmed the architecture notes, the port map and the stack (`docs/decisions.md` D1). Step 1, the reference run: blocked in Ruffle by the portal, but the original runs in your Flash projector once its folder is trusted; first captures in `reference/projector/` (`docs/reference-run.md`). Results under Phase 2 in section 7 |
-| 3 | Asset pipeline | Not started |
+| 3 | Asset pipeline | Gate passed 3 December 2026 (results under Phase 3 in section 7, details in `docs/asset-pipeline.md`) |
 | 4 | Runtime foundation | Not started |
 | 5 | Vertical slice (first playable) | Not started |
 | 6 | Port the rest | Not started |
@@ -235,8 +235,10 @@ original size, so a large window looks softer, as it did in Flash. Sharper art w
 
 ### 4.5 Audio
 
-MP3 streams are copied out unchanged. Sounds that loop get versions trimmed to the exact sample counts stored in
-the SWF, because browsers do not loop MP3 seamlessly on their own. Playback goes through a wrapper that mirrors
+MP3 streams are copied out unchanged. Sounds that loop are trimmed to the exact sample counts stored in the SWF,
+because browsers do not loop MP3 seamlessly on their own. (Changed in Phase 3: the runtime trims the decoded
+sound with the seek and sample counts the pipeline records, instead of shipping trimmed copies. Same samples,
+much smaller files; see `docs/asset-pipeline.md`, Sounds.) Playback goes through a wrapper that mirrors
 `Sound` / `SoundChannel` / `SoundTransform`, on Web Audio, unlocked by the first click on the start screen.
 
 ### 4.6 Physics
@@ -632,7 +634,7 @@ is written:
    that is scaled, rotated or tiled; an unknown tag; a filter other than Glow) instead of guessing.
 3. Vector shapes, static text, buttons, morph shapes rasterised into the atlas.
 4. Fonts for the 11 dynamic text fields.
-5. Audio manifest (name, rate, sample count) and trimmed loop versions.
+5. Audio manifest (name, rate, sample count) and trimmed loop versions (trimmed at run time instead: see 4.5).
 6. The 10 frame scripts decompiled and expressed as timeline metadata.
 7. Asset manifest: linkage name to kind to files. It must equal the SWFs' symbol tables.
 8. **Parity test**: a headless browser renders every symbol and frame with the real timeline player and compares
@@ -640,6 +642,41 @@ is written:
 
 **Gate:** manifest covers 100% of symbols; parity report green, or each exception explained; pipeline repeatable;
 you look through the contact sheets.
+
+**Result, 3 December 2026: gate passed on your word. Steps 1 to 8 done.** Details are in
+`docs/asset-pipeline.md`.
+
+- **Run:** `python -I -u tools/assets_pipeline.py build` (convert, rasterise, pack, check) and `check` (build again
+  elsewhere and compare). It reads only `extracted/` and `original/`.
+- **Survey:** 1,151 shapes. 979 are a bitmap placed 1:1, cropped by 1 px, or turned by 90°: shipped as the
+  bitmap. The other 172 (tiled, mixed, vector) are rasterised.
+- **Converter (step 2):** every SWF to `<swf>.json`, format 1. It stops on anything outside the list of what the
+  SWFs use (only Glow filters; overlay, screen, multiply and add blends; 5 frame labels).
+- **Rasters and atlases (steps 1, 3):** 390 rasters from the decompiler's SVG, drawn by headless Chromium at the
+  largest scale the timelines use (up to 2.75×); the two morph shapes get one per ratio used (99 each). MaxRects
+  pages with 2 px edge padding: 3 for the main SWF, 1 for each asset SWF. The twelve background slices stay
+  separate images.
+- **Fonts (step 4):** the decompiler's TTFs; each one maps every character of its code table. `_sans` is a device
+  font.
+- **Sounds (step 5):** the 80 MP3s unchanged, with seek, sample count, total and, for the two with a LAME header,
+  the gapless trim. Chromium and ffmpeg decode all 80 to the same length. Loops are cut from the decoded buffer at
+  run time (4.5).
+- **Frame scripts (step 6):** 9 classes call `stop()` on their last frame, written as `"stop"` on the sprite; one
+  empty script; nothing else.
+- **Manifest (step 7):** 234 linkage names (sprite 131, sound 80, bitmap 22, font 1), equal to the 16 symbol
+  tables; `tools/asset_check.py` also checks every file, texture and hash.
+- **Parity test (step 8):** the game's own timeline player (`game/src/runtime/timeline/`, PixiJS 8.23.0) against
+  the decompiler's frame renders: 258 sprites, 4,700 frames, no errors. 183 score 2 or less (out of 255). The 75
+  above are explained in four groups: text fields not drawn yet (18), glow edges (16), unsmoothed bitmaps picked
+  by a different pixel, rasters antialiased differently. Three player bugs were found and fixed (premultiplied
+  pages, blend-mode inheritance, overlay over transparent pixels).
+- **Repeatable:** `check` gave 135 of 135 files identical.
+- **For Phase 4:**
+  - multiply over transparent pixels needs a blend filter like the overlay one;
+  - text fields, button states and the per-frame order are not in the player yet;
+  - which pixel Flash picks for unsmoothed bitmaps is to be checked against the projector.
+- **PixiJS** comes from the unpacked copy in `.tools/pixi/` through a Vite alias, not from npm. Installing it
+  with npm is a download that needs your word (`docs/toolchain.md`).
 
 ### Phase 4: runtime foundation
 

@@ -53,8 +53,11 @@ says "other" in `package.json` and carries the zlib notice (Erin Catto) in its R
 `box2d.js`; `@types/box2d` says MIT. The registry also has `box2dweb` 0.0.0, 2.1.0 and 2.1.0-a, all published
 on the same day; they were not downloaded.
 
-The rendering library for the Phase 2 spike was downloaded on 3 December 2026 after being approved. It is used
-only by the throwaway spike in `spike/` and is not installed into `game/`.
+The rendering library for the Phase 2 spike was downloaded on 3 December 2026 after being approved. It is not
+installed into `game/` with npm. Since Phase 3, `game/` uses this same copy: `vite.config.ts` points `pixi.js`
+at `dist/pixi.mjs` (the self-contained ES module build) and `tsconfig.app.json` at `dist/pixi.js.d.ts`. That
+stands until `pixi.js` becomes an npm dependency, which needs a download and so your approval. A fresh checkout
+needs `.tools/pixi/8.23.0/` for the game to build.
 
 | What | Version | Unpacked to | Archive, bytes, SHA-256 |
 |---|---|---|---|
