@@ -10,7 +10,7 @@ from a read-only inventory of the SWF files; what Phase 1 measured is under Phas
 | Inputs | Find `assets/waves.json` | Done 3 December 2026: in the second copy, checked (section 2.6) |
 | 0 | Project setup and safety net | Done 3 December 2026: gate passed (results under Phase 0 in section 7, details in `docs/toolchain.md`) |
 | 1 | Extract and decompile | Gate passed 3 December 2026 (results under Phase 1 in section 7, details in `docs/extraction.md`). The Box2D comparison is done too: Box2DFlash 2.1a with two changed methods (`reports/box2d/`). `extracted/` is committed as the baseline. Phase 1 is complete |
-| 2 | Understand the game, decide the stack | Gate passed 3 December 2026: you confirmed the architecture notes, the port map and the stack (`docs/decisions.md` D1). Step 1, the reference run, stays blocked by the portal (`docs/reference-run.md`). Results under Phase 2 in section 7 |
+| 2 | Understand the game, decide the stack | Gate passed 3 December 2026: you confirmed the architecture notes, the port map and the stack (`docs/decisions.md` D1). Step 1, the reference run: blocked in Ruffle by the portal, but the original runs in your Flash projector once its folder is trusted; first captures in `reference/projector/` (`docs/reference-run.md`). Results under Phase 2 in section 7 |
 | 3 | Asset pipeline | Not started |
 | 4 | Runtime foundation | Not started |
 | 5 | Vertical slice (first playable) | Not started |
@@ -188,7 +188,7 @@ The file is the one archived with these SWFs. Whether the live site ever served 
 | 2 | Do any original sources survive (AS3 project, FLA files, source renders)? | Real source beats decompiled output: variable names, comments, higher-resolution art | We work from the SWFs as planned |
 | 3 | Which portal features should the web version keep? Highscores, the 12 awards, avatar head, "more games" and wallpaper buttons, login | Decides Phase 7 | Local highscores and awards, default avatar, no outbound links, no login |
 | 4 | Should the publisher's logo and name stay on the screens? | Rights and look | I ask again before Phase 7 |
-| 5 | Do you still have a Flash Player projector? | The best possible reference for feel and timing | Ruffle is tried first; static checks carry the rest |
+| 5 | Do you still have a Flash Player projector? | The best possible reference for feel and timing | **Answered 3 December 2026:** yes, Flash Player 30 (`docs/reference-run.md`). The game runs in it with a trust file for its folder |
 | 6 | Desktop browsers only, or touch devices too? | The game needs arrow keys, mouse aim and wheel | Desktop only |
 
 ---
@@ -350,6 +350,7 @@ count in browser storage; the bundled default avatar bitmap; no site lock, track
 
 Tiers 1 and 2 are the backbone because they do not depend on getting a 2010 portal game to start offline.
 Ruffle's AS3 support is still incomplete, so whether tier 3 works is a Phase 2 test, not an assumption.
+Phase 2 result: Ruffle does not get past the portal, but your projector runs the game (`docs/reference-run.md`).
 
 ### 4.9 Alternatives considered
 
@@ -576,10 +577,24 @@ is written:
   `docs/architecture.md` ("To check").
 - **The port conventions and the circular-import lint rule** (Phase 0 result): not added yet.
 
-- **Reference run (step 1): blocked.** The original stops on its loading screen in both Ruffle builds. Outside a
-  Flash projector, `Main.init` waits for the player's avatar from the Miniclip portal, which no longer exists.
-  Nothing was recorded into `reference/`. Details, the outside requests made during the runs, and the four routes
-  that remain are in `docs/reference-run.md`. Your Flash projector (question 5) is the best route.
+- **Reference run (step 1): works in your projector, not yet recorded in full.**
+  - Ruffle: the original stops on its loading screen in both builds. Outside a Flash projector, `Main.init` waits
+    for the player's avatar from the Miniclip portal, which no longer exists.
+  - Your Flash Player 30 projector skips the avatar.
+    - The SWF asks for network access, so the standalone player puts it in a sandbox that may not read local files.
+    - With a FlashPlayerTrust file for the game's folder (added on your word), it starts: main menu, gameplay, save
+      file.
+    - After game over it waits on "PREPARING" for the offline high-score service.
+  - Captures of the menu and the first seconds of play, and the save file, are in `reference/projector/`.
+  - You played one game (374 FT) with the window recorded: `reference/projector/play-01.mkv`, 600×600, 60 fps,
+    5 min 49 s, video only, with credits and main menu.
+  - Not done yet:
+    - sound;
+    - the high-score and pause screens;
+    - a second game, which would show the record message.
+  - A Windows Firewall rule blocks the projector's outside connections.
+  - Details, every change made outside the project, and the outside requests of the Ruffle runs are in
+    `docs/reference-run.md`.
 - **Architecture notes (step 2):** `docs/architecture.md`, every statement citing its class. It covers boot, the
   per-frame order, world and actors, collisions, input, weapons, terrain, renderer and camera, effects and
   particles, state machines, waves, audio, HUD and screens. Class and member citations were checked against the

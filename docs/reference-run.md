@@ -259,6 +259,67 @@ file, and both fields end up in it. This answers the open question in `docs/data
 **Outside connections: none seen.** The firewall rule still is not proven to block, for the reason given under the
 second run.
 
+## Fourth projector run, 3 December 2026: the owner plays, window recorded
+
+The owner played, and only the projector window was recorded ("I will play, only record the window").
+
+**Before the run:**
+- originals verified (36 of 36);
+- snapshot, backups of `settings.sol` and `RoboRampage.sol`, and a registry export in `.tools/flashplayer/run4/`;
+- connection watch running.
+
+**Recording:**
+- ffmpeg 9.1 from `.tools/`, `gdigrab` of the window titled "Adobe Flash Player 30", video only.
+- A 3-second test showed that at 125 % display scaling the capture is 750×750:
+  - the 600×600 stage, unscaled, sits at the top left (checked by pixel at the edge: stage up to x, y = 599);
+  - the rest of the frame shows whatever is on screen there.
+- So the recording is cropped to `600:600:0:0`. The test file caught part of another window and was deleted.
+- The mouse pointer is drawn into the video.
+- There is no sound: the player's sound alone cannot be recorded without also recording the rest of the PC.
+
+**Result: `reference/projector/play-01.mkv`:**
+- 600×600, 60 fps, H.264 4:4:4 at CRF 10;
+- 20,925 frames, 5 min 49 s, 337,168,064 bytes;
+- sha256 `fa9926ab06ef9dba2900beede38af5064c8097a92fb4e8f352d0e8b3e0dfdef6`;
+- kept out of git on the owner's word (`.gitignore`: `reference/**/*.mkv`). It exists only on this PC.
+
+The contact sheet `reference/projector/play-01-sheet.png` has one frame every 15 s with its time. ffmpeg's log is
+next to the video.
+
+The recording ended when the owner closed the projector: gdigrab reported "Failed to capture image" and ffmpeg
+finished the file normally (exit 0).
+
+**What the video shows (from the contact sheet; not watched in full):**
+- **0:00–0:15:** the credits screen.
+- **0:30–1:00:** the main menu.
+- **1:15:** the game starts ("WELCOME TO ROBO RAMPAGE!", 0 FT).
+- **Play:**
+  - the robot climbs while fighting;
+  - messages: "BAZOOKA UPGRADE", "HEAVY ENEMY ATTACKING!" (a saucer-shaped heavy enemy), "AWESOME!",
+    "FLAMETHROWER UPGRADE", "ENERGY LOW";
+  - weapons seen in the HUD: minigun, bazooka, flamethrower, at levels up to 4;
+  - the background turns green higher up.
+  - The height reached 374 FT.
+- **About 5:25:** game over, then "PREPARING", as in the third run.
+
+**Saved data after the game.** `RoboRampage.sol`, 72 bytes:
+- `playCount` 2;
+- `playerHighscore` 373.92 (an AMF number, not an integer; the HUD shows 374).
+
+A copy is in `reference/projector/RoboRampage-after-play-01.sol`.
+
+**Changes outside the project:**
+- only the save file above;
+- `settings.sol` was not rewritten this time;
+- registry unchanged.
+
+**Outside connections: none seen.**
+
+**Not covered yet:**
+- sound;
+- the high-score screen and the pause screen;
+- a second game, which would show the record message and DV1's case (a score below the saved one).
+
 ## Routes that remain (each needs your word)
 
 1. **Your Flash Player projector** (PLAN.md question 5). A projector reports `"StandAlone"`, so `Main.init` skips

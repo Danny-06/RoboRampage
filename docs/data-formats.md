@@ -196,6 +196,8 @@ The game uses two local SharedObjects, with names that differ only in case:
 
 - Flash Player 30 on Windows keeps both names in **one** file, `RoboRampage.sol`. After one game (third projector
   run, `docs/reference-run.md`) it held both fields: `playCount` 1 and `playerHighscore` 0. Ruffle was not checked.
+  After the owner's game (fourth run): `playCount` 2, `playerHighscore` 373.92. The height is stored as a
+  fractional AMF number, while the HUD shows it rounded (374 FT).
   The port will use two distinct `localStorage` keys either way, since the fields do not overlap.
 - `GameWrapper.setPlayerScore`: when the score passes the stored `playerHighscore` (the stored value must exist, and
   the previous score must not be 0), the game plays `VOICE_NEW_HEIGHT_RECORD`, shows "NEW HEIGHT RECORD!" once, and
