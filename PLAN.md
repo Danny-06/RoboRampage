@@ -250,8 +250,13 @@ the SWF, because browsers do not loop MP3 seamlessly on their own. Playback goes
 
 **State after Phase 1.** The first half of step 2 is done (`reports/box2d/box2d-vs-upstream.md`): the game's
 Box2D is Box2DFlash 2.1a with two changed methods and nothing else. Steps 1 and 3 and the carrying over are
-still to do, at the latest in Phase 4, where the library is vendored. No JavaScript library has been looked
-at yet.
+still to do, at the latest in Phase 4, where the library is vendored.
+
+`box2dweb` 2.1.0-b and `@types/box2d` 0.0.39 are downloaded into `.tools/` for that comparison
+(`docs/toolchain.md`); they are not installed into `game/`. A first look, by reading the two methods in
+`package/box2d.js`, not a full comparison: `box2dweb` has **neither** change. Its `b2ContactFactory.Create`
+looks into one pool only and its `SolveTOI` loop has no limit, as in 2.1a. So both changes have to be carried
+over. Its version string is "2.1alpha", as in the game.
 
 The two changes, which the JavaScript library must have when it is adopted:
 

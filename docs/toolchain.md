@@ -37,9 +37,27 @@ SourceForge shows no checksum for this file, so the SHA-256 above is the one mea
 one that was checked against a published value. The archive is only read (`tools/box2d_compare.py`); nothing
 in it is run. It was unpacked with a script that refuses unsafe file names, not with `tar`.
 
+The JavaScript physics library planned in PLAN.md 4.6 and its type descriptions were downloaded on
+3 December 2026 at the owner's request, for the comparison with the game's Box2D. They are **not** installed
+into `game/` and not part of the build yet; they lie in `.tools/` only to be read.
+
+| What | Version | Unpacked to | Archive, bytes, SHA-256 |
+|---|---|---|---|
+| `box2dweb` (one file, `package/box2d.js`, 429,356 bytes) | 2.1.0-b, the registry's `latest`, published 25 August 2013; its `b2Settings.VERSION` is "2.1alpha" | `.tools/box2dweb/2.1.0-b/` | `box2dweb-2.1.0-b.tgz`, 61,639, `bfcac0986404e656345b01d1132fdc422cde20c1bd5abccd4d8aff93c64239b4` |
+| `@types/box2d` (`box2d/index.d.ts`, 175,962 bytes) | 0.0.39, the registry's `latest`, published 7 November 2023 | `.tools/types-box2d/0.0.39/` | `types-box2d-0.0.39.tgz` (on the server: `box2d-0.0.39.tgz`), 29,384, `ab5bf3d53bc76a50cc4ae29f424a8b0ae3e0bfa6de5051593e760813f0af1e68` |
+
+Both archives match the SHA-512 and SHA-1 that the npm registry lists for these versions. They were fetched
+directly from the registry, without npm, and unpacked with a script that refuses unsafe file names and links.
+Neither package declares an install script or a dependency. Licences as the packages state them: `box2dweb`
+says "other" in `package.json` and carries the zlib notice (Erin Catto) in its README and at the top of
+`box2d.js`; `@types/box2d` says MIT. The registry also has `box2dweb` 0.0.0, 2.1.0 and 2.1.0-a, all published
+on the same day; they were not downloaded.
+
 Sources:
 
 - `https://sourceforge.net/projects/box2dflash/files/box2dflash/Box2DFlashAS3_2.1a/` (the Box2DFlash source)
+- `https://registry.npmjs.org/box2dweb/-/box2dweb-2.1.0-b.tgz`
+- `https://registry.npmjs.org/@types/box2d/-/box2d-0.0.39.tgz`
 - `https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.6.0/ffdec_26.6.0.zip`
 - `https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-02/` (both Ruffle files)
 - `https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.7z`
@@ -159,7 +177,9 @@ debug log to npm's own folder; that is npm's normal behaviour.
 
 1. `.tools/` is not in Git. Download the four archives above, check their SHA-256, unpack each into the
    folder named in the table (`tar -xf <archive> -C <folder>`; for ffmpeg add `--strip-components 1`).
-   The Box2DFlash archive is needed only to repeat the Box2D comparison of Phase 1.
+   The Box2DFlash archive is needed only to repeat the Box2D comparison of Phase 1. The two npm archives
+   (`box2dweb`, `@types/box2d`) are `.tgz` files with one top folder each; they are needed only for the
+   comparison of PLAN.md 4.6.
 2. In `game/`: `npm ci --ignore-scripts`, then `npm run browsers`.
    With the project's cache present, `npm ci --offline --ignore-scripts --cache ..\.tools\npm-cache` needs no
    network (tested).
@@ -173,6 +193,7 @@ debug log to npm's own folder; that is npm's normal behaviour.
 | `.tools/ms-playwright` | 291 MB |
 | `.tools/downloads` | 89 MB |
 | `.tools/box2dflash` | 3 MB |
+| `.tools/box2dweb`, `.tools/types-box2d` | under 1 MB together |
 | `.tools/ruffle` | 66 MB |
 | `.tools/npm-cache` | 30 MB |
 | `.tools/jpexs` | 27 MB |
