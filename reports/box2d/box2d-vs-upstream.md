@@ -40,7 +40,7 @@ Each change is written as the edits that turn the upstream file into the code of
 
 ### `Box2D.Dynamics.Contacts.b2ContactFactory`, method Create
 
-The game looks for a pooled contact twice: first under (type of A, type of B) as upstream does, then under (type of B, type of A) with the two fixtures swapped. From then on it works with that second register, so the two Reset calls behind createFcn have their arguments the other way round. Where this comes from is not known: a later upstream revision or a change by the game's developers.
+The game looks for a pooled contact twice: first under (type of A, type of B) as upstream does, then under (type of B, type of A) with the two fixtures swapped. From then on it works with that second register, so the two Reset calls behind createFcn have their arguments the other way round. Read from the code, not tested: for two shapes of different types the outcome is that of upstream, only pooled contacts are found in more cases; for two shapes of the same type a new contact gets its fixtures in the opposite order to upstream (B, A), a pooled one in upstream's order (A, B). The game's WorldContactListener passes GetFixtureA() and GetFixtureB() on in that order, so the order is visible to the game. Where this comes from is not known: a later upstream revision or a change by the game's developers.
 
 Upstream file `Source/Box2D/Dynamics/Contacts/b2ContactFactory.as`:
 
@@ -73,7 +73,7 @@ What the fingerprint against the bytes sees of this, without the edits: subtract
 
 ### `Box2D.Dynamics.b2World`, method SolveTOI
 
-The game counts the rounds of the time-of-impact loop and leaves the loop after 2,000 rounds. Upstream has no such limit: its loop ends only when no contact is left to resolve. Where this comes from is not known: a later upstream revision or a change by the game's developers.
+The game counts the rounds of the time-of-impact loop that run to their end (up to FindNewContacts) and leaves the loop once the count is above 2,000, that is after round 2,001. Upstream has no such limit: its loop ends only when no contact is left to resolve. Where this comes from is not known: a later upstream revision or a change by the game's developers.
 
 Upstream file `Source/Box2D/Dynamics/b2World.as`:
 

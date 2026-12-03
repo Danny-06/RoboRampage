@@ -143,7 +143,7 @@ Other things worth knowing:
   from the bytes of the SWF.
 - Of 812 method bodies, 798 are the same statement by statement as the decompiled source, 12 are the same code
   written differently by the decompiler, and **2 are changed**: `b2ContactFactory.Create` (a second look into
-  the contact pool, with the fixtures swapped) and `b2World.SolveTOI` (the loop stops after 2,000 rounds).
+  the contact pool, with the fixtures swapped) and `b2World.SolveTOI` (the loop stops once it has counted more than 2,000 rounds).
 - The two changes are kept as edits in `tools/box2d_game_changes.json`. The tool applies them to a copy of the
   upstream source and checks that the result is the game's code. The same file holds the 12 bodies that were
   read by eye, each with the exact differences it was read for; if the decompiler output or the tool

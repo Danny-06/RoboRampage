@@ -248,6 +248,31 @@ the SWF, because browsers do not loop MP3 seamlessly on their own. Playback goes
 3. Check the licence of the exact copy that gets vendored (upstream Box2D is zlib-licensed; one npm repackaging
    lists a different licence).
 
+**State after Phase 1.** The first half of step 2 is done (`reports/box2d/box2d-vs-upstream.md`): the game's
+Box2D is Box2DFlash 2.1a with two changed methods and nothing else. Steps 1 and 3 and the carrying over are
+still to do, at the latest in Phase 4, where the library is vendored. No JavaScript library has been looked
+at yet.
+
+The two changes, which the JavaScript library must have when it is adopted:
+
+| Method | What the game does differently from 2.1a | Why it matters for the port |
+|---|---|---|
+| `b2ContactFactory.Create` | After looking for a recycled contact under (shape type of A, shape type of B), it looks a second time under (type of B, type of A) and hands that one out with the two fixtures swapped. The contact made new when both pools are empty comes from that second entry too | Read from the code, not tested: for two shapes of **different** types the result is the one 2.1a gives, only recycled contacts are found in more cases. For two shapes of the **same** type a new contact gets its fixtures in the opposite order to 2.1a, and a recycled one in 2.1a's order. Which fixture is A and which is B reaches the game: `WorldContactListener` passes `GetFixtureA()` and `GetFixtureB()` on in that order. So the library has to behave the same |
+| `b2World.SolveTOI` | It counts the rounds of the time-of-impact loop that run to their end, and leaves the loop once the count is above 2,000. 2.1a has no limit | A guard against a frame that never ends. Without it the port could hang where the original does not; with a different limit a frame of that kind would end in another state |
+
+For each of the two, in this order:
+
+1. Look whether the JavaScript library already has it. Its source may be a later revision than the 2.1a
+   archive; where these changes come from is not known.
+2. If not, make the change in the vendored copy, marked as a change (the zlib licence asks that altered
+   versions are marked), exactly as the report gives it: as line edits to the upstream file.
+3. A test for each that fails without the change: for `Create`, the order of the fixtures of new and of
+   recycled contacts for same-type and mixed-type pairs; for `SolveTOI`, that the loop ends at the limit.
+
+Step 1 of the list at the top can reuse the Phase 1 tools: `tools/swfread.py` reads the classes, members and
+constants of the game's copy from the bytes of the SWF, and `tools/box2d_compare.py` shows how they were
+compared with the ActionScript source.
+
 ### 4.7 Portal replacements
 
 A `services` module with the same entry points the game calls, implemented locally: highscores, awards and play
@@ -437,12 +462,12 @@ Each phase has a gate. Work does not move on until the gate passes or we agree i
     differently by the decompiler (each read by eye), and 2 are changed:
     1. `b2ContactFactory.Create` looks for a pooled contact a second time, under the swapped pair of shape
        types, with the two fixtures swapped.
-    2. `b2World.SolveTOI` counts the rounds of its loop and leaves it after 2,000 rounds.
+    2. `b2World.SolveTOI` counts the rounds of its loop and leaves it once the count is above 2,000.
   - Both changes are written in the report as edits to the upstream file. The tool applies them to a copy
     and gets the game's code, so they are the whole difference. Where they come from is not known: a later
     upstream revision or the game's developers.
   - **For 4.6:** the JavaScript physics library has to be checked for these two changes, and they have to
-    be carried over where it lacks them.
+    be carried over where it lacks them. Section 4.6 now says what each change does and how to carry it over.
   - Licence: zlib, with the notice in 105 of the 109 source files.
   - The comparison reported all 11 faults planted in a copy of the upstream source. What it does not see is
     listed in the report (mainly: where brackets are).

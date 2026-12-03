@@ -48,7 +48,8 @@ Notes:
 
 - **JPEXS** is run as `java -jar .tools\jpexs\26.6.0\ffdec.jar ...` with the `APPDATA` environment variable
   pointed at `.tools\jpexs\home` for that one process. JPEXS keeps its settings and log under `APPDATA`; this
-  keeps them inside the project (checked: nothing appeared in the real `AppData`). The help of this build is
+  keeps them inside the project (checked: nothing appeared in the real `AppData`). It needs
+  `-Djava.io.tmpdir=.tools\jpexs\tmp` as well, see below. The help of this build is
   saved next to it: `.tools/jpexs/ffdec-26.6.0-help.txt` (command list) and `...-help-export.txt`,
   `...-help-swf2xml.txt`, `...-help-dumpSWF.txt`, `...-help-dumpAS3.txt`. Detailed help is
   `-help -<command>`. Every flag and format name planned in PLAN.md Appendix A is present in this build's
@@ -141,6 +142,14 @@ Recycle Bin:
 - nine package descriptions (72 MB) fetched by the version lookups of 3 December, before the cache was
   redirected into the project. One of them, `typescript`, had replaced a copy that was already there since
   September; that older copy is in place again.
+
+A third leftover was found during Phase 1 and taken out the same way on 3 December 2026, at the owner's
+request: the first decompiler runs of Phase 0 (the ones that saved the help texts) set `APPDATA` but not
+Java's temp folder, so the decompiler unpacked two helper libraries into `%TEMP%`:
+`jansi-2.4.0-8ba60606b7438214-jansi.dll` (127,010 bytes) and a folder `jna-<user name>` holding
+`jna1104500229587298235.dll` (194,560 bytes) and an empty marker file. All three are in the Recycle Bin now.
+Every run through `tools/extract_swfs.py` passes `-Djava.io.tmpdir` pointing at `.tools\jpexs\tmp`, so the
+libraries stay in the project. A decompiler run typed by hand needs that option too, next to `APPDATA`.
 
 When npm is run for this project by the assistant, `npm_config_cache` is set to `.tools/npm-cache`, which
 keeps both the cache and the logs inside the project. A plain `npm` command typed by hand still writes its
