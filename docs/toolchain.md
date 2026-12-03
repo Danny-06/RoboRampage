@@ -118,15 +118,19 @@ Inside the project: the downloaded archives and tools (`.tools/`), the npm packa
 project-local npm cache holding exactly the 136 package files (`.tools/npm-cache`, 30 MB), the test browser,
 and the JPEXS settings folder.
 
-Outside the project, in npm's own cache folder (`%LOCALAPPDATA%\npm-cache`):
+Outside the project: nothing is left. During Phase 0 two things had landed in npm's own cache folder
+(`%LOCALAPPDATA%\npm-cache`). Both were taken out again on 3 December 2026 at the owner's request, into the
+Recycle Bin:
 
-- npm writes a debug log there for every npm command and keeps the last ten. This happens whenever `npm` is
-  run without a cache setting.
-- About 72 MB of package descriptions fetched by the version lookups on 2 and 3 December, before the cache
-  was redirected into the project.
+- eleven npm debug logs. npm writes one there for every npm command that runs without a cache setting, and
+  keeps the last ten;
+- nine package descriptions (72 MB) fetched by the version lookups of 3 December, before the cache was
+  redirected into the project. One of them, `typescript`, had replaced a copy that was already there since
+  September; that older copy is in place again.
 
 When npm is run for this project by the assistant, `npm_config_cache` is set to `.tools/npm-cache`, which
-keeps both the cache and the logs inside the project.
+keeps both the cache and the logs inside the project. A plain `npm` command typed by hand still writes its
+debug log to npm's own folder; that is npm's normal behaviour.
 
 ## Rebuilding from a clean checkout
 

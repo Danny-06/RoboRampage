@@ -555,8 +555,8 @@ compatibility layer is known; that is the honest point to estimate.
 
 - I ask before every download, and before any lookup outside this PC that names the game.
 - I change nothing outside this project folder. Tools keep their downloads, caches and settings in `.tools/`.
-  One exception was found in Phase 0 and is described in `docs/toolchain.md`: npm's own cache folder in the
-  user profile received npm's debug logs and about 72 MB of package descriptions.
+  One slip happened in Phase 0: npm's own cache folder in the user profile received npm's debug logs and
+  72 MB of package descriptions. Both were removed again on 3 December 2026 (`docs/toolchain.md`).
 - Commits are local. Nothing is pushed or published unless you ask.
 - Sessions start from this file and `docs/port-map.csv`, and end with a short report: done, verified, not verified.
 
