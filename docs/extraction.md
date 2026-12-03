@@ -19,6 +19,7 @@ All commands from the project folder. Python needs no packages.
 | Self-test of the checks | `python -I -u tools/selftest_phase1_checks.py . extracted .tools/scratch/selftest reports/selftest` | 5 min |
 | Box2D against Box2DFlash 2.1a | `python -I -u tools/box2d_compare.py . .tools/box2dflash/2.1a/Source reports/box2d .tools/scratch/box2d` | a few seconds |
 | The JavaScript library against the game's Box2D | `python -I -u tools/box2dweb_compare.py . .tools/box2dflash/2.1a/Source .tools/box2dweb/2.1.0-b/package/box2d.js reports/box2dweb .tools/scratch/box2dweb` | a few seconds |
+| The TypeScript descriptions against the library and the game | `python -I -u tools/box2d_types_compare.py . .tools/box2dflash/2.1a/Source .tools/box2dweb/2.1.0-b/package/box2d.js .tools/types-box2d/0.0.39/box2d/index.d.ts reports/box2d-types .tools/scratch/box2d-types` | under a minute |
 
 `extract` refuses to write into a folder that is not empty. To make `extracted/` again, extract into a new
 folder and compare, or delete `extracted/` first. The baseline log is `reports/extract/extract-log.txt`; the
@@ -195,6 +196,33 @@ where a value goes into an int, `(x instanceof T ? x : null)` for `x as T`, `thi
 for `super.f(...)`, an index loop for `for each`, and a pair of brackets around every negative value.
 
 The tool tests itself with 12 planted faults in a copy of `box2d.js`; all are reported.
+
+## The TypeScript descriptions (@types/box2d) against the library and the game
+
+Also for PLAN.md 4.6. `tools/box2d_types_compare.py` reads `index.d.ts` of `@types/box2d` 0.0.39
+(`.tools/types-box2d/`), a hand-written description of the classes of box2dweb, and compares it with
+`box2d.js`, with the Box2DFlash 2.1a source, and with the uses of Box2D in the game's own decompiled code.
+Nothing is run. Result in `reports/box2d-types/box2d-types.md`:
+
+- The game's own code uses 124 different members of 23 Box2D classes in 668 places that the tool could
+  follow. All are described, all are in the library, and every call hands over a number of values the
+  descriptions allow. The seven game classes built on a Box2D class fit as well.
+- The descriptions are not exact elsewhere: 10 things described that the library does not have or never
+  sets, 2 methods with a parameter missing, 4 fields with a wrong type, 17 types narrower or looser than
+  the game's, 11 public members and 23 internal classes not described. The game's own code uses none of
+  the wrong ones.
+- `b2DebugDraw`, which the library replaces: the replacement has all 28 public members of the game's
+  version with the same number of parameters, and one helper more. What its methods do was not compared.
+
+How a use is found: a chain such as `body.GetWorld().GetGravity()` is followed from a variable, parameter
+or field whose type is written in the code, through the types of fields and results. A chain stops at a
+value without a written type or at a class of the Flash player. To check the following itself the tool
+counts names that only Box2D classes have: 418 places, 391 followed. The 27 others are `a`, `b`, `c`,
+`parent` and `w` in files that name no Box2D class with such a member. For 33 names that game classes
+share with Box2D (`x`, `y`, `length` and others) 1,197 places were not followed and are not checked.
+14 game files that the tool's reader cannot read were searched as text; none names a Box2D class.
+
+The tool tests itself with 8 planted faults in a copy of `index.d.ts`; all are reported.
 
 ## Notes on the decompiler's command line
 

@@ -275,14 +275,40 @@ the SWF, because browsers do not loop MP3 seamlessly on their own. Playback goes
     decides by them. For the other 41 the comparison cannot tell whether they are set before they are first
     read; the report lists how each is read. **This is the open risk of adopting the library**, and the
     place where a test against the original is needed (Phase 4).
-  - `b2DebugDraw` is replaced in the library by a version for the HTML canvas and is not compared. The
-    game has code that uses it (`GameWrapper`); whether that runs in the released game is a Phase 2 question.
-    `b2OBB` is missing in the library and used by nothing.
+  - `b2DebugDraw` is replaced in the library by a version for the HTML canvas; its method bodies are not
+    compared. By name and number of parameters the library's version has every one of the 28 public members
+    of the game's (`reports/box2d-types/box2d-types.md`). The game has code that uses it:
+    `GameWrapper.initDebugDraw` and a `DrawDebugData()` call in `GameWrapper.step`. Both sit behind the
+    private field `_renderPhysics`, which starts as false and which no code in the decompile sets (read
+    from the code). So the released game does not draw with it, and the port needs it only as a
+    development aid. `b2OBB` is missing in the library and used by nothing.
   - The comparison reported all 12 faults planted in a copy of `box2d.js`.
 - Step 3, the licence: `box2dweb`'s `package.json` says "other"; its README and the top of `box2d.js` carry
   the zlib notice. Changed copies have to be marked as changed. Still to do when the copy is vendored.
-- **Not compared: `@types/box2d`**, and no behaviour. Equal code is not equal results: the maths functions
-  of the browser may differ from Flash's in the last digit.
+- The TypeScript descriptions (`reports/box2d-types/box2d-types.md`, made by `tools/box2d_types_compare.py`):
+  `@types/box2d` 0.0.39, a hand-written file, against the library, the game's Box2D and the game's own code.
+  - **Everything the game's own code was found to use is described and is in the library**: 124 different
+    members of 23 Box2D classes in 668 places, each with a number of values the descriptions allow. The
+    seven game classes built on a Box2D class (`WorldContactListener`, `AABB`, `FixtureDefinition` and the
+    four built on it) fit too. So the descriptions can be used as they are for the game code.
+  - The descriptions are **not exact** beyond that, so they are not to be trusted for code that is not a
+    port of the game's own: 10 things described that the library does not have or never sets (three are
+    slips in a name: `b2ContactID.Key`, `b2ManifoldPoint.m_localpoint`, `b2Shape.startsInsideCollide`),
+    2 methods with a parameter missing (`b2ContactFilter.RayCollide`, `b2PulleyJointDef.Initialize`),
+    4 fields with a wrong type (`b2Sweep.t0`, `b2ContactImpulse.normalImpulses` and `tangentImpulses`,
+    `b2EdgeChainDef.vertices`), 10 types narrower and 7 looser than the game's, 11 public members and 23
+    internal classes not described. The game's own code uses none of the wrong ones. Two of the looser
+    ones it does use (`b2Fixture.SetFilterData`, `b2PolygonShape.SetAsVector` take `any`): they compile and
+    check less.
+  - Limits: a use counts only where the tool could follow the types in the decompiled code. Names that only
+    Box2D classes have occur 418 times in the game's code; 391 were followed, and the other 27 are names
+    that Flash classes have too (`a`, `b`, `c`, `parent`, `w`) in files that name no Box2D class that has
+    them. For names that game classes share with Box2D (`x`, `y`, `position` and 30 more) 1,197 places could
+    not be followed, 1,116 of them `x`, `y` and `length`; these are not checked. The TypeScript
+    compiler will check all of it when the code is ported; this comparison only says not to expect trouble.
+  - The comparison reported all 8 faults planted in a copy of the descriptions.
+- **Not compared: any behaviour.** Equal code is not equal results: the maths functions of the browser may
+  differ from Flash's in the last digit.
 
 The game's two changes, which the vendored library must have (edits 1 and 2 above):
 
@@ -302,7 +328,11 @@ When the library is vendored (Phase 4):
 3. A test for each of the game's two changes that fails without it: for `Create`, the order of the fixtures
    of new and of recycled contacts for same-type and mixed-type pairs; for `SolveTOI`, that the loop ends
    at the limit. And the constants test already planned.
-4. `b2DebugDraw`: only if Phase 2 shows that the game uses it.
+4. `b2DebugDraw`: not needed by the released game (see above). If wanted as a development aid, the
+   library's version takes the drawing context of a canvas where the game hands over its renderer sprite.
+5. `@types/box2d`: use as it is. Where the port needs one of the members it describes wrongly or not at
+   all (listed in `reports/box2d-types/box2d-types.md`), correct that line in a vendored copy of the file
+   instead of casting around it.
 
 ### 4.7 Portal replacements
 
