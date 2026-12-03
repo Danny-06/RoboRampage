@@ -127,6 +127,21 @@ addresses:
 These are Akamai addresses. The new `RevocationCacheFile.dat` suggests Flash Player's own certificate-revocation
 check, but what was sent could not be seen. Nothing else connected during the run (watched every 250 ms).
 
+**Firewall rule, added 3 December 2026 on the owner's word.** So that later projector runs stay offline, Windows
+Firewall has an outbound block rule for the projector, added through an elevated PowerShell (UAC):
+
+- display name `RoboRampage: block Flash Player v30`, local policy store;
+- outbound, action Block, all profiles, all protocols, ports and remote addresses;
+- program `F:\Portables\Flash Player v30.exe`.
+
+Checked after adding: exactly one such rule, enabled, with the values above; the Domain, Private and Public
+profiles are on. Not checked yet: that it really stops the projector's connections. That needs the next projector
+run, with the connection watch running. Windows Firewall does not filter loopback, so a local server on 127.0.0.1
+is not affected.
+
+To remove it later (elevated PowerShell):
+`Remove-NetFirewallRule -DisplayName "RoboRampage: block Flash Player v30"`.
+
 ## Routes that remain (each needs your word)
 
 1. **Your Flash Player projector** (PLAN.md question 5). A projector reports `"StandAlone"`, so `Main.init` skips
