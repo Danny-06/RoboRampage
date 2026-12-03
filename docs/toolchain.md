@@ -53,8 +53,21 @@ says "other" in `package.json` and carries the zlib notice (Erin Catto) in its R
 `box2d.js`; `@types/box2d` says MIT. The registry also has `box2dweb` 0.0.0, 2.1.0 and 2.1.0-a, all published
 on the same day; they were not downloaded.
 
+The rendering library for the Phase 2 spike was downloaded on 3 December 2026 after being approved. It is used
+only by the throwaway spike in `spike/` and is not installed into `game/`.
+
+| What | Version | Unpacked to | Archive, bytes, SHA-256 |
+|---|---|---|---|
+| `pixi.js` (3,899 files, 80,409,704 bytes unpacked; the spike uses `dist/pixi.js` and `dist/packages/advanced-blend-modes.js`, `unsafe-eval.js`) | 8.23.0 | `.tools/pixi/8.23.0/` | `.tools/downloads/pixi.js-8.23.0/pixi.js-8.23.0.tgz`, 16,724,496, `e0f016f60872f81449940b00bd359017c4de1a7071cdc2a6272325d9aa48689a` |
+
+The archive matches the SHA-512 the npm registry lists for this version. It was fetched directly from the
+registry, without npm, and unpacked with a script that refuses unsafe file names and links. Licence: MIT. Its
+`package.json` declares no install script (only `prepare`, which npm does not run for registry installs); its
+10 dependencies are bundled into the `dist/` files the spike uses, which import nothing.
+
 Sources:
 
+- `https://registry.npmjs.org/pixi.js/-/pixi.js-8.23.0.tgz`
 - `https://sourceforge.net/projects/box2dflash/files/box2dflash/Box2DFlashAS3_2.1a/` (the Box2DFlash source)
 - `https://registry.npmjs.org/box2dweb/-/box2dweb-2.1.0-b.tgz`
 - `https://registry.npmjs.org/@types/box2d/-/box2d-0.0.39.tgz`

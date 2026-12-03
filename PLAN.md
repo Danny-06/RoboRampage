@@ -10,7 +10,7 @@ from a read-only inventory of the SWF files; what Phase 1 measured is under Phas
 | Inputs | Find `assets/waves.json` | Done 3 December 2026: in the second copy, checked (section 2.6) |
 | 0 | Project setup and safety net | Done 3 December 2026: gate passed (results under Phase 0 in section 7, details in `docs/toolchain.md`) |
 | 1 | Extract and decompile | Gate passed 3 December 2026 (results under Phase 1 in section 7, details in `docs/extraction.md`). The Box2D comparison is done too: Box2DFlash 2.1a with two changed methods (`reports/box2d/`). `extracted/` is committed as the baseline. Phase 1 is complete |
-| 2 | Understand the game, decide the stack | Not started |
+| 2 | Understand the game, decide the stack | Gate passed 3 December 2026: you confirmed the architecture notes, the port map and the stack (`docs/decisions.md` D1). Step 1, the reference run, stays blocked by the portal (`docs/reference-run.md`). Results under Phase 2 in section 7 |
 | 3 | Asset pipeline | Not started |
 | 4 | Runtime foundation | Not started |
 | 5 | Vertical slice (first playable) | Not started |
@@ -564,6 +564,50 @@ Each phase has a gate. Work does not move on until the gate passes or we agree i
 
 **Gate:** you read the architecture notes and the port map summary and confirm they match the game you know.
 Stack decision recorded in `docs/decisions.md`.
+
+**Result, 3 December 2026: gate passed on your word (architecture notes, port map summary and the stack decision
+confirmed). Steps 2 to 7 done; step 1 blocked.**
+
+Two items other sections assign to Phase 2 were not done. They carry over to Phase 4, where the code they serve
+is written:
+
+- **Flash's per-frame sequence** (section 9, trap 7): playhead advance, `enterFrame`, child construction, frame
+  scripts, render, and when `Timer` events fire. It is to be looked up in Adobe's documentation. It is open in
+  `docs/architecture.md` ("To check").
+- **The port conventions and the circular-import lint rule** (Phase 0 result): not added yet.
+
+- **Reference run (step 1): blocked.** The original stops on its loading screen in both Ruffle builds. Outside a
+  Flash projector, `Main.init` waits for the player's avatar from the Miniclip portal, which no longer exists.
+  Nothing was recorded into `reference/`. Details, the outside requests made during the runs, and the four routes
+  that remain are in `docs/reference-run.md`. Your Flash projector (question 5) is the best route.
+- **Architecture notes (step 2):** `docs/architecture.md`, every statement citing its class. It covers boot, the
+  per-frame order, world and actors, collisions, input, weapons, terrain, renderer and camera, effects and
+  particles, state machines, waves, audio, HUD and screens. Class and member citations were checked against the
+  decompiled code by script.
+- **API census (step 3):** `reports/census/api-census.md`. The game code uses 259 members of 66 Flash classes in
+  4,233 places, and 188 members of library and portal code in 820 places. The reader agrees with the bytecode
+  for all 572 classes. Uses behind untyped values are not counted, so these are lower bounds.
+- **Trap census (step 4):** `reports/census/trap-census.md` and `.csv`, traps 1 to 18 and 20 per class.
+- **Port map (step 5):** `docs/port-map.csv` (572 rows) and the summary `docs/port-map.md`: port 309,
+  replace 135, drop 128; 15,390 lines of code to port. Dependency levels 0 to 19; one cycle group of 81 classes
+  (all robots, weapons, `HeroController`) at level 12.
+- **Data formats (step 6):** `docs/data-formats.md`: every `waves.json` field (including two quirks: the enemy
+  digits are read one place off, and fractions of `time` are dropped), saved data (`finishGame` overwrites the
+  high score even when the new score is lower), the 12 awards, score and the `GlobalSettings` constants.
+- **Spike (step 7):** done with PixiJS 8.23.0 (downloaded on your word, `docs/toolchain.md`). Throwaway code in
+  `spike/`; the results and the proposed stack decision are in `docs/decisions.md`.
+  - A timeline player on PixiJS played every frame of every sprite of `boss.swf` (1,133 frames) and of the
+    main SWF (1,156 frames). It was compared with the frame renders of Phase 1.
+    - Boss: average difference 1.0 out of 255, and 44 of 45 frame sizes equal.
+    - The main menu matches by eye (12.1); its animated robot scores 0.05.
+    - Not explained: the HUD weapon bars and the loading screen differ from the decompiler's renders.
+  - Terrain drawing and the debris bitmap layer were reproduced with PixiJS. They match a Canvas 2D version of
+    the same Flash steps.
+  - No reason was found to switch to OpenFL. Seven additions to the plan came out of it, among them:
+    - non-smoothed bitmap fills;
+    - PixiJS's `unsafe-eval` add-on for a strict CSP;
+    - the back buffer for overlay;
+    - our own glow filter.
 
 ### Phase 3: asset pipeline
 

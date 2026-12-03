@@ -1,0 +1,140 @@
+# Reference run in Ruffle (Phase 2, step 1)
+
+Date: 3 December 2026. Ruffle nightly 2026-12-02, web and desktop builds, from `.tools/ruffle/`.
+
+**Result: the original does not get past its loading screen in Ruffle without the Miniclip portal.** No video
+or screenshots of play were recorded, so `reference/` stays empty. Tiers 1, 2 and 4 of PLAN.md carry the
+reference for now. The routes that remain are at the end.
+
+## Setup
+
+- `tools/serve_reference.py` serves `original/site/` and the Ruffle web build on 127.0.0.1:8765, read-only.
+  - It makes a player page next to the SWF, so relative URLs such as `assets/waves.json` resolve as they did on
+    the site.
+  - Since the second browser run, every response carries a Content-Security-Policy that keeps the browser's
+    requests on this server.
+- Ruffle desktop ran with `--config`, `--save-directory` and `--cache-directory` under `.tools/ruffle/home/`, and
+  with links, sockets and file access refused. Its logs are `.tools/ruffle/home/cache/log/ruffle-run1.log` and
+  `ruffle.log` (the second run, at debug level).
+
+## What works
+
+- Both builds load `roborampage_original.swf` (SWF 10, 600×600, 60 fps) and run its code.
+- They draw the loading screen (`assets.LoadingScreen`, the turning "PREPARING" sign) correctly, as far as can be
+  seen by eye.
+- The portal's `absoluteURI` resolves paths against the SWF's URL.
+- Ruffle desktop loads `waves.json` and all 15 asset SWFs.
+- Stubs Ruffle reports (features it only imitates):
+  - `Security.allowDomain`, `allowInsecureDomain`;
+  - `NativeMenuItem`;
+  - weak-keyed `Dictionary`;
+  - `Transform.matrix3D` setter;
+  - `Loader.load() addChild` timing.
+  - Checked by grep: the game code uses only two of these.
+    - The weak `Dictionary` (3 files) only affects garbage collection.
+    - `Loader` (2 files) is used to load the asset libraries.
+    - The others appear only in portal code.
+
+## Why it stops
+
+`Main.init` takes the browser branch: `Capabilities.playerType` is not `"StandAlone"` in either Ruffle build. That
+branch waits for the player's avatar through the portal (`YoMeLoader.load` → `MiniclipGameManager.avatars`).
+
+- The portal looks for `component.txt` and `avatarloader.txt` next to the game (`LibraryModules`). The archive
+  has neither.
+- Browser build:
+  - The portal then tries `http://cms.miniclip.com/swf/components/avatarloader_d.swf`. That fails: the site is
+    gone, and the policy blocks it in later runs.
+  - The avatar event never arrives, and the game waits on the loading screen for ever.
+  - It never asks for `waves.json`.
+- Desktop build:
+  - The game screen is built during start-up. At 47.296 s in the debug log, `PersistencyManager` reads the
+    `RoboRampage` SharedObject. That happens *before* the avatar request fails (47.318 s), and the waves and
+    assets load at once.
+  - Reading the code, the only way to build the game screen on this branch is `Main.handleYoMeLoaded`. So the
+    portal must have reported the avatar as finished synchronously, inside `YoMeLoader.load`.
+  - At that moment `init` has not yet registered the `MainMenu` screen. `showScreen("MainMenu")` therefore throws
+    "Screen with id 'MainMenu' was not found", and the exception ends inside the event handler.
+  - `init` then goes on to show the loading screen, and nothing ever replaces it.
+  - This is an inference from the code and the timing. Ruffle logged no script error, so it is not confirmed.
+- Through `gameloader.swf` (920×670, 30 fps): the loader boots its frames and lists the portal modules
+  (`/gamemanager.swf`, `/game.swf`, login box, lobby, avatar loader, high scores, awards, credits). It asks
+  `www.miniclip.com` for its configuration and stops there.
+
+## Requests that left this PC
+
+The first browser runs had no policy yet. Two requests went to the portal's site; both failed in Ruffle:
+
+1. `http://cms.miniclip.com/swf/components/avatarloader_d.swf?glow=0&loader=0&userid=1&rnd=…` (game SWF, first
+   browser run);
+2. `http://www.miniclip.com/i/creatives/games-syndication/am_cfgnull.xml` (`gameloader.swf`).
+
+Neither URL names the game. Cross-site requests carry only the origin `http://127.0.0.1:8765/` as referrer. The
+desktop logs show no connection other than 127.0.0.1.
+
+Besides those, Ruffle desktop downloaded the OpenH264 video decoder on its first start, without asking. It was at
+`.tools/ruffle/home/cache/video/openh264-2.7.0-win64.dll` (975,352 bytes, sha256
+`0ef5e7f3b38753b15c13afa0418d4d7805fa228e6adfd3e425bbf758cff1c288`). The game has no H.264 video. The file and its
+folder were deleted on 3 December 2026 on the owner's word, after checking its size and hash against the values
+above. Ruffle desktop is likely to fetch it again on its next start. Any further Ruffle desktop run needs the
+owner's word for that, or a way to stop the download.
+
+## First projector run (route 1), 3 December 2026
+
+The owner supplied `F:\Portables\Flash Player v30.exe`:
+- Adobe Flash Player 30.0.0.134 projector, 19,370,080 bytes;
+- sha256 `01f17d10c3cc9bca22e70188185d8aea8701654ae05f09153e520aaaa668cbde`;
+- validly signed by Adobe Inc. (DigiCert EV code signing, timestamped).
+
+**What the code does on the projector path.** Read before the run:
+- `Main.init` skips the avatar loader (the only part that calls Miniclip's servers) and shows the main menu at
+  once.
+- High scores, awards and tracking go to `MiniclipServices`, an offline stand-in that only writes to its log.
+- The Miniclip config files `component.txt` and `avatarloader.txt` are looked for as local files.
+- Four buttons open miniclip.com in the browser (`navigateToURL`): the Miniclip logo, "more games", "play more
+  games" and "download wallpapers". The wallpapers URL names the game. They are not to be clicked.
+
+**What happened.**
+
+1. The projector was started with `APPDATA` and `LOCALAPPDATA` pointing at `.tools/flashplayer/home/`. It
+   ignored them.
+2. The SWF path given on the command line was not opened, because it was quoted twice. It was then opened with
+   File → Open.
+3. The window took the 600×600 stage size but stayed white for more than 10 s. The cause is unknown: either the
+   game stalled, or the screenshot tool cannot capture the projector's drawing.
+4. The projector was closed.
+
+**Changes outside the project:**
+- `%APPDATA%\Macromedia\Flash Player\macromedia.com\support\flashplayer\sys\settings.sol` was rewritten. A copy
+  from before the run was kept: 397 bytes, sha256
+  `f5a513d977e777f36d61dbd5e2be3c737ade51f304a712f7955244264303adb4`.
+- `%APPDATA%\Macromedia\Flash Player\openssl\cache\RevocationCacheFile.dat` (1,024 bytes) was created.
+- Registry `HKCU\Software\Macromedia\FlashPlayer`: two "recent movie" entries for the game SWF were put in front
+  of the owner's two entries. The owner's entries moved from `RecentMovie1`–`2` to `RecentMovie3`–`4`.
+- No saved data of the game was written. That fits a game that never got past start-up.
+- **Undone the same day on the owner's word:**
+  - `settings.sol` was restored from the copy; content (by hash) and time are as before the run.
+  - `RevocationCacheFile.dat` was deleted.
+  - The owner's two entries are back as `RecentMovie1`–`2`, and the game's two entries are gone.
+  - What remains: the folder `openssl\cache` (empty, as before) has a newer modification time.
+
+**Outside connections.** When the SWF was opened, at 16:46:17, the projector itself connected to three
+addresses:
+- 23.46.84.203:443;
+- 23.223.100.38:443;
+- 23.11.40.157:80.
+
+These are Akamai addresses. The new `RevocationCacheFile.dat` suggests Flash Player's own certificate-revocation
+check, but what was sent could not be seen. Nothing else connected during the run (watched every 250 ms).
+
+## Routes that remain (each needs your word)
+
+1. **Your Flash Player projector** (PLAN.md question 5). A projector reports `"StandAlone"`, so `Main.init` skips
+   the avatar and shows the main menu at once. That is the path the code was written for when running offline.
+   It is the best reference.
+2. **A small launcher SWF**, written by us, that loads the game and gives the portal what it waits for. It needs
+   an ActionScript compiler (a new download) and some study of the portal's `BlackBox` modules. Medium effort.
+3. **Serve stand-in `component.txt` and `avatarloader.txt`.** Their format is not in the archive; it would have
+   to be read from the portal code. Guesswork, and still may not get past the portal.
+4. **Do without.** Rely on the decompiled code, the frame renders from Phase 1 and the one 600×600 gameplay
+   screenshot (`original/archive-item/00_B.png`).

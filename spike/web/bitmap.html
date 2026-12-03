@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>spike: BitmapData prototypes</title>
+<script src="/pixi/pixi.js"></script>
+<script src="/pixi/packages/unsafe-eval.js"></script>
+</head><body>
+<script>
+'use strict';
+// Phase 2 spike, throwaway. Prototypes the game's two riskiest BitmapData users on PixiJS and checks each against a
+// Canvas 2D reference of the same Flash semantics:
+//   A. terrain: TerrainRenderer.draw (jittered polygon, repeating non-smoothed bitmap fill, 2 px round outline);
+//   B. debris: Rasterizer.rasterize (draw a rotated object into a new bitmap), TerrainSpriteCtrl.addDebris
+//      (ColorMatrixFilter via applyFilter), Rasterizer.blit (copyPixels with mergeAlpha into a growing layer).
+let renderer;
+
+function pixels(target) { const p = renderer.extract.pixels(target); return { data: p.pixels, width: p.width, height: p.height }; }
+function canvasPremult(ctx, w, h) {
+  const d = ctx.getImageData(0, 0, w, h).data;
+  for (let i = 0; i < d.length; i += 4) { const a = d[i + 3]; d[i] = d[i] * a / 255; d[i + 1] = d[i + 1] * a / 255; d[i + 2] = d[i + 2] * a / 255; }
+  return { data: d, width: w, height: h };
+}
+function compare(a, b) {
+  let sum = 0, over32 = 0, n = 0;
+  for (let i = 0; i < a.data.length; i += 4) {
+    if (!a.data[i + 3] && !b.data[i + 3]) continue;
+    let d = 0; for (let k = 0; k < 4; k++) d = Math.max(d, Math.abs(a.data[i + k] - b.data[i + k]));
+    sum += d; n++; if (d > 32) over32++;
+  }
+  return { mean: +(sum / Math.max(n, 1)).toFixed(3), over32: +(over32 / Math.max(n, 1)).toFixed(4), pixels: n };
+}
+async function loadImage(url) {
+  const bmp = await createImageBitmap(await (await fetch(url)).blob(), { premultiplyAlpha: 'none' });
+  return bmp;
+}
+
+// ---- A. terrain -------------------------------------------------------------------------------------------
+function makeNodes(seed) {
+  let s = seed; const rnd = () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const nodes = []; let y = 420;
+  nodes.push({ x: -10, y: 700 });
+  for (let x = 0; x <= 1200; x += 10) { y = Math.max(250, Math.min(560, y + (rnd() - 0.5) * 30)); nodes.push({ x, y }); }
+  nodes.push({ x: 1210, y: 700 });
+  return { nodes, rand: Array.from({ length: 100 }, () => rnd() * 2 - 1) };
+}
+// TerrainRenderer.draw / drawSegment, as decompiled: returns the path the Flash code would draw.
+function terrainPath({ nodes, rand }, scale) {
+  const pts = [[nodes[0].x * scale, nodes[0].y * scale]];
+  let idx = 1;
+  for (let i = 1; i < nodes.length; i++) {
+    const p1 = nodes[i - 1], p2 = nodes[i];
+    let x = p1.x, y = p1.y;
+    const dx = p2.x - p1.x, dy = p2.y - p1.y, ady = Math.abs(dy);
+    const steps = Math.floor(ady) + 1;
+    const sx = dx / (steps + 1), sy = dy / (steps + 1);
+    const amp = ady === 0 ? 0.1 : ady / (steps + 1);
+    let k = idx;
+    for (let s = 0; s < steps; s++) { x += sx; y += sy; pts.push([x * scale, (y + rand[k % 100] * amp) * scale]); k++; }
+    pts.push([p2.x * scale, p2.y * scale]);
+    idx = i + 1;
+  }
+  return pts;
+}
+async function terrain() {
+  const img = await loadImage('/m/assets/images/' + encodeURIComponent(TEXTURE));
+  const tex = PIXI.Texture.from(img);
+  tex.source.addressMode = 'repeat'; tex.source.scaleMode = 'nearest';
+  const W = 1200, H = 700;
+  const data = makeNodes(7);
+  const pts = terrainPath(data, 1);
+  // PixiJS
+  const g = new PIXI.Graphics();
+  const draw = (p) => {
+    g.clear();
+    g.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) g.lineTo(p[i][0], p[i][1]); g.closePath();
+    g.fill({ texture: tex, textureSpace: 'global' });
+    g.stroke({ width: 2, color: 0x101010, join: 'round', cap: 'round' });
+  };
+  draw(pts);
+  const rt = PIXI.RenderTexture.create({ width: W, height: H });
+  renderer.render({ container: g, target: rt, clear: true, clearColor: [0, 0, 0, 0] });
+  const got = pixels(rt);
+  // Canvas 2D reference: same path, repeating pattern in global space, same stroke.
+  const c = new OffscreenCanvas(W, H), ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = false;
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath();
+  ctx.fillStyle = ctx.createPattern(img, 'repeat'); ctx.fill();
+  ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#101010'; ctx.stroke();
+  const ref = canvasPremult(ctx, W, H);
+  // Speed: the game redraws the whole terrain whenever it changes (each frame while debris lands).
+  const n = 120; let tBuild = 0, tRender = 0;
+  for (let i = 0; i < n; i++) {
+    const d = makeNodes(100 + i); const p = terrainPath(d, 1);
+    const a = performance.now(); draw(p); renderer.render({ container: g, target: rt, clear: true }); const b = performance.now();
+    tBuild += b - a;
+  }
+  const a = performance.now(); pixels(rt); tRender = performance.now() - a;
+  return { vertices: pts.length, vsCanvas2D: compare(got, ref), msPerRedraw: +(tBuild / n).toFixed(3), finalReadMs: +tRender.toFixed(1) };
+}
+
+// ---- B. debris --------------------------------------------------------------------------------------------
+const LAYER_W = 600;
+class PixiDebrisLayer {
+  constructor() { this.x = 300; this.y = 600; this.rt = PIXI.RenderTexture.create({ width: LAYER_W, height: 100 }); this.h = 100; this.clear(this.rt); }
+  clear(rt) { renderer.render({ container: new PIXI.Container(), target: rt, clear: true, clearColor: [0, 0, 0, 0] }); }
+  // Rasterizer.rasterize: bounds in the parent, BitmapData(int w, int h), draw with rotate + translate.
+  rasterize(tex, x, y, rotDeg) {
+    const sp = new PIXI.Sprite(tex); sp.x = x; sp.y = y; sp.angle = rotDeg;
+    const parent = new PIXI.Container(); parent.addChild(sp);
+    const b = sp.getBounds();
+    const w = Math.trunc(b.width), h = Math.trunc(b.height);
+    const rt = PIXI.RenderTexture.create({ width: Math.max(w, 1), height: Math.max(h, 1) });
+    sp.x = x - b.x; sp.y = y - b.y; // the matrix of rasterize: rotate, then translate by (x - bounds.x, y - bounds.y)
+    renderer.render({ container: parent, target: rt, clear: true, clearColor: [0, 0, 0, 0] });
+    parent.destroy({ children: true });
+    return { rt, x: b.x, y: b.y, w, h };
+  }
+  // addDebris: applyFilter(ColorMatrixFilter k,k,k) in place -> a second texture here.
+  darken(bm, k) {
+    const f = new PIXI.ColorMatrixFilter();
+    f.matrix = [k, 0, 0, 0, 0, 0, k, 0, 0, 0, 0, 0, k, 0, 0, 0, 0, 0, 1, 0];
+    const sp = new PIXI.Sprite(bm.rt); sp.filters = [f];
+    const out = PIXI.RenderTexture.create({ width: bm.w, height: bm.h });
+    renderer.render({ container: sp, target: out, clear: true, clearColor: [0, 0, 0, 0] });
+    sp.destroy(); bm.rt.destroy(true); bm.rt = out;
+  }
+  // Rasterizer.blit with grow = true: copyPixels(mergeAlpha) into the layer, growing it to the union if needed.
+  blit(bm) {
+    const lx = Math.round(this.x), ly = Math.round(this.y);
+    const inside = bm.x >= lx && bm.y >= ly && bm.x + bm.w <= lx + LAYER_W && bm.y + bm.h <= ly + this.h;
+    if (!inside) {
+      const x0 = Math.min(lx, Math.round(bm.x)), y0 = Math.min(ly, Math.round(bm.y));
+      const x1 = Math.max(lx + LAYER_W, Math.round(bm.x) + bm.w), y1 = Math.max(ly + this.h, Math.round(bm.y) + bm.h);
+      const bigger = PIXI.RenderTexture.create({ width: x1 - x0, height: y1 - y0 }); this.clear(bigger);
+      const old = new PIXI.Sprite(this.rt); old.x = lx - x0; old.y = ly - y0;
+      renderer.render({ container: old, target: bigger, clear: false });
+      old.destroy(); this.rt.destroy(true); this.rt = bigger; this.x = x0; this.y = y0; this.h = y1 - y0;
+    }
+    const sp = new PIXI.Sprite(bm.rt); sp.x = bm.x - this.x; sp.y = bm.y - this.y;
+    sp.roundPixels = true;
+    renderer.render({ container: sp, target: this.rt, clear: false });
+    sp.destroy(); bm.rt.destroy(true);
+  }
+}
+class CanvasDebrisLayer { // the same steps on Canvas 2D and the CPU: the reference
+  constructor() { this.x = 300; this.y = 600; this.h = 100; this.c = new OffscreenCanvas(LAYER_W, 100); }
+  rasterize(img, x, y, rotDeg) {
+    const r = rotDeg * Math.PI / 180, cos = Math.cos(r), sin = Math.sin(r), W = img.width, H = img.height;
+    const xs = [0, W * cos, -H * sin, W * cos - H * sin], ys = [0, W * sin, H * cos, W * sin + H * cos];
+    const bx = x + Math.min(...xs), by = y + Math.min(...ys);
+    const w = Math.trunc(Math.max(...xs) - Math.min(...xs)), h = Math.trunc(Math.max(...ys) - Math.min(...ys));
+    const c = new OffscreenCanvas(Math.max(w, 1), Math.max(h, 1)), g = c.getContext('2d', { willReadFrequently: true });
+    g.imageSmoothingEnabled = false;
+    g.setTransform(cos, sin, -sin, cos, x - bx, y - by); g.drawImage(img, 0, 0);
+    return { c, x: bx, y: by, w, h };
+  }
+  darken(bm, k) {
+    const g = bm.c.getContext('2d', { willReadFrequently: true });
+    const im = g.getImageData(0, 0, bm.c.width, bm.c.height);
+    for (let i = 0; i < im.data.length; i += 4) { im.data[i] *= k; im.data[i + 1] *= k; im.data[i + 2] *= k; }
+    g.putImageData(im, 0, 0);
+  }
+  blit(bm) {
+    const lx = Math.round(this.x), ly = Math.round(this.y);
+    const inside = bm.x >= lx && bm.y >= ly && bm.x + bm.w <= lx + LAYER_W && bm.y + bm.h <= ly + this.h;
+    if (!inside) {
+      const x0 = Math.min(lx, Math.round(bm.x)), y0 = Math.min(ly, Math.round(bm.y));
+      const x1 = Math.max(lx + LAYER_W, Math.round(bm.x) + bm.w), y1 = Math.max(ly + this.h, Math.round(bm.y) + bm.h);
+      const c = new OffscreenCanvas(x1 - x0, y1 - y0); c.getContext('2d').drawImage(this.c, lx - x0, ly - y0);
+      this.c = c; this.x = x0; this.y = y0; this.h = y1 - y0;
+    }
+    this.c.getContext('2d').drawImage(bm.c, Math.round(bm.x - this.x), Math.round(bm.y - this.y));
+  }
+}
+async function debris() {
+  const img = await loadImage('/b/frames/' + encodeURIComponent(DEBRIS) + '/1.png');
+  const tex = PIXI.Texture.from(img); tex.source.scaleMode = 'nearest';
+  let s = 11; const rnd = () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const drops = Array.from({ length: 60 }, () => ({ x: 280 + rnd() * 560, y: 520 + rnd() * 150, rot: Math.round(rnd() * 360), k: 0.2 + rnd() * 0.3 }));
+  const P = new PixiDebrisLayer(), C = new CanvasDebrisLayer();
+  const t0 = performance.now();
+  for (const d of drops) { const bm = P.rasterize(tex, d.x, d.y, d.rot); P.darken(bm, d.k); P.blit(bm); }
+  const got = pixels(P.rt);
+  const t1 = performance.now();
+  for (const d of drops) { const bm = C.rasterize(img, d.x, d.y, d.rot); C.darken(bm, d.k); C.blit(bm); }
+  const ref = canvasPremult(C.c.getContext('2d', { willReadFrequently: true }), C.c.width, C.c.height);
+  const t2 = performance.now();
+  const sizes = { pixi: [got.width, got.height, P.x, P.y], canvas: [ref.width, ref.height, C.x, C.y] };
+  const same = got.width === ref.width && got.height === ref.height;
+  return { drops: drops.length, sizes, vsCanvas2D: same ? compare(got, ref) : 'layer sizes differ',
+    msPerDebrisPixi: +((t1 - t0) / drops.length).toFixed(3), msPerDebrisCanvas: +((t2 - t1) / drops.length).toFixed(3) };
+}
+
+let TEXTURE = '', DEBRIS = '';
+window.run = async (texture, debrisDir) => {
+  TEXTURE = texture; DEBRIS = debrisDir;
+  renderer = await PIXI.autoDetectRenderer({ preference: 'webgl', width: 8, height: 8, backgroundAlpha: 0 });
+  return { renderer: renderer.name, terrain: await terrain(), debris: await debris() };
+};
+</script>
+</body></html>

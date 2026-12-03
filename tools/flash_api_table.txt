@@ -1,0 +1,560 @@
+# The Flash Player API, as far as the census needs it to follow types through the game code.
+# Read by tools/code_census.py. Written by hand from Adobe's ActionScript 3.0 reference (Flash Player 10).
+#
+#   class Name : Base                      a class and its base class (package in brackets)
+#     name name: Type                      instance properties of that type
+#     name() name(): Type                  instance methods with their result type
+#     static name: Type / static name(): Type
+#   function name(): Type                  a package-level function
+#
+# A member of a Flash class that the game uses and that is missing here is not lost: the census lists it
+# as "not in the table" and stops following that chain. The table only has to be right for what it lists.
+
+class Object [top level]
+  constructor: Class
+  hasOwnProperty() isPrototypeOf() propertyIsEnumerable(): Boolean
+  toString() toLocaleString(): String
+  valueOf(): *
+  setPropertyIsEnumerable(): void
+
+class Class [top level] : Object
+class Function [top level] : Object
+  length: int
+  apply() call(): *
+
+class Boolean [top level] : Object
+  toString(): String
+  valueOf(): Boolean
+
+class Number [top level] : Object
+  toFixed() toExponential() toPrecision() toString(): String
+  valueOf(): Number
+  static MAX_VALUE MIN_VALUE NaN NEGATIVE_INFINITY POSITIVE_INFINITY: Number
+
+class int [top level] : Object
+  toFixed() toExponential() toPrecision() toString(): String
+  valueOf(): int
+  static MAX_VALUE MIN_VALUE: int
+
+class uint [top level] : Object
+  toFixed() toExponential() toPrecision() toString(): String
+  valueOf(): uint
+  static MAX_VALUE MIN_VALUE: uint
+
+class String [top level] : Object
+  length: int
+  charAt() concat() replace() slice() substr() substring() toLowerCase() toUpperCase() toLocaleLowerCase() toLocaleUpperCase(): String
+  charCodeAt(): Number
+  indexOf() lastIndexOf() search() localeCompare(): int
+  split() match(): Array
+  static fromCharCode(): String
+
+class Array [top level] : Object
+  length: uint
+  concat() filter() map() slice() splice() sort() sortOn() reverse(): Array
+  join() toString(): String
+  indexOf() lastIndexOf(): int
+  push() unshift(): uint
+  pop() shift(): *
+  every() some(): Boolean
+  forEach(): void
+  static CASEINSENSITIVE DESCENDING UNIQUESORT RETURNINDEXEDARRAY NUMERIC: uint
+
+class Vector [top level] : Object
+  length: uint
+  fixed: Boolean
+  concat() filter() map() slice() splice() sort() reverse(): Vector
+  join() toString(): String
+  indexOf() lastIndexOf(): int
+  push() unshift(): uint
+  pop() shift(): *
+  every() some(): Boolean
+  forEach(): void
+
+class Math [top level]
+  static E LN10 LN2 LOG10E LOG2E PI SQRT1_2 SQRT2: Number
+  static abs() acos() asin() atan() atan2() ceil() cos() exp() floor() log() max() min() pow() random() round() sin() sqrt() tan(): Number
+
+class Date [top level] : Object
+  time: Number
+  getTime() valueOf(): Number
+  getDate() getDay() getFullYear() getHours() getMilliseconds() getMinutes() getMonth() getSeconds(): Number
+  toString() toDateString() toTimeString() toLocaleString(): String
+  static parse() UTC(): Number
+
+class Error [top level] : Object
+  message name: String
+  errorID: int
+  getStackTrace(): String
+class ArgumentError [top level] : Error
+class RangeError [top level] : Error
+class TypeError [top level] : Error
+class ReferenceError [top level] : Error
+class SecurityError [top level] : Error
+
+class RegExp [top level] : Object
+  source: String
+  global ignoreCase multiline: Boolean
+  lastIndex: Number
+  exec(): Object
+  test(): Boolean
+
+class XML [top level] : Object
+  toString() toXMLString() name() localName(): String
+  attribute() child() children() elements() attributes(): XMLList
+  length(): int
+
+class XMLList [top level] : Object
+  toString() toXMLString(): String
+  attribute() child() children() elements() attributes(): XMLList
+  length(): int
+
+class Namespace [top level] : Object
+  prefix uri: String
+class QName [top level] : Object
+  localName uri: String
+
+# flash.events
+
+class EventDispatcher [flash.events] : Object
+  addEventListener() removeEventListener(): void
+  dispatchEvent() hasEventListener() willTrigger(): Boolean
+
+class Event [flash.events] : Object
+  type: String
+  bubbles cancelable: Boolean
+  target currentTarget: Object
+  eventPhase: uint
+  clone(): Event
+  preventDefault() stopPropagation() stopImmediatePropagation(): void
+  isDefaultPrevented(): Boolean
+  toString() formatToString(): String
+  static ACTIVATE ADDED ADDED_TO_STAGE CANCEL CHANGE CLOSE COMPLETE CONNECT DEACTIVATE ENTER_FRAME EXIT_FRAME FRAME_CONSTRUCTED FULLSCREEN ID3 INIT MOUSE_LEAVE OPEN REMOVED REMOVED_FROM_STAGE RENDER RESIZE SCROLL SELECT SOUND_COMPLETE TAB_CHILDREN_CHANGE TAB_ENABLED_CHANGE TAB_INDEX_CHANGE UNLOAD: String
+
+class MouseEvent [flash.events] : Event
+  localX localY stageX stageY: Number
+  delta: int
+  buttonDown altKey ctrlKey shiftKey: Boolean
+  relatedObject: InteractiveObject
+  updateAfterEvent(): void
+  static CLICK DOUBLE_CLICK MOUSE_DOWN MOUSE_MOVE MOUSE_OUT MOUSE_OVER MOUSE_UP MOUSE_WHEEL ROLL_OUT ROLL_OVER: String
+
+class KeyboardEvent [flash.events] : Event
+  charCode keyCode keyLocation: uint
+  altKey ctrlKey shiftKey: Boolean
+  updateAfterEvent(): void
+  static KEY_DOWN KEY_UP: String
+
+class TimerEvent [flash.events] : Event
+  updateAfterEvent(): void
+  static TIMER TIMER_COMPLETE: String
+
+class ProgressEvent [flash.events] : Event
+  bytesLoaded bytesTotal: Number
+  static PROGRESS SOCKET_DATA: String
+
+class TextEvent [flash.events] : Event
+  text: String
+  static LINK TEXT_INPUT: String
+class ErrorEvent [flash.events] : TextEvent
+  static ERROR: String
+class IOErrorEvent [flash.events] : ErrorEvent
+  static IO_ERROR: String
+class SecurityErrorEvent [flash.events] : ErrorEvent
+  static SECURITY_ERROR: String
+class AsyncErrorEvent [flash.events] : ErrorEvent
+  static ASYNC_ERROR: String
+class FocusEvent [flash.events] : Event
+  static FOCUS_IN FOCUS_OUT KEY_FOCUS_CHANGE MOUSE_FOCUS_CHANGE: String
+class StatusEvent [flash.events] : Event
+  code level: String
+  static STATUS: String
+class HTTPStatusEvent [flash.events] : Event
+  status: int
+  static HTTP_STATUS: String
+class NetStatusEvent [flash.events] : Event
+  info: Object
+  static NET_STATUS: String
+class FullScreenEvent [flash.events] : Event
+  fullScreen: Boolean
+  static FULL_SCREEN: String
+
+# flash.display
+
+class DisplayObject [flash.display] : EventDispatcher
+  x y z scaleX scaleY scaleZ rotation rotationX rotationY rotationZ alpha width height mouseX mouseY: Number
+  visible cacheAsBitmap: Boolean
+  name blendMode: String
+  parent: DisplayObjectContainer
+  stage: Stage
+  root mask: DisplayObject
+  filters: Array
+  transform: Transform
+  scrollRect scale9Grid: Rectangle
+  loaderInfo: LoaderInfo
+  opaqueBackground: Object
+  getBounds() getRect(): Rectangle
+  localToGlobal() globalToLocal(): Point
+  hitTestPoint() hitTestObject(): Boolean
+
+class InteractiveObject [flash.display] : DisplayObject
+  mouseEnabled doubleClickEnabled tabEnabled focusRect: Boolean
+  tabIndex: int
+  contextMenu: ContextMenu
+
+class DisplayObjectContainer [flash.display] : InteractiveObject
+  numChildren: int
+  mouseChildren tabChildren: Boolean
+  addChild() addChildAt() removeChild() removeChildAt() getChildAt() getChildByName(): DisplayObject
+  getChildIndex(): int
+  setChildIndex() swapChildren() swapChildrenAt(): void
+  contains() areInaccessibleObjectsUnderPoint(): Boolean
+  getObjectsUnderPoint(): Array
+
+class Sprite [flash.display] : DisplayObjectContainer
+  graphics: Graphics
+  buttonMode useHandCursor: Boolean
+  hitArea dropTarget: DisplayObject
+  soundTransform: SoundTransform
+  startDrag() stopDrag(): void
+
+class MovieClip [flash.display] : Sprite
+  currentFrame framesLoaded totalFrames: int
+  currentLabel currentFrameLabel: String
+  currentLabels: Array
+  currentScene: Scene
+  scenes: Array
+  enabled trackAsMenu: Boolean
+  gotoAndPlay() gotoAndStop() play() stop() nextFrame() prevFrame() nextScene() prevScene() addFrameScript(): void
+
+class Scene [flash.display] : Object
+  name: String
+  labels: Array
+  numFrames: int
+
+class Shape [flash.display] : DisplayObject
+  graphics: Graphics
+
+class Bitmap [flash.display] : DisplayObject
+  bitmapData: BitmapData
+  pixelSnapping: String
+  smoothing: Boolean
+
+class BitmapData [flash.display] : Object
+  width height: int
+  transparent: Boolean
+  rect: Rectangle
+  applyFilter() colorTransform() copyChannel() copyPixels() dispose() draw() fillRect() floodFill() lock() unlock() merge() noise() paletteMap() perlinNoise() scroll() setPixel() setPixel32() setPixels() setVector(): void
+  clone(): BitmapData
+  getPixel() getPixel32(): uint
+  getColorBoundsRect() generateFilterRect(): Rectangle
+  hitTest(): Boolean
+  threshold() pixelDissolve(): uint
+  compare(): Object
+  getPixels(): ByteArray
+  getVector() histogram(): Vector
+
+class Graphics [flash.display] : Object
+  beginBitmapFill() beginFill() beginGradientFill() clear() curveTo() drawCircle() drawEllipse() drawRect() drawRoundRect() drawPath() drawTriangles() drawGraphicsData() endFill() lineGradientStyle() lineStyle() lineTo() moveTo() lineBitmapStyle(): void
+
+class SimpleButton [flash.display] : InteractiveObject
+  upState overState downState hitTestState: DisplayObject
+  enabled trackAsMenu useHandCursor: Boolean
+  soundTransform: SoundTransform
+
+class Stage [flash.display] : DisplayObjectContainer
+  stageWidth stageHeight: int
+  frameRate: Number
+  align scaleMode quality displayState: String
+  focus: InteractiveObject
+  showDefaultContextMenu stageFocusRect: Boolean
+  fullScreenSourceRect: Rectangle
+  invalidate(): void
+
+class Loader [flash.display] : DisplayObjectContainer
+  content: DisplayObject
+  contentLoaderInfo: LoaderInfo
+  load() loadBytes() unload() unloadAndStop() close(): void
+
+class LoaderInfo [flash.display] : EventDispatcher
+  url loaderURL contentType: String
+  bytesLoaded bytesTotal: uint
+  width height: int
+  frameRate: Number
+  parameters: Object
+  applicationDomain: ApplicationDomain
+  content: DisplayObject
+  loader: Loader
+  sharedEvents: EventDispatcher
+  swfVersion actionScriptVersion: uint
+
+class FrameLabel [flash.display] : Object
+  name: String
+  frame: int
+
+class BlendMode [flash.display]
+  static ADD ALPHA DARKEN DIFFERENCE ERASE HARDLIGHT INVERT LAYER LIGHTEN MULTIPLY NORMAL OVERLAY SCREEN SHADER SUBTRACT: String
+class CapsStyle [flash.display]
+  static NONE ROUND SQUARE: String
+class JointStyle [flash.display]
+  static BEVEL MITER ROUND: String
+class LineScaleMode [flash.display]
+  static HORIZONTAL NONE NORMAL VERTICAL: String
+class PixelSnapping [flash.display]
+  static ALWAYS AUTO NEVER: String
+class StageScaleMode [flash.display]
+  static EXACT_FIT NO_BORDER NO_SCALE SHOW_ALL: String
+class StageQuality [flash.display]
+  static BEST HIGH LOW MEDIUM: String
+class StageAlign [flash.display]
+  static BOTTOM BOTTOM_LEFT BOTTOM_RIGHT LEFT RIGHT TOP TOP_LEFT TOP_RIGHT: String
+class GradientType [flash.display]
+  static LINEAR RADIAL: String
+class SpreadMethod [flash.display]
+  static PAD REFLECT REPEAT: String
+
+# flash.geom
+
+class Point [flash.geom] : Object
+  x y length: Number
+  add() subtract() clone(): Point
+  normalize() offset(): void
+  equals(): Boolean
+  toString(): String
+  static distance(): Number
+  static interpolate() polar(): Point
+
+class Rectangle [flash.geom] : Object
+  x y width height left right top bottom: Number
+  topLeft bottomRight size: Point
+  clone() intersection() union(): Rectangle
+  contains() containsPoint() containsRect() equals() intersects() isEmpty(): Boolean
+  inflate() inflatePoint() offset() offsetPoint() setEmpty(): void
+  toString(): String
+
+class Matrix [flash.geom] : Object
+  a b c d tx ty: Number
+  clone(): Matrix
+  concat() createBox() createGradientBox() identity() invert() rotate() scale() translate(): void
+  transformPoint() deltaTransformPoint(): Point
+  toString(): String
+
+class ColorTransform [flash.geom] : Object
+  redMultiplier greenMultiplier blueMultiplier alphaMultiplier redOffset greenOffset blueOffset alphaOffset: Number
+  color: uint
+  concat(): void
+  toString(): String
+
+class Transform [flash.geom] : Object
+  matrix concatenatedMatrix: Matrix
+  colorTransform concatenatedColorTransform: ColorTransform
+  pixelBounds: Rectangle
+  matrix3D: Matrix3D
+
+class Matrix3D [flash.geom] : Object
+class Vector3D [flash.geom] : Object
+  x y z w length: Number
+
+# flash.filters
+
+class BitmapFilter [flash.filters] : Object
+  clone(): BitmapFilter
+class GlowFilter [flash.filters] : BitmapFilter
+  color: uint
+  alpha blurX blurY strength: Number
+  quality: int
+  inner knockout: Boolean
+class DropShadowFilter [flash.filters] : BitmapFilter
+  distance angle alpha blurX blurY strength: Number
+  color: uint
+  quality: int
+  inner knockout hideObject: Boolean
+class ColorMatrixFilter [flash.filters] : BitmapFilter
+  matrix: Array
+class BlurFilter [flash.filters] : BitmapFilter
+  blurX blurY: Number
+  quality: int
+
+# flash.media
+
+class Sound [flash.media] : EventDispatcher
+  length bytesLoaded bytesTotal: Number
+  url: String
+  isBuffering: Boolean
+  id3: ID3Info
+  play(): SoundChannel
+  load() close(): void
+  extract(): Number
+
+class SoundChannel [flash.media] : EventDispatcher
+  position leftPeak rightPeak: Number
+  soundTransform: SoundTransform
+  stop(): void
+
+class SoundTransform [flash.media] : Object
+  volume pan leftToLeft leftToRight rightToLeft rightToRight: Number
+
+class SoundMixer [flash.media]
+  static soundTransform: SoundTransform
+  static bufferTime: int
+  static stopAll(): void
+
+class ID3Info [flash.media] : Object
+class Video [flash.media] : DisplayObject
+
+# flash.text
+
+class TextField [flash.text] : InteractiveObject
+  text htmlText autoSize antiAliasType type restrict gridFitType: String
+  textColor backgroundColor borderColor: uint
+  textWidth textHeight sharpness thickness: Number
+  length numLines maxChars scrollV scrollH maxScrollV maxScrollH bottomScrollV caretIndex selectionBeginIndex selectionEndIndex: int
+  selectable embedFonts multiline wordWrap background border condenseWhite displayAsPassword mouseWheelEnabled alwaysShowSelection useRichTextClipboard: Boolean
+  defaultTextFormat: TextFormat
+  styleSheet: StyleSheet
+  appendText() replaceText() setSelection() replaceSelectedText() setTextFormat(): void
+  getTextFormat(): TextFormat
+  getLineText(): String
+  getCharBoundaries(): Rectangle
+  getLineMetrics(): TextLineMetrics
+
+class TextFormat [flash.text] : Object
+  font align url target: String
+  size color bold italic underline leftMargin rightMargin indent leading letterSpacing blockIndent bullet kerning: Object
+  tabStops: Array
+
+class TextLineMetrics [flash.text] : Object
+  x width height ascent descent leading: Number
+
+class Font [flash.text] : Object
+  fontName fontStyle fontType: String
+  hasGlyphs(): Boolean
+  static registerFont(): void
+  static enumerateFonts(): Array
+
+class StyleSheet [flash.text] : EventDispatcher
+class TextFieldAutoSize [flash.text]
+  static CENTER LEFT NONE RIGHT: String
+class TextFieldType [flash.text]
+  static DYNAMIC INPUT: String
+class TextFormatAlign [flash.text]
+  static CENTER JUSTIFY LEFT RIGHT: String
+class AntiAliasType [flash.text]
+  static ADVANCED NORMAL: String
+
+# flash.utils
+
+class Timer [flash.utils] : EventDispatcher
+  delay: Number
+  repeatCount currentCount: int
+  running: Boolean
+  start() stop() reset(): void
+
+class Dictionary [flash.utils] : Object
+class ByteArray [flash.utils] : Object
+  length position bytesAvailable: uint
+  endian: String
+  readBoolean(): Boolean
+  readByte() readInt() readShort(): int
+  readUnsignedByte() readUnsignedInt() readUnsignedShort(): uint
+  readDouble() readFloat(): Number
+  readUTF() readUTFBytes() readMultiByte(): String
+  readObject(): *
+  writeBoolean() writeByte() writeBytes() writeDouble() writeFloat() writeInt() writeMultiByte() writeObject() writeShort() writeUTF() writeUTFBytes() writeUnsignedInt() readBytes() clear() compress() uncompress(): void
+  toString(): String
+class Proxy [flash.utils] : Object
+
+function getTimer [flash.utils]: int
+function setTimeout [flash.utils]: uint
+function setInterval [flash.utils]: uint
+function clearTimeout [flash.utils]: void
+function clearInterval [flash.utils]: void
+function getDefinitionByName [flash.utils]: Object
+function getQualifiedClassName [flash.utils]: String
+function getQualifiedSuperclassName [flash.utils]: String
+function describeType [flash.utils]: XML
+
+# flash.net
+
+class URLRequest [flash.net] : Object
+  url method contentType: String
+  data: Object
+  requestHeaders: Array
+class URLLoader [flash.net] : EventDispatcher
+  data: *
+  dataFormat: String
+  bytesLoaded bytesTotal: uint
+  load() close(): void
+class URLVariables [flash.net] : Object
+  decode() : void
+  toString(): String
+class URLRequestMethod [flash.net]
+  static GET POST: String
+class URLLoaderDataFormat [flash.net]
+  static BINARY TEXT VARIABLES: String
+class SharedObject [flash.net] : EventDispatcher
+  data client: Object
+  size: uint
+  objectEncoding: uint
+  flush(): String
+  clear() close(): void
+  setProperty() setDirty(): void
+  static getLocal() getRemote(): SharedObject
+class LocalConnection [flash.net] : EventDispatcher
+  domain: String
+  client: Object
+  allowDomain() connect() send() close(): void
+
+function navigateToURL [flash.net]: void
+function sendToURL [flash.net]: void
+
+# flash.system
+
+class ApplicationDomain [flash.system] : Object
+  parentDomain: ApplicationDomain
+  domainMemory: ByteArray
+  getDefinition(): Object
+  hasDefinition(): Boolean
+  static currentDomain: ApplicationDomain
+class LoaderContext [flash.system] : Object
+  checkPolicyFile: Boolean
+  applicationDomain: ApplicationDomain
+  securityDomain: SecurityDomain
+class SecurityDomain [flash.system] : Object
+  static currentDomain: SecurityDomain
+class Security [flash.system]
+  static sandboxType: String
+  static allowDomain() allowInsecureDomain() loadPolicyFile() showSettings(): void
+  static LOCAL_TRUSTED LOCAL_WITH_FILE LOCAL_WITH_NETWORK REMOTE APPLICATION: String
+class Capabilities [flash.system]
+  static version os playerType language manufacturer serverString screenColor cpuArchitecture: String
+  static screenResolutionX screenResolutionY screenDPI pixelAspectRatio: Number
+  static isDebugger hasAudio hasMP3 localFileReadDisable avHardwareDisable: Boolean
+class System [flash.system]
+  static totalMemory: uint
+  static useCodePage: Boolean
+  static gc() pause() resume() exit() setClipboard(): void
+
+# flash.ui
+
+class Keyboard [flash.ui]
+  static BACKSPACE CAPS_LOCK CONTROL DELETE DOWN END ENTER ESCAPE F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 HOME INSERT LEFT NUMPAD_0 NUMPAD_1 NUMPAD_2 NUMPAD_3 NUMPAD_4 NUMPAD_5 NUMPAD_6 NUMPAD_7 NUMPAD_8 NUMPAD_9 NUMPAD_ADD NUMPAD_DECIMAL NUMPAD_DIVIDE NUMPAD_ENTER NUMPAD_MULTIPLY NUMPAD_SUBTRACT PAGE_DOWN PAGE_UP RIGHT SHIFT SPACE TAB UP A B C D E F G H I J K L M N O P Q R S T U V W X Y Z: uint
+  static capsLock numLock: Boolean
+  static isAccessible(): Boolean
+class Mouse [flash.ui]
+  static hide() show(): void
+class ContextMenu [flash.ui] : EventDispatcher
+  customItems: Array
+  builtInItems: Object
+  hideBuiltInItems(): void
+class ContextMenuItem [flash.ui] : EventDispatcher
+  caption: String
+  enabled visible separatorBefore: Boolean
+
+# flash.external
+
+class ExternalInterface [flash.external]
+  static available: Boolean
+  static objectID: String
+  static call(): *
+  static addCallback(): void
