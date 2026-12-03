@@ -1,0 +1,593 @@
+# Robo Rampage: Flash to web port plan
+
+Prepared 2 December 2026. Phase 0 (setup) was completed on 3 December 2026; nothing has been decompiled or
+ported yet. Every number below comes from a read-only inventory of the SWF files.
+
+| Phase | What | Status |
+|---|---|---|
+| Inventory | Map what is inside the SWFs | Done (`reports/inventory/`) |
+| Inputs | Find `assets/waves.json` | Done 3 December 2026: in the second copy, checked (section 2.6) |
+| 0 | Project setup and safety net | Done 3 December 2026: gate passed (results under Phase 0 in section 7, details in `docs/toolchain.md`) |
+| 1 | Extract and decompile | Not started |
+| 2 | Understand the game, decide the stack | Not started |
+| 3 | Asset pipeline | Not started |
+| 4 | Runtime foundation | Not started |
+| 5 | Vertical slice (first playable) | Not started |
+| 6 | Port the rest | Not started |
+| 7 | Portal replacements and screens | Not started |
+| 8 | Parity QA and hardening | Not started |
+| 9 | Package | Not started |
+
+---
+
+## 1. Goal and scope
+
+**Goal.** A browser version of Robo Rampage that plays like the Flash build in the zip (its string table carries
+"v1.0.9"), written as a new TypeScript code base from the decompiled ActionScript 3 and the original art and
+sound. No plugin, static files only.
+
+**In scope.** The game SWF and its 15 asset SWFs.
+
+**Out of scope.** The portal layer around the game (loader, highscores box, avatar loader, ad player, language
+flags). Where the game needs one of those services, it gets a small local replacement (section 4.7).
+
+**Rights.** You have told me the game is yours and the plan proceeds on that. The files carry the publisher's
+namespace and branding throughout (`com.miniclip.*` packages, logo, links). The portal layer is left out either
+way, because its servers no longer exist. Whether the publisher's name and logo stay on the screens is your
+decision (section 3).
+
+**Done means:**
+
+- Every screen, enemy, weapon, bonus, wave type, award and sound of the original is present and behaves the same,
+  judged by the parity checklist (Phase 8) and by your own play-test.
+- It runs at 60 fps in current Chrome, Edge, Firefox and Safari on desktop, with keyboard, mouse and wheel.
+- Every original class is accounted for in the port map (ported, replaced, or dropped with a reason), and every
+  bitmap, animation frame and sound is accounted for in the asset manifest.
+- Known differences from the original are written down in `docs/deviations.md`.
+- One command builds the game and one command runs every check.
+
+---
+
+## 2. What is in the files
+
+Two copies of the game have been examined.
+
+| Copy | File | Contents |
+|---|---|---|
+| First | `F:\Robo Rampage.zip`, 11,651,410 bytes, sha256 `3dc0240f59f47dd70a63e54b82ebe665b0b7cf840e7ad9c3eb307ea13c34b0fa` | 32 SWFs: the game, its assets, the portal loader and widgets. No data file |
+| Second | `F:\robo-rampage_.zip`, 10,535,891 bytes, sha256 `e86d401def69d3056ad81b1cf2b46037a9dc5cf3bcccfd8e7644cadb288b1449` | An Internet Archive item (public since 20 November 2023, creator field "Miniclip", set up to run in Ruffle): the game SWF, the 15 asset SWFs, `assets/waves.json`, cover art, one gameplay screenshot, archive metadata. No portal loader |
+
+The 16 game SWFs are byte-identical in both copies, so the inventory below applies to both. All 25 files of the
+second copy match the SHA-1 values in its own file list. Its two `.png` images are really JPEG data.
+
+Correction to what I said earlier in the chat: I guessed ActionScript 2 from the file name `allflags_as2.swf`.
+That file is a portal widget. **The game is ActionScript 3.**
+
+### 2.1 Files
+
+| Group | Files | What it is |
+|---|---|---|
+| Game | `games/robo-rampage/es/roborampage_original.swf` (2.6 MB) | The game. SWF 10, AS3, 600x600 at 60 fps, document class `Main`, compiled with Flex SDK 4.1 on 2010-12-23 |
+| Game assets | 15 SWFs in `games/robo-rampage/es/assets/` and `assets/weapons/` (7.6 MB) | Art libraries (`blimp`, `boss`, `crazygun`, `dronebopper`, `effects`, `insanesaw`, `instructions`, `junk`, `robome`, `robome_defeated`, `bazooka`, `flamethrower`, `machinegun`, `tazer`) and `audio.swf`. Loaded at run time |
+| Portal loader | `games/robo-rampage/es/gameloader.swf` | 920x670 wrapper with 358 classes of its own. Not the game |
+| Portal widgets | `swfcontent/*`, `swf/components/*`, `swf/libraries/avatar/*` (15 files) | Flags, highscores box, Facebook proxy, avatar loader and parts, ad player. Not the game |
+
+The folder is called `es`, but the text readable so far (HUD labels, sound names) is English. Menu and
+instruction text is stored as glyph outlines and gets read in Phase 1.
+
+### 2.2 Code (main SWF: 572 classes, 308 KB of method bytecode)
+
+| Part | Classes | Bytecode | Methods | What happens to it |
+|---|---:|---:|---:|---|
+| **Game code** (`com.miniclip.scrapattack`, `box2dgame`, `terraingame`, `gameutils`, `Main`, `InputManager`, `XFormData`) | **301** | **117 KB** | **1,447** | **Ported by hand, class by class** |
+| Box2D physics, version string "2.1alpha" (Box2DFlash) | 92 | 95 KB | 642 | Replaced by the JavaScript port of the same library (4.6) |
+| Portal services (`gamemanager`, `blackbox`, `net`, `events`, `loggers`, `utils`, JSON) | 81 | 31 KB | 848 | Replaced by a small local facade (4.7) |
+| maashaack utility library (`system.*`, `core.*`) | 41 | 28 KB | 324 | Dropped; only helpers the game itself calls are ported |
+| Adobe `fl.motion` / `fl.transitions` | 18 | 17 KB | 186 | Dropped; a small `Tween` is ported, the one motion clip is reproduced |
+| Asset and Flex stubs, mouse-wheel helpers | 39 | 3 KB | 36 | Not needed (native wheel events, asset registry) |
+
+So about 38% of the code is the game. Expect roughly 10,000 lines of AS3 once decompiled (an estimate from the
+bytecode size; Phase 1 gives the real count).
+
+Health of the code for decompiling:
+
+- All AS3 blocks in the 16 game files parse cleanly to the last byte.
+- Not obfuscated: 100% of class and member names are ordinary identifiers.
+- No debug information: class, method and field names survive, but local variable names are gone and will read
+  `_loc1_`, `_loc2_`. Renaming locals is part of the porting work and a known source of slips.
+
+### 2.3 Art (16 game files)
+
+| Item | Count | Note |
+|---|---:|---|
+| Bitmaps | 1,068 (17.5 megapixels) | 1,033 JPEG with alpha, 29 JPEG, 6 lossless. This is pre-rendered art |
+| Animated symbols (sprites) | 258, of which 89 multi-frame, 4,700 frames | Timelines that place the bitmaps |
+| Placements on timelines | 3,081 | 1,491 are tween steps, 566 scaled, 469 rotated or skewed |
+| Named child instances | 135 | Code reaches into clips by these names (`attacking`, `walking`, `cannon`, `yome` ...) |
+| Vector shapes | 155 (20 KB) | Small interface pieces. No vector renderer is needed |
+| Morph shapes, masks, buttons | 2, 15, 6 | |
+| Static text blocks, dynamic text fields | 20, 11 | Fonts: Impact, QTypeSquare, Arial, Times New Roman, one embedded HUD font |
+| Filters and blend modes | Glow x77; overlay x25, screen x7, multiply x3, add x1 | |
+| Colour transforms | 27, of which 18 with offsets | Offsets need more than a tint |
+| Frame scripts in asset SWFs | 10 | Tiny, most likely `stop()` |
+
+### 2.4 Audio
+
+80 embedded MP3 sounds, 692 seconds, 5.1 MB: 78 in `audio.swf`, 2 in the main SWF. Rates from 11 to 44.1 kHz.
+Six long themes (title, three game themes, boss fight, game over), the rest are effects and voice lines.
+MP3 data can be copied out without re-encoding.
+
+### 2.5 Findings that shape the plan
+
+1. **The game is driven by a data file.** It loads `assets/waves.json` at start (`Main._wavesURL`, `WaveLoader`).
+   The first copy lacks it; the second has it (section 2.6). It holds the wave definitions and the list of asset
+   files to load, which is why the code does not contain the asset file names.
+2. **The game expects portal services at startup**: game manager, site lock, avatar ("YoMe"), awards, highscores,
+   tracking. All of that has to be replaced before anything runs.
+3. **Art is bitmaps on timelines**, so the right pipeline is texture atlases plus a small data-driven timeline
+   player. The code uses `gotoAndStop`, `gotoAndPlay`, `currentFrame`, `totalFrames` and child names, and the
+   player has to offer exactly those.
+4. **Physics is Box2DFlash 2.1 alpha.** A JavaScript conversion of that same code exists.
+5. **Asset SWFs were authored at 15, 24, 58 and 60 fps, but Flash plays loaded SWFs at the host's rate (60).**
+   How each animation is really advanced has to be read from the code, not from the asset file.
+6. **Some code draws with `BitmapData` and bitmap fills** (`draw`, `copyPixels`, `merge`, `applyFilter`,
+   `fillRect`, `beginBitmapFill` are all referenced). Going by class names the users are probably `Rasterizer`,
+   `TerrainRenderer`, `TazerRayTiling`, `ScrollingBackground` and the avatar bitmap; the API census in Phase 2
+   settles which. These calls have no one-to-one equivalent in a WebGL renderer.
+7. **Flash API in use** (whole SWF): 20 display classes, `GlowFilter`, `ColorMatrixFilter`, `ColorTransform`,
+   `Matrix`, `Point`, `Rectangle`, `Sound`/`SoundChannel`/`SoundTransform`, `SharedObject`, `URLLoader`, `Loader`,
+   `ApplicationDomain`, `TextField`/`TextFormat`, `Keyboard`, `Timer`, `Dictionary`, `getTimer`, `setTimeout`,
+   `getDefinitionByName`, `describeType`. The full list is in `reports/inventory/summary.txt`.
+
+How these numbers were produced: `tools/swf_inventory.py` reads the zip directly, walks every tag and every AS3
+class table, and writes `reports/inventory/summary.txt` and `inventory.json`. It extracts and runs nothing.
+
+### 2.6 `waves.json` (found in the second copy)
+
+3,089 bytes, sha256 `f4b1b3cf3edf3824473588e26f1bdb5745d6bc261ef6bb5d539f151d63642f13`. Valid JSON, three keys:
+
+- `assets`: 15 paths, in load order. They are exactly the 15 asset SWFs we have, so no asset file is missing.
+- `waves`: 20 entries (table below).
+- `namespaces`: `["assets."]`. This build's code never reads that key.
+
+| Type | Count | Fields | What it appears to be |
+|---|---:|---|---|
+| 2 | 2 | `duration`, `items` (each with `time`, `type`, `details`) | Scripted wave: timed sounds, on-screen text, instruction panels, a weapon-upgrade drop |
+| 3 | 12 | `difficulty` (1 to 13), `enemies` (6 digits), `weapons` (4 digits), `health`, optional `requiredSize` | Generated enemy wave |
+| 5 | 3 | `difficulty` (5, 9, 14), `weapons`, `bossweapons` (5 digits), `health` | Boss wave |
+| 6 | 3 | `duration`, `text` ("AWESOME!") | Message after each boss |
+
+Checked against the game files:
+
+- Every key the file uses, other than `namespaces`, exists in the code's string table, and so do the four item
+  types (`sound`, `text`, `asset`, `actor`).
+- The four sound ids exist in `audio.swf`, the two instruction panels exist in `instructions.swf`, and the actor
+  id `WeaponUpgrade` exists in the code.
+- The digit counts fit the code: six enemy flags and four weapon flags in `WaveFlags`, five boss attacks.
+
+Still to be read from the code in Phase 2, not guessed: what each digit means, what `requiredSize` controls,
+whether wave types 1 and 4 exist, and what the game does after the twentieth wave.
+
+The file is the one archived with these SWFs. Whether the live site ever served a different revision is unknown.
+
+---
+
+## 3. What I need from you
+
+| # | Question | Why it matters | If you have no answer |
+|---|---|---|---|
+| 1 | Do you have `assets/waves.json`? | Wave definitions and the asset list | **Answered 3 December 2026:** found in the second copy and checked (section 2.6) |
+| 2 | Do any original sources survive (AS3 project, FLA files, source renders)? | Real source beats decompiled output: variable names, comments, higher-resolution art | We work from the SWFs as planned |
+| 3 | Which portal features should the web version keep? Highscores, the 12 awards, avatar head, "more games" and wallpaper buttons, login | Decides Phase 7 | Local highscores and awards, default avatar, no outbound links, no login |
+| 4 | Should the publisher's logo and name stay on the screens? | Rights and look | I ask again before Phase 7 |
+| 5 | Do you still have a Flash Player projector? | The best possible reference for feel and timing | Ruffle is tried first; static checks carry the rest |
+| 6 | Desktop browsers only, or touch devices too? | The game needs arrow keys, mouse aim and wheel | Desktop only |
+
+---
+
+## 4. Key decisions
+
+### 4.1 Stack: TypeScript, Vite, PixiJS 8, and a small Flash-compatibility layer written for this game
+
+- **TypeScript (strict)** because AS3 maps onto it almost line for line: classes, interfaces, typed fields,
+  getters and setters, packages as folders.
+- **PixiJS** because its display tree (containers, sprites, masks, filters, blend modes) is the closest mainstream
+  match to Flash's display list. Physics is Box2D, so an engine with its own physics adds nothing.
+- **A compatibility layer** exposing only the Flash API the game really calls, with Flash's names, units and
+  ordering. Ported game classes then keep the same calls as the AS3, which is what makes them reviewable line by
+  line. Its scope is fixed by a usage census (Phase 2), not by guesswork.
+
+**Decision gate.** The stack is confirmed by a time-boxed spike in Phase 2. If the spike shows that the bitmap
+drawing or text parts of the layer cost too much, the display layer switches to **OpenFL's npm package**
+(a maintained reimplementation of the Flash API that ships TypeScript declarations), and the ported game code
+stays the same.
+
+### 4.2 Port method: structure-preserving translation
+
+One TypeScript file per AS3 class, same names, same folder tree, same method order. No refactoring, renaming of
+members, or improvements while porting. Anything that must differ is logged in `docs/deviations.md` with the
+reason. Improvements come after the parity sign-off, as separate work.
+
+### 4.3 Time and the game loop
+
+Game logic runs on a fixed 60 Hz tick, like the Flash stage, regardless of the monitor's refresh rate.
+`getTimer`, `Timer` and `setTimeout` run on that game clock instead of wall-clock time, so pausing, tab switching
+and tests behave predictably. This is a deliberate deviation and is recorded as one. How the original computes
+its physics step (`GameWrapper.step`, `WorldStepDetails`) is read in Phase 2 before this is final.
+
+### 4.4 Art
+
+Bitmaps go into texture atlases. Timelines are converted from the SWF's own structure into JSON and replayed by
+the timeline player: placements, matrices, colour transforms, masks, blend modes, filters, labels, child names.
+Vector shapes, static text, buttons and morph shapes are rasterised at build time. Lossless masters stay in the
+repository; the shipped format is chosen by measured size and a pixel comparison against the masters.
+
+The canvas keeps the 600x600 stage and scales to fit the window with letterboxing. The art is bitmap at its
+original size, so a large window looks softer, as it did in Flash. Sharper art would need your source renders.
+
+### 4.5 Audio
+
+MP3 streams are copied out unchanged. Sounds that loop get versions trimmed to the exact sample counts stored in
+the SWF, because browsers do not loop MP3 seamlessly on their own. Playback goes through a wrapper that mirrors
+`Sound` / `SoundChannel` / `SoundTransform`, on Web Audio, unlocked by the first click on the start screen.
+
+### 4.6 Physics
+
+`box2dweb` is a JavaScript conversion of Box2DFlash 2.1a, the library compiled into the game. Before adopting it:
+
+1. Compare class and member lists and the `b2Settings` constants against the decompiled copy.
+2. Diff the decompiled Box2D against the upstream Box2DFlash source to find any local patches, and carry those over.
+3. Check the licence of the exact copy that gets vendored (upstream Box2D is zlib-licensed; one npm repackaging
+   lists a different licence).
+
+### 4.7 Portal replacements
+
+A `services` module with the same entry points the game calls, implemented locally: highscores, awards and play
+count in browser storage; the bundled default avatar bitmap; no site lock, tracking, ads, login or multiplayer.
+
+### 4.8 What counts as "the same as the original"
+
+| Tier | Reference | Used for | Needs the original running? |
+|---|---|---|---|
+| 1 | Decompiled source and P-code | Behaviour: every ported class is reviewed against it | No |
+| 2 | Frame renders exported by the decompiler | Art: pixel comparison of every symbol and frame | No |
+| 3 | The original running locally (Ruffle, or your projector), plus the 600x600 gameplay screenshot in the second copy | Feel, timing, audio, effects, HUD layout | Yes, except for the screenshot |
+| 4 | Your play-test | Final judgment at each milestone | No |
+
+Tiers 1 and 2 are the backbone because they do not depend on getting a 2010 portal game to start offline.
+Ruffle's AS3 support is still incomplete, so whether tier 3 works is a Phase 2 test, not an assumption.
+
+### 4.9 Alternatives considered
+
+| Option | Why not the main route |
+|---|---|
+| Run the SWFs in Ruffle | Not a rewrite. Still the reference player |
+| Recompile the AS3 against OpenFL (Haxe, or AS3 via Royale) | Fastest way to a running build, but the result lives on a niche toolchain. Kept as the fallback if the rewrite stalls |
+| Phaser | Adds scenes and physics the game does not need |
+| Idiomatic rewrite without a compatibility layer | Every class would be redesigned, so nothing could be checked against the source |
+
+---
+
+## 5. Tools
+
+| Tool | Used for | On this PC | Source |
+|---|---|---|---|
+| JPEXS Free Flash Decompiler 26.6.0 (`ffdec`) | Decompile AS3, export P-code, images, sounds, fonts, shapes, frame renders, SWF-to-XML | Installed in `.tools/jpexs/26.6.0/` | github.com/jindrapetrik/jpexs-decompiler (releases) |
+| Java 17 | Runs JPEXS (its Java requirement is checked at install) | Installed (OpenJDK 17.0.12) | |
+| Python 3.13 | Inventory, reconciliation and census scripts | Installed (3.13.7) | |
+| Node.js 24, npm 11 | Build, tests, asset pipeline | Installed (24.11.0 / 11.6.1) | |
+| Git | Version control, baselines, milestones | Installed (2.45.2) | |
+| ffmpeg 9.1 | Sample-exact audio trims, reference video capture | Installed in `.tools/ffmpeg/9.1/` | github.com/GyanD/codexffmpeg (the Windows builds ffmpeg.org links to) |
+| Ruffle nightly 2026-12-02 (desktop and web builds) | Running the original as a reference | Installed in `.tools/ruffle/nightly-2026-12-02/` | github.com/ruffle-rs/ruffle (releases) |
+| TypeScript 6.0.3, Vite 8.4.1 | Language and bundler | Installed in `game/` (TypeScript 6, not 7: see `docs/toolchain.md`) | npm |
+| PixiJS 8, pixi-filters | Rendering, glow and colour-matrix filters | npm | pixijs.com |
+| box2dweb, `@types/box2d` | Physics | npm or vendored copy | npmjs.com/package/box2dweb |
+| AssetPack (or free-tex-packer), sharp | Atlas packing, image conversion | npm | |
+| Vitest 5.1.2 | Unit tests | Installed in `game/` | npm |
+| Playwright 1.65.2, pixelmatch | Headless browser smoke tests and render comparison | Playwright installed in `game/`, its test browser in `.tools/ms-playwright/`. pixelmatch comes with the parity tests | npm |
+| ESLint 10.16.0, typescript-eslint 8.74.0, Prettier 3.10.1 | Static checks, circular-import rule | Installed in `game/`. The circular-import rule is added in Phase 2 | npm |
+| OpenFL (npm) | Fallback display layer only | Not installed unless the gate says so | npmjs.com/package/openfl |
+
+Downloaded tools go into `.tools/` inside the project and are git-ignored, so nothing else on the PC changes.
+**I ask before every download, stating file, source and size.** Exact versions, download checksums and the
+commands are in `docs/toolchain.md`.
+
+---
+
+## 6. Project layout
+
+```
+RoboRampage/
+  PLAN.md               this plan, with the status table kept current
+  original/             the game as distributed, read-only, with SHA256SUMS and a README on where each part came from
+    site/               the 32 SWFs in the portal's folder layout; the game is in games/robo-rampage/es/,
+                        with waves.json placed in its assets/ folder
+    archive-item/       cover art and gameplay screenshot from the second copy
+    extras/             the wallpaper pack
+  extracted/            decompiler output: AS3, P-code, images, sounds, fonts, shapes, XML, frame renders.
+                        Generated. Never edited by hand
+  reference/            recordings and screenshots of the original running, with notes
+  tools/                scripts: inventory, extract, reconcile, censuses, timeline converter, parity checks
+  reports/              generated reports: inventory, reconciliation, decompile health, parity
+  docs/                 architecture.md, port-map.csv, api-census.md, decisions.md, deviations.md, toolchain.md
+  game/                 the new web game
+    src/flash/          compatibility layer (display, events, geom, media, text, utils)
+    src/runtime/        timeline player, asset library, game loop, input, audio, storage
+    src/box2d/          physics library and types
+    src/game/           ported game code, same package tree as the AS3
+    src/services/       local replacements for portal features
+    public/assets/      built atlases, timelines, audio, fonts, waves.json
+    tests/              unit tests, asset parity, smoke tests
+  .tools/               downloaded tools, git-ignored
+```
+
+Hand-written files and generated files never share a folder. That is what keeps a re-run of the pipeline from
+overwriting work, and a manual edit from being lost on the next run.
+
+---
+
+## 7. Workflow
+
+Each phase has a gate. Work does not move on until the gate passes or we agree in writing to skip part of it.
+
+### Phase 0: setup and safety net
+
+1. `git init`, `.gitignore`.
+2. Copy into `original/`, unchanged: the SWFs from the first zip, and `assets/waves.json`, the cover art and the
+   gameplay screenshot from the second. Write `SHA256SUMS`, verify against the hashes in section 2 and in the
+   inventory, mark read-only. The zips themselves are only ever read.
+3. Install JPEXS, ffmpeg and Ruffle into `.tools/` (asked one by one). Record versions in `docs/toolchain.md`.
+4. Create the `game/` skeleton: Vite, strict TypeScript, ESLint, Vitest, Playwright, an empty 600x600 canvas, and
+   `npm run check` (types, lint, unit tests, parity, smoke).
+
+**Gate:** hashes match, `npm run check` is green on the empty project.
+
+**Result, 3 December 2026: gate passed.**
+
+- `original/` holds 36 files (32 SWFs, `waves.json`, two images, the wallpaper pack). Both zips matched the
+  checksums recorded in section 2 before anything was copied; the copies match `SHA256SUMS` by two independent
+  programs, and the 32 SWFs match the inventory. The checker was shown to report a changed, a missing and an
+  extra file on a scratch copy.
+- JPEXS 26.6.0, Ruffle nightly 2026-12-02 (desktop and browser builds) and ffmpeg 9.1 are in `.tools/`, each
+  download verified against its published SHA-256, and each tool answers with its version.
+- `game/` is in place and `npm run check` passes: type check, lint with type information, format check, 6 unit
+  tests, 1 browser smoke test. Every one of the five checks was shown to fail on a planted fault.
+- Different from the plan: `npm run check` has **no parity step yet**, because there is nothing to compare
+  until Phase 3. The circular-import lint rule is added in Phase 2 with the port conventions.
+- Also brought in: `RoboRampageWallpapers.zip`, which was in the project folder, now `original/extras/`.
+- Not done here on purpose: nothing was decompiled, and Ruffle has not yet been asked to play the game.
+
+### Phase 1: extract and decompile
+
+1. One script runs JPEXS over the 16 game SWFs and writes into `extracted/`: scripts as AS3 **and** as P-code,
+   images as PNG, sounds as MP3, fonts as TTF, shapes/text/buttons/morphs as SVG, the symbol-class table, the full
+   tag structure as XML, and frame renders of every sprite (the tier 2 reference).
+2. **Reconcile** against the inventory: 572 classes, 1,068 images, 80 sounds, 258 sprites, fonts. Two independent
+   readers of the same files must agree. Every mismatch is explained or fixed before continuing.
+3. **Decompile health report**: every method that failed, timed out, or came out unstructured, listed per class.
+   Those get ported from P-code later, with extra review.
+4. Run the extraction a second time into a scratch folder and compare hashes. It has to be repeatable.
+5. Compare the decompiled Box2D with upstream (4.6).
+6. Commit `extracted/` as the baseline.
+
+**Gate:** reconciliation at 100%, health report read, repeatability check passes.
+
+### Phase 2: understand the game, then decide
+
+1. **Reference run.** Try the original in Ruffle from a local web server, with the asset SWFs and `waves.json`
+   beside it, both the game SWF on its own and through `gameloader.swf`. The code contains `127.0.0.1`, which
+   suggests local runs passed the site lock; this is tested, not assumed. The second copy is an Internet Archive
+   item set up to run in Ruffle straight from the game SWF, which suggests the loader is not needed. That is a
+   lead, not a result.
+   If it runs, record video and screenshots per screen, enemy and weapon into `reference/`. If not,
+   write down why and rely on tiers 1, 2 and 4.
+2. **Architecture notes** (`docs/architecture.md`), read top-down from the code, each statement citing its class:
+   boot sequence, what runs each frame and in which order, world/actor/gadget model, renderer and sprite
+   controllers, state machines, wave system, audio pools, awards, persistence.
+3. **API census**: every Flash API member the game code uses, with call-site counts. This is the exact scope of
+   the compatibility layer.
+4. **Trap census**: per class, how many of the risky constructs from section 9 it contains.
+5. **Port map** (`docs/port-map.csv`): one row per original class with size, category (port, replace, drop),
+   target file, dependencies, trap counts and status. The order of work comes from the dependency graph.
+6. **Data formats**: the meaning of every `waves.json` field, from `WaveLoader` and `WaveCreator` (the open
+   questions in 2.6); saved-data contents; the awards list; the `GlobalSettings` constants.
+7. **Spike** (time-boxed, throwaway code): play `boss.swf` (the heaviest timeline: 1,133 frames, 400 tween steps)
+   and the main menu through a prototype timeline player, pixel-compare with the frame renders, and prototype the
+   two riskiest `BitmapData` users (terrain drawing, `Rasterizer`). Then decide the stack (4.1).
+
+**Gate:** you read the architecture notes and the port map summary and confirm they match the game you know.
+Stack decision recorded in `docs/decisions.md`.
+
+### Phase 3: asset pipeline
+
+1. Bitmaps into atlas pages (2048 px maximum, padded), keyed by SWF and character id. The twelve 610x600
+   background slices stay separate images.
+2. Timeline converter: SWF XML to JSON. It **stops with an error** on anything it does not expect (a bitmap fill
+   that is scaled, rotated or tiled; an unknown tag; a filter other than Glow) instead of guessing.
+3. Vector shapes, static text, buttons, morph shapes rasterised into the atlas.
+4. Fonts for the 11 dynamic text fields.
+5. Audio manifest (name, rate, sample count) and trimmed loop versions.
+6. The 10 frame scripts decompiled and expressed as timeline metadata.
+7. Asset manifest: linkage name to kind to files. It must equal the SWFs' symbol tables.
+8. **Parity test**: a headless browser renders every symbol and frame with the real timeline player and compares
+   it with the tier 2 renders. The report shows the worst offenders as thumbnails.
+
+**Gate:** manifest covers 100% of symbols; parity report green, or each exception explained; pipeline repeatable;
+you look through the contact sheets.
+
+### Phase 4: runtime foundation
+
+Compatibility layer built to the API census (events, display, geometry, timeline player, drawing, bitmap helpers,
+text field, sound, clock and timers, saved data, input), each part with unit tests written from Flash's documented
+behaviour and the trap list. Physics library vendored with a constants test. Fixed-tick game loop. Asset library
+with a name-to-class registry. A development overlay showing frame rate, tick count and any error.
+
+**Gate:** unit tests green; a test page plays one clip from each asset SWF with its labels and named children.
+
+### Phase 5: vertical slice
+
+Loading screen, main menu, start, RoboMe walking, jumping and flying on the terrain with camera and background,
+machine gun, one enemy type, HUD, sounds, game over. Everything not yet ported is a stub that logs when called,
+so a missing piece is never silent.
+
+**Gate:** you play it. Movement speed, jump height, fire rate and camera are compared with the reference.
+What this phase teaches goes back into this plan and the trap list **before** the bulk of the port starts.
+
+### Phase 6: port the rest
+
+In batches by subsystem, taken from the port map: remaining weapons, junk, InsaneSaw, CrazyGun, blimps, the boss
+with its state machine and weapons, bonuses, particles and effects, wave system, awards, statistics.
+
+For every class: port, check against its trap census, run `npm run check`, run the structural parity lint, do the
+second-pass review against the AS3, update the port map, commit.
+
+**Gate per batch:** every class at "reviewed", a play-through of the feature, no unexplained lint findings.
+
+### Phase 7: portal replacements and screens
+
+Services facade per your answers in section 3. Menu, credits, highscores, game over, pause, instructions,
+version label, audio toggle.
+
+### Phase 8: parity QA and hardening
+
+A checklist generated from the port map and the architecture notes: every enemy, weapon, bonus, award, wave type,
+screen and sound trigger. Run against the port, and against the reference where one exists. Plus: animation and
+reload timings from the constants, a 30-minute soak with flat memory, integrated-graphics performance, the four
+browsers, window resize, focus loss, audio unlock, an empty error log.
+
+**Gate:** your sign-off on the checklist, with deviations listed.
+
+### Phase 9: package
+
+Production build, size report, README with build and run instructions, tag v1.0. Nothing is published unless you ask.
+
+---
+
+## 8. How mistakes are prevented
+
+1. **Evidence before decisions.** The plan is built on the inventory, and the inventory already overturned one
+   assumption (AS2). Each later phase starts by measuring.
+2. **Originals are immutable.** Hash manifest, read-only folder, the zip is never written to.
+3. **Generated and hand-written files are kept apart**, and every pipeline step is repeatable and checked by hash.
+4. **Reconciliation.** Every extraction is counted against the independent inventory. Nothing is lost silently.
+5. **The port map is the single record of progress.** A class is `todo`, `ported`, `reviewed` or `verified`.
+   I do not remember earlier sessions on my own, so each session starts from this file and the status table above.
+6. **Two-pass rule.** Porting a class and reviewing it are separate passes. The review reads the TypeScript beside
+   the AS3 and the class's trap census, line by line. A class is not `reviewed` until that pass is done.
+7. **Structural parity lint** (advisory tool): per method, the numeric and string literals and the member names in
+   the original P-code are compared with those in the TypeScript. A mistyped constant or a forgotten call shows up
+   in the report.
+8. **Constants by tool, not by hand** where possible (`GlobalSettings`, `b2Settings`, weapon and enemy configs).
+9. **One command, `npm run check`**, before every commit: types, lint, unit tests, asset parity, smoke test.
+10. **No behaviour changes while porting.** Every intended difference is in `docs/deviations.md`.
+11. **Stubs are loud.** Anything not yet ported logs when it is called.
+12. **Small commits**, one unit each, naming the original class. Milestones are tagged.
+13. **Stop and ask** when data is missing, when decompiled code is ambiguous, or when the code and the running
+    original disagree. I do not fill gaps with invention.
+14. **Honest reporting.** Each session ends with what was done, what was verified and how, and what was not.
+
+---
+
+## 9. ActionScript 3 to TypeScript trap list
+
+These are the places where a line-for-line translation compiles and still behaves differently.
+
+| # | In AS3 | What goes wrong | Rule |
+|---|---|---|---|
+| 1 | `int` and `uint` variables truncate or wrap on every assignment | A TypeScript `number` keeps the fraction: wrong indices, counters, positions | Every `int`/`uint` declaration gets an explicit `\| 0` or `>>> 0` wherever the value can be fractional or out of range. The census lists them per class |
+| 2 | Defaults: `int` 0, `Number` NaN, `Boolean` false, objects null | Uninitialised fields are `undefined` | Every field and local gets the AS3 default written out |
+| 3 | A method passed as a callback stays bound to its object | `this` is lost; `removeEventListener` silently fails with a re-bound function | Handlers are arrow-function fields or bound once in the constructor |
+| 4 | `as` yields null on a mismatch; typed assignment coerces | A TypeScript cast does nothing at run time | `as` becomes an `instanceof` check wherever the code relies on the null |
+| 5 | `for each` / `for in` over objects and `Dictionary`; object keys allowed | Different order; plain objects cannot take object keys | `Dictionary` becomes `Map`. Loops whose order could matter are flagged in the port map |
+| 6 | `sortOn`, sort flags, unstable sort, `Vector` range errors | Different order on ties, silent out-of-range writes | Explicit comparators that reproduce the flags |
+| 7 | `ENTER_FRAME` reaches every listening object, on the display list or not, and Flash runs a fixed sequence each frame (playhead advance, `enterFrame`, child construction, frame scripts, render) | Handlers run in a different order or not at all | The exact sequence is looked up in Adobe's documentation and written into `docs/architecture.md` in Phase 2, not recalled from memory. The layer implements it, with tests |
+| 8 | Clips play and loop by themselves, frames start at 1, children exist only on frames that place them, loaded SWFs run at the host's 60 fps | Animations at the wrong speed, null children | The timeline player reproduces each rule, one test per rule |
+| 9 | Rotation in degrees, positions stored in twentieths of a pixel, `width`/`height` setters rescale, `mouseX`/`mouseY` are local | Drift and off-by-scale errors | Flash-named properties with Flash units in the layer |
+| 10 | `ColorTransform` has multipliers and offsets | A tint only multiplies | One helper chooses tint or colour-matrix filter. Offsets are never dropped |
+| 11 | `BitmapData.draw/copyPixels/merge/applyFilter/fillRect`, `Graphics.beginBitmapFill`, even-odd fills | No direct equivalent | Every call site is in the API census and ported against a tested helper |
+| 12 | `getTimer`, `Timer`, `setTimeout` follow the wall clock | Pausing and background tabs break timing | All three run on the game clock (deliberate deviation, 4.3) |
+| 13 | The release player swallows an exception per event handler and carries on | A port that throws may stop, or hide the same error | Dispatch catches per handler and logs; the dev overlay makes errors impossible to miss |
+| 14 | Static initialisers run lazily per class | ES modules run them at import time; circular imports see `undefined` | No cross-class references in static initialisers; base classes never import subclasses; lint rule on import cycles |
+| 15 | `getDefinitionByName`, `getQualifiedClassName`, `describeType` find classes by string | Minifiers rename classes | Explicit name-to-class registry. Never `constructor.name` |
+| 16 | `Sound.play()` returns a channel or null; embedded MP3 loops are seamless; no autoplay limits | Gaps in loops, silence until a click | Wrapper mirrors the API; loops trimmed by sample count; unlock on first click |
+| 17 | Number formatting, `Math.round` on negatives, `%` on negatives | Nearly identical, not guaranteed | Unit tests on the helpers that format score and height |
+| 18 | Flash key codes; the page does not scroll | Arrows, space and wheel scroll the browser page | Map to the key codes the game's `InputManager` uses; prevent default for game keys |
+| 19 | Decompiler output: `_loc1_` locals, some methods unstructured or missing | Misread logic | P-code sits beside the AS3 for every class; flagged methods are ported from P-code and reviewed twice |
+| 20 | Field initialisers (`var a:int = 10;`) are compiled into the constructor and, as far as I recall, run **before** the `super()` call. To be confirmed in the P-code in Phase 1, where the order is visible in every constructor | In JavaScript they run **after** `super()` returns. If a base constructor calls a method the subclass overrides, that method sees `undefined` fields, and anything it stores in a subclass field is overwritten by the initialiser afterwards | The port map flags every base constructor that calls an overridable method. In those class families the initial values are assigned in a hook that runs first, not in field initialisers. The convention and the compiler setting for class fields are fixed in Phase 2, with a test |
+
+---
+
+## 10. Risks
+
+| # | Risk | Level | Handling |
+|---|---|---|---|
+| 1 | `waves.json` cannot be found | Closed | Found in the second copy; valid and consistent with the game files (2.6) |
+| 2 | The original cannot be run as a reference | Medium | Tiers 1, 2 and 4 do not need it; your projector or footage for feel. The archive item being set up for Ruffle is encouraging, not proof |
+| 3 | Some methods decompile badly | Medium | Health report, P-code, parity lint |
+| 4 | Physics feels different | Medium | Same-lineage library, constants and patch comparison, fixed step, side-by-side |
+| 5 | `BitmapData` drawing paths | Medium | Spiked in Phase 2 before commitment |
+| 6 | Timeline fidelity (tweens, masks, colour offsets, blends, glows) | Medium | Data-driven player, pixel parity for every frame |
+| 7 | Translation slips (section 9) | Likely, each one small | Censuses, lint, two-pass review, tests |
+| 8 | Audio: unlock, loop gaps, 80 sounds, pooling | Low to medium | Section 4.5 |
+| 9 | Fonts: metrics and licences of the embedded fonts | Low | Static text is rasterised; dynamic fields compared visually; licence question raised before shipping |
+| 10 | Scope creep | Medium | Section 4.2 and the deviations log |
+| 11 | Lost context between sessions | Medium | Port map, status table, per-session report |
+
+---
+
+## 11. Milestones
+
+| | Milestone | You get |
+|---|---|---|
+| M0 | Phases 0 and 1 | Decompiled source and extracted assets in the project, reconciled |
+| M1 | Phase 2 | Architecture notes, port map, stack decision |
+| M2 | Phases 3 and 4 | All art and sound in web formats, parity report, animation test page |
+| M3 | Phase 5 | First playable build |
+| M4 | Phases 6 and 7 | Feature-complete game |
+| M5 | Phases 8 and 9 | Signed-off release build |
+
+Effort is not estimated in days here. After M0 the code is counted in lines, and after the spike the cost of the
+compatibility layer is known; that is the honest point to estimate.
+
+---
+
+## 12. Working agreement
+
+- I ask before every download, and before any lookup outside this PC that names the game.
+- I change nothing outside this project folder. Tools keep their downloads, caches and settings in `.tools/`.
+  One exception was found in Phase 0 and is described in `docs/toolchain.md`: npm's own cache folder in the
+  user profile received npm's debug logs and about 72 MB of package descriptions.
+- Commits are local. Nothing is pushed or published unless you ask.
+- Sessions start from this file and `docs/port-map.csv`, and end with a short report: done, verified, not verified.
+
+---
+
+## Appendix A: planned decompiler commands
+
+Written from the JPEXS command-line reference. The installed build is 26.6.0: every flag and format name below
+is present in its `-export` help (saved in `.tools/jpexs/`, see `docs/toolchain.md`), but none of these
+commands has been run yet. The first step of Phase 1 is to read that help in full and try each command on
+one small SWF. `OUT` and `FILE.swf` are placeholders, `FFDEC` stands for `.tools\jpexs\26.6.0\ffdec.jar`.
+
+```
+java -jar FFDEC -format "script:as" -export script OUT\as FILE.swf
+java -jar FFDEC -format "script:pcode" -export script OUT\pcode FILE.swf
+java -jar FFDEC -format "image:png,sound:mp3_wav_flv,font:ttf" -export "image,sound,font,symbolClass" OUT\assets FILE.swf
+java -jar FFDEC -format "shape:svg,text:svg,morphshape:svg,button:svg" -export "shape,text,morphshape,button" OUT\vector FILE.swf
+java -jar FFDEC -format "sprite:png" -export sprite OUT\frames FILE.swf
+java -jar FFDEC -swf2xml FILE.swf OUT\FILE.xml
+```
+
+JPEXS is started with `APPDATA` pointed at `.tools\jpexs\home`, so its settings stay inside the project.
+
+The comma-separated lists are quoted because PowerShell otherwise splits them into separate arguments. The
+extraction script passes arguments as a list and is not affected.
+
+Useful options: `-onerror (abort|retry <N>|ignore)`, `-timeout <N>`, `-exportFileTimeout <N>`, `-selectclass`,
+`-zoom <N>`, `-exportembed`, `-stat`.
+
+## Appendix B: regenerating the inventory
+
+```
+python -I -u tools\swf_inventory.py "F:\Robo Rampage.zip" reports\inventory games/ gameloader
+```
