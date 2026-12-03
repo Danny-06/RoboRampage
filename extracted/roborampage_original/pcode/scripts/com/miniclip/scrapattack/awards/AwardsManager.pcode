@@ -1,0 +1,592 @@
+package com.miniclip.scrapattack.awards
+{
+   import com.miniclip.MiniclipGameManager;
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.events.GameEvent;
+   import com.miniclip.events.AwardsEvent;
+   import com.miniclip.scrapattack.sound.ScrapAttackAudio;
+   import flash.utils.Dictionary;
+   
+   public class AwardsManager
+   {
+      
+      public static const AWARD_BAZOOKA_ON_MAX:uint = 527;
+      
+      public static const AWARD_BIG_WRECKAGE:uint = 528;
+      
+      public static const AWARD_BULLET_DODGER:uint = 529;
+      
+      public static const AWARD_CLOSE_CALL:uint = 530;
+      
+      public static const AWARD_FLAMETHROWER_ON_MAX:uint = 531;
+      
+      public static const AWARD_HUGE_KILL:uint = 532;
+      
+      public static const AWARD_MINIGUN_ON_MAX:uint = 533;
+      
+      public static const AWARD_ROBOCITY:uint = 534;
+      
+      public static const AWARD_SPACE:uint = 535;
+      
+      public static const AWARD_STRATOSPHERE:uint = 536;
+      
+      public static const AWARD_TAZER_ON_MAX:uint = 537;
+      
+      public static const AWARD_TRIPLE_KILL:uint = 538;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"AWARD_BAZOOKA_ON_MAX")
+               pushshort 527
+               initproperty QName(PackageNamespace(""),"AWARD_BAZOOKA_ON_MAX")
+               findproperty QName(PackageNamespace(""),"AWARD_BIG_WRECKAGE")
+               pushshort 528
+               initproperty QName(PackageNamespace(""),"AWARD_BIG_WRECKAGE")
+               findproperty QName(PackageNamespace(""),"AWARD_BULLET_DODGER")
+               pushshort 529
+               initproperty QName(PackageNamespace(""),"AWARD_BULLET_DODGER")
+               findproperty QName(PackageNamespace(""),"AWARD_CLOSE_CALL")
+               pushshort 530
+               initproperty QName(PackageNamespace(""),"AWARD_CLOSE_CALL")
+               findproperty QName(PackageNamespace(""),"AWARD_FLAMETHROWER_ON_MAX")
+               pushshort 531
+               initproperty QName(PackageNamespace(""),"AWARD_FLAMETHROWER_ON_MAX")
+               findproperty QName(PackageNamespace(""),"AWARD_HUGE_KILL")
+               pushshort 532
+               initproperty QName(PackageNamespace(""),"AWARD_HUGE_KILL")
+               findproperty QName(PackageNamespace(""),"AWARD_MINIGUN_ON_MAX")
+               pushshort 533
+               initproperty QName(PackageNamespace(""),"AWARD_MINIGUN_ON_MAX")
+               findproperty QName(PackageNamespace(""),"AWARD_ROBOCITY")
+               pushshort 534
+               initproperty QName(PackageNamespace(""),"AWARD_ROBOCITY")
+               findproperty QName(PackageNamespace(""),"AWARD_SPACE")
+               pushshort 535
+               initproperty QName(PackageNamespace(""),"AWARD_SPACE")
+               findproperty QName(PackageNamespace(""),"AWARD_STRATOSPHERE")
+               pushshort 536
+               initproperty QName(PackageNamespace(""),"AWARD_STRATOSPHERE")
+               findproperty QName(PackageNamespace(""),"AWARD_TAZER_ON_MAX")
+               pushshort 537
+               initproperty QName(PackageNamespace(""),"AWARD_TAZER_ON_MAX")
+               findproperty QName(PackageNamespace(""),"AWARD_TRIPLE_KILL")
+               pushshort 538
+               initproperty QName(PackageNamespace(""),"AWARD_TRIPLE_KILL")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _awardsAlreadyAchieved:Vector.<uint>;
+      
+      private var _awardGivenSounds:Dictionary;
+      
+      private var _awardNotGivenSounds:Dictionary;
+      
+      private var _world:World;
+      
+      private var _lastAwardId:uint;
+      
+      public function AwardsManager(param1:World)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+            returns null
+            
+            body
+               maxstack 6
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal1
+                  iftrue ofs000e
+                  pushstring "ERROR! AwardsManager constructed with null world"
+                  throw
+         ofs000e:
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"59"),"_world")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace(""),"uint")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"59"),"_awardsAlreadyAchieved")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                  constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 0
+                  initproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                  constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 0
+                  initproperty QName(PrivateNamespace(null,"59"),"_awardNotGivenSounds")
+                  getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                  convert_b
+                  dup
+                  iffalse ofs0047
+                  pop
+                  getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                  getproperty QName(Namespace("com.miniclip.gamemanager:GameManager"),"ready")
+                  convert_b
+         ofs0047:
+                  iffalse ofs0090
+                  getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                  getproperty QName(Namespace("com.miniclip.gamemanager:GameManager"),"services")
+                  getlex QName(PackageNamespace("com.miniclip.events"),"AwardsEvent")
+                  getproperty QName(PackageNamespace(""),"SUCCESS")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"handleAwardsResponse")
+                  pushfalse
+                  pushbyte 0
+                  pushtrue
+                  callpropvoid QName(Namespace("flash.events:IEventDispatcher"),"addEventListener"), 5
+                  getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                  getproperty QName(Namespace("com.miniclip.gamemanager:GameManager"),"services")
+                  getlex QName(PackageNamespace("com.miniclip.events"),"AwardsEvent")
+                  getproperty QName(PackageNamespace(""),"FAIL")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"handleAwardsResponse")
+                  pushfalse
+                  pushbyte 0
+                  pushtrue
+                  callpropvoid QName(Namespace("flash.events:IEventDispatcher"),"addEventListener"), 5
+                  getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                  getproperty QName(Namespace("com.miniclip.gamemanager:GameManager"),"services")
+                  getlex QName(PackageNamespace("com.miniclip.events"),"AwardsEvent")
+                  getproperty QName(PackageNamespace(""),"ERROR")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"handleAwardsResponse")
+                  pushfalse
+                  pushbyte 0
+                  pushtrue
+                  callpropvoid QName(Namespace("flash.events:IEventDispatcher"),"addEventListener"), 5
+         ofs0090:
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_BAZOOKA_ON_MAX")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_BAZOOKA_ON_MAX")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_BIG_WRECKAGE")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_BIG_WRECKAGE")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_BULLET_DODGER")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_BULLET_DODGER")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_CLOSE_CALL")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_CLOSE_CALL")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_FLAMETHROWER_ON_MAX")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_FLAMETHROWER_ON_MAX")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_HUGE_KILL")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_HUGE_KILL")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_MINIGUN_ON_MAX")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_MINIGUN_ON_MAX")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_ROBOCITY")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_ROBOCITY")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_SPACE")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_SPACE")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_STRATOSPHERE")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_STRATOSPHERE")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_TAZER_ON_MAX")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_TAZER_ON_MAX")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_TRIPLE_KILL")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_TRIPLE_KILL")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardNotGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_BAZOOKA_ON_MAX")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_BAZOOKA_ON_MAX")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardNotGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_FLAMETHROWER_ON_MAX")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_FLAMETHROWER_ON_MAX")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardNotGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_MINIGUN_ON_MAX")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_MINIGUN_ON_MAX")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"59"),"_awardNotGivenSounds")
+                  getlex QName(PackageNamespace(""),"AWARD_TAZER_ON_MAX")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"VOICE_TAZER_ON_MAX")
+                  setproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function destroy() : void
+      {
+         trait method QName(PackageNamespace(""),"destroy")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                     convert_b
+                     dup
+                     iffalse ofs0013
+                     pop
+                     getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                     getproperty QName(Namespace("com.miniclip.gamemanager:GameManager"),"ready")
+                     convert_b
+            ofs0013:
+                     iffalse ofs0050
+                     getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                     getproperty QName(Namespace("com.miniclip.gamemanager:GameManager"),"services")
+                     getlex QName(PackageNamespace("com.miniclip.events"),"AwardsEvent")
+                     getproperty QName(PackageNamespace(""),"SUCCESS")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"59"),"handleAwardsResponse")
+                     callpropvoid QName(Namespace("flash.events:IEventDispatcher"),"removeEventListener"), 2
+                     getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                     getproperty QName(Namespace("com.miniclip.gamemanager:GameManager"),"services")
+                     getlex QName(PackageNamespace("com.miniclip.events"),"AwardsEvent")
+                     getproperty QName(PackageNamespace(""),"FAIL")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"59"),"handleAwardsResponse")
+                     callpropvoid QName(Namespace("flash.events:IEventDispatcher"),"removeEventListener"), 2
+                     getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                     getproperty QName(Namespace("com.miniclip.gamemanager:GameManager"),"services")
+                     getlex QName(PackageNamespace("com.miniclip.events"),"AwardsEvent")
+                     getproperty QName(PackageNamespace(""),"ERROR")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"59"),"handleAwardsResponse")
+                     callpropvoid QName(Namespace("flash.events:IEventDispatcher"),"removeEventListener"), 2
+            ofs0050:
+                     getlocal0
+                     pushnull
+                     initproperty QName(PrivateNamespace(null,"59"),"_world")
+                     getlocal0
+                     getlex Multiname("Vector",[PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                     getlex QName(PackageNamespace(""),"uint")
+                     applytype 1
+                     construct 0
+                     initproperty QName(PrivateNamespace(null,"59"),"_awardsAlreadyAchieved")
+                     getlocal0
+                     findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                     constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 0
+                     initproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                     getlocal0
+                     findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                     constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 0
+                     initproperty QName(PrivateNamespace(null,"59"),"_awardNotGivenSounds")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function getSoundForAwardGiven(param1:uint) : String
+         {
+            trait method QName(PackageNamespace(""),"getSoundForAwardGiven")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"uint")
+                  returns QName(PackageNamespace(""),"String")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                        getlocal1
+                        getproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                        iffalse ofs0017
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"59"),"_awardGivenSounds")
+                        getlocal1
+                        getproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                        returnvalue
+               ofs0017:
+                        pushstring ""
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function getSoundForAwardNotGiven(param1:uint) : String
+            {
+               trait method QName(PackageNamespace(""),"getSoundForAwardNotGiven")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"uint")
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"59"),"_awardNotGivenSounds")
+                           getlocal1
+                           getproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                           iffalse ofs0017
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"59"),"_awardNotGivenSounds")
+                           getlocal1
+                           getproperty MultinameL([PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                           returnvalue
+                  ofs0017:
+                           pushstring ""
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function giveAward(param1:uint) : void
+               {
+                  trait method QName(PackageNamespace(""),"giveAward")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"uint")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 4
+                           localcount 2
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal1
+                              initproperty QName(PrivateNamespace(null,"59"),"_lastAwardId")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"59"),"_awardsAlreadyAchieved")
+                              getlocal1
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                              pushbyte -1
+                              ifne ofs002e
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"59"),"_awardsAlreadyAchieved")
+                              getlocal1
+                              callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                              getlex QName(PackageNamespace("com.miniclip"),"MiniclipGameManager")
+                              getproperty QName(Namespace("com.miniclip.gamemanager:GameManager"),"services")
+                              getlocal1
+                              callpropvoid QName(Namespace("com.miniclip.gamemanager:GameServices"),"giveAward"), 1
+                              jump ofs0044
+                     ofs002e:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"59"),"_world")
+                              findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                              getlex QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                              getproperty QName(PackageNamespace(""),"AWARD_NOT_GIVEN")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"59"),"_lastAwardId")
+                              constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent"), 2
+                              callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                     ofs0044:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function handleAwardsResponse(param1:AwardsEvent) : void
+                  {
+                     trait method QName(PrivateNamespace(null,"59"),"handleAwardsResponse")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("com.miniclip.events"),"AwardsEvent")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 5
+                              localcount 3
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 coerce QName(PackageNamespace(""),"Object")
+                                 setlocal2
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"type")
+                                 getlex QName(PackageNamespace("com.miniclip.events"),"AwardsEvent")
+                                 getproperty QName(PackageNamespace(""),"SUCCESS")
+                                 ifne ofs004f
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"data")
+                                 coerce QName(PackageNamespace(""),"Object")
+                                 setlocal2
+                                 getlocal2
+                                 iffalse ofs004b
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"59"),"_awardsAlreadyAchieved")
+                                 findpropstrict QName(PackageNamespace(""),"Number")
+                                 getlocal2
+                                 getproperty Multiname("id",[PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"Number"), 1
+                                 callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"59"),"_world")
+                                 findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                                 getlex QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                                 getproperty QName(PackageNamespace(""),"AWARD_GIVEN")
+                                 findpropstrict QName(PackageNamespace(""),"Number")
+                                 getlocal2
+                                 getproperty Multiname("id",[PrivateNamespace(null,"59"),PackageNamespace(""),PrivateNamespace(null,"309"),PackageNamespace("com.miniclip.scrapattack.awards"),PackageInternalNs("com.miniclip.scrapattack.awards"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("com.miniclip.scrapattack.awards:AwardsManager"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"Number"), 1
+                                 constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent"), 2
+                                 callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                        ofs004b:
+                                 jump ofs008c
+                        ofs004f:
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"type")
+                                 getlex QName(PackageNamespace("com.miniclip.events"),"AwardsEvent")
+                                 getproperty QName(PackageNamespace(""),"FAIL")
+                                 ifne ofs0076
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"59"),"_world")
+                                 findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                                 getlex QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                                 getproperty QName(PackageNamespace(""),"AWARD_NOT_GIVEN")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"59"),"_lastAwardId")
+                                 constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent"), 2
+                                 callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                 jump ofs008c
+                        ofs0076:
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"59"),"_world")
+                                 findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                                 getlex QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                                 getproperty QName(PackageNamespace(""),"AWARD_NOT_GIVEN")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"59"),"_lastAwardId")
+                                 constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent"), 2
+                                 callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                        ofs008c:
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 3
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("AwardsManager",[PackageNamespace("com.miniclip.scrapattack.awards")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace(""),"Object")
+                        newclass 118
+                        popscope
+                        initproperty QName(PackageNamespace("com.miniclip.scrapattack.awards"),"AwardsManager")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

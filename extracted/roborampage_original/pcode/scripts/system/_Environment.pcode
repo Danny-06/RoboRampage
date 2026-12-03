@@ -1,0 +1,449 @@
+package system
+{
+   import flash.system.Capabilities;
+   import system.hosts.Host;
+   import system.hosts.HostID;
+   import system.hosts.OperatingSystem;
+   import system.hosts.PlatformID;
+   
+   public class _Environment
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _host:Host = null;
+      
+      private var _os:OperatingSystem = null;
+      
+      public function _Environment()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function _getHostID() : HostID
+      {
+         trait method QName(PrivateNamespace(null,"254"),"_getHostID")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace("system.hosts"),"HostID")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace("flash.system"),"Capabilities")
+                     getproperty QName(PackageNamespace(""),"playerType")
+                     coerce_s
+                     setlocal1
+                     jump ofs0033
+            ofs000e:
+                     label
+                     getlex QName(PackageNamespace("system.hosts"),"HostID")
+                     getproperty QName(PackageNamespace(""),"Flash")
+                     returnvalue
+            ofs0016:
+                     label
+                     getlex QName(PackageNamespace("system.hosts"),"HostID")
+                     getproperty QName(PackageNamespace(""),"Air")
+                     returnvalue
+            ofs001e:
+                     label
+                     getlex QName(PackageNamespace("system.hosts"),"HostID")
+                     getproperty QName(PackageNamespace(""),"RedTamarin")
+                     returnvalue
+            ofs0026:
+                     label
+                     getlex QName(PackageNamespace("system.hosts"),"HostID")
+                     getproperty QName(PackageNamespace(""),"Tamarin")
+                     returnvalue
+            ofs002e:
+                     label
+                     jump ofs00c2
+            ofs0033:
+                     getlocal1
+                     setlocal2
+                     pushstring "ActiveX"
+                     getlocal2
+                     ifstrictne ofs0043
+                     pushbyte 0
+                     jump ofs00a3
+            ofs0043:
+                     pushstring "External"
+                     getlocal2
+                     ifstrictne ofs0051
+                     pushbyte 1
+                     jump ofs00a3
+            ofs0051:
+                     pushstring "PlugIn"
+                     getlocal2
+                     ifstrictne ofs005f
+                     pushbyte 2
+                     jump ofs00a3
+            ofs005f:
+                     pushstring "StandAlone"
+                     getlocal2
+                     ifstrictne ofs006d
+                     pushbyte 3
+                     jump ofs00a3
+            ofs006d:
+                     pushstring "Desktop"
+                     getlocal2
+                     ifstrictne ofs007b
+                     pushbyte 4
+                     jump ofs00a3
+            ofs007b:
+                     pushstring "RedTamarin"
+                     getlocal2
+                     ifstrictne ofs0089
+                     pushbyte 5
+                     jump ofs00a3
+            ofs0089:
+                     pushstring "AVMPlus"
+                     getlocal2
+                     ifstrictne ofs0097
+                     pushbyte 6
+                     jump ofs00a3
+            ofs0097:
+                     jump ofs00a1
+                     pushbyte 7
+                     jump ofs00a1
+            ofs00a1:
+                     pushbyte 7
+            ofs00a3:
+                     kill 2
+                     lookupswitch ofs002e, [ofs000e, ofs000e, ofs000e, ofs000e, ofs0016, ofs001e, ofs0026, ofs002e]
+            ofs00c2:
+                     getlex QName(PackageNamespace("system.hosts"),"HostID")
+                     getproperty QName(PackageNamespace(""),"Unknown")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function _getHostVersion() : Version
+         {
+            trait method QName(PrivateNamespace(null,"254"),"_getHostVersion")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("system"),"Version")
+                  
+                  body
+                     maxstack 4
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PackageNamespace("system"),"Strings")
+                        getlex QName(PackageNamespace("flash.system"),"Capabilities")
+                        getproperty QName(PackageNamespace(""),"version")
+                        pushstring "WINMACUNIX "
+                        pushstring ""
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                        callproperty QName(PackageNamespace(""),"trimStart"), 2
+                        coerce_s
+                        setlocal1
+                        getlocal1
+                        pushstring ","
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                        pushstring "."
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                        coerce_s
+                        setlocal1
+                        getlex QName(PackageNamespace("system"),"Version")
+                        getlocal1
+                        callproperty QName(PackageNamespace(""),"fromString"), 1
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function _getPlatformID() : PlatformID
+            {
+               trait method QName(PrivateNamespace(null,"254"),"_getPlatformID")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("system.hosts"),"PlatformID")
+                     
+                     body
+                        maxstack 6
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace("flash.system"),"Capabilities")
+                           getproperty QName(PackageNamespace(""),"os")
+                           coerce_s
+                           setlocal1
+                           getlex QName(PackageNamespace("system"),"Strings")
+                           getlocal1
+                           pushstring "Windows"
+                           pushstring "WIN"
+                           pushstring "win32"
+                           newarray 3
+                           callproperty QName(PackageNamespace(""),"indexOfAny"), 2
+                           pushbyte -1
+                           ifngt ofs002a
+                           getlex QName(PackageNamespace("system.hosts"),"PlatformID")
+                           getproperty QName(PackageNamespace(""),"Windows")
+                           returnvalue
+                  ofs002a:
+                           getlex QName(PackageNamespace("system"),"Strings")
+                           getlocal1
+                           pushstring "Macintosh"
+                           pushstring "MAC"
+                           pushstring "Mac OS"
+                           pushstring "MacOS"
+                           newarray 4
+                           callproperty QName(PackageNamespace(""),"indexOfAny"), 2
+                           pushbyte -1
+                           ifngt ofs004d
+                           getlex QName(PackageNamespace("system.hosts"),"PlatformID")
+                           getproperty QName(PackageNamespace(""),"Macintosh")
+                           returnvalue
+                  ofs004d:
+                           getlex QName(PackageNamespace("system"),"Strings")
+                           getlocal1
+                           pushstring "Linux"
+                           pushstring "UNIX"
+                           pushstring "unix"
+                           newarray 3
+                           callproperty QName(PackageNamespace(""),"indexOfAny"), 2
+                           pushbyte -1
+                           ifngt ofs006d
+                           getlex QName(PackageNamespace("system.hosts"),"PlatformID")
+                           getproperty QName(PackageNamespace(""),"Unix")
+                           returnvalue
+                  ofs006d:
+                           getlex QName(PackageNamespace("system"),"Strings")
+                           getlocal1
+                           pushstring "arm"
+                           newarray 1
+                           callproperty QName(PackageNamespace(""),"indexOfAny"), 2
+                           pushbyte -1
+                           ifngt ofs0087
+                           getlex QName(PackageNamespace("system.hosts"),"PlatformID")
+                           getproperty QName(PackageNamespace(""),"Arm")
+                           returnvalue
+                  ofs0087:
+                           getlex QName(PackageNamespace("system"),"Strings")
+                           getlocal1
+                           pushstring "web"
+                           newarray 1
+                           callproperty QName(PackageNamespace(""),"indexOfAny"), 2
+                           pushbyte -1
+                           ifngt ofs00a1
+                           getlex QName(PackageNamespace("system.hosts"),"PlatformID")
+                           getproperty QName(PackageNamespace(""),"Web")
+                           returnvalue
+                  ofs00a1:
+                           getlex QName(PackageNamespace("system.hosts"),"PlatformID")
+                           getproperty QName(PackageNamespace(""),"Unknown")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function get host() : Host
+               {
+                  trait getter QName(PackageNamespace(""),"host")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace("system.hosts"),"Host")
+                        
+                        body
+                           maxstack 4
+                           localcount 3
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PrivateNamespace(null,"254"),"_host")
+                              iffalse ofs000d
+                              getlex QName(PrivateNamespace(null,"254"),"_host")
+                              returnvalue
+                     ofs000d:
+                              findpropstrict QName(PrivateNamespace(null,"254"),"_getHostID")
+                              callproperty QName(PrivateNamespace(null,"254"),"_getHostID"), 0
+                              coerce QName(PackageNamespace("system.hosts"),"HostID")
+                              setlocal1
+                              findpropstrict QName(PrivateNamespace(null,"254"),"_getHostVersion")
+                              callproperty QName(PrivateNamespace(null,"254"),"_getHostVersion"), 0
+                              coerce QName(PackageNamespace("system"),"Version")
+                              setlocal2
+                              findproperty QName(PrivateNamespace(null,"254"),"_host")
+                              findpropstrict QName(PackageNamespace("system.hosts"),"Host")
+                              getlocal1
+                              getlocal2
+                              constructprop QName(PackageNamespace("system.hosts"),"Host"), 2
+                              initproperty QName(PrivateNamespace(null,"254"),"_host")
+                              getlex QName(PrivateNamespace(null,"254"),"_host")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get os() : OperatingSystem
+                  {
+                     trait getter QName(PackageNamespace(""),"os")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace("system.hosts"),"OperatingSystem")
+                           
+                           body
+                              maxstack 5
+                              localcount 4
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlex QName(PrivateNamespace(null,"254"),"_os")
+                                 iffalse ofs000d
+                                 getlex QName(PrivateNamespace(null,"254"),"_os")
+                                 returnvalue
+                        ofs000d:
+                                 findpropstrict QName(PrivateNamespace(null,"254"),"_getPlatformID")
+                                 callproperty QName(PrivateNamespace(null,"254"),"_getPlatformID"), 0
+                                 coerce QName(PackageNamespace("system.hosts"),"PlatformID")
+                                 setlocal1
+                                 findpropstrict QName(PackageNamespace("system"),"Version")
+                                 constructprop QName(PackageNamespace("system"),"Version"), 0
+                                 coerce QName(PackageNamespace("system"),"Version")
+                                 setlocal2
+                                 getlex QName(PackageNamespace("flash.system"),"Capabilities")
+                                 getproperty QName(PackageNamespace(""),"os")
+                                 coerce_s
+                                 setlocal3
+                                 getlocal1
+                                 getlex QName(PackageNamespace("system.hosts"),"PlatformID")
+                                 getproperty QName(PackageNamespace(""),"Web")
+                                 ifne ofs0045
+                                 findpropstrict QName(PackageNamespace("system"),"Version")
+                                 pushbyte 2
+                                 pushbyte 0
+                                 constructprop QName(PackageNamespace("system"),"Version"), 2
+                                 coerce QName(PackageNamespace("system"),"Version")
+                                 setlocal2
+                        ofs0045:
+                                 findproperty QName(PrivateNamespace(null,"254"),"_os")
+                                 findpropstrict QName(PackageNamespace("system.hosts"),"OperatingSystem")
+                                 getlocal1
+                                 getlocal2
+                                 getlocal3
+                                 constructprop QName(PackageNamespace("system.hosts"),"OperatingSystem"), 3
+                                 initproperty QName(PrivateNamespace(null,"254"),"_os")
+                                 getlex QName(PrivateNamespace(null,"254"),"_os")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function get newLine() : String
+                     {
+                        trait getter QName(PackageNamespace(""),"newLine")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"String")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    pushstring "\n"
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 3
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("_Environment",[PackageNamespace("system")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace(""),"Object")
+                           newclass 562
+                           popscope
+                           initproperty QName(PackageNamespace("system"),"_Environment")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

@@ -1,0 +1,523 @@
+package com.miniclip.scrapattack.actors.robome
+{
+   import Box2D.Dynamics.Joints.b2RevoluteJoint;
+   import Box2D.Dynamics.b2Body;
+   import Box2D.Dynamics.b2FilterData;
+   import Box2D.Dynamics.b2Fixture;
+   import Box2D.Dynamics.b2FixtureDef;
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.types.BoxDefinition;
+   import com.miniclip.box2dgame.types.CircleDefinition;
+   import com.miniclip.scrapattack.actors.ActorBuilder;
+   import com.miniclip.scrapattack.actors.ActorIDs;
+   import com.miniclip.scrapattack.gadgets.Bazooka;
+   import com.miniclip.scrapattack.gadgets.BazookaAimCursor;
+   import com.miniclip.scrapattack.gadgets.Flamethrower;
+   import com.miniclip.scrapattack.gadgets.JetPack;
+   import com.miniclip.scrapattack.gadgets.MachineGun;
+   import com.miniclip.scrapattack.gadgets.Tazer;
+   import com.miniclip.scrapattack.gadgets.UpgradeableGun;
+   import com.miniclip.scrapattack.utils.Materials;
+   import com.miniclip.scrapattack.utils.RobotFactory;
+   import flash.geom.Point;
+   import flash.geom.Rectangle;
+   import flash.utils.getDefinitionByName;
+   
+   public class RoboMeBuilder extends ActorBuilder
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _factory:RobotFactory;
+      
+      private var _aimCursor:BazookaAimCursor;
+      
+      public function RoboMeBuilder(param1:World, param2:RobotFactory)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+            param QName(PackageNamespace("com.miniclip.scrapattack.utils"),"RobotFactory")
+            returns null
+            
+            body
+               maxstack 3
+               localcount 3
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  pushdouble 1.32
+                  constructsuper 2
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"160"),"_factory")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function destroy() : void
+      {
+         trait method QName(PackageNamespace(""),"destroy")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     pushnull
+                     initproperty QName(PrivateNamespace(null,"160"),"_factory")
+                     getlocal0
+                     callsupervoid QName(PackageNamespace(""),"destroy"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function getTrunk(param1:b2FilterData) : b2Body
+         {
+            trait method QName(PackageNamespace(""),"getTrunk")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                  returns QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                  
+                  body
+                     maxstack 6
+                     localcount 11
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PackageNamespace(""),"scale")
+                        convert_d
+                        setlocal2
+                        getlex Multiname("Vector",[PrivateNamespace(null,"160"),PackageNamespace(""),PrivateNamespace(null,"375"),PackageNamespace("com.miniclip.scrapattack.actors.robome"),PackageInternalNs("com.miniclip.scrapattack.actors.robome"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                        getlex QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                        applytype 1
+                        construct 0
+                        coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")>)
+                        setlocal3
+                        findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"CircleDefinition")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                        pushbyte 0
+                        pushdouble -1.23
+                        getlocal2
+                        multiply
+                        constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                        pushdouble 0.6
+                        getlocal2
+                        multiply
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                        getproperty QName(PackageNamespace(""),"ROBOT_BODY")
+                        constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"CircleDefinition"), 3
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"CircleDefinition")
+                        setlocal 4
+                        findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"CircleDefinition")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                        pushbyte 0
+                        pushbyte -2
+                        getlocal2
+                        multiply
+                        constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                        pushdouble 0.6
+                        getlocal2
+                        multiply
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                        getproperty QName(PackageNamespace(""),"ROBOT_BODY")
+                        constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"CircleDefinition"), 3
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"CircleDefinition")
+                        setlocal 5
+                        pushdouble 1.6
+                        convert_d
+                        setlocal 6
+                        findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"BoxDefinition")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                        getlocal 6
+                        negate
+                        pushbyte 2
+                        divide
+                        pushdouble -1.6
+                        getlocal 6
+                        pushdouble 0.6
+                        constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                        getproperty QName(PackageNamespace(""),"ROBOT_BODY")
+                        constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"BoxDefinition"), 2
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"BoxDefinition")
+                        setlocal 7
+                        getlocal 4
+                        getlocal1
+                        setproperty QName(PackageNamespace(""),"filter")
+                        getlocal 5
+                        getlocal1
+                        setproperty QName(PackageNamespace(""),"filter")
+                        getlocal 7
+                        getlocal1
+                        setproperty QName(PackageNamespace(""),"filter")
+                        getlocal3
+                        getlocal 5
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        getlocal3
+                        getlocal 4
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        getlocal3
+                        getlocal 7
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"160"),"_factory")
+                        getproperty QName(PackageNamespace(""),"partFactory")
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                        getproperty QName(PackageNamespace(""),"world")
+                        getlocal3
+                        callproperty QName(PackageNamespace(""),"createTrunk"), 2
+                        coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                        setlocal 8
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"length")
+                        convert_u
+                        setlocal 9
+                        pushbyte 0
+                        setlocal 10
+                        jump ofs00dc
+               ofs00cd:
+                        label
+                        getlocal 8
+                        getlocal3
+                        getlocal 10
+                        getproperty MultinameL([PrivateNamespace(null,"160"),PackageNamespace(""),PrivateNamespace(null,"375"),PackageNamespace("com.miniclip.scrapattack.actors.robome"),PackageInternalNs("com.miniclip.scrapattack.actors.robome"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object")])
+                        callpropvoid QName(PackageNamespace(""),"CreateFixture"), 1
+                        inclocal_i 10
+               ofs00dc:
+                        getlocal 10
+                        getlocal 9
+                        iflt ofs00cd
+                        getlocal 8
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function getLegs(param1:b2FilterData) : b2Body
+            {
+               trait method QName(PackageNamespace(""),"getLegs")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                     returns QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     
+                     body
+                        maxstack 5
+                        localcount 3
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"160"),"_factory")
+                           getproperty QName(PackageNamespace(""),"partFactory")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                           getproperty QName(PackageNamespace(""),"world")
+                           pushdouble 1.2
+                           getlex QName(PackageNamespace(""),"scale")
+                           multiply
+                           pushbyte 0
+                           getlocal1
+                           callproperty QName(PackageNamespace(""),"createWheel"), 4
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           setlocal2
+                           getlocal2
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function getMotor(param1:b2Body, param2:b2Body) : b2RevoluteJoint
+               {
+                  trait method QName(PackageNamespace(""),"getMotor")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                        param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                        returns QName(PackageNamespace("Box2D.Dynamics.Joints"),"b2RevoluteJoint")
+                        
+                        body
+                           maxstack 9
+                           localcount 4
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"160"),"_factory")
+                              getproperty QName(PackageNamespace(""),"partFactory")
+                              getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                              getproperty QName(PackageNamespace(""),"world")
+                              getlocal1
+                              getlocal2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              pushbyte 0
+                              pushdouble -0.6
+                              getlex QName(PackageNamespace(""),"scale")
+                              multiply
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              pushbyte 0
+                              pushdouble -0.6
+                              getlex QName(PackageNamespace(""),"scale")
+                              multiply
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              callproperty QName(PackageNamespace(""),"createMotor"), 5
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Joints"),"b2RevoluteJoint")
+                              setlocal3
+                              getlocal3
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function getJetPack() : JetPack
+                  {
+                     trait method QName(PackageNamespace(""),"getJetPack")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"JetPack")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"160"),"_factory")
+                                 callproperty QName(PackageNamespace(""),"createJetPack"), 0
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function getHeadFromBody(param1:b2Body) : b2Fixture
+                     {
+                        trait method QName(PackageNamespace(""),"getHeadFromBody")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                              returns QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 2
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal1
+                                    callproperty QName(PackageNamespace(""),"GetFixtureList"), 0
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function getInventory(param1:RoboMe) : Vector.<UpgradeableGun>
+                        {
+                           trait method QName(PackageNamespace(""),"getInventory")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+                                 returns TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"UpgradeableGun")>)
+                                 
+                                 body
+                                    maxstack 6
+                                    localcount 5
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnull
+                                       coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"UpgradeableGun")>)
+                                       setlocal 4
+                                       getlocal0
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"BazookaAimCursor")
+                                       getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"BazookaAimCursor"), 1
+                                       initproperty QName(PrivateNamespace(null,"160"),"_aimCursor")
+                                       findpropstrict QName(PackageNamespace("flash.utils"),"getDefinitionByName")
+                                       pushstring "assets.MachineGun_1_AFireNozzle"
+                                       callproperty QName(PackageNamespace("flash.utils"),"getDefinitionByName"), 1
+                                       getlex QName(PackageNamespace(""),"Class")
+                                       astypelate
+                                       coerce QName(PackageNamespace(""),"Class")
+                                       setlocal2
+                                       findpropstrict QName(PackageNamespace("flash.utils"),"getDefinitionByName")
+                                       pushstring "assets.Bazooka_1_AFireNozzle"
+                                       callproperty QName(PackageNamespace("flash.utils"),"getDefinitionByName"), 1
+                                       getlex QName(PackageNamespace(""),"Class")
+                                       astypelate
+                                       coerce QName(PackageNamespace(""),"Class")
+                                       setlocal3
+                                       getlex Multiname("Vector",[PrivateNamespace(null,"160"),PackageNamespace(""),PrivateNamespace(null,"375"),PackageNamespace("com.miniclip.scrapattack.actors.robome"),PackageInternalNs("com.miniclip.scrapattack.actors.robome"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"UpgradeableGun")
+                                       applytype 1
+                                       construct 0
+                                       coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"UpgradeableGun")>)
+                                       dup
+                                       setlocal 4
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"ActorIDs")
+                                       getproperty QName(PackageNamespace(""),"WEAPON_MINIGUN")
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"MachineGun")
+                                       getlocal1
+                                       getlocal2
+                                       construct 0
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"MachineGun"), 2
+                                       setproperty MultinameL([PrivateNamespace(null,"160"),PackageNamespace(""),PrivateNamespace(null,"375"),PackageNamespace("com.miniclip.scrapattack.actors.robome"),PackageInternalNs("com.miniclip.scrapattack.actors.robome"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object")])
+                                       getlocal 4
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"ActorIDs")
+                                       getproperty QName(PackageNamespace(""),"WEAPON_BAZOOKA")
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Bazooka")
+                                       getlocal1
+                                       getlocal3
+                                       construct 0
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"160"),"_aimCursor")
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Bazooka"), 3
+                                       setproperty MultinameL([PrivateNamespace(null,"160"),PackageNamespace(""),PrivateNamespace(null,"375"),PackageNamespace("com.miniclip.scrapattack.actors.robome"),PackageInternalNs("com.miniclip.scrapattack.actors.robome"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object")])
+                                       getlocal 4
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"ActorIDs")
+                                       getproperty QName(PackageNamespace(""),"WEAPON_FLAMETHROWER")
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Flamethrower")
+                                       getlocal1
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Flamethrower"), 1
+                                       setproperty MultinameL([PrivateNamespace(null,"160"),PackageNamespace(""),PrivateNamespace(null,"375"),PackageNamespace("com.miniclip.scrapattack.actors.robome"),PackageInternalNs("com.miniclip.scrapattack.actors.robome"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object")])
+                                       getlocal 4
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"ActorIDs")
+                                       getproperty QName(PackageNamespace(""),"WEAPON_TAZER")
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Tazer")
+                                       getlocal1
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Tazer"), 1
+                                       setproperty MultinameL([PrivateNamespace(null,"160"),PackageNamespace(""),PrivateNamespace(null,"375"),PackageNamespace("com.miniclip.scrapattack.actors.robome"),PackageInternalNs("com.miniclip.scrapattack.actors.robome"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object")])
+                                       getlocal 4
+                                       pushbyte 0
+                                       getproperty MultinameL([PrivateNamespace(null,"160"),PackageNamespace(""),PrivateNamespace(null,"375"),PackageNamespace("com.miniclip.scrapattack.actors.robome"),PackageInternalNs("com.miniclip.scrapattack.actors.robome"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.robome:RoboMeBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object")])
+                                       pushbyte 1
+                                       callpropvoid QName(PackageNamespace(""),"upgradeToLevel"), 1
+                                       getlocal 4
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function getAimCursor(param1:RoboMe) : BazookaAimCursor
+                           {
+                              trait method QName(PackageNamespace(""),"getAimCursor")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+                                    returns QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"BazookaAimCursor")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 2
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"160"),"_aimCursor")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("RoboMeBuilder",[PackageNamespace("com.miniclip.scrapattack.actors.robome")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"ActorBuilder")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"ActorBuilder")
+                                 newclass 283
+                                 popscope
+                                 popscope
+                                 initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMeBuilder")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

@@ -1,0 +1,284 @@
+package Box2D.Collision
+{
+   import Box2D.Common.*;
+   import Box2D.Common.Math.*;
+   
+   use namespace b2internal;
+   
+   public class b2Manifold
+   {
+      
+      public static const e_circles:int = 1;
+      
+      public static const e_faceA:int = 2;
+      
+      public static const e_faceB:int = 4;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"e_circles")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"e_circles")
+               findproperty QName(PackageNamespace(""),"e_faceA")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"e_faceA")
+               findproperty QName(PackageNamespace(""),"e_faceB")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"e_faceB")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var m_points:Vector.<b2ManifoldPoint>;
+      
+      public var m_localPlaneNormal:b2Vec2;
+      
+      public var m_localPoint:b2Vec2;
+      
+      public var m_type:int;
+      
+      public var m_pointCount:int = 0;
+      
+      public function b2Manifold()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 3
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"377"),PackageNamespace(""),PrivateNamespace(null,"378"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Collision:b2Manifold"),StaticProtectedNs("Box2D.Collision:b2Manifold"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("Box2D.Collision"),"b2ManifoldPoint")
+                  applytype 1
+                  getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                  getproperty QName(PackageNamespace(""),"b2_maxManifoldPoints")
+                  construct 1
+                  initproperty QName(PackageNamespace(""),"m_points")
+                  pushbyte 0
+                  setlocal1
+                  jump ofs0032
+         ofs0020:
+                  label
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"m_points")
+                  getlocal1
+                  findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2ManifoldPoint")
+                  constructprop QName(PackageNamespace("Box2D.Collision"),"b2ManifoldPoint"), 0
+                  setproperty MultinameL([PrivateNamespace(null,"377"),PackageNamespace(""),PrivateNamespace(null,"378"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Collision:b2Manifold"),StaticProtectedNs("Box2D.Collision:b2Manifold"),StaticProtectedNs("Object")])
+                  inclocal_i 1
+         ofs0032:
+                  getlocal1
+                  getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                  getproperty QName(PackageNamespace(""),"b2_maxManifoldPoints")
+                  iflt ofs0020
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                  constructprop QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2"), 0
+                  initproperty QName(PackageNamespace(""),"m_localPlaneNormal")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                  constructprop QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2"), 0
+                  initproperty QName(PackageNamespace(""),"m_localPoint")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function Reset() : void
+      {
+         trait method QName(PackageNamespace(""),"Reset")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushbyte 0
+                     setlocal1
+                     jump ofs001c
+            ofs0009:
+                     label
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"m_points")
+                     getlocal1
+                     getproperty MultinameL([PrivateNamespace(null,"377"),PackageNamespace(""),PrivateNamespace(null,"378"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Collision:b2Manifold"),StaticProtectedNs("Box2D.Collision:b2Manifold"),StaticProtectedNs("Object")])
+                     getlex QName(PackageNamespace("Box2D.Collision"),"b2ManifoldPoint")
+                     astypelate
+                     callpropvoid QName(PackageNamespace(""),"Reset"), 0
+                     inclocal_i 1
+            ofs001c:
+                     getlocal1
+                     getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                     getproperty QName(PackageNamespace(""),"b2_maxManifoldPoints")
+                     iflt ofs0009
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"m_localPlaneNormal")
+                     callpropvoid QName(PackageNamespace(""),"SetZero"), 0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"m_localPoint")
+                     callpropvoid QName(PackageNamespace(""),"SetZero"), 0
+                     getlocal0
+                     pushbyte 0
+                     initproperty QName(PackageNamespace(""),"m_type")
+                     getlocal0
+                     pushbyte 0
+                     initproperty QName(PackageNamespace(""),"m_pointCount")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function Set(param1:b2Manifold) : void
+         {
+            trait method QName(PackageNamespace(""),"Set")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Box2D.Collision"),"b2Manifold")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 3
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"m_pointCount")
+                        initproperty QName(PackageNamespace(""),"m_pointCount")
+                        pushbyte 0
+                        setlocal2
+                        jump ofs002c
+               ofs0011:
+                        label
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"m_points")
+                        getlocal2
+                        getproperty MultinameL([PrivateNamespace(null,"377"),PackageNamespace(""),PrivateNamespace(null,"378"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Collision:b2Manifold"),StaticProtectedNs("Box2D.Collision:b2Manifold"),StaticProtectedNs("Object")])
+                        getlex QName(PackageNamespace("Box2D.Collision"),"b2ManifoldPoint")
+                        astypelate
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"m_points")
+                        getlocal2
+                        getproperty MultinameL([PrivateNamespace(null,"377"),PackageNamespace(""),PrivateNamespace(null,"378"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Collision:b2Manifold"),StaticProtectedNs("Box2D.Collision:b2Manifold"),StaticProtectedNs("Object")])
+                        callpropvoid QName(PackageNamespace(""),"Set"), 1
+                        inclocal_i 2
+               ofs002c:
+                        getlocal2
+                        getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                        getproperty QName(PackageNamespace(""),"b2_maxManifoldPoints")
+                        iflt ofs0011
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"m_localPlaneNormal")
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"m_localPlaneNormal")
+                        callpropvoid QName(PackageNamespace(""),"SetV"), 1
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"m_localPoint")
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"m_localPoint")
+                        callpropvoid QName(PackageNamespace(""),"SetV"), 1
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"m_type")
+                        initproperty QName(PackageNamespace(""),"m_type")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function Copy() : b2Manifold
+            {
+               trait method QName(PackageNamespace(""),"Copy")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("Box2D.Collision"),"b2Manifold")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2Manifold")
+                           constructprop QName(PackageNamespace("Box2D.Collision"),"b2Manifold"), 0
+                           coerce QName(PackageNamespace("Box2D.Collision"),"b2Manifold")
+                           setlocal1
+                           getlocal1
+                           getlocal0
+                           callpropvoid QName(PackageNamespace(""),"Set"), 1
+                           getlocal1
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+            }
+         }
+         
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 1
+               maxscopedepth 3
+               
+               code
+                  getlocal0
+                  pushscope
+                  findpropstrict Multiname("b2Manifold",[PackageNamespace("Box2D.Collision")])
+                  getlex QName(PackageNamespace(""),"Object")
+                  pushscope
+                  getlex QName(PackageNamespace(""),"Object")
+                  newclass 287
+                  popscope
+                  initproperty QName(PackageNamespace("Box2D.Collision"),"b2Manifold")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+         

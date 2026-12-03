@@ -1,0 +1,431 @@
+package system.text.parser
+{
+   public class GenericParser
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _source:String;
+      
+      public var ch:String;
+      
+      public var pos:uint;
+      
+      public function GenericParser(param1:String)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"String")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  findproperty QName(PrivateNamespace(null,"241"),"_source")
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"241"),"_source")
+                  findproperty QName(PackageNamespace(""),"pos")
+                  pushbyte 0
+                  initproperty QName(PackageNamespace(""),"pos")
+                  findproperty QName(PackageNamespace(""),"ch")
+                  pushstring ""
+                  initproperty QName(PackageNamespace(""),"ch")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function isAlpha(param1:String) : Boolean
+      {
+         trait method QName(PackageNamespace(""),"isAlpha")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace(""),"String")
+               returns QName(PackageNamespace(""),"Boolean")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushstring "A"
+                     getlocal1
+                     lessequals
+                     dup
+                     iffalse ofs0012
+                     pop
+                     getlocal1
+                     pushstring "Z"
+                     lessequals
+            ofs0012:
+                     dup
+                     iftrue ofs0028
+                     pop
+                     pushstring "a"
+                     getlocal1
+                     lessequals
+                     dup
+                     iffalse ofs0028
+                     pop
+                     getlocal1
+                     pushstring "z"
+                     lessequals
+            ofs0028:
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function isASCII(param1:String) : Boolean
+         {
+            trait method QName(PackageNamespace(""),"isASCII")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"Boolean")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        pushbyte 0
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charCodeAt"), 1
+                        pushshort 255
+                        lessequals
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function isDigit(param1:String) : Boolean
+            {
+               trait method QName(PackageNamespace(""),"isDigit")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"String")
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushstring "0"
+                           getlocal1
+                           lessequals
+                           dup
+                           iffalse ofs0012
+                           pop
+                           getlocal1
+                           pushstring "9"
+                           lessequals
+                  ofs0012:
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public static function isHexDigit(param1:String) : Boolean
+               {
+                  trait method QName(PackageNamespace(""),"isHexDigit")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"Boolean")
+                        
+                        body
+                           maxstack 2
+                           localcount 2
+                           initscopedepth 3
+                           maxscopedepth 4
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace(""),"isDigit")
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"isDigit"), 1
+                              convert_b
+                              dup
+                              iftrue ofs0021
+                              pop
+                              pushstring "A"
+                              getlocal1
+                              lessequals
+                              dup
+                              iffalse ofs0021
+                              pop
+                              getlocal1
+                              pushstring "F"
+                              lessequals
+                     ofs0021:
+                              dup
+                              iftrue ofs0037
+                              pop
+                              pushstring "a"
+                              getlocal1
+                              lessequals
+                              dup
+                              iffalse ofs0037
+                              pop
+                              getlocal1
+                              pushstring "f"
+                              lessequals
+                     ofs0037:
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public static function isUnicode(param1:String) : Boolean
+                  {
+                     trait method QName(PackageNamespace(""),"isUnicode")
+                        flag FINAL
+                        dispid 7
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"String")
+                           returns QName(PackageNamespace(""),"Boolean")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 3
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal1
+                                 pushbyte 0
+                                 callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charCodeAt"), 1
+                                 pushshort 255
+                                 greaterthan
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function get source() : String
+                     {
+                        trait getter QName(PackageNamespace(""),"source")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"String")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlex QName(PrivateNamespace(null,"241"),"_source")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function getChar() : String
+                        {
+                           trait method QName(PackageNamespace(""),"getChar")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"String")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlex QName(PackageNamespace(""),"source")
+                                       getlex QName(PackageNamespace(""),"pos")
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function getCharAt(param1:uint) : String
+                           {
+                              trait method QName(PackageNamespace(""),"getCharAt")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"uint")
+                                    returns QName(PackageNamespace(""),"String")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 2
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlex QName(PackageNamespace(""),"source")
+                                          getlocal1
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function next() : String
+                              {
+                                 trait method QName(PackageNamespace(""),"next")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"String")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 3
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             findproperty QName(PackageNamespace(""),"ch")
+                                             findpropstrict QName(PackageNamespace(""),"getChar")
+                                             callproperty QName(PackageNamespace(""),"getChar"), 0
+                                             initproperty QName(PackageNamespace(""),"ch")
+                                             findpropstrict QName(PackageNamespace(""),"pos")
+                                             dup
+                                             setlocal1
+                                             getproperty QName(PackageNamespace(""),"pos")
+                                             increment
+                                             setlocal2
+                                             getlocal1
+                                             getlocal2
+                                             setproperty QName(PackageNamespace(""),"pos")
+                                             kill 2
+                                             kill 1
+                                             getlex QName(PackageNamespace(""),"ch")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function hasMoreChar() : Boolean
+                                 {
+                                    trait method QName(PackageNamespace(""),"hasMoreChar")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"Boolean")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 1
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlex QName(PackageNamespace(""),"pos")
+                                                getlex QName(PackageNamespace(""),"source")
+                                                getproperty QName(PackageNamespace(""),"length")
+                                                decrement
+                                                lessequals
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                 }
+                              }
+                              
+                              method
+                                 name null
+                                 returns null
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 1
+                                    maxscopedepth 3
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       findpropstrict Multiname("GenericParser",[PackageNamespace("system.text.parser")])
+                                       getlex QName(PackageNamespace(""),"Object")
+                                       pushscope
+                                       getlex QName(PackageNamespace(""),"Object")
+                                       newclass 512
+                                       popscope
+                                       initproperty QName(PackageNamespace("system.text.parser"),"GenericParser")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                              

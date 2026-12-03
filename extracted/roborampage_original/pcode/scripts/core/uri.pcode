@@ -1,0 +1,1161 @@
+package core
+{
+   public class uri
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _source:String = "";
+      
+      private var _scheme:String = "";
+      
+      private var _host:String = "";
+      
+      private var _username:String = "";
+      
+      private var _password:String = "";
+      
+      private var _port:int = -1;
+      
+      private var _path:String = "";
+      
+      private var _query:String = "";
+      
+      private var _fragment:String = "";
+      
+      private var _r:RegExp;
+      
+      public function uri(param1:String)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"String")
+            returns null
+            
+            body
+               maxstack 4
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  findproperty QName(PrivateNamespace(null,"32"),"_r")
+                  getlex QName(PackageNamespace(""),"RegExp")
+                  pushstring "\\\\"
+                  pushstring "g"
+                  construct 2
+                  initproperty QName(PrivateNamespace(null,"32"),"_r")
+                  getlocal0
+                  constructsuper 0
+                  findproperty QName(PrivateNamespace(null,"32"),"_source")
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"32"),"_source")
+                  findpropstrict QName(PrivateNamespace(null,"32"),"_parse")
+                  getlocal1
+                  callpropvoid QName(PrivateNamespace(null,"32"),"_parse"), 1
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function _parseUnixAbsoluteFilePath(param1:String) : void
+      {
+         trait method QName(PrivateNamespace(null,"32"),"_parseUnixAbsoluteFilePath")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"String")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     pushstring "file"
+                     setproperty QName(PackageNamespace(""),"scheme")
+                     findproperty QName(PrivateNamespace(null,"32"),"_port")
+                     pushbyte -1
+                     initproperty QName(PrivateNamespace(null,"32"),"_port")
+                     findproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                     pushstring ""
+                     initproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                     findproperty QName(PrivateNamespace(null,"32"),"_query")
+                     pushstring ""
+                     initproperty QName(PrivateNamespace(null,"32"),"_query")
+                     findproperty QName(PrivateNamespace(null,"32"),"_host")
+                     pushstring ""
+                     initproperty QName(PrivateNamespace(null,"32"),"_host")
+                     findproperty QName(PrivateNamespace(null,"32"),"_path")
+                     pushstring ""
+                     initproperty QName(PrivateNamespace(null,"32"),"_path")
+                     getlocal1
+                     pushbyte 0
+                     pushbyte 2
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                     pushstring "//"
+                     ifne ofs0068
+                     jump ofs004f
+            ofs0045:
+                     label
+                     getlocal1
+                     pushbyte 1
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 1
+                     coerce_s
+                     setlocal1
+            ofs004f:
+                     getlocal1
+                     pushbyte 0
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                     pushstring "/"
+                     ifeq ofs0045
+                     findproperty QName(PrivateNamespace(null,"32"),"_path")
+                     pushstring "/"
+                     getlocal1
+                     add
+                     initproperty QName(PrivateNamespace(null,"32"),"_path")
+            ofs0068:
+                     getlex QName(PrivateNamespace(null,"32"),"_path")
+                     iftrue ofs0076
+                     findproperty QName(PrivateNamespace(null,"32"),"_path")
+                     getlocal1
+                     initproperty QName(PrivateNamespace(null,"32"),"_path")
+            ofs0076:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function _parseWindowsAbsoluteFilePath(param1:String) : void
+         {
+            trait method QName(PrivateNamespace(null,"32"),"_parseWindowsAbsoluteFilePath")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 5
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"length")
+                        pushbyte 2
+                        greaterthan
+                        dup
+                        iffalse ofs001b
+                        pop
+                        getlocal1
+                        pushbyte 2
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                        pushstring "\\"
+                        equals
+                        not
+               ofs001b:
+                        dup
+                        iffalse ofs002d
+                        pop
+                        getlocal1
+                        pushbyte 2
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                        pushstring "/"
+                        equals
+                        not
+               ofs002d:
+                        iffalse ofs0032
+                        returnvoid
+               ofs0032:
+                        getlocal0
+                        pushstring "file"
+                        setproperty QName(PackageNamespace(""),"scheme")
+                        findproperty QName(PrivateNamespace(null,"32"),"_port")
+                        pushbyte -1
+                        initproperty QName(PrivateNamespace(null,"32"),"_port")
+                        findproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                        pushstring ""
+                        initproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                        findproperty QName(PrivateNamespace(null,"32"),"_query")
+                        pushstring ""
+                        initproperty QName(PrivateNamespace(null,"32"),"_query")
+                        findproperty QName(PrivateNamespace(null,"32"),"_host")
+                        pushstring ""
+                        initproperty QName(PrivateNamespace(null,"32"),"_host")
+                        findproperty QName(PrivateNamespace(null,"32"),"_path")
+                        pushstring "/"
+                        getlocal1
+                        getlex QName(PrivateNamespace(null,"32"),"_r")
+                        pushstring "/"
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                        add
+                        initproperty QName(PrivateNamespace(null,"32"),"_path")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function _parseWindowsUNC(param1:String) : void
+            {
+               trait method QName(PrivateNamespace(null,"32"),"_parseWindowsUNC")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"String")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 4
+                        localcount 3
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           pushstring "file"
+                           setproperty QName(PackageNamespace(""),"scheme")
+                           findproperty QName(PrivateNamespace(null,"32"),"_port")
+                           pushbyte -1
+                           initproperty QName(PrivateNamespace(null,"32"),"_port")
+                           findproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                           pushstring ""
+                           initproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                           findproperty QName(PrivateNamespace(null,"32"),"_query")
+                           pushstring ""
+                           initproperty QName(PrivateNamespace(null,"32"),"_query")
+                           jump ofs002f
+                  ofs0025:
+                           label
+                           getlocal1
+                           pushbyte 1
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 1
+                           coerce_s
+                           setlocal1
+                  ofs002f:
+                           getlocal1
+                           pushbyte 0
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                           pushstring "\\"
+                           ifeq ofs0025
+                           getlocal1
+                           pushstring "\\"
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                           convert_i
+                           setlocal2
+                           getlocal2
+                           pushbyte 0
+                           ifngt ofs006c
+                           findproperty QName(PrivateNamespace(null,"32"),"_path")
+                           getlocal1
+                           getlocal2
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substring"), 1
+                           initproperty QName(PrivateNamespace(null,"32"),"_path")
+                           findproperty QName(PrivateNamespace(null,"32"),"_host")
+                           getlocal1
+                           pushbyte 0
+                           getlocal2
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substring"), 2
+                           initproperty QName(PrivateNamespace(null,"32"),"_host")
+                           jump ofs007b
+                  ofs006c:
+                           findproperty QName(PrivateNamespace(null,"32"),"_host")
+                           getlocal1
+                           initproperty QName(PrivateNamespace(null,"32"),"_host")
+                           findproperty QName(PrivateNamespace(null,"32"),"_path")
+                           pushstring ""
+                           initproperty QName(PrivateNamespace(null,"32"),"_path")
+                  ofs007b:
+                           findproperty QName(PrivateNamespace(null,"32"),"_path")
+                           getlex QName(PrivateNamespace(null,"32"),"_path")
+                           getlex QName(PrivateNamespace(null,"32"),"_r")
+                           pushstring "/"
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                           initproperty QName(PrivateNamespace(null,"32"),"_path")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function _parse(param1:String) : void
+               {
+                  trait method QName(PrivateNamespace(null,"32"),"_parse")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 12
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce_s
+                              setlocal 5
+                              pushnull
+                              coerce_s
+                              setlocal 6
+                              pushnull
+                              coerce_s
+                              setlocal 7
+                              pushnull
+                              coerce_s
+                              setlocal 8
+                              pushbyte 0
+                              setlocal 9
+                              pushnull
+                              coerce_s
+                              setlocal 10
+                              pushfalse
+                              setlocal 11
+                              getlocal1
+                              pushstring ":"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                              convert_i
+                              setlocal2
+                              getlocal2
+                              pushbyte 0
+                              ifnlt ofs0065
+                              getlocal1
+                              pushbyte 0
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                              pushstring "/"
+                              ifne ofs0048
+                              findpropstrict QName(PrivateNamespace(null,"32"),"_parseUnixAbsoluteFilePath")
+                              getlocal1
+                              callpropvoid QName(PrivateNamespace(null,"32"),"_parseUnixAbsoluteFilePath"), 1
+                              jump ofs0060
+                     ofs0048:
+                              getlocal1
+                              pushbyte 0
+                              pushbyte 2
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                              pushstring "\\\\"
+                              ifne ofs0060
+                              findpropstrict QName(PrivateNamespace(null,"32"),"_parseWindowsUNC")
+                              getlocal1
+                              callpropvoid QName(PrivateNamespace(null,"32"),"_parseWindowsUNC"), 1
+                     ofs0060:
+                              returnvoid
+                              jump ofs0065
+                     ofs0065:
+                              getlocal2
+                              pushbyte 1
+                              ifne ofs0075
+                              findpropstrict QName(PrivateNamespace(null,"32"),"_parseWindowsAbsoluteFilePath")
+                              getlocal1
+                              callpropvoid QName(PrivateNamespace(null,"32"),"_parseWindowsAbsoluteFilePath"), 1
+                              returnvoid
+                     ofs0075:
+                              findpropstrict QName(PackageNamespace(""),"RegExp")
+                              pushstring "^(([^:/?#]+):)?(//([^/?#]*))?([^?#]*)([?]([^#]*))?(#(.*))?"
+                              pushnull
+                              constructprop QName(PackageNamespace(""),"RegExp"), 2
+                              coerce QName(PackageNamespace(""),"RegExp")
+                              setlocal3
+                              getlocal3
+                              getlocal1
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"exec"), 1
+                              coerce QName(PackageNamespace(""),"Object")
+                              dup
+                              setlocal 4
+                              pushbyte 1
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              convert_b
+                              dup
+                              iffalse ofs00a3
+                              pop
+                              getlocal 4
+                              pushbyte 2
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              convert_b
+                     ofs00a3:
+                              iffalse ofs00b2
+                              getlocal0
+                              getlocal 4
+                              pushbyte 2
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              setproperty QName(PackageNamespace(""),"scheme")
+                     ofs00b2:
+                              getlocal 4
+                              pushbyte 3
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              iffalse ofs01e4
+                              getlocal 4
+                              pushbyte 4
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              coerce_s
+                              setlocal 5
+                              pushstring ""
+                              setlocal 6
+                              getlocal 5
+                              pushstring "@"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                              pushbyte -1
+                              ifngt ofs0143
+                              getlocal 5
+                              pushstring "@"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                              pushbyte 0
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              coerce_s
+                              setlocal 7
+                              getlocal 5
+                              pushstring "@"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                              pushbyte 1
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              coerce_s
+                              setlocal 6
+                              getlocal 7
+                              pushstring ":"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                              pushbyte -1
+                              ifeq ofs0137
+                              findproperty QName(PrivateNamespace(null,"32"),"_username")
+                              getlocal 7
+                              pushstring ":"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                              pushbyte 0
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              initproperty QName(PrivateNamespace(null,"32"),"_username")
+                              findproperty QName(PrivateNamespace(null,"32"),"_password")
+                              getlocal 7
+                              pushstring ":"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                              pushbyte 1
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              initproperty QName(PrivateNamespace(null,"32"),"_password")
+                              jump ofs013f
+                     ofs0137:
+                              findproperty QName(PrivateNamespace(null,"32"),"_username")
+                              getlocal 7
+                              initproperty QName(PrivateNamespace(null,"32"),"_username")
+                     ofs013f:
+                              jump ofs0148
+                     ofs0143:
+                              getlocal 5
+                              coerce_s
+                              setlocal 6
+                     ofs0148:
+                              getlocal 6
+                              pushstring ":"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                              pushbyte -1
+                              ifngt ofs01de
+                              getlocal 6
+                              pushstring ":"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                              pushbyte 1
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              coerce_s
+                              setlocal 8
+                              pushtrue
+                              setlocal 11
+                              pushbyte 0
+                              setlocal 9
+                              jump ofs019a
+                     ofs0173:
+                              label
+                              getlocal 8
+                              getlocal 9
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                              coerce_s
+                              setlocal 10
+                              pushstring "0"
+                              getlocal 10
+                              lessequals
+                              dup
+                              iffalse ofs0191
+                              pop
+                              getlocal 10
+                              pushstring "9"
+                              lessequals
+                     ofs0191:
+                              iftrue ofs0198
+                              pushfalse
+                              setlocal 11
+                     ofs0198:
+                              inclocal_i 9
+                     ofs019a:
+                              getlocal 9
+                              getlocal 8
+                              getproperty QName(PackageNamespace(""),"length")
+                              iflt ofs0173
+                              getlocal 11
+                              iffalse ofs01de
+                              getlocal 6
+                              pushstring ":"
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                              pushbyte 0
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              coerce_s
+                              setlocal 6
+                              getlocal 8
+                              convert_b
+                              dup
+                              iffalse ofs01cd
+                              pop
+                              getlocal 8
+                              getproperty QName(PackageNamespace(""),"length")
+                              pushbyte 0
+                              greaterthan
+                     ofs01cd:
+                              iffalse ofs01de
+                              getlocal0
+                              findpropstrict QName(PackageNamespace(""),"parseInt")
+                              getlocal 8
+                              callproperty QName(PackageNamespace(""),"parseInt"), 1
+                              setproperty QName(PackageNamespace(""),"port")
+                     ofs01de:
+                              getlocal0
+                              getlocal 6
+                              setproperty QName(PackageNamespace(""),"host")
+                     ofs01e4:
+                              getlocal 4
+                              pushbyte 5
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              iffalse ofs01fa
+                              getlocal0
+                              getlocal 4
+                              pushbyte 5
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              setproperty QName(PackageNamespace(""),"path")
+                     ofs01fa:
+                              getlocal 4
+                              pushbyte 6
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              iffalse ofs0212
+                              findproperty QName(PrivateNamespace(null,"32"),"_query")
+                              getlocal 4
+                              pushbyte 7
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              initproperty QName(PrivateNamespace(null,"32"),"_query")
+                     ofs0212:
+                              getlocal 4
+                              pushbyte 8
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              iffalse ofs022a
+                              findproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                              getlocal 4
+                              pushbyte 9
+                              getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"289"),PackageNamespace("core"),PackageInternalNs("core"),ProtectedNamespace("core:uri"),StaticProtectedNs("core:uri"),StaticProtectedNs("Object")])
+                              initproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                     ofs022a:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get authority() : String
+                  {
+                     trait getter QName(PackageNamespace(""),"authority")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"String")
+                           
+                           body
+                              maxstack 3
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushstring ""
+                                 setlocal1
+                                 getlex QName(PackageNamespace(""),"userinfo")
+                                 iffalse ofs0017
+                                 getlocal1
+                                 getlex QName(PackageNamespace(""),"userinfo")
+                                 pushstring "@"
+                                 add
+                                 add
+                                 coerce_s
+                                 setlocal1
+                        ofs0017:
+                                 getlocal1
+                                 getlex QName(PackageNamespace(""),"host")
+                                 add
+                                 coerce_s
+                                 setlocal1
+                                 getlex QName(PackageNamespace(""),"host")
+                                 pushstring ""
+                                 equals
+                                 not
+                                 dup
+                                 iffalse ofs0031
+                                 pop
+                                 getlex QName(PackageNamespace(""),"port")
+                                 pushbyte -1
+                                 greaterthan
+                        ofs0031:
+                                 iffalse ofs0040
+                                 getlocal1
+                                 pushstring ":"
+                                 getlex QName(PackageNamespace(""),"port")
+                                 add
+                                 add
+                                 coerce_s
+                                 setlocal1
+                        ofs0040:
+                                 getlocal1
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function get fragment() : String
+                     {
+                        trait getter QName(PackageNamespace(""),"fragment")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"String")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlex QName(PrivateNamespace(null,"32"),"_fragment")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function set fragment(param1:String) : void
+                        {
+                           trait setter QName(PackageNamespace(""),"fragment")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace(""),"String")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 2
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       findproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                                       getlocal1
+                                       initproperty QName(PrivateNamespace(null,"32"),"_fragment")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function get host() : String
+                           {
+                              trait getter QName(PackageNamespace(""),"host")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"String")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlex QName(PrivateNamespace(null,"32"),"_host")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function set host(param1:String) : void
+                              {
+                                 trait setter QName(PackageNamespace(""),"host")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace(""),"String")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 2
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             findproperty QName(PrivateNamespace(null,"32"),"_host")
+                                             getlocal1
+                                             initproperty QName(PrivateNamespace(null,"32"),"_host")
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function get path() : String
+                                 {
+                                    trait getter QName(PackageNamespace(""),"path")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"String")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlex QName(PrivateNamespace(null,"32"),"_path")
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function set path(param1:String) : void
+                                    {
+                                       trait setter QName(PackageNamespace(""),"path")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"String")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 2
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   findproperty QName(PrivateNamespace(null,"32"),"_path")
+                                                   getlocal1
+                                                   initproperty QName(PrivateNamespace(null,"32"),"_path")
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function get port() : int
+                                       {
+                                          trait getter QName(PackageNamespace(""),"port")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"int")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 1
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlex QName(PrivateNamespace(null,"32"),"_port")
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function set port(param1:int) : void
+                                          {
+                                             trait setter QName(PackageNamespace(""),"port")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"int")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         findproperty QName(PrivateNamespace(null,"32"),"_port")
+                                                         getlocal1
+                                                         initproperty QName(PrivateNamespace(null,"32"),"_port")
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function get scheme() : String
+                                             {
+                                                trait getter QName(PackageNamespace(""),"scheme")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      returns QName(PackageNamespace(""),"String")
+                                                      
+                                                      body
+                                                         maxstack 1
+                                                         localcount 1
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlex QName(PrivateNamespace(null,"32"),"_scheme")
+                                                            returnvalue
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function set scheme(param1:String) : void
+                                                {
+                                                   trait setter QName(PackageNamespace(""),"scheme")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace(""),"String")
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 2
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               findproperty QName(PrivateNamespace(null,"32"),"_scheme")
+                                                               getlocal1
+                                                               initproperty QName(PrivateNamespace(null,"32"),"_scheme")
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function get source() : String
+                                                   {
+                                                      trait getter QName(PackageNamespace(""),"source")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"String")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 1
+                                                               initscopedepth 4
+                                                               maxscopedepth 5
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlex QName(PrivateNamespace(null,"32"),"_source")
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function get userinfo() : String
+                                                      {
+                                                         trait getter QName(PackageNamespace(""),"userinfo")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"String")
+                                                               
+                                                               body
+                                                                  maxstack 3
+                                                                  localcount 2
+                                                                  initscopedepth 4
+                                                                  maxscopedepth 5
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlex QName(PrivateNamespace(null,"32"),"_username")
+                                                                     iftrue ofs000c
+                                                                     pushstring ""
+                                                                     returnvalue
+                                                            ofs000c:
+                                                                     pushstring ""
+                                                                     setlocal1
+                                                                     getlocal1
+                                                                     getlex QName(PrivateNamespace(null,"32"),"_username")
+                                                                     add
+                                                                     coerce_s
+                                                                     setlocal1
+                                                                     getlocal1
+                                                                     pushstring ":"
+                                                                     getlex QName(PrivateNamespace(null,"32"),"_password")
+                                                                     add
+                                                                     add
+                                                                     coerce_s
+                                                                     setlocal1
+                                                                     getlocal1
+                                                                     returnvalue
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function get query() : String
+                                                         {
+                                                            trait getter QName(PackageNamespace(""),"query")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace(""),"String")
+                                                                  
+                                                                  body
+                                                                     maxstack 1
+                                                                     localcount 1
+                                                                     initscopedepth 4
+                                                                     maxscopedepth 5
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlex QName(PrivateNamespace(null,"32"),"_query")
+                                                                        returnvalue
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function set query(param1:String) : void
+                                                            {
+                                                               trait setter QName(PackageNamespace(""),"query")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     param QName(PackageNamespace(""),"String")
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 2
+                                                                        localcount 2
+                                                                        initscopedepth 4
+                                                                        maxscopedepth 5
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           findproperty QName(PrivateNamespace(null,"32"),"_query")
+                                                                           getlocal1
+                                                                           initproperty QName(PrivateNamespace(null,"32"),"_query")
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function toString() : String
+                                                               {
+                                                                  trait method QName(PackageNamespace(""),"toString")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        returns QName(PackageNamespace(""),"String")
+                                                                        
+                                                                        body
+                                                                           maxstack 3
+                                                                           localcount 2
+                                                                           initscopedepth 4
+                                                                           maxscopedepth 5
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              pushstring ""
+                                                                              setlocal1
+                                                                              getlex QName(PackageNamespace(""),"scheme")
+                                                                              iffalse ofs0017
+                                                                              getlocal1
+                                                                              getlex QName(PackageNamespace(""),"scheme")
+                                                                              pushstring ":"
+                                                                              add
+                                                                              add
+                                                                              coerce_s
+                                                                              setlocal1
+                                                                     ofs0017:
+                                                                              getlex QName(PackageNamespace(""),"authority")
+                                                                              iffalse ofs0029
+                                                                              getlocal1
+                                                                              pushstring "//"
+                                                                              getlex QName(PackageNamespace(""),"authority")
+                                                                              add
+                                                                              add
+                                                                              coerce_s
+                                                                              setlocal1
+                                                                     ofs0029:
+                                                                              getlex QName(PackageNamespace(""),"authority")
+                                                                              pushstring ""
+                                                                              equals
+                                                                              dup
+                                                                              iffalse ofs003c
+                                                                              pop
+                                                                              getlex QName(PackageNamespace(""),"scheme")
+                                                                              pushstring "file"
+                                                                              equals
+                                                                     ofs003c:
+                                                                              iffalse ofs0046
+                                                                              getlocal1
+                                                                              pushstring "//"
+                                                                              add
+                                                                              setlocal1
+                                                                     ofs0046:
+                                                                              getlocal1
+                                                                              getlex QName(PackageNamespace(""),"path")
+                                                                              add
+                                                                              coerce_s
+                                                                              setlocal1
+                                                                              getlex QName(PackageNamespace(""),"query")
+                                                                              iffalse ofs005f
+                                                                              getlocal1
+                                                                              pushstring "?"
+                                                                              getlex QName(PackageNamespace(""),"query")
+                                                                              add
+                                                                              add
+                                                                              coerce_s
+                                                                              setlocal1
+                                                                     ofs005f:
+                                                                              getlex QName(PackageNamespace(""),"fragment")
+                                                                              iffalse ofs0071
+                                                                              getlocal1
+                                                                              pushstring "#"
+                                                                              getlex QName(PackageNamespace(""),"fragment")
+                                                                              add
+                                                                              add
+                                                                              coerce_s
+                                                                              setlocal1
+                                                                     ofs0071:
+                                                                              getlocal1
+                                                                              returnvalue
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  public function valueOf() : String
+                                                                  {
+                                                                     trait method QName(PackageNamespace(""),"valueOf")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           returns QName(PackageNamespace(""),"String")
+                                                                           
+                                                                           body
+                                                                              maxstack 1
+                                                                              localcount 1
+                                                                              initscopedepth 4
+                                                                              maxscopedepth 5
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 findpropstrict QName(PackageNamespace(""),"toString")
+                                                                                 callproperty QName(PackageNamespace(""),"toString"), 0
+                                                                                 returnvalue
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                  }
+                                                               }
+                                                               
+                                                               method
+                                                                  name null
+                                                                  returns null
+                                                                  
+                                                                  body
+                                                                     maxstack 2
+                                                                     localcount 1
+                                                                     initscopedepth 1
+                                                                     maxscopedepth 3
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        findpropstrict Multiname("uri",[PackageNamespace("core")])
+                                                                        getlex QName(PackageNamespace(""),"Object")
+                                                                        pushscope
+                                                                        getlex QName(PackageNamespace(""),"Object")
+                                                                        newclass 59
+                                                                        popscope
+                                                                        initproperty QName(PackageNamespace("core"),"uri")
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                               

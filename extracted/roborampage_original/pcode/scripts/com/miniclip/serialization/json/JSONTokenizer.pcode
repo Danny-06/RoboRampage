@@ -1,0 +1,1442 @@
+package com.miniclip.serialization.json
+{
+   public class JSONTokenizer
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var strict:Boolean;
+      
+      private var obj:Object;
+      
+      private var jsonString:String;
+      
+      private var loc:int;
+      
+      private var ch:String;
+      
+      public function JSONTokenizer(param1:String, param2:Boolean)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 3
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"206"),"jsonString")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"206"),"strict")
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(PrivateNamespace(null,"206"),"loc")
+                  getlocal0
+                  callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function getNextToken() : JSONToken
+      {
+         trait method QName(PackageNamespace(""),"getNextToken")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+               
+               body
+                  maxstack 3
+                  localcount 7
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce_s
+                     setlocal2
+                     pushnull
+                     coerce_s
+                     setlocal3
+                     pushnull
+                     coerce_s
+                     setlocal 4
+                     pushnull
+                     coerce_s
+                     setlocal 5
+                     findpropstrict QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                     constructprop QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken"), 0
+                     coerce QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                     setlocal1
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"skipIgnored"), 0
+                     jump ofs023d
+            ofs0024:
+                     label
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"LEFT_BRACE")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     pushstring "{"
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs031f
+            ofs003f:
+                     label
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"RIGHT_BRACE")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     pushstring "}"
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs031f
+            ofs005a:
+                     label
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"LEFT_BRACKET")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     pushstring "["
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs031f
+            ofs0075:
+                     label
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"RIGHT_BRACKET")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     pushstring "]"
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs031f
+            ofs0090:
+                     label
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"COMMA")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     pushstring ","
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs031f
+            ofs00ab:
+                     label
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"COLON")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     pushstring ":"
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs031f
+            ofs00c6:
+                     label
+                     pushstring "t"
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     coerce_s
+                     setlocal2
+                     getlocal2
+                     pushstring "true"
+                     ifne ofs00fe
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"TRUE")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     pushtrue
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs0108
+            ofs00fe:
+                     getlocal0
+                     pushstring "Expecting \'true\' but found "
+                     getlocal2
+                     add
+                     callpropvoid QName(PackageNamespace(""),"parseError"), 1
+            ofs0108:
+                     jump ofs031f
+            ofs010c:
+                     label
+                     pushstring "f"
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     coerce_s
+                     setlocal3
+                     getlocal3
+                     pushstring "false"
+                     ifne ofs014a
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"FALSE")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     pushfalse
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs0154
+            ofs014a:
+                     getlocal0
+                     pushstring "Expecting \'false\' but found "
+                     getlocal3
+                     add
+                     callpropvoid QName(PackageNamespace(""),"parseError"), 1
+            ofs0154:
+                     jump ofs031f
+            ofs0158:
+                     label
+                     pushstring "n"
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     coerce_s
+                     dup
+                     setlocal 4
+                     pushstring "null"
+                     ifne ofs0191
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"NULL")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs019c
+            ofs0191:
+                     getlocal0
+                     pushstring "Expecting \'null\' but found "
+                     getlocal 4
+                     add
+                     callpropvoid QName(PackageNamespace(""),"parseError"), 1
+            ofs019c:
+                     jump ofs031f
+            ofs01a0:
+                     label
+                     pushstring "N"
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     add
+                     coerce_s
+                     dup
+                     setlocal 5
+                     pushstring "NaN"
+                     ifne ofs01d5
+                     getlocal1
+                     getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                     getproperty QName(PackageNamespace(""),"NAN")
+                     setproperty QName(PackageNamespace(""),"type")
+                     getlocal1
+                     getlex QName(PackageNamespace(""),"NaN")
+                     setproperty QName(PackageNamespace(""),"value")
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                     jump ofs01e0
+            ofs01d5:
+                     getlocal0
+                     pushstring "Expecting \'NaN\' but found "
+                     getlocal 5
+                     add
+                     callpropvoid QName(PackageNamespace(""),"parseError"), 1
+            ofs01e0:
+                     jump ofs031f
+            ofs01e4:
+                     label
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"readString"), 0
+                     coerce QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                     setlocal1
+                     jump ofs031f
+            ofs01f2:
+                     label
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"206"),"ch")
+                     callproperty QName(PrivateNamespace(null,"206"),"isDigit"), 1
+                     convert_b
+                     dup
+                     iftrue ofs020b
+                     pop
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"206"),"ch")
+                     pushstring "-"
+                     equals
+            ofs020b:
+                     iffalse ofs021c
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"206"),"readNumber"), 0
+                     coerce QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                     setlocal1
+                     jump ofs0239
+            ofs021c:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"206"),"ch")
+                     pushstring ""
+                     ifne ofs0228
+                     pushnull
+                     returnvalue
+            ofs0228:
+                     getlocal0
+                     pushstring "Unexpected "
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"206"),"ch")
+                     add
+                     pushstring " encountered"
+                     add
+                     callpropvoid QName(PackageNamespace(""),"parseError"), 1
+            ofs0239:
+                     jump ofs031f
+            ofs023d:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"206"),"ch")
+                     setlocal 6
+                     pushstring "{"
+                     getlocal 6
+                     ifstrictne ofs0252
+                     pushbyte 0
+                     jump ofs02f4
+            ofs0252:
+                     pushstring "}"
+                     getlocal 6
+                     ifstrictne ofs0261
+                     pushbyte 1
+                     jump ofs02f4
+            ofs0261:
+                     pushstring "["
+                     getlocal 6
+                     ifstrictne ofs0270
+                     pushbyte 2
+                     jump ofs02f4
+            ofs0270:
+                     pushstring "]"
+                     getlocal 6
+                     ifstrictne ofs027f
+                     pushbyte 3
+                     jump ofs02f4
+            ofs027f:
+                     pushstring ","
+                     getlocal 6
+                     ifstrictne ofs028e
+                     pushbyte 4
+                     jump ofs02f4
+            ofs028e:
+                     pushstring ":"
+                     getlocal 6
+                     ifstrictne ofs029d
+                     pushbyte 5
+                     jump ofs02f4
+            ofs029d:
+                     pushstring "t"
+                     getlocal 6
+                     ifstrictne ofs02ac
+                     pushbyte 6
+                     jump ofs02f4
+            ofs02ac:
+                     pushstring "f"
+                     getlocal 6
+                     ifstrictne ofs02bb
+                     pushbyte 7
+                     jump ofs02f4
+            ofs02bb:
+                     pushstring "n"
+                     getlocal 6
+                     ifstrictne ofs02ca
+                     pushbyte 8
+                     jump ofs02f4
+            ofs02ca:
+                     pushstring "N"
+                     getlocal 6
+                     ifstrictne ofs02d9
+                     pushbyte 9
+                     jump ofs02f4
+            ofs02d9:
+                     pushstring "\""
+                     getlocal 6
+                     ifstrictne ofs02e8
+                     pushbyte 10
+                     jump ofs02f4
+            ofs02e8:
+                     jump ofs02f2
+                     pushbyte 11
+                     jump ofs02f2
+            ofs02f2:
+                     pushbyte 11
+            ofs02f4:
+                     kill 6
+                     lookupswitch ofs01f2, [ofs0024, ofs003f, ofs005a, ofs0075, ofs0090, ofs00ab, ofs00c6, ofs010c, ofs0158, ofs01a0, ofs01e4, ofs01f2]
+            ofs031f:
+                     getlocal1
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function readString() : JSONToken
+         {
+            trait method QName(PrivateNamespace(null,"206"),"readString")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                  
+                  body
+                     maxstack 5
+                     localcount 6
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce_s
+                        setlocal3
+                        pushbyte 0
+                        setlocal 4
+                        pushstring ""
+                        setlocal1
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                        jump ofs01b4
+               ofs0015:
+                        label
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"206"),"ch")
+                        pushstring "\\"
+                        ifne ofs01a7
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                        jump ofs00e5
+               ofs002a:
+                        label
+                        getlocal1
+                        pushstring "\""
+                        add
+                        setlocal1
+                        jump ofs01a3
+               ofs0035:
+                        label
+                        getlocal1
+                        pushstring "/"
+                        add
+                        setlocal1
+                        jump ofs01a3
+               ofs0040:
+                        label
+                        getlocal1
+                        pushstring "\\"
+                        add
+                        setlocal1
+                        jump ofs01a3
+               ofs004b:
+                        label
+                        getlocal1
+                        pushstring "\b"
+                        add
+                        setlocal1
+                        jump ofs01a3
+               ofs0056:
+                        label
+                        getlocal1
+                        pushstring "\f"
+                        add
+                        setlocal1
+                        jump ofs01a3
+               ofs0061:
+                        label
+                        getlocal1
+                        pushstring "\n"
+                        add
+                        setlocal1
+                        jump ofs01a3
+               ofs006c:
+                        label
+                        getlocal1
+                        pushstring "\r"
+                        add
+                        setlocal1
+                        jump ofs01a3
+               ofs0077:
+                        label
+                        getlocal1
+                        pushstring "\t"
+                        add
+                        setlocal1
+                        jump ofs01a3
+               ofs0082:
+                        label
+                        pushstring ""
+                        setlocal3
+                        pushbyte 0
+                        setlocal 4
+                        jump ofs00b4
+               ofs008e:
+                        label
+                        getlocal0
+                        getlocal0
+                        callproperty QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                        callproperty QName(PrivateNamespace(null,"206"),"isHexDigit"), 1
+                        iftrue ofs00aa
+                        getlocal0
+                        pushstring " Excepted a hex digit, but found: "
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"206"),"ch")
+                        add
+                        callpropvoid QName(PackageNamespace(""),"parseError"), 1
+               ofs00aa:
+                        getlocal3
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"206"),"ch")
+                        add
+                        coerce_s
+                        setlocal3
+                        inclocal_i 4
+               ofs00b4:
+                        getlocal 4
+                        pushbyte 4
+                        iflt ofs008e
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"String")
+                        findpropstrict QName(PackageNamespace(""),"parseInt")
+                        getlocal3
+                        pushbyte 16
+                        callproperty QName(PackageNamespace(""),"parseInt"), 2
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"fromCharCode"), 1
+                        add
+                        coerce_s
+                        setlocal1
+                        jump ofs01a3
+               ofs00d4:
+                        label
+                        getlocal1
+                        pushstring "\\"
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"206"),"ch")
+                        add
+                        add
+                        coerce_s
+                        setlocal1
+                        jump ofs01a3
+               ofs00e5:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"206"),"ch")
+                        setlocal 5
+                        pushstring "\""
+                        getlocal 5
+                        ifstrictne ofs00fa
+                        pushbyte 0
+                        jump ofs017e
+               ofs00fa:
+                        pushstring "/"
+                        getlocal 5
+                        ifstrictne ofs0109
+                        pushbyte 1
+                        jump ofs017e
+               ofs0109:
+                        pushstring "\\"
+                        getlocal 5
+                        ifstrictne ofs0118
+                        pushbyte 2
+                        jump ofs017e
+               ofs0118:
+                        pushstring "b"
+                        getlocal 5
+                        ifstrictne ofs0127
+                        pushbyte 3
+                        jump ofs017e
+               ofs0127:
+                        pushstring "f"
+                        getlocal 5
+                        ifstrictne ofs0136
+                        pushbyte 4
+                        jump ofs017e
+               ofs0136:
+                        pushstring "n"
+                        getlocal 5
+                        ifstrictne ofs0145
+                        pushbyte 5
+                        jump ofs017e
+               ofs0145:
+                        pushstring "r"
+                        getlocal 5
+                        ifstrictne ofs0154
+                        pushbyte 6
+                        jump ofs017e
+               ofs0154:
+                        pushstring "t"
+                        getlocal 5
+                        ifstrictne ofs0163
+                        pushbyte 7
+                        jump ofs017e
+               ofs0163:
+                        pushstring "u"
+                        getlocal 5
+                        ifstrictne ofs0172
+                        pushbyte 8
+                        jump ofs017e
+               ofs0172:
+                        jump ofs017c
+                        pushbyte 9
+                        jump ofs017c
+               ofs017c:
+                        pushbyte 9
+               ofs017e:
+                        kill 5
+                        lookupswitch ofs00d4, [ofs002a, ofs0035, ofs0040, ofs004b, ofs0056, ofs0061, ofs006c, ofs0077, ofs0082, ofs00d4]
+               ofs01a3:
+                        jump ofs01af
+               ofs01a7:
+                        getlocal1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"206"),"ch")
+                        add
+                        coerce_s
+                        setlocal1
+               ofs01af:
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+               ofs01b4:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"206"),"ch")
+                        pushstring "\""
+                        equals
+                        not
+                        dup
+                        iffalse ofs01cb
+                        pop
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"206"),"ch")
+                        pushstring ""
+                        equals
+                        not
+               ofs01cb:
+                        iftrue ofs0015
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"206"),"ch")
+                        pushstring ""
+                        ifne ofs01e1
+                        getlocal0
+                        pushstring "Unterminated string literal"
+                        callpropvoid QName(PackageNamespace(""),"parseError"), 1
+               ofs01e1:
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                        findpropstrict QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                        constructprop QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken"), 0
+                        coerce QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                        setlocal2
+                        getlocal2
+                        getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                        getproperty QName(PackageNamespace(""),"STRING")
+                        setproperty QName(PackageNamespace(""),"type")
+                        getlocal2
+                        getlocal1
+                        setproperty QName(PackageNamespace(""),"value")
+                        getlocal2
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function readNumber() : JSONToken
+            {
+               trait method QName(PrivateNamespace(null,"206"),"readNumber")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                     
+                     body
+                        maxstack 3
+                        localcount 4
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushnull
+                           coerce QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                           setlocal3
+                           pushstring ""
+                           setlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           pushstring "-"
+                           ifne ofs0020
+                           getlocal1
+                           pushstring "-"
+                           add
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                  ofs0020:
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           callproperty QName(PrivateNamespace(null,"206"),"isDigit"), 1
+                           iftrue ofs0035
+                           getlocal0
+                           pushstring "Expecting a digit"
+                           callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                  ofs0035:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           pushstring "0"
+                           ifne ofs00d3
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           add
+                           coerce_s
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           callproperty QName(PrivateNamespace(null,"206"),"isDigit"), 1
+                           iffalse ofs0066
+                           getlocal0
+                           pushstring "A digit cannot immediately follow 0"
+                           callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                           jump ofs00cf
+                  ofs0066:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"strict")
+                           not
+                           dup
+                           iffalse ofs0079
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           pushstring "x"
+                           equals
+                  ofs0079:
+                           iffalse ofs00cf
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           add
+                           coerce_s
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           callproperty QName(PrivateNamespace(null,"206"),"isHexDigit"), 1
+                           iffalse ofs00a8
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           add
+                           coerce_s
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                           jump ofs00b0
+                  ofs00a8:
+                           getlocal0
+                           pushstring "Number in hex format require at least one hex digit after \"0x\""
+                           callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                  ofs00b0:
+                           jump ofs00c2
+                  ofs00b4:
+                           label
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           add
+                           coerce_s
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                  ofs00c2:
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           callproperty QName(PrivateNamespace(null,"206"),"isHexDigit"), 1
+                           iftrue ofs00b4
+                  ofs00cf:
+                           jump ofs00f2
+                  ofs00d3:
+                           jump ofs00e5
+                  ofs00d7:
+                           label
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           add
+                           coerce_s
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                  ofs00e5:
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           callproperty QName(PrivateNamespace(null,"206"),"isDigit"), 1
+                           iftrue ofs00d7
+                  ofs00f2:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           pushstring "."
+                           ifne ofs013c
+                           getlocal1
+                           pushstring "."
+                           add
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           callproperty QName(PrivateNamespace(null,"206"),"isDigit"), 1
+                           iftrue ofs011d
+                           getlocal0
+                           pushstring "Expecting a digit"
+                           callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                  ofs011d:
+                           jump ofs012f
+                  ofs0121:
+                           label
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           add
+                           coerce_s
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                  ofs012f:
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           callproperty QName(PrivateNamespace(null,"206"),"isDigit"), 1
+                           iftrue ofs0121
+                  ofs013c:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           pushstring "e"
+                           equals
+                           dup
+                           iftrue ofs0152
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           pushstring "E"
+                           equals
+                  ofs0152:
+                           iffalse ofs01bc
+                           getlocal1
+                           pushstring "e"
+                           add
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           pushstring "+"
+                           equals
+                           dup
+                           iftrue ofs0177
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           pushstring "-"
+                           equals
+                  ofs0177:
+                           iffalse ofs0188
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           add
+                           coerce_s
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                  ofs0188:
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           callproperty QName(PrivateNamespace(null,"206"),"isDigit"), 1
+                           iftrue ofs019d
+                           getlocal0
+                           pushstring "Scientific notation number needs exponent value"
+                           callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                  ofs019d:
+                           jump ofs01af
+                  ofs01a1:
+                           label
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           add
+                           coerce_s
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                  ofs01af:
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"206"),"ch")
+                           callproperty QName(PrivateNamespace(null,"206"),"isDigit"), 1
+                           iftrue ofs01a1
+                  ofs01bc:
+                           findpropstrict QName(PackageNamespace(""),"Number")
+                           getlocal1
+                           callproperty QName(PackageNamespace(""),"Number"), 1
+                           convert_d
+                           setlocal2
+                           findpropstrict QName(PackageNamespace(""),"isFinite")
+                           getlocal2
+                           callproperty QName(PackageNamespace(""),"isFinite"), 1
+                           convert_b
+                           dup
+                           iffalse ofs01dc
+                           pop
+                           findpropstrict QName(PackageNamespace(""),"isNaN")
+                           getlocal2
+                           callproperty QName(PackageNamespace(""),"isNaN"), 1
+                           not
+                  ofs01dc:
+                           iffalse ofs01fc
+                           findpropstrict QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                           constructprop QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken"), 0
+                           coerce QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                           setlocal3
+                           getlocal3
+                           getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                           getproperty QName(PackageNamespace(""),"NUMBER")
+                           setproperty QName(PackageNamespace(""),"type")
+                           getlocal3
+                           getlocal2
+                           setproperty QName(PackageNamespace(""),"value")
+                           getlocal3
+                           returnvalue
+                  ofs01fc:
+                           getlocal0
+                           pushstring "Number "
+                           getlocal2
+                           add
+                           pushstring " is not valid!"
+                           add
+                           callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                           pushnull
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function nextChar() : String
+               {
+                  trait method QName(PrivateNamespace(null,"206"),"nextChar")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"String")
+                        
+                        body
+                           maxstack 5
+                           localcount 3
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"206"),"jsonString")
+                              getlocal0
+                              dup
+                              setlocal1
+                              getproperty QName(PrivateNamespace(null,"206"),"loc")
+                              dup
+                              increment_i
+                              setlocal2
+                              getlocal1
+                              getlocal2
+                              setproperty QName(PrivateNamespace(null,"206"),"loc")
+                              kill 2
+                              kill 1
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                              dup
+                              setlocal1
+                              initproperty QName(PrivateNamespace(null,"206"),"ch")
+                              getlocal1
+                              kill 1
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function skipIgnored() : void
+                  {
+                     trait method QName(PrivateNamespace(null,"206"),"skipIgnored")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushbyte 0
+                                 setlocal1
+                                 jump ofs000a
+                        ofs0009:
+                                 label
+                        ofs000a:
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"206"),"loc")
+                                 convert_i
+                                 setlocal1
+                                 getlocal0
+                                 callpropvoid QName(PrivateNamespace(null,"206"),"skipWhite"), 0
+                                 getlocal0
+                                 callpropvoid QName(PrivateNamespace(null,"206"),"skipComments"), 0
+                                 getlocal1
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"206"),"loc")
+                                 ifne ofs0009
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function skipComments() : void
+                     {
+                        trait method QName(PrivateNamespace(null,"206"),"skipComments")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"206"),"ch")
+                                    pushstring "/"
+                                    ifne ofs00ea
+                                    getlocal0
+                                    callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                                    jump ofs00ad
+                           ofs0016:
+                                    label
+                                    jump ofs001c
+                           ofs001b:
+                                    label
+                           ofs001c:
+                                    getlocal0
+                                    callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"206"),"ch")
+                                    pushstring "\n"
+                                    equals
+                                    not
+                                    dup
+                                    iffalse ofs0038
+                                    pop
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"206"),"ch")
+                                    pushstring ""
+                                    equals
+                                    not
+                           ofs0038:
+                                    iftrue ofs001b
+                                    getlocal0
+                                    callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                                    jump ofs00ea
+                           ofs0045:
+                                    label
+                                    getlocal0
+                                    callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                                    jump ofs008f
+                           ofs004f:
+                                    label
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"206"),"ch")
+                                    pushstring "*"
+                                    ifne ofs0078
+                                    getlocal0
+                                    callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"206"),"ch")
+                                    pushstring "/"
+                                    ifne ofs0074
+                                    getlocal0
+                                    callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                                    jump ofs0093
+                           ofs0074:
+                                    jump ofs007d
+                           ofs0078:
+                                    getlocal0
+                                    callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                           ofs007d:
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"206"),"ch")
+                                    pushstring ""
+                                    ifne ofs008f
+                                    getlocal0
+                                    pushstring "Multi-line comment not closed"
+                                    callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                           ofs008f:
+                                    jump ofs004f
+                           ofs0093:
+                                    jump ofs00ea
+                           ofs0097:
+                                    label
+                                    getlocal0
+                                    pushstring "Unexpected "
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"206"),"ch")
+                                    add
+                                    pushstring " encountered (expecting \'/\' or \'*\' )"
+                                    add
+                                    callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                                    jump ofs00ea
+                           ofs00ad:
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"206"),"ch")
+                                    setlocal1
+                                    pushstring "/"
+                                    getlocal1
+                                    ifstrictne ofs00c0
+                                    pushbyte 0
+                                    jump ofs00da
+                           ofs00c0:
+                                    pushstring "*"
+                                    getlocal1
+                                    ifstrictne ofs00ce
+                                    pushbyte 1
+                                    jump ofs00da
+                           ofs00ce:
+                                    jump ofs00d8
+                                    pushbyte 2
+                                    jump ofs00d8
+                           ofs00d8:
+                                    pushbyte 2
+                           ofs00da:
+                                    kill 1
+                                    lookupswitch ofs0097, [ofs0016, ofs0045, ofs0097]
+                           ofs00ea:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function skipWhite() : void
+                        {
+                           trait method QName(PrivateNamespace(null,"206"),"skipWhite")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       jump ofs000c
+                              ofs0006:
+                                       label
+                                       getlocal0
+                                       callpropvoid QName(PrivateNamespace(null,"206"),"nextChar"), 0
+                              ofs000c:
+                                       getlocal0
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"206"),"ch")
+                                       callproperty QName(PrivateNamespace(null,"206"),"isWhiteSpace"), 1
+                                       iftrue ofs0006
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function isWhiteSpace(param1:String) : Boolean
+                           {
+                              trait method QName(PrivateNamespace(null,"206"),"isWhiteSpace")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"String")
+                                    returns QName(PackageNamespace(""),"Boolean")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 2
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal1
+                                          pushstring " "
+                                          equals
+                                          dup
+                                          iftrue ofs0011
+                                          pop
+                                          getlocal1
+                                          pushstring "\t"
+                                          equals
+                                 ofs0011:
+                                          dup
+                                          iftrue ofs001c
+                                          pop
+                                          getlocal1
+                                          pushstring "\n"
+                                          equals
+                                 ofs001c:
+                                          dup
+                                          iftrue ofs0027
+                                          pop
+                                          getlocal1
+                                          pushstring "\r"
+                                          equals
+                                 ofs0027:
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function isDigit(param1:String) : Boolean
+                              {
+                                 trait method QName(PrivateNamespace(null,"206"),"isDigit")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace(""),"String")
+                                       returns QName(PackageNamespace(""),"Boolean")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 2
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal1
+                                             pushstring "0"
+                                             greaterequals
+                                             dup
+                                             iffalse ofs0012
+                                             pop
+                                             getlocal1
+                                             pushstring "9"
+                                             lessequals
+                                    ofs0012:
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 private function isHexDigit(param1:String) : Boolean
+                                 {
+                                    trait method QName(PrivateNamespace(null,"206"),"isHexDigit")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"String")
+                                          returns QName(PackageNamespace(""),"Boolean")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 3
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal1
+                                                callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"toUpperCase"), 0
+                                                coerce_s
+                                                setlocal2
+                                                getlocal0
+                                                getlocal1
+                                                callproperty QName(PrivateNamespace(null,"206"),"isDigit"), 1
+                                                convert_b
+                                                dup
+                                                iftrue ofs0026
+                                                pop
+                                                getlocal2
+                                                pushstring "A"
+                                                greaterequals
+                                                dup
+                                                iffalse ofs0026
+                                                pop
+                                                getlocal2
+                                                pushstring "F"
+                                                lessequals
+                                       ofs0026:
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function parseError(param1:String) : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"parseError")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"String")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 4
+                                                localcount 2
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   findpropstrict QName(PackageNamespace("com.miniclip.serialization.json"),"JSONParseError")
+                                                   getlocal1
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"206"),"loc")
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"206"),"jsonString")
+                                                   constructprop QName(PackageNamespace("com.miniclip.serialization.json"),"JSONParseError"), 3
+                                                   throw
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                    }
+                                 }
+                                 
+                                 method
+                                    name null
+                                    returns null
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 1
+                                       initscopedepth 1
+                                       maxscopedepth 3
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          findpropstrict Multiname("JSONTokenizer",[PackageNamespace("com.miniclip.serialization.json")])
+                                          getlex QName(PackageNamespace(""),"Object")
+                                          pushscope
+                                          getlex QName(PackageNamespace(""),"Object")
+                                          newclass 416
+                                          popscope
+                                          initproperty QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenizer")
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                                 

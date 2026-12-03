@@ -1,0 +1,849 @@
+package com.miniclip.box2dgame.rendering
+{
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.box2dgame.events.GameEvent;
+   import flash.display.Sprite;
+   import flash.events.Event;
+   import flash.utils.Dictionary;
+   
+   public class Renderer extends Sprite
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 8
+            maxscopedepth 9
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      protected var _world:World;
+      
+      protected var _camera:RendererCamera;
+      
+      protected var _controllers:Dictionary;
+      
+      protected var _compo:Sprite;
+      
+      protected var _background:Sprite;
+      
+      protected var _overlay:Sprite;
+      
+      private var _parallaxControllers:Vector.<ParallaxPanelController>;
+      
+      public function Renderer(param1:World, param2:RendererCamera)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+            param QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"RendererCamera")
+            returns null
+            
+            body
+               maxstack 6
+               localcount 3
+               initscopedepth 9
+               maxscopedepth 10
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"61"),PrivateNamespace(null,"310"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame.rendering"),PackageInternalNs("com.miniclip.box2dgame.rendering"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ParallaxPanelController")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"61"),"_parallaxControllers")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal0
+                  callproperty QName(PackageNamespace(""),"addLayer"), 0
+                  initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_background")
+                  getlocal0
+                  getlocal0
+                  callproperty QName(PackageNamespace(""),"addLayer"), 0
+                  initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_compo")
+                  getlocal0
+                  getlocal0
+                  callproperty QName(PackageNamespace(""),"addLayer"), 0
+                  initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_overlay")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                  pushtrue
+                  constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 1
+                  initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_controllers")
+                  getlocal0
+                  getlocal1
+                  initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_world")
+                  getlocal0
+                  getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_world")
+                  iftrue ofs004a
+                  pushstring "[Renderer] You must provide a non null World reference."
+                  throw
+         ofs004a:
+                  getlocal0
+                  getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_world")
+                  getlex QName(PackageNamespace("flash.events"),"Event")
+                  getproperty QName(PackageNamespace(""),"ADDED")
+                  getlocal0
+                  getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"handleAddedActor")
+                  pushfalse
+                  pushbyte 0
+                  pushtrue
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                  getlocal0
+                  getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_world")
+                  getlex QName(PackageNamespace("flash.events"),"Event")
+                  getproperty QName(PackageNamespace(""),"REMOVED")
+                  getlocal0
+                  getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"handleRemovedActor")
+                  pushfalse
+                  pushbyte 0
+                  pushtrue
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function destroy() : void
+      {
+         trait method QName(PackageNamespace(""),"destroy")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 9
+                  maxscopedepth 10
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"61"),"clearControllers"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function init() : void
+         {
+            trait method QName(PackageNamespace(""),"init")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 9
+                     maxscopedepth 10
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"61"),"clearControllers"), 0
+                        getlocal0
+                        callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"initControllers"), 0
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function addLayer() : Sprite
+            {
+               trait method QName(PackageNamespace(""),"addLayer")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("flash.display"),"Sprite")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 9
+                        maxscopedepth 10
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+                           constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+                           coerce QName(PackageNamespace("flash.display"),"Sprite")
+                           setlocal1
+                           getlocal1
+                           pushfalse
+                           setproperty QName(PackageNamespace(""),"mouseEnabled")
+                           getlocal1
+                           pushfalse
+                           setproperty QName(PackageNamespace(""),"mouseChildren")
+                           findpropstrict QName(PackageNamespace(""),"addChild")
+                           getlocal1
+                           callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                           getlocal1
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function update() : void
+               {
+                  trait method QName(PackageNamespace(""),"update")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 7
+                           initscopedepth 9
+                           maxscopedepth 10
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                              setlocal1
+                              pushbyte 0
+                              convert_u
+                              setlocal2
+                              pushbyte 0
+                              setlocal3
+                              pushnull
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ParallaxPanelController")
+                              setlocal 4
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_camera")
+                              callpropvoid QName(PackageNamespace(""),"update"), 0
+                              pushbyte 0
+                              setlocal 5
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_controllers")
+                              coerce_a
+                              setlocal 6
+                              jump ofs0037
+                     ofs0029:
+                              label
+                              getlocal 6
+                              getlocal 5
+                              nextvalue
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                              setlocal1
+                              getlocal1
+                              callpropvoid QName(PackageNamespace(""),"update"), 0
+                     ofs0037:
+                              hasnext2 6, 5
+                              iftrue ofs0029
+                              kill 6
+                              kill 5
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"61"),"_parallaxControllers")
+                              getproperty QName(PackageNamespace(""),"length")
+                              convert_u
+                              setlocal2
+                              pushbyte 0
+                              setlocal3
+                              jump ofs0066
+                     ofs0052:
+                              label
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"61"),"_parallaxControllers")
+                              getlocal3
+                              getproperty MultinameL([PrivateNamespace(null,"61"),PrivateNamespace(null,"310"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame.rendering"),PackageInternalNs("com.miniclip.box2dgame.rendering"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ParallaxPanelController")
+                              dup
+                              setlocal 4
+                              callpropvoid QName(PackageNamespace(""),"update"), 0
+                              inclocal_i 3
+                     ofs0066:
+                              getlocal3
+                              getlocal2
+                              iflt ofs0052
+                              getlocal0
+                              callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"adjustToCamera"), 0
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function addParallaxPanel(param1:ParallaxPanelController) : void
+                  {
+                     trait method QName(PackageNamespace(""),"addParallaxPanel")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ParallaxPanelController")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 9
+                              maxscopedepth 10
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal1
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_camera")
+                                 setproperty QName(PackageNamespace(""),"camera")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"61"),"_parallaxControllers")
+                                 getlocal1
+                                 callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function removeParallaxPanel(param1:ParallaxPanelController) : void
+                     {
+                        trait method QName(PackageNamespace(""),"removeParallaxPanel")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ParallaxPanelController")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 2
+                                 initscopedepth 9
+                                 maxscopedepth 10
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    pushstring "not implemented!"
+                                    throw
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function clearControllers() : void
+                        {
+                           trait method QName(PrivateNamespace(null,"61"),"clearControllers")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 5
+                                    initscopedepth 9
+                                    maxscopedepth 10
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnull
+                                       coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                                       setlocal1
+                                       pushnull
+                                       coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ParallaxPanelController")
+                                       setlocal2
+                                       pushbyte 0
+                                       setlocal3
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_controllers")
+                                       coerce_a
+                                       setlocal 4
+                                       jump ofs002a
+                              ofs0018:
+                                       label
+                                       getlocal 4
+                                       getlocal3
+                                       nextvalue
+                                       coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                                       setlocal1
+                                       getlocal1
+                                       iffalse ofs002a
+                                       getlocal1
+                                       callpropvoid QName(PackageNamespace(""),"destroy"), 0
+                              ofs002a:
+                                       hasnext2 4, 3
+                                       iftrue ofs0018
+                                       kill 4
+                                       kill 3
+                                       getlocal0
+                                       findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                                       pushtrue
+                                       constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 1
+                                       initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_controllers")
+                                       pushbyte 0
+                                       setlocal3
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"61"),"_parallaxControllers")
+                                       coerce_a
+                                       setlocal 4
+                                       jump ofs0061
+                              ofs004f:
+                                       label
+                                       getlocal 4
+                                       getlocal3
+                                       nextvalue
+                                       coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ParallaxPanelController")
+                                       setlocal2
+                                       getlocal2
+                                       iffalse ofs0061
+                                       getlocal2
+                                       callpropvoid QName(PackageNamespace(""),"destroy"), 0
+                              ofs0061:
+                                       hasnext2 4, 3
+                                       iftrue ofs004f
+                                       kill 4
+                                       kill 3
+                                       getlocal0
+                                       getlex Multiname("Vector",[PrivateNamespace(null,"61"),PrivateNamespace(null,"310"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame.rendering"),PackageInternalNs("com.miniclip.box2dgame.rendering"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                       getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ParallaxPanelController")
+                                       applytype 1
+                                       construct 0
+                                       initproperty QName(PrivateNamespace(null,"61"),"_parallaxControllers")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           protected function adjustToCamera() : void
+                           {
+                              trait method QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"adjustToCamera")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 2
+                                       initscopedepth 9
+                                       maxscopedepth 10
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getlocal0
+                                          getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_camera")
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          getproperty QName(PackageNamespace(""),"x")
+                                          negate
+                                          setproperty QName(PackageNamespace(""),"x")
+                                          getlocal0
+                                          getlocal0
+                                          getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_camera")
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          getproperty QName(PackageNamespace(""),"y")
+                                          negate
+                                          setproperty QName(PackageNamespace(""),"y")
+                                          getlocal0
+                                          getlocal0
+                                          getlocal0
+                                          getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_camera")
+                                          getproperty QName(PackageNamespace(""),"zoom")
+                                          dup
+                                          setlocal1
+                                          setproperty QName(PackageNamespace(""),"scaleY")
+                                          getlocal1
+                                          kill 1
+                                          setproperty QName(PackageNamespace(""),"scaleX")
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              protected function getSpriteController(param1:Actor) : ActorSpriteCtrl
+                              {
+                                 trait method QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"getSpriteController")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                       returns QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                                       
+                                       body
+                                          maxstack 5
+                                          localcount 2
+                                          initscopedepth 9
+                                          maxscopedepth 10
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"compo")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"scale")
+                                             getlocal1
+                                             constructprop QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl"), 4
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 protected function initControllers() : void
+                                 {
+                                    trait method QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"initControllers")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 5
+                                             initscopedepth 9
+                                             maxscopedepth 10
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                pushnull
+                                                coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                                setlocal 4
+                                                getlocal0
+                                                getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_world")
+                                                getproperty QName(PackageNamespace(""),"actors")
+                                                coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")>)
+                                                setlocal1
+                                                getlocal1
+                                                getproperty QName(PackageNamespace(""),"length")
+                                                convert_u
+                                                setlocal2
+                                                pushbyte 0
+                                                setlocal3
+                                                jump ofs0032
+                                       ofs001f:
+                                                label
+                                                getlocal1
+                                                getlocal3
+                                                getproperty MultinameL([PrivateNamespace(null,"61"),PrivateNamespace(null,"310"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame.rendering"),PackageInternalNs("com.miniclip.box2dgame.rendering"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                                setlocal 4
+                                                getlocal0
+                                                getlocal 4
+                                                callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"addController"), 1
+                                                inclocal_i 3
+                                       ofs0032:
+                                                getlocal3
+                                                getlocal2
+                                                iflt ofs001f
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    protected function addController(param1:Actor) : void
+                                    {
+                                       trait method QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"addController")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 3
+                                                initscopedepth 9
+                                                maxscopedepth 10
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getlocal1
+                                                   callproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"getSpriteController"), 1
+                                                   coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                                                   setlocal2
+                                                   getlocal2
+                                                   iffalse ofs0019
+                                                   getlocal0
+                                                   getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_controllers")
+                                                   getlocal1
+                                                   getlocal2
+                                                   setproperty MultinameL([PrivateNamespace(null,"61"),PrivateNamespace(null,"310"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame.rendering"),PackageInternalNs("com.miniclip.box2dgame.rendering"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                          ofs0019:
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       protected function removeController(param1:Actor) : void
+                                       {
+                                          trait method QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"removeController")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 3
+                                                   initscopedepth 9
+                                                   maxscopedepth 10
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_controllers")
+                                                      getlocal1
+                                                      getproperty MultinameL([PrivateNamespace(null,"61"),PrivateNamespace(null,"310"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame.rendering"),PackageInternalNs("com.miniclip.box2dgame.rendering"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                      coerce QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                                                      setlocal2
+                                                      getlocal2
+                                                      iffalse ofs0020
+                                                      getlocal2
+                                                      callpropvoid QName(PackageNamespace(""),"destroy"), 0
+                                                      getlocal0
+                                                      getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_controllers")
+                                                      getlocal1
+                                                      deleteproperty MultinameL([PrivateNamespace(null,"61"),PrivateNamespace(null,"310"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame.rendering"),PackageInternalNs("com.miniclip.box2dgame.rendering"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("com.miniclip.box2dgame.rendering:Renderer"),StaticProtectedNs("flash.display:Sprite"),StaticProtectedNs("flash.display:DisplayObjectContainer"),StaticProtectedNs("flash.display:InteractiveObject"),StaticProtectedNs("flash.display:DisplayObject"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                      pop
+                                             ofs0020:
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          protected function handleAddedActor(param1:GameEvent) : void
+                                          {
+                                             trait method QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"handleAddedActor")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 3
+                                                      localcount 2
+                                                      initscopedepth 9
+                                                      maxscopedepth 10
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getlocal1
+                                                         getproperty QName(PackageNamespace(""),"data")
+                                                         getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                                         astypelate
+                                                         callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"addController"), 1
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             protected function handleRemovedActor(param1:GameEvent) : void
+                                             {
+                                                trait method QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"handleRemovedActor")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 3
+                                                         localcount 2
+                                                         initscopedepth 9
+                                                         maxscopedepth 10
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getlocal1
+                                                            getproperty QName(PackageNamespace(""),"data")
+                                                            getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                                            astypelate
+                                                            callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"removeController"), 1
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function get scale() : Number
+                                                {
+                                                   trait getter QName(PackageNamespace(""),"scale")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"Number")
+                                                         
+                                                         body
+                                                            maxstack 1
+                                                            localcount 1
+                                                            initscopedepth 9
+                                                            maxscopedepth 10
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_camera")
+                                                               getproperty QName(PackageNamespace(""),"renderScale")
+                                                               returnvalue
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function get compo() : Sprite
+                                                   {
+                                                      trait getter QName(PackageNamespace(""),"compo")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace("flash.display"),"Sprite")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 1
+                                                               initscopedepth 9
+                                                               maxscopedepth 10
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlocal0
+                                                                  getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_compo")
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function get background() : Sprite
+                                                      {
+                                                         trait getter QName(PackageNamespace(""),"background")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace("flash.display"),"Sprite")
+                                                               
+                                                               body
+                                                                  maxstack 1
+                                                                  localcount 1
+                                                                  initscopedepth 9
+                                                                  maxscopedepth 10
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_background")
+                                                                     returnvalue
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function get overlay() : Sprite
+                                                         {
+                                                            trait getter QName(PackageNamespace(""),"overlay")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace("flash.display"),"Sprite")
+                                                                  
+                                                                  body
+                                                                     maxstack 1
+                                                                     localcount 1
+                                                                     initscopedepth 9
+                                                                     maxscopedepth 10
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal0
+                                                                        getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:Renderer"),"_overlay")
+                                                                        returnvalue
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                         }
+                                                      }
+                                                      
+                                                      method
+                                                         name null
+                                                         returns null
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 1
+                                                            initscopedepth 1
+                                                            maxscopedepth 8
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               findpropstrict Multiname("Renderer",[PackageNamespace("com.miniclip.box2dgame.rendering")])
+                                                               getlex QName(PackageNamespace(""),"Object")
+                                                               pushscope
+                                                               getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                               pushscope
+                                                               getlex QName(PackageNamespace("flash.display"),"DisplayObject")
+                                                               pushscope
+                                                               getlex QName(PackageNamespace("flash.display"),"InteractiveObject")
+                                                               pushscope
+                                                               getlex QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+                                                               pushscope
+                                                               getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                                               pushscope
+                                                               getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                                               newclass 121
+                                                               popscope
+                                                               popscope
+                                                               popscope
+                                                               popscope
+                                                               popscope
+                                                               popscope
+                                                               initproperty QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"Renderer")
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                      

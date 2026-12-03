@@ -1,0 +1,1048 @@
+package com.miniclip.net.amf
+{
+   import com.miniclip.logger;
+   import com.miniclip.net.config;
+   import com.miniclip.utils.StringUtil;
+   import core.uri;
+   import flash.events.AsyncErrorEvent;
+   import flash.events.EventDispatcher;
+   import flash.events.IOErrorEvent;
+   import flash.events.NetStatusEvent;
+   import flash.events.SecurityErrorEvent;
+   import flash.events.TimerEvent;
+   import flash.net.NetConnection;
+   import flash.net.Responder;
+   import flash.utils.Timer;
+   import system.Strings;
+   
+   public class AMFClient extends EventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _gateway:String;
+      
+      private var _serviceName:String;
+      
+      private var _timeOut:uint;
+      
+      private var _timedOut:Boolean = false;
+      
+      private var _connection:NetConnection;
+      
+      private var _responder:Responder;
+      
+      private var _timer:Timer;
+      
+      private var _busy:Boolean = false;
+      
+      private var errorGateway:String = "the gateway \"{0}\" is not valid";
+      
+      public function AMFClient(param1:String = null, param2:String = null, param3:uint = 0)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"uint")
+            optional Null()
+            optional Null()
+            optional Integer(0)
+            returns null
+            
+            body
+               maxstack 4
+               localcount 5
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal1
+                  pushnull
+                  ifeq ofs0016
+                  findproperty QName(PrivateNamespace(null,"238"),"_gateway")
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"238"),"_gateway")
+                  jump ofs001f
+         ofs0016:
+                  findproperty QName(PrivateNamespace(null,"238"),"_gateway")
+                  getlex QName(PackageNamespace(""),"defaultGateway")
+                  initproperty QName(PrivateNamespace(null,"238"),"_gateway")
+         ofs001f:
+                  getlocal2
+                  pushnull
+                  ifeq ofs0030
+                  findproperty QName(PrivateNamespace(null,"238"),"_serviceName")
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"238"),"_serviceName")
+                  jump ofs0039
+         ofs0030:
+                  findproperty QName(PrivateNamespace(null,"238"),"_serviceName")
+                  getlex QName(PackageNamespace(""),"defaultServiceName")
+                  initproperty QName(PrivateNamespace(null,"238"),"_serviceName")
+         ofs0039:
+                  getlocal3
+                  pushbyte 0
+                  ifeq ofs004b
+                  findproperty QName(PrivateNamespace(null,"238"),"_timeOut")
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"238"),"_timeOut")
+                  jump ofs0054
+         ofs004b:
+                  findproperty QName(PrivateNamespace(null,"238"),"_timeOut")
+                  getlex QName(PackageNamespace(""),"defaultTimeout")
+                  initproperty QName(PrivateNamespace(null,"238"),"_timeOut")
+         ofs0054:
+                  pushstring ""
+                  setlocal 4
+                  getlex QName(PrivateNamespace(null,"238"),"_gateway")
+                  pushnull
+                  equals
+                  dup
+                  iftrue ofs0069
+                  pop
+                  getlex QName(PrivateNamespace(null,"238"),"_gateway")
+                  pushstring ""
+                  equals
+         ofs0069:
+                  iffalse ofs0085
+                  pushstring "AMFClient Error! gateway or defaultGateway not specified."
+                  setlocal 4
+                  getlex QName(PackageNamespace("com.miniclip"),"logger")
+                  getlocal 4
+                  callpropvoid QName(Namespace("com.miniclip.loggers:Loggable"),"error"), 1
+                  findpropstrict QName(PackageNamespace(""),"Error")
+                  getlocal 4
+                  constructprop QName(PackageNamespace(""),"Error"), 1
+                  throw
+         ofs0085:
+                  getlex QName(PrivateNamespace(null,"238"),"_serviceName")
+                  pushnull
+                  equals
+                  dup
+                  iftrue ofs0096
+                  pop
+                  getlex QName(PrivateNamespace(null,"238"),"_serviceName")
+                  pushstring ""
+                  equals
+         ofs0096:
+                  iffalse ofs00b2
+                  pushstring "AMFClient Error! serviceName or defaultServicename not specified."
+                  setlocal 4
+                  getlex QName(PackageNamespace("com.miniclip"),"logger")
+                  getlocal 4
+                  callpropvoid QName(Namespace("com.miniclip.loggers:Loggable"),"error"), 1
+                  findpropstrict QName(PackageNamespace(""),"Error")
+                  getlocal 4
+                  constructprop QName(PackageNamespace(""),"Error"), 1
+                  throw
+         ofs00b2:
+                  findpropstrict QName(PrivateNamespace(null,"238"),"_verifyGateway")
+                  getlex QName(PrivateNamespace(null,"238"),"_gateway")
+                  callproperty QName(PrivateNamespace(null,"238"),"_verifyGateway"), 1
+                  iftrue ofs00d5
+                  findpropstrict QName(PackageNamespace(""),"Error")
+                  getlex QName(PackageNamespace("com.miniclip.utils"),"StringUtil")
+                  getlex QName(PrivateNamespace(null,"238"),"errorGateway")
+                  getlex QName(PrivateNamespace(null,"238"),"_gateway")
+                  callproperty QName(PackageNamespace(""),"format"), 2
+                  constructprop QName(PackageNamespace(""),"Error"), 1
+                  throw
+         ofs00d5:
+                  findpropstrict QName(PrivateNamespace(null,"238"),"_factory")
+                  callpropvoid QName(PrivateNamespace(null,"238"),"_factory"), 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function get verbose() : Boolean
+      {
+         trait getter QName(PackageNamespace(""),"verbose")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace(""),"Boolean")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                     getproperty QName(PackageNamespace(""),"AMFVerbose")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function set verbose(param1:Boolean) : void
+         {
+            trait setter QName(PackageNamespace(""),"verbose")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Boolean")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                        getlocal1
+                        setproperty QName(PackageNamespace(""),"AMFVerbose")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function set defaultGateway(param1:String) : void
+            {
+               trait setter QName(PackageNamespace(""),"defaultGateway")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"String")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                           getlocal1
+                           setproperty QName(PackageNamespace(""),"AMFDefaultGateway")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public static function get defaultGateway() : String
+               {
+                  trait getter QName(PackageNamespace(""),"defaultGateway")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"String")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                              getproperty QName(PackageNamespace(""),"AMFDefaultGateway")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public static function set defaultServiceName(param1:String) : void
+                  {
+                     trait setter QName(PackageNamespace(""),"defaultServiceName")
+                        flag FINAL
+                        dispid 7
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"String")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                                 getlocal1
+                                 setproperty QName(PackageNamespace(""),"AMFDefaultServiceName")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public static function get defaultServiceName() : String
+                     {
+                        trait getter QName(PackageNamespace(""),"defaultServiceName")
+                           flag FINAL
+                           dispid 8
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"String")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                                    getproperty QName(PackageNamespace(""),"AMFDefaultServiceName")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public static function get defaultTimeout() : uint
+                        {
+                           trait getter QName(PackageNamespace(""),"defaultTimeout")
+                              flag FINAL
+                              dispid 9
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"uint")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                                       getproperty QName(PackageNamespace(""),"AMFDefaultTimeout")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public static function set defaultTimeout(param1:uint) : void
+                           {
+                              trait setter QName(PackageNamespace(""),"defaultTimeout")
+                                 flag FINAL
+                                 dispid 10
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"uint")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 2
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                                          getlocal1
+                                          setproperty QName(PackageNamespace(""),"AMFDefaultTimeout")
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function _hookEvents() : void
+                              {
+                                 trait method QName(PrivateNamespace(null,"238"),"_hookEvents")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 3
+                                          localcount 1
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                             getlex QName(PackageNamespace("flash.events"),"NetStatusEvent")
+                                             getproperty QName(PackageNamespace(""),"NET_STATUS")
+                                             getlex QName(PrivateNamespace(null,"238"),"onNetStatusEvent")
+                                             callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                             getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                             getlex QName(PackageNamespace("flash.events"),"AsyncErrorEvent")
+                                             getproperty QName(PackageNamespace(""),"ASYNC_ERROR")
+                                             getlex QName(PrivateNamespace(null,"238"),"onAsyncError")
+                                             callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                             getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                             getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                                             getproperty QName(PackageNamespace(""),"IO_ERROR")
+                                             getlex QName(PrivateNamespace(null,"238"),"onIOError")
+                                             callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                             getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                             getlex QName(PackageNamespace("flash.events"),"SecurityErrorEvent")
+                                             getproperty QName(PackageNamespace(""),"SECURITY_ERROR")
+                                             getlex QName(PrivateNamespace(null,"238"),"onSecurityError")
+                                             callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 private function _unhookEvents() : void
+                                 {
+                                    trait method QName(PrivateNamespace(null,"238"),"_unhookEvents")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 1
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                                getlex QName(PackageNamespace("flash.events"),"NetStatusEvent")
+                                                getproperty QName(PackageNamespace(""),"NET_STATUS")
+                                                getlex QName(PrivateNamespace(null,"238"),"onNetStatusEvent")
+                                                callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                                getlex QName(PackageNamespace("flash.events"),"AsyncErrorEvent")
+                                                getproperty QName(PackageNamespace(""),"ASYNC_ERROR")
+                                                getlex QName(PrivateNamespace(null,"238"),"onAsyncError")
+                                                callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                                getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                                                getproperty QName(PackageNamespace(""),"IO_ERROR")
+                                                getlex QName(PrivateNamespace(null,"238"),"onIOError")
+                                                callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                                getlex QName(PackageNamespace("flash.events"),"SecurityErrorEvent")
+                                                getproperty QName(PackageNamespace(""),"SECURITY_ERROR")
+                                                getlex QName(PrivateNamespace(null,"238"),"onSecurityError")
+                                                callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    private function _log(param1:String) : void
+                                    {
+                                       trait method QName(PrivateNamespace(null,"238"),"_log")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"String")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 2
+                                                initscopedepth 5
+                                                maxscopedepth 6
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlex QName(PackageNamespace(""),"verbose")
+                                                   iffalse ofs0011
+                                                   getlex QName(PackageNamespace("com.miniclip"),"logger")
+                                                   getlocal1
+                                                   callpropvoid QName(Namespace("com.miniclip.loggers:Loggable"),"log"), 1
+                                          ofs0011:
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       private function _factory() : void
+                                       {
+                                          trait method QName(PrivateNamespace(null,"238"),"_factory")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 4
+                                                   localcount 1
+                                                   initscopedepth 5
+                                                   maxscopedepth 6
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      findproperty QName(PrivateNamespace(null,"238"),"_connection")
+                                                      findpropstrict QName(PackageNamespace("flash.net"),"NetConnection")
+                                                      constructprop QName(PackageNamespace("flash.net"),"NetConnection"), 0
+                                                      initproperty QName(PrivateNamespace(null,"238"),"_connection")
+                                                      getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                                      getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                                                      getproperty QName(PackageNamespace(""),"AMFEncoding")
+                                                      setproperty QName(PackageNamespace(""),"objectEncoding")
+                                                      findproperty QName(PrivateNamespace(null,"238"),"_responder")
+                                                      findpropstrict QName(PackageNamespace("flash.net"),"Responder")
+                                                      getlex QName(PrivateNamespace(null,"238"),"_responses")
+                                                      getlex QName(PrivateNamespace(null,"238"),"_faults")
+                                                      constructprop QName(PackageNamespace("flash.net"),"Responder"), 2
+                                                      initproperty QName(PrivateNamespace(null,"238"),"_responder")
+                                                      findproperty QName(PrivateNamespace(null,"238"),"_timer")
+                                                      findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                                                      getlex QName(PrivateNamespace(null,"238"),"_timeOut")
+                                                      pushbyte 1
+                                                      constructprop QName(PackageNamespace("flash.utils"),"Timer"), 2
+                                                      initproperty QName(PrivateNamespace(null,"238"),"_timer")
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          private function _verifyGateway(param1:String) : Boolean
+                                          {
+                                             trait method QName(PrivateNamespace(null,"238"),"_verifyGateway")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"String")
+                                                   returns QName(PackageNamespace(""),"Boolean")
+                                                   
+                                                   body
+                                                      maxstack 3
+                                                      localcount 5
+                                                      initscopedepth 5
+                                                      maxscopedepth 6
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         findpropstrict QName(PackageNamespace("core"),"uri")
+                                                         getlocal1
+                                                         constructprop QName(PackageNamespace("core"),"uri"), 1
+                                                         coerce QName(PackageNamespace("core"),"uri")
+                                                         setlocal2
+                                                         getlocal2
+                                                         pushstring ""
+                                                         setproperty QName(PackageNamespace(""),"query")
+                                                         getlocal2
+                                                         pushstring ""
+                                                         setproperty QName(PackageNamespace(""),"fragment")
+                                                         pushstring "http"
+                                                         setlocal3
+                                                         pushstring "gateway.php"
+                                                         setlocal 4
+                                                         getlex QName(PackageNamespace("system"),"Strings")
+                                                         getlocal2
+                                                         callproperty QName(PackageNamespace(""),"toString"), 0
+                                                         getlocal3
+                                                         callproperty QName(PackageNamespace(""),"startsWith"), 2
+                                                         convert_b
+                                                         dup
+                                                         iffalse ofs0043
+                                                         pop
+                                                         getlex QName(PackageNamespace("system"),"Strings")
+                                                         getlocal2
+                                                         callproperty QName(PackageNamespace(""),"toString"), 0
+                                                         getlocal 4
+                                                         callproperty QName(PackageNamespace(""),"endsWith"), 2
+                                                         convert_b
+                                                ofs0043:
+                                                         iffalse ofs0049
+                                                         pushtrue
+                                                         returnvalue
+                                                ofs0049:
+                                                         pushfalse
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             private function _connect() : void
+                                             {
+                                                trait method QName(PrivateNamespace(null,"238"),"_connect")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      flag NEED_ACTIVATION
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 4
+                                                         localcount 3
+                                                         initscopedepth 6
+                                                         maxscopedepth 11
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            newactivation
+                                                            dup
+                                                            setlocal1
+                                                            pushscope
+                                                            findpropstrict QName(PrivateNamespace(null,"238"),"_verifyGateway")
+                                                            getlex QName(PrivateNamespace(null,"238"),"_gateway")
+                                                            callproperty QName(PrivateNamespace(null,"238"),"_verifyGateway"), 1
+                                                            iftrue ofs0028
+                                                            getlex QName(PackageNamespace("com.miniclip"),"logger")
+                                                            getlex QName(PackageNamespace("com.miniclip.utils"),"StringUtil")
+                                                            getlex QName(PrivateNamespace(null,"238"),"errorGateway")
+                                                            getlex QName(PrivateNamespace(null,"238"),"_gateway")
+                                                            callproperty QName(PackageNamespace(""),"format"), 2
+                                                            callpropvoid QName(Namespace("com.miniclip.loggers:Loggable"),"error"), 1
+                                                   ofs0028:
+                                                            findpropstrict QName(PrivateNamespace(null,"238"),"_hookEvents")
+                                                            callpropvoid QName(PrivateNamespace(null,"238"),"_hookEvents"), 0
+                                                   ofs002f:
+                                                            getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                                            getlex QName(PrivateNamespace(null,"238"),"_gateway")
+                                                            callpropvoid QName(PackageNamespace(""),"connect"), 1
+                                                   ofs0039:
+                                                            jump ofs005f
+                                                   ofs003d:
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal1
+                                                            pushscope
+                                                            newcatch 0
+                                                            dup
+                                                            setlocal2
+                                                            dup
+                                                            pushscope
+                                                            swap
+                                                            setslot 1
+                                                            getlex QName(PackageNamespace("com.miniclip"),"logger")
+                                                            pushstring "The URI \""
+                                                            getlex QName(PrivateNamespace(null,"238"),"_gateway")
+                                                            add
+                                                            pushstring "\" passed to the command parameter is improperly formatted."
+                                                            add
+                                                            callpropvoid QName(Namespace("com.miniclip.loggers:Loggable"),"error"), 1
+                                                            popscope
+                                                            kill 2
+                                                   ofs005f:
+                                                            returnvoid
+                                                         end ; code
+                                                         try from ofs002f to ofs0039 target ofs003d type QName(PackageNamespace(""),"ArgumentError") name QName(PackageNamespace(""),"e") end
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                private function _responses(param1:Object) : void
+                                                {
+                                                   trait method QName(PrivateNamespace(null,"238"),"_responses")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace(""),"Object")
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 3
+                                                            localcount 2
+                                                            initscopedepth 5
+                                                            maxscopedepth 6
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlex QName(PrivateNamespace(null,"238"),"_timedOut")
+                                                               iftrue ofs001f
+                                                               findpropstrict QName(PrivateNamespace(null,"238"),"_stopTimer")
+                                                               callpropvoid QName(PrivateNamespace(null,"238"),"_stopTimer"), 0
+                                                               findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                               findpropstrict QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent")
+                                                               getlocal1
+                                                               constructprop QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent"), 1
+                                                               callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                      ofs001f:
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   private function _faults(param1:Object) : void
+                                                   {
+                                                      trait method QName(PrivateNamespace(null,"238"),"_faults")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            param QName(PackageNamespace(""),"Object")
+                                                            returns QName(PackageNamespace(""),"void")
+                                                            
+                                                            body
+                                                               maxstack 3
+                                                               localcount 2
+                                                               initscopedepth 5
+                                                               maxscopedepth 6
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  findpropstrict QName(PrivateNamespace(null,"238"),"_stopTimer")
+                                                                  callpropvoid QName(PrivateNamespace(null,"238"),"_stopTimer"), 0
+                                                                  findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                  findpropstrict QName(PackageNamespace("com.miniclip.net.amf"),"AMFErrorEvent")
+                                                                  getlocal1
+                                                                  constructprop QName(PackageNamespace("com.miniclip.net.amf"),"AMFErrorEvent"), 1
+                                                                  callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      private function _startTimer() : void
+                                                      {
+                                                         trait method QName(PrivateNamespace(null,"238"),"_startTimer")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 3
+                                                                  localcount 1
+                                                                  initscopedepth 5
+                                                                  maxscopedepth 6
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     findproperty QName(PrivateNamespace(null,"238"),"_timedOut")
+                                                                     pushfalse
+                                                                     initproperty QName(PrivateNamespace(null,"238"),"_timedOut")
+                                                                     getlex QName(PrivateNamespace(null,"238"),"_timer")
+                                                                     getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                                                     getproperty QName(PackageNamespace(""),"TIMER_COMPLETE")
+                                                                     getlex QName(PrivateNamespace(null,"238"),"onTimeout")
+                                                                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                                                     getlex QName(PrivateNamespace(null,"238"),"_timer")
+                                                                     callpropvoid QName(PackageNamespace(""),"start"), 0
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         private function _stopTimer() : void
+                                                         {
+                                                            trait method QName(PrivateNamespace(null,"238"),"_stopTimer")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 3
+                                                                     localcount 1
+                                                                     initscopedepth 5
+                                                                     maxscopedepth 6
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        findproperty QName(PrivateNamespace(null,"238"),"_timedOut")
+                                                                        pushfalse
+                                                                        initproperty QName(PrivateNamespace(null,"238"),"_timedOut")
+                                                                        getlex QName(PrivateNamespace(null,"238"),"_timer")
+                                                                        getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                                                        getproperty QName(PackageNamespace(""),"TIMER_COMPLETE")
+                                                                        getlex QName(PrivateNamespace(null,"238"),"onTimeout")
+                                                                        callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                        getlex QName(PrivateNamespace(null,"238"),"_timer")
+                                                                        callpropvoid QName(PackageNamespace(""),"stop"), 0
+                                                                        getlex QName(PrivateNamespace(null,"238"),"_timer")
+                                                                        callpropvoid QName(PackageNamespace(""),"reset"), 0
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            private function onNetStatusEvent(param1:NetStatusEvent) : void
+                                                            {
+                                                               trait method QName(PrivateNamespace(null,"238"),"onNetStatusEvent")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     param QName(PackageNamespace("flash.events"),"NetStatusEvent")
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 3
+                                                                        localcount 2
+                                                                        initscopedepth 5
+                                                                        maxscopedepth 6
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           findpropstrict QName(PrivateNamespace(null,"238"),"_unhookEvents")
+                                                                           callpropvoid QName(PrivateNamespace(null,"238"),"_unhookEvents"), 0
+                                                                           findpropstrict QName(PrivateNamespace(null,"238"),"_stopTimer")
+                                                                           callpropvoid QName(PrivateNamespace(null,"238"),"_stopTimer"), 0
+                                                                           findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                           findpropstrict QName(PackageNamespace("com.miniclip.net.amf"),"AMFErrorEvent")
+                                                                           getlocal1
+                                                                           getproperty QName(PackageNamespace(""),"info")
+                                                                           constructprop QName(PackageNamespace("com.miniclip.net.amf"),"AMFErrorEvent"), 1
+                                                                           callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               private function onAsyncError(param1:AsyncErrorEvent) : void
+                                                               {
+                                                                  trait method QName(PrivateNamespace(null,"238"),"onAsyncError")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        param QName(PackageNamespace("flash.events"),"AsyncErrorEvent")
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 1
+                                                                           localcount 2
+                                                                           initscopedepth 5
+                                                                           maxscopedepth 6
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              findpropstrict QName(PrivateNamespace(null,"238"),"_unhookEvents")
+                                                                              callpropvoid QName(PrivateNamespace(null,"238"),"_unhookEvents"), 0
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  private function onIOError(param1:IOErrorEvent) : void
+                                                                  {
+                                                                     trait method QName(PrivateNamespace(null,"238"),"onIOError")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           param QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                                                                           returns QName(PackageNamespace(""),"void")
+                                                                           
+                                                                           body
+                                                                              maxstack 1
+                                                                              localcount 2
+                                                                              initscopedepth 5
+                                                                              maxscopedepth 6
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 findpropstrict QName(PrivateNamespace(null,"238"),"_unhookEvents")
+                                                                                 callpropvoid QName(PrivateNamespace(null,"238"),"_unhookEvents"), 0
+                                                                                 returnvoid
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     private function onSecurityError(param1:SecurityErrorEvent) : void
+                                                                     {
+                                                                        trait method QName(PrivateNamespace(null,"238"),"onSecurityError")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              param QName(PackageNamespace("flash.events"),"SecurityErrorEvent")
+                                                                              returns QName(PackageNamespace(""),"void")
+                                                                              
+                                                                              body
+                                                                                 maxstack 1
+                                                                                 localcount 2
+                                                                                 initscopedepth 5
+                                                                                 maxscopedepth 6
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    findpropstrict QName(PrivateNamespace(null,"238"),"_unhookEvents")
+                                                                                    callpropvoid QName(PrivateNamespace(null,"238"),"_unhookEvents"), 0
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        private function onTimeout(param1:TimerEvent) : void
+                                                                        {
+                                                                           trait method QName(PrivateNamespace(null,"238"),"onTimeout")
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 param QName(PackageNamespace("flash.events"),"TimerEvent")
+                                                                                 returns QName(PackageNamespace(""),"void")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 3
+                                                                                    localcount 2
+                                                                                    initscopedepth 5
+                                                                                    maxscopedepth 6
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       getlex QName(PrivateNamespace(null,"238"),"_timer")
+                                                                                       getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                                                                       getproperty QName(PackageNamespace(""),"TIMER_COMPLETE")
+                                                                                       getlex QName(PrivateNamespace(null,"238"),"onTimeout")
+                                                                                       callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                       findpropstrict QName(PrivateNamespace(null,"238"),"_unhookEvents")
+                                                                                       callpropvoid QName(PrivateNamespace(null,"238"),"_unhookEvents"), 0
+                                                                                       findproperty QName(PrivateNamespace(null,"238"),"_timedOut")
+                                                                                       pushtrue
+                                                                                       initproperty QName(PrivateNamespace(null,"238"),"_timedOut")
+                                                                                       findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                       findpropstrict QName(PackageNamespace("com.miniclip.net.amf"),"AMFTimeoutEvent")
+                                                                                       constructprop QName(PackageNamespace("com.miniclip.net.amf"),"AMFTimeoutEvent"), 0
+                                                                                       callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                       returnvoid
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                           
+                                                                           public function call(param1:String, ... rest) : void
+                                                                           {
+                                                                              trait method QName(PackageNamespace(""),"call")
+                                                                                 dispid 0
+                                                                                 method
+                                                                                    name null
+                                                                                    flag NEED_REST
+                                                                                    param QName(PackageNamespace(""),"String")
+                                                                                    returns QName(PackageNamespace(""),"void")
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 3
+                                                                                       localcount 5
+                                                                                       initscopedepth 5
+                                                                                       maxscopedepth 6
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          findpropstrict QName(PrivateNamespace(null,"238"),"_connect")
+                                                                                          callpropvoid QName(PrivateNamespace(null,"238"),"_connect"), 0
+                                                                                          getlex QName(PrivateNamespace(null,"238"),"_serviceName")
+                                                                                          pushstring "."
+                                                                                          add
+                                                                                          getlocal1
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal3
+                                                                                          getlex QName(PrivateNamespace(null,"238"),"_connection")
+                                                                                          getproperty QName(PackageNamespace(""),"call")
+                                                                                          coerce QName(PackageNamespace(""),"Function")
+                                                                                          setlocal 4
+                                                                                          getlocal2
+                                                                                          getlex QName(PrivateNamespace(null,"238"),"_responder")
+                                                                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"unshift"), 1
+                                                                                          getlocal2
+                                                                                          getlocal3
+                                                                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"unshift"), 1
+                                                                                          findpropstrict QName(PrivateNamespace(null,"238"),"_startTimer")
+                                                                                          callpropvoid QName(PrivateNamespace(null,"238"),"_startTimer"), 0
+                                                                                          getlocal 4
+                                                                                          pushnull
+                                                                                          getlocal2
+                                                                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"apply"), 2
+                                                                                          returnvoid
+                                                                                       end ; code
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                              }
+                                                                           }
+                                                                        }
+                                                                        
+                                                                        method
+                                                                           name null
+                                                                           returns null
+                                                                           
+                                                                           body
+                                                                              maxstack 2
+                                                                              localcount 1
+                                                                              initscopedepth 1
+                                                                              maxscopedepth 4
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 findpropstrict Multiname("AMFClient",[PackageNamespace("com.miniclip.net.amf")])
+                                                                                 getlex QName(PackageNamespace(""),"Object")
+                                                                                 pushscope
+                                                                                 getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                                 pushscope
+                                                                                 getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                                 newclass 505
+                                                                                 popscope
+                                                                                 popscope
+                                                                                 initproperty QName(PackageNamespace("com.miniclip.net.amf"),"AMFClient")
+                                                                                 returnvoid
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                        

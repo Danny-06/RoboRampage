@@ -1,0 +1,200 @@
+package com.miniclip.scrapattack.rendering.spritecontrollers
+{
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.box2dgame.actors.Projectile;
+   import com.miniclip.box2dgame.rendering.Renderer;
+   import com.miniclip.box2dgame.types.ContactNotification;
+   import com.miniclip.scrapattack.actors.CageActor;
+   import com.miniclip.scrapattack.particles.RicochetEmitter;
+   import com.miniclip.scrapattack.rendering.ScrapAttackRenderer;
+   import flash.display.DisplayObjectContainer;
+   import flash.display.Sprite;
+   import flash.geom.Point;
+   
+   public class BulletSpCtrl extends ProjectileSpCtrl
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function BulletSpCtrl(param1:Renderer, param2:DisplayObjectContainer, param3:Number, param4:Actor = null, param5:Sprite = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"Renderer")
+            param QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+            param QName(PackageNamespace("flash.display"),"Sprite")
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 6
+               localcount 6
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  getlocal 4
+                  getlocal 5
+                  constructsuper 5
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override protected function onCollision(param1:ContactNotification) : void
+      {
+         trait method QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BulletSpCtrl"),"onCollision")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 5
+                  initscopedepth 7
+                  maxscopedepth 8
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                     setlocal2
+                     pushnull
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"RicochetEmitter")
+                     setlocal3
+                     pushnull
+                     coerce QName(PackageNamespace("flash.geom"),"Point")
+                     setlocal 4
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"symbolID")
+                     pushstring ""
+                     ifeq ofs009a
+                     getlex QName(PackageNamespace(""),"actor")
+                     getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                     astypelate
+                     coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                     setlocal2
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"damageInflicted")
+                     pushbyte 0
+                     equals
+                     dup
+                     iffalse ofs003e
+                     pop
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"actorB")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"CageActor")
+                     istypelate
+                     pushfalse
+                     equals
+            ofs003e:
+                     iffalse ofs009a
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.particles"),"RicochetEmitter")
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"_container")
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.particles"),"RicochetEmitter"), 1
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"RicochetEmitter")
+                     setlocal3
+                     getlocal3
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                     getproperty QName(PackageNamespace(""),"x")
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal3
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                     getproperty QName(PackageNamespace(""),"y")
+                     setproperty QName(PackageNamespace(""),"y")
+                     findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"linearVelocity")
+                     getproperty QName(PackageNamespace(""),"x")
+                     negate
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"linearVelocity")
+                     getproperty QName(PackageNamespace(""),"y")
+                     negate
+                     constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                     coerce QName(PackageNamespace("flash.geom"),"Point")
+                     setlocal 4
+                     getlocal3
+                     getlocal 4
+                     callpropvoid QName(PackageNamespace(""),"setVelocity"), 1
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"renderer")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.rendering"),"ScrapAttackRenderer")
+                     astypelate
+                     getproperty QName(PackageNamespace(""),"effectsManager")
+                     getproperty QName(PackageNamespace(""),"emitterManager")
+                     getlocal3
+                     callpropvoid QName(PackageNamespace(""),"addEmitter"), 1
+            ofs009a:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 6
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("BulletSpCtrl",[PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"SpriteController")
+            pushscope
+            getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+            pushscope
+            getlex QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"ProjectileSpCtrl")
+            pushscope
+            getlex QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"ProjectileSpCtrl")
+            newclass 247
+            popscope
+            popscope
+            popscope
+            popscope
+            initproperty QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"BulletSpCtrl")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

@@ -1,0 +1,1021 @@
+package com.miniclip.terraingame.utils.terrainblender
+{
+   import Box2D.Collision.Shapes.b2Shape;
+   import Box2D.Common.Math.b2Transform;
+   import Box2D.Common.Math.b2Vec2;
+   import Box2D.Dynamics.b2Fixture;
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.terraingame.types.AABB;
+   import com.miniclip.terraingame.types.TerrainSurface;
+   import flash.geom.Point;
+   
+   public class Box2DTerrainBlender
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _surface:TerrainSurface;
+      
+      private var _protected:Actor;
+      
+      private var _originalSurface:TerrainSurface;
+      
+      private var _gap:Number;
+      
+      private var _offset:Point;
+      
+      public function Box2DTerrainBlender(param1:TerrainSurface, param2:Point = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface")
+            param QName(PackageNamespace("flash.geom"),"Point")
+            optional Null()
+            returns null
+            
+            body
+               maxstack 3
+               localcount 3
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal2
+                  iftrue ofs0015
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                  pushbyte 0
+                  dup
+                  constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                  coerce QName(PackageNamespace("flash.geom"),"Point")
+                  setlocal2
+         ofs0015:
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"171"),"_offset")
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"171"),"_surface")
+                  getlocal0
+                  getlocal1
+                  getproperty QName(PackageNamespace(""),"gridH")
+                  initproperty QName(PrivateNamespace(null,"171"),"_gap")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function protect(param1:Actor) : void
+      {
+         trait method QName(PackageNamespace(""),"protect")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     initproperty QName(PrivateNamespace(null,"171"),"_protected")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function blend(param1:Vector.<b2Fixture>) : Boolean
+         {
+            trait method QName(PackageNamespace(""),"blend")
+               dispid 0
+               method
+                  name null
+                  param TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")>)
+                  returns QName(PackageNamespace(""),"Boolean")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"171"),"_protected")
+                        iffalse ofs0011
+                        getlocal0
+                        getlocal1
+                        callproperty QName(PrivateNamespace(null,"171"),"blendProtecting"), 1
+                        returnvalue
+               ofs0011:
+                        getlocal0
+                        getlocal1
+                        callpropvoid QName(PrivateNamespace(null,"171"),"blendFixtures"), 1
+                        pushtrue
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function blendFixtures(param1:Vector.<b2Fixture>) : void
+            {
+               trait method QName(PrivateNamespace(null,"171"),"blendFixtures")
+                  dispid 0
+                  method
+                     name null
+                     param TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")>)
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 3
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getlocal1
+                           callproperty QName(PrivateNamespace(null,"171"),"getNodesToAdd"), 1
+                           coerce QName(PackageNamespace(""),"Array")
+                           setlocal2
+                           getlocal0
+                           getlocal2
+                           callpropvoid QName(PrivateNamespace(null,"171"),"addNodes"), 1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"171"),"preventLongSegments"), 0
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function preventLongSegments() : void
+               {
+                  trait method QName(PrivateNamespace(null,"171"),"preventLongSegments")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 5
+                           localcount 7
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnan
+                              setlocal2
+                              pushnan
+                              setlocal 5
+                              pushnan
+                              setlocal 6
+                              pushbyte 1
+                              convert_d
+                              setlocal1
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getproperty QName(PackageNamespace(""),"length")
+                              convert_u
+                              setlocal3
+                              pushbyte 1
+                              setlocal 4
+                              jump ofs009c
+                     ofs0022:
+                              label
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                              convert_d
+                              setlocal 5
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              decrement
+                              getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                              convert_d
+                              setlocal 6
+                              getlocal 5
+                              getlocal 6
+                              subtract
+                              convert_d
+                              setlocal2
+                              getlex QName(PackageNamespace(""),"Math")
+                              getlocal2
+                              callproperty QName(PackageNamespace(""),"abs"), 1
+                              getlocal1
+                              ifngt ofs009a
+                              getlocal2
+                              pushbyte 0
+                              ifngt ofs0077
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                              getlocal1
+                              subtract
+                              setproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                     ofs0077:
+                              getlocal2
+                              pushbyte 0
+                              ifnlt ofs009a
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              decrement
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              decrement
+                              getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                              getlocal1
+                              subtract
+                              setproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                     ofs009a:
+                              inclocal_i 4
+                     ofs009c:
+                              getlocal 4
+                              getlocal3
+                              iflt ofs0022
+                              getlocal3
+                              pushbyte 2
+                              subtract
+                              convert_i
+                              setlocal 4
+                              jump ofs0131
+                     ofs00ae:
+                              label
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                              convert_d
+                              setlocal 5
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              pushbyte 1
+                              add
+                              getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                              convert_d
+                              setlocal 6
+                              getlocal 5
+                              getlocal 6
+                              subtract
+                              convert_d
+                              setlocal2
+                              getlex QName(PackageNamespace(""),"Math")
+                              getlocal2
+                              callproperty QName(PackageNamespace(""),"abs"), 1
+                              getlocal1
+                              ifngt ofs012c
+                              getlocal2
+                              pushbyte 0
+                              ifngt ofs0105
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                              getlocal1
+                              subtract
+                              setproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                     ofs0105:
+                              getlocal2
+                              pushbyte 0
+                              ifnlt ofs012c
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              pushbyte 1
+                              add
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 4
+                              pushbyte 1
+                              add
+                              getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                              getlocal1
+                              subtract
+                              setproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                     ofs012c:
+                              getlocal 4
+                              decrement_i
+                              setlocal 4
+                     ofs0131:
+                              getlocal 4
+                              pushbyte 0
+                              ifge ofs00ae
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function getNodesToAdd(param1:Vector.<b2Fixture>) : Array
+                  {
+                     trait method QName(PrivateNamespace(null,"171"),"getNodesToAdd")
+                        dispid 0
+                        method
+                           name null
+                           param TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")>)
+                           returns QName(PackageNamespace(""),"Array")
+                           
+                           body
+                              maxstack 4
+                              localcount 25
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushbyte 0
+                                 setlocal 5
+                                 pushbyte 0
+                                 setlocal 6
+                                 pushbyte 0
+                                 convert_u
+                                 setlocal 7
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                                 setlocal 9
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Collision.Shapes"),"b2Shape")
+                                 setlocal 10
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+                                 setlocal 11
+                                 pushnull
+                                 coerce QName(PackageNamespace("com.miniclip.terraingame.types"),"AABB")
+                                 setlocal 12
+                                 pushnan
+                                 setlocal 17
+                                 pushnan
+                                 setlocal 18
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 20
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 21
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Collision.Shapes"),"b2Shape")
+                                 setlocal 22
+                                 pushfalse
+                                 setlocal 23
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 24
+                                 newarray 0
+                                 coerce QName(PackageNamespace(""),"Array")
+                                 setlocal2
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                 getproperty QName(PackageNamespace(""),"gridH")
+                                 convert_d
+                                 setlocal3
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                 getproperty QName(PackageNamespace(""),"gridV")
+                                 convert_d
+                                 setlocal 4
+                                 findpropstrict QName(PackageNamespace("com.miniclip.terraingame.types"),"AABB")
+                                 constructprop QName(PackageNamespace("com.miniclip.terraingame.types"),"AABB"), 0
+                                 coerce QName(PackageNamespace("com.miniclip.terraingame.types"),"AABB")
+                                 setlocal 8
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"length")
+                                 convert_u
+                                 setlocal 7
+                                 pushbyte 0
+                                 setlocal 5
+                                 jump ofs00bb
+                        ofs0077:
+                                 label
+                                 getlocal1
+                                 getlocal 5
+                                 getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                                 dup
+                                 setlocal 9
+                                 callproperty QName(PackageNamespace(""),"GetShape"), 0
+                                 coerce QName(PackageNamespace("Box2D.Collision.Shapes"),"b2Shape")
+                                 setlocal 10
+                                 getlocal 9
+                                 callproperty QName(PackageNamespace(""),"GetBody"), 0
+                                 callproperty QName(PackageNamespace(""),"GetTransform"), 0
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+                                 setlocal 11
+                                 findpropstrict QName(PackageNamespace("com.miniclip.terraingame.types"),"AABB")
+                                 constructprop QName(PackageNamespace("com.miniclip.terraingame.types"),"AABB"), 0
+                                 coerce QName(PackageNamespace("com.miniclip.terraingame.types"),"AABB")
+                                 setlocal 12
+                                 getlocal 10
+                                 getlocal 12
+                                 getlocal 11
+                                 callpropvoid QName(PackageNamespace(""),"ComputeAABB"), 2
+                                 getlocal 8
+                                 getlocal 12
+                                 callpropvoid QName(PackageNamespace(""),"union"), 1
+                                 inclocal_i 5
+                        ofs00bb:
+                                 getlocal 5
+                                 getlocal 7
+                                 iflt ofs0077
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                 getlocal 8
+                                 getproperty QName(PackageNamespace(""),"lowerBound")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 callproperty QName(PackageNamespace(""),"snapToHorizontalGrid"), 1
+                                 convert_d
+                                 setlocal 13
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                 getlocal 8
+                                 getproperty QName(PackageNamespace(""),"upperBound")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 callproperty QName(PackageNamespace(""),"snapToHorizontalGrid"), 1
+                                 convert_d
+                                 setlocal 14
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                 getlocal 8
+                                 getproperty QName(PackageNamespace(""),"lowerBound")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 callproperty QName(PackageNamespace(""),"snapToVerticalGrid"), 1
+                                 convert_d
+                                 setlocal 15
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                 getlocal 8
+                                 getproperty QName(PackageNamespace(""),"upperBound")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 callproperty QName(PackageNamespace(""),"snapToVerticalGrid"), 1
+                                 convert_d
+                                 setlocal 16
+                                 pushtrue
+                                 setlocal 19
+                                 getlocal 13
+                                 convert_d
+                                 setlocal 17
+                                 jump ofs0223
+                        ofs011b:
+                                 label
+                                 getlocal 15
+                                 getlocal 4
+                                 subtract
+                                 convert_d
+                                 setlocal 18
+                                 pushfalse
+                                 setlocal 19
+                                 pushbyte 0
+                                 setlocal 6
+                                 jump ofs020a
+                        ofs012f:
+                                 label
+                                 inclocal_i 6
+                                 getlocal 20
+                                 iffalse ofs0142
+                                 getlocal 20
+                                 callproperty QName(PackageNamespace(""),"Copy"), 0
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 21
+                        ofs0142:
+                                 findpropstrict QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 getlocal 17
+                                 getlocal 18
+                                 constructprop QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2"), 2
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 20
+                                 pushfalse
+                                 setlocal 23
+                                 pushbyte 0
+                                 setlocal 5
+                                 jump ofs0191
+                        ofs015a:
+                                 label
+                                 getlocal1
+                                 getlocal 5
+                                 getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                                 dup
+                                 setlocal 9
+                                 callproperty QName(PackageNamespace(""),"GetShape"), 0
+                                 coerce QName(PackageNamespace("Box2D.Collision.Shapes"),"b2Shape")
+                                 setlocal 10
+                                 getlocal 9
+                                 callproperty QName(PackageNamespace(""),"GetBody"), 0
+                                 callproperty QName(PackageNamespace(""),"GetTransform"), 0
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+                                 setlocal 11
+                                 getlocal 10
+                                 getlocal 11
+                                 getlocal 20
+                                 callproperty QName(PackageNamespace(""),"TestPoint"), 2
+                                 iffalse ofs018f
+                                 pushtrue
+                                 setlocal 23
+                        ofs018f:
+                                 inclocal_i 5
+                        ofs0191:
+                                 getlocal 5
+                                 getlocal 7
+                                 iflt ofs015a
+                                 getlocal 23
+                                 iffalse ofs01d0
+                                 pushtrue
+                                 setlocal 19
+                                 findpropstrict QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 getlocal 21
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_offset")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 subtract
+                                 getlocal 21
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_offset")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 subtract
+                                 constructprop QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2"), 2
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 24
+                                 getlocal2
+                                 getlocal 24
+                                 callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                 jump ofs0202
+                        ofs01d0:
+                                 getlocal 18
+                                 getlocal 16
+                                 ifne ofs0202
+                                 findpropstrict QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 getlocal 20
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_offset")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 subtract
+                                 getlocal 20
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"171"),"_offset")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 subtract
+                                 constructprop QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2"), 2
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 24
+                                 getlocal2
+                                 getlocal 24
+                                 callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        ofs0202:
+                                 getlocal 18
+                                 getlocal 4
+                                 add
+                                 convert_d
+                                 setlocal 18
+                        ofs020a:
+                                 getlocal 19
+                                 not
+                                 dup
+                                 iffalse ofs0218
+                                 pop
+                                 getlocal 18
+                                 getlocal 16
+                                 lessequals
+                        ofs0218:
+                                 iftrue ofs012f
+                                 getlocal 17
+                                 getlocal3
+                                 add
+                                 convert_d
+                                 setlocal 17
+                        ofs0223:
+                                 getlocal 17
+                                 getlocal 14
+                                 ifle ofs011b
+                                 getlocal2
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function addNodes(param1:Array) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"171"),"addNodes")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"Array")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 5
+                                 localcount 11
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal3
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 4
+                                    pushnan
+                                    setlocal 5
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 6
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 7
+                                    pushbyte 0
+                                    convert_u
+                                    setlocal 8
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 9
+                                    pushbyte 0
+                                    convert_u
+                                    setlocal 10
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                    getproperty QName(PackageNamespace(""),"gridH")
+                                    convert_d
+                                    setlocal2
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    pushbyte 0
+                                    ifngt ofs0137
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                    getlocal1
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    getproperty Multiname("x",[PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    getlocal1
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    getproperty Multiname("y",[PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal3
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                    getlocal1
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    decrement
+                                    getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    getproperty Multiname("x",[PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    getlocal1
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    decrement
+                                    getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    getproperty Multiname("y",[PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 4
+                                    getlocal2
+                                    pushbyte 6
+                                    multiply
+                                    convert_d
+                                    setlocal 5
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                    getlocal3
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    getlocal 5
+                                    subtract
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                    getlocal3
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    getlocal 5
+                                    subtract
+                                    callproperty QName(PackageNamespace(""),"getElevationAt"), 1
+                                    constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 6
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                    getlocal 4
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    getlocal 5
+                                    add
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                    getlocal 4
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    getlocal 5
+                                    add
+                                    callproperty QName(PackageNamespace(""),"getElevationAt"), 1
+                                    constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 7
+                                    getlocal 6
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    getlocal3
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    ifngt ofs00cd
+                                    jump ofs00d2
+                           ofs00cd:
+                                    getlocal3
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 6
+                           ofs00d2:
+                                    getlocal 7
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    getlocal 4
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    ifngt ofs00e4
+                                    jump ofs00ea
+                           ofs00e4:
+                                    getlocal 4
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 7
+                           ofs00ea:
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    convert_u
+                                    setlocal 8
+                                    pushbyte 0
+                                    convert_u
+                                    setlocal 10
+                                    jump ofs012f
+                           ofs00fa:
+                                    label
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                    getlocal1
+                                    getlocal 10
+                                    getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    getproperty Multiname("x",[PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    getlocal1
+                                    getlocal 10
+                                    getproperty MultinameL([PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    getproperty Multiname("y",[PrivateNamespace(null,"171"),PackageNamespace(""),PrivateNamespace(null,"388"),PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),PackageInternalNs("com.miniclip.terraingame.utils.terrainblender"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("com.miniclip.terraingame.utils.terrainblender:Box2DTerrainBlender"),StaticProtectedNs("Object")])
+                                    constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal 9
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                    getlocal 9
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    getlocal 9
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    pushtrue
+                                    callpropvoid QName(PackageNamespace(""),"addNode"), 3
+                                    getlocal 10
+                                    increment
+                                    convert_u
+                                    setlocal 10
+                           ofs012f:
+                                    getlocal 10
+                                    getlocal 8
+                                    iflt ofs00fa
+                           ofs0137:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function blendProtecting(param1:Vector.<b2Fixture>) : Boolean
+                        {
+                           trait method QName(PrivateNamespace(null,"171"),"blendProtecting")
+                              dispid 0
+                              method
+                                 name null
+                                 param TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")>)
+                                 returns QName(PackageNamespace(""),"Boolean")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 9
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnan
+                                       setlocal 4
+                                       pushnan
+                                       setlocal 5
+                                       pushnan
+                                       setlocal 6
+                                       pushfalse
+                                       setlocal 7
+                                       pushfalse
+                                       setlocal 8
+                                       pushbyte 1
+                                       convert_d
+                                       setlocal2
+                                       pushtrue
+                                       setlocal3
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_protected")
+                                       iffalse ofs0033
+                                       getlocal0
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                       initproperty QName(PrivateNamespace(null,"171"),"_originalSurface")
+                                       getlocal0
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                       callproperty QName(PackageNamespace(""),"clone"), 0
+                                       initproperty QName(PrivateNamespace(null,"171"),"_surface")
+                              ofs0033:
+                                       getlocal0
+                                       getlocal1
+                                       callpropvoid QName(PrivateNamespace(null,"171"),"blendFixtures"), 1
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_protected")
+                                       iffalse ofs00fa
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_protected")
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       callproperty QName(PackageNamespace(""),"getElevationAt"), 1
+                                       convert_d
+                                       setlocal 4
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_protected")
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       pushdouble 0.7
+                                       subtract
+                                       callproperty QName(PackageNamespace(""),"getElevationAt"), 1
+                                       convert_d
+                                       setlocal 5
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_protected")
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       pushdouble 0.7
+                                       add
+                                       callproperty QName(PackageNamespace(""),"getElevationAt"), 1
+                                       convert_d
+                                       setlocal 6
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_protected")
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_offset")
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       subtract
+                                       getlocal 4
+                                       subtract
+                                       getlocal2
+                                       lessthan
+                                       setlocal3
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_protected")
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_offset")
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       subtract
+                                       getlocal 5
+                                       subtract
+                                       getlocal2
+                                       lessthan
+                                       setlocal 7
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_protected")
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_offset")
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       subtract
+                                       getlocal 6
+                                       subtract
+                                       getlocal2
+                                       lessthan
+                                       setlocal 8
+                                       getlocal3
+                                       convert_b
+                                       dup
+                                       iffalse ofs00db
+                                       pop
+                                       getlocal 7
+                                       convert_b
+                              ofs00db:
+                                       dup
+                                       iffalse ofs00e4
+                                       pop
+                                       getlocal 8
+                                       convert_b
+                              ofs00e4:
+                                       iffalse ofs00f8
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_originalSurface")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"171"),"_surface")
+                                       callpropvoid QName(PackageNamespace(""),"cloneNodes"), 1
+                                       jump ofs00fa
+                              ofs00f8:
+                                       pushfalse
+                                       setlocal3
+                              ofs00fa:
+                                       getlocal3
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                        }
+                     }
+                     
+                     method
+                        name null
+                        returns null
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 1
+                           maxscopedepth 3
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict Multiname("Box2DTerrainBlender",[PackageNamespace("com.miniclip.terraingame.utils.terrainblender")])
+                              getlex QName(PackageNamespace(""),"Object")
+                              pushscope
+                              getlex QName(PackageNamespace(""),"Object")
+                              newclass 317
+                              popscope
+                              initproperty QName(PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),"Box2DTerrainBlender")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                     

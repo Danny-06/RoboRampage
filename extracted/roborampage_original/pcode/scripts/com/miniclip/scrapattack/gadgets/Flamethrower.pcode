@@ -1,0 +1,802 @@
+package com.miniclip.scrapattack.gadgets
+{
+   import Box2D.Dynamics.b2FilterData;
+   import com.miniclip.box2dgame.actors.CharacterActor;
+   import com.miniclip.box2dgame.actors.Projectile;
+   import com.miniclip.box2dgame.events.SoundMessage;
+   import com.miniclip.box2dgame.events.TextMessage;
+   import com.miniclip.scrapattack.awards.AwardsManager;
+   import com.miniclip.scrapattack.sound.ScrapAttackAudio;
+   import com.miniclip.scrapattack.utils.BulletInfo;
+   import com.miniclip.scrapattack.utils.CategoryBits;
+   import flash.geom.Point;
+   
+   public class Flamethrower extends UpgradeableGun
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _lifespanForCurrLevel:Number;
+      
+      private var _damagePointsForCurrLevel:Number;
+      
+      public function Flamethrower(param1:CharacterActor)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"CharacterActor")
+            returns null
+            
+            body
+               maxstack 4
+               localcount 2
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  constructsuper 1
+                  findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_symbolID")
+                  pushstring "Flamethrower"
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_symbolID")
+                  findproperty QName(PackageNamespace(""),"reloadTime")
+                  pushbyte 9
+                  initproperty QName(PackageNamespace(""),"reloadTime")
+                  findproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                  pushbyte 4
+                  initproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                  findproperty QName(PackageNamespace(""),"automaticRepetition")
+                  pushtrue
+                  initproperty QName(PackageNamespace(""),"automaticRepetition")
+                  findproperty QName(PackageNamespace(""),"length")
+                  pushdouble 2.2
+                  initproperty QName(PackageNamespace(""),"length")
+                  findproperty QName(PackageNamespace(""),"ammunition")
+                  pushbyte -1
+                  initproperty QName(PackageNamespace(""),"ammunition")
+                  findproperty QName(PackageNamespace(""),"position")
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                  pushdouble -0.726
+                  pushdouble -2.14
+                  constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                  initproperty QName(PackageNamespace(""),"position")
+                  getlocal0
+                  pushbyte 1
+                  initproperty QName(PrivateNamespace(null,"233"),"_lifespanForCurrLevel")
+                  getlocal0
+                  pushbyte 5
+                  initproperty QName(PrivateNamespace(null,"233"),"_damagePointsForCurrLevel")
+                  findproperty QName(PackageNamespace(""),"errorRate")
+                  pushdouble 0.5
+                  initproperty QName(PackageNamespace(""),"errorRate")
+                  findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"FLAMETHROWER_01")
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function upgradeToLevel(param1:int) : Boolean
+      {
+         trait method QName(PackageNamespace(""),"upgradeToLevel")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"int")
+               returns QName(PackageNamespace(""),"Boolean")
+               
+               body
+                  maxstack 5
+                  localcount 4
+                  initscopedepth 7
+                  maxscopedepth 8
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     callsuper QName(PackageNamespace(""),"upgradeToLevel"), 1
+                     convert_b
+                     setlocal2
+                     jump ofs00d9
+            ofs000e:
+                     label
+                     findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     pushbyte -1
+                     initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     jump ofs0141
+            ofs001b:
+                     label
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_ammunitionByLevel")
+                     pushbyte 2
+                     pushbyte 85
+                     setproperty MultinameL([PrivateNamespace(null,"233"),PackageNamespace(""),PrivateNamespace(null,"421"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:UpgradeableGun"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Gun"),StaticProtectedNs("com.miniclip.box2dgame.gadgets:BaseWeapon"),StaticProtectedNs("Object")])
+                     findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_ammunitionByLevel")
+                     pushbyte 2
+                     getproperty MultinameL([PrivateNamespace(null,"233"),PackageNamespace(""),PrivateNamespace(null,"421"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:UpgradeableGun"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Gun"),StaticProtectedNs("com.miniclip.box2dgame.gadgets:BaseWeapon"),StaticProtectedNs("Object")])
+                     initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmunitionByLevel")
+                     pushbyte 2
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     setproperty MultinameL([PrivateNamespace(null,"233"),PackageNamespace(""),PrivateNamespace(null,"421"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:UpgradeableGun"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Gun"),StaticProtectedNs("com.miniclip.box2dgame.gadgets:BaseWeapon"),StaticProtectedNs("Object")])
+                     jump ofs0141
+            ofs0043:
+                     label
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_ammunitionByLevel")
+                     pushbyte 3
+                     pushbyte 85
+                     setproperty MultinameL([PrivateNamespace(null,"233"),PackageNamespace(""),PrivateNamespace(null,"421"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:UpgradeableGun"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Gun"),StaticProtectedNs("com.miniclip.box2dgame.gadgets:BaseWeapon"),StaticProtectedNs("Object")])
+                     findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_ammunitionByLevel")
+                     pushbyte 3
+                     getproperty MultinameL([PrivateNamespace(null,"233"),PackageNamespace(""),PrivateNamespace(null,"421"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:UpgradeableGun"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Gun"),StaticProtectedNs("com.miniclip.box2dgame.gadgets:BaseWeapon"),StaticProtectedNs("Object")])
+                     initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmunitionByLevel")
+                     pushbyte 3
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     setproperty MultinameL([PrivateNamespace(null,"233"),PackageNamespace(""),PrivateNamespace(null,"421"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:UpgradeableGun"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Gun"),StaticProtectedNs("com.miniclip.box2dgame.gadgets:BaseWeapon"),StaticProtectedNs("Object")])
+                     jump ofs0141
+            ofs006b:
+                     label
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                     getproperty QName(PackageNamespace(""),"world")
+                     findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"SoundMessage")
+                     getlex QName(PackageNamespace("com.miniclip.box2dgame.events"),"SoundMessage")
+                     getproperty QName(PackageNamespace(""),"SOUND")
+                     pushbyte 0
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                     getproperty QName(PackageNamespace(""),"VOICE_FLAMETHROWER_ON_MAX")
+                     constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"SoundMessage"), 3
+                     callpropvoid QName(PackageNamespace(""),"requestMessage"), 1
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_ammunitionByLevel")
+                     pushbyte 4
+                     pushbyte 85
+                     setproperty MultinameL([PrivateNamespace(null,"233"),PackageNamespace(""),PrivateNamespace(null,"421"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:UpgradeableGun"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Gun"),StaticProtectedNs("com.miniclip.box2dgame.gadgets:BaseWeapon"),StaticProtectedNs("Object")])
+                     findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_ammunitionByLevel")
+                     pushbyte 4
+                     getproperty MultinameL([PrivateNamespace(null,"233"),PackageNamespace(""),PrivateNamespace(null,"421"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:UpgradeableGun"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Gun"),StaticProtectedNs("com.miniclip.box2dgame.gadgets:BaseWeapon"),StaticProtectedNs("Object")])
+                     initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmunitionByLevel")
+                     pushbyte 4
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_maxAmmo")
+                     setproperty MultinameL([PrivateNamespace(null,"233"),PackageNamespace(""),PrivateNamespace(null,"421"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Flamethrower"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:UpgradeableGun"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:Gun"),StaticProtectedNs("com.miniclip.box2dgame.gadgets:BaseWeapon"),StaticProtectedNs("Object")])
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                     getproperty QName(PackageNamespace(""),"world")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.awards"),"AwardsManager")
+                     getproperty QName(PackageNamespace(""),"AWARD_FLAMETHROWER_ON_MAX")
+                     callpropvoid QName(PackageNamespace(""),"giveAward"), 1
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                     getproperty QName(PackageNamespace(""),"world")
+                     findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"TextMessage")
+                     pushbyte 2
+                     pushstring "FLAMETHROWER ON MAX!"
+                     pushstring ""
+                     constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"TextMessage"), 3
+                     callpropvoid QName(PackageNamespace(""),"requestMessage"), 1
+                     jump ofs0141
+            ofs00d4:
+                     label
+                     jump ofs0141
+            ofs00d9:
+                     getlocal1
+                     setlocal3
+                     pushbyte 1
+                     getlocal3
+                     ifstrictne ofs00e8
+                     pushbyte 0
+                     jump ofs0128
+            ofs00e8:
+                     pushbyte 2
+                     getlocal3
+                     ifstrictne ofs00f5
+                     pushbyte 1
+                     jump ofs0128
+            ofs00f5:
+                     pushbyte 3
+                     getlocal3
+                     ifstrictne ofs0102
+                     pushbyte 2
+                     jump ofs0128
+            ofs0102:
+                     pushbyte 4
+                     getlocal3
+                     ifstrictne ofs010f
+                     pushbyte 3
+                     jump ofs0128
+            ofs010f:
+                     pushbyte 5
+                     getlocal3
+                     ifstrictne ofs011c
+                     pushbyte 4
+                     jump ofs0128
+            ofs011c:
+                     jump ofs0126
+                     pushbyte 5
+                     jump ofs0126
+            ofs0126:
+                     pushbyte 5
+            ofs0128:
+                     kill 3
+                     lookupswitch ofs00d4, [ofs000e, ofs001b, ofs0043, ofs006b, ofs006b, ofs00d4]
+            ofs0141:
+                     getlocal0
+                     callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),"upgradeGunSettingsCurrLevel"), 0
+                     getlocal2
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override protected function upgradeGunSettingsCurrLevel() : void
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),"upgradeGunSettingsCurrLevel")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 7
+                     maxscopedepth 8
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                        getproperty QName(PackageNamespace(""),"world")
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                        callpropvoid QName(PackageNamespace(""),"requestSoundEffectStop"), 1
+                        jump ofs00ac
+               ofs0013:
+                        label
+                        findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                        getproperty QName(PackageNamespace(""),"FLAMETHROWER_01")
+                        initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                        getlocal0
+                        pushdouble 1.5
+                        initproperty QName(PrivateNamespace(null,"233"),"_lifespanForCurrLevel")
+                        getlocal0
+                        pushbyte 5
+                        initproperty QName(PrivateNamespace(null,"233"),"_damagePointsForCurrLevel")
+                        findproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                        pushbyte 4
+                        initproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                        jump ofs0106
+               ofs0037:
+                        label
+                        findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                        getproperty QName(PackageNamespace(""),"FLAMETHROWER_02")
+                        initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                        getlocal0
+                        pushdouble 2.1
+                        initproperty QName(PrivateNamespace(null,"233"),"_lifespanForCurrLevel")
+                        getlocal0
+                        pushbyte 9
+                        initproperty QName(PrivateNamespace(null,"233"),"_damagePointsForCurrLevel")
+                        findproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                        pushdouble 4.5
+                        initproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                        jump ofs0106
+               ofs005c:
+                        label
+                        findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                        getproperty QName(PackageNamespace(""),"FLAMETHROWER_03")
+                        initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                        getlocal0
+                        pushdouble 2.7
+                        initproperty QName(PrivateNamespace(null,"233"),"_lifespanForCurrLevel")
+                        getlocal0
+                        pushdouble 11.5
+                        initproperty QName(PrivateNamespace(null,"233"),"_damagePointsForCurrLevel")
+                        findproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                        pushbyte 5
+                        initproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                        jump ofs0106
+               ofs0082:
+                        label
+                        findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                        getproperty QName(PackageNamespace(""),"FLAMETHROWER_04")
+                        initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                        getlocal0
+                        pushdouble 3.4
+                        initproperty QName(PrivateNamespace(null,"233"),"_lifespanForCurrLevel")
+                        getlocal0
+                        pushbyte 16
+                        initproperty QName(PrivateNamespace(null,"233"),"_damagePointsForCurrLevel")
+                        findproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                        pushbyte 6
+                        initproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                        jump ofs0106
+               ofs00a7:
+                        label
+                        jump ofs0106
+               ofs00ac:
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_upgradeLevel")
+                        setlocal1
+                        pushbyte 1
+                        getlocal1
+                        ifstrictne ofs00bd
+                        pushbyte 0
+                        jump ofs00f0
+               ofs00bd:
+                        pushbyte 2
+                        getlocal1
+                        ifstrictne ofs00ca
+                        pushbyte 1
+                        jump ofs00f0
+               ofs00ca:
+                        pushbyte 3
+                        getlocal1
+                        ifstrictne ofs00d7
+                        pushbyte 2
+                        jump ofs00f0
+               ofs00d7:
+                        pushbyte 4
+                        getlocal1
+                        ifstrictne ofs00e4
+                        pushbyte 3
+                        jump ofs00f0
+               ofs00e4:
+                        jump ofs00ee
+                        pushbyte 4
+                        jump ofs00ee
+               ofs00ee:
+                        pushbyte 4
+               ofs00f0:
+                        kill 1
+                        lookupswitch ofs00a7, [ofs0013, ofs0037, ofs005c, ofs0082, ofs00a7]
+               ofs0106:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override protected function getNewProjectile() : Projectile
+            {
+               trait method QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),"getNewProjectile")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                     
+                     body
+                        maxstack 10
+                        localcount 3
+                        initscopedepth 7
+                        maxscopedepth 8
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                           constructprop QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData"), 0
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                           setlocal1
+                           getlocal1
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"HERO_AMMO")
+                           setproperty QName(PackageNamespace(""),"categoryBits")
+                           getlocal1
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"ALL")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"HERO")
+                           subtract
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"HERO_AMMO")
+                           subtract
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"ENEMY_AMMO")
+                           subtract
+                           setproperty QName(PackageNamespace(""),"maskBits")
+                           findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"FlamethrowerBullet")
+                           getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                           getproperty QName(PackageNamespace(""),"world")
+                           pushnull
+                           pushnull
+                           pushtrue
+                           pushfalse
+                           pushnull
+                           getlocal1
+                           pushnull
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_upgradeLevel")
+                           constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"FlamethrowerBullet"), 9
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                           setlocal2
+                           getlocal2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"233"),"_lifespanForCurrLevel")
+                           setproperty QName(PackageNamespace(""),"lifeSpan")
+                           getlocal2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"233"),"_damagePointsForCurrLevel")
+                           setproperty QName(PackageNamespace(""),"damagePoints")
+                           getlocal2
+                           pushstring "FlamethrowerBulletLevel"
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"_upgradeLevel")
+                           add
+                           setproperty QName(PackageNamespace(""),"symbolID")
+                           getlocal2
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override protected function perform() : Boolean
+               {
+                  trait method QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),"perform")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Boolean")
+                        
+                        body
+                           maxstack 4
+                           localcount 3
+                           initscopedepth 7
+                           maxscopedepth 8
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce QName(PackageNamespace("flash.geom"),"Point")
+                              setlocal1
+                              getlocal0
+                              callproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),"getNewProjectile"), 0
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                              setlocal2
+                              getlocal2
+                              getlocal0
+                              getlex QName(PackageNamespace(""),"length")
+                              callproperty QName(PrivateNamespace(null,"233"),"bulletInfoCustom"), 1
+                              getproperty QName(PackageNamespace(""),"position")
+                              callproperty QName(PackageNamespace(""),"clone"), 0
+                              callpropvoid QName(PackageNamespace(""),"setPosition"), 1
+                              getlex QName(PackageNamespace(""),"bulletInfo")
+                              getproperty QName(PackageNamespace(""),"velocity")
+                              coerce QName(PackageNamespace("flash.geom"),"Point")
+                              setlocal1
+                              getlocal2
+                              getlocal1
+                              callpropvoid QName(PackageNamespace(""),"setLinearVelocity"), 1
+                              getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                              getproperty QName(PackageNamespace(""),"world")
+                              getlocal2
+                              callpropvoid QName(PackageNamespace(""),"addActor"), 1
+                              getlocal0
+                              callproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Flamethrower"),"getNewProjectile"), 0
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                              setlocal2
+                              getlocal2
+                              getlocal0
+                              getlex QName(PackageNamespace(""),"length")
+                              pushdouble 0.1
+                              add
+                              callproperty QName(PrivateNamespace(null,"233"),"bulletInfoCustom"), 1
+                              getproperty QName(PackageNamespace(""),"position")
+                              callproperty QName(PackageNamespace(""),"clone"), 0
+                              callpropvoid QName(PackageNamespace(""),"setPosition"), 1
+                              getlocal2
+                              getlocal1
+                              callpropvoid QName(PackageNamespace(""),"setLinearVelocity"), 1
+                              getlocal2
+                              pushdouble 0.5
+                              setproperty QName(PackageNamespace(""),"lifeSpan")
+                              getlocal2
+                              pushbyte 5
+                              setproperty QName(PackageNamespace(""),"damagePoints")
+                              getlocal2
+                              pushstring ""
+                              setproperty QName(PackageNamespace(""),"symbolID")
+                              getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                              getproperty QName(PackageNamespace(""),"world")
+                              getlocal2
+                              callpropvoid QName(PackageNamespace(""),"addActor"), 1
+                              findpropstrict QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"decreaseAmmo")
+                              callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:UpgradeableGun"),"decreaseAmmo"), 0
+                              pushtrue
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function bulletInfoCustom(param1:Number) : BulletInfo
+                  {
+                     trait method QName(PrivateNamespace(null,"233"),"bulletInfoCustom")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"Number")
+                           returns QName(PackageNamespace("com.miniclip.scrapattack.utils"),"BulletInfo")
+                           
+                           body
+                              maxstack 4
+                              localcount 10
+                              initscopedepth 7
+                              maxscopedepth 8
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 coerce QName(PackageNamespace("flash.geom"),"Point")
+                                 setlocal2
+                                 pushnan
+                                 setlocal3
+                                 pushnan
+                                 setlocal 4
+                                 pushnan
+                                 setlocal 5
+                                 pushnan
+                                 setlocal 6
+                                 pushnull
+                                 coerce QName(PackageNamespace("flash.geom"),"Point")
+                                 setlocal 7
+                                 pushnull
+                                 coerce QName(PackageNamespace("flash.geom"),"Point")
+                                 setlocal 8
+                                 pushnull
+                                 coerce QName(PackageNamespace("flash.geom"),"Point")
+                                 setlocal 9
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_bulletInfoIsCached")
+                                 iftrue ofs00e1
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"position")
+                                 getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                                 getproperty QName(PackageNamespace(""),"position")
+                                 callproperty QName(PackageNamespace(""),"add"), 1
+                                 coerce QName(PackageNamespace("flash.geom"),"Point")
+                                 setlocal2
+                                 getlex QName(PackageNamespace(""),"errorRate")
+                                 convert_d
+                                 setlocal3
+                                 getlocal3
+                                 getlex QName(PackageNamespace(""),"Math")
+                                 callproperty QName(PackageNamespace(""),"random"), 0
+                                 pushdouble 0.5
+                                 subtract
+                                 multiply
+                                 convert_d
+                                 setlocal 4
+                                 getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_target")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 getlex QName(PackageNamespace(""),"length")
+                                 getlocal3
+                                 multiply
+                                 getlex QName(PackageNamespace(""),"Math")
+                                 callproperty QName(PackageNamespace(""),"random"), 0
+                                 pushdouble 0.5
+                                 subtract
+                                 multiply
+                                 add
+                                 convert_d
+                                 setlocal 5
+                                 getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_target")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 getlex QName(PackageNamespace(""),"length")
+                                 getlocal3
+                                 multiply
+                                 getlex QName(PackageNamespace(""),"Math")
+                                 callproperty QName(PackageNamespace(""),"random"), 0
+                                 pushdouble 0.5
+                                 subtract
+                                 multiply
+                                 add
+                                 convert_d
+                                 setlocal 6
+                                 findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                 getlocal 5
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 subtract
+                                 getlocal 6
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 subtract
+                                 constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                 coerce QName(PackageNamespace("flash.geom"),"Point")
+                                 dup
+                                 setlocal 7
+                                 callproperty QName(PackageNamespace(""),"clone"), 0
+                                 coerce QName(PackageNamespace("flash.geom"),"Point")
+                                 dup
+                                 setlocal 8
+                                 getlocal1
+                                 callpropvoid QName(PackageNamespace(""),"normalize"), 1
+                                 getlocal 8
+                                 getlocal2
+                                 callproperty QName(PackageNamespace(""),"add"), 1
+                                 coerce QName(PackageNamespace("flash.geom"),"Point")
+                                 setlocal 8
+                                 getlocal 7
+                                 callproperty QName(PackageNamespace(""),"clone"), 0
+                                 coerce QName(PackageNamespace("flash.geom"),"Point")
+                                 dup
+                                 setlocal 9
+                                 getlex QName(PackageNamespace(""),"ammunitionSpeed")
+                                 callpropvoid QName(PackageNamespace(""),"normalize"), 1
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_bulletInfo")
+                                 getlocal 8
+                                 setproperty QName(PackageNamespace(""),"position")
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_bulletInfo")
+                                 getlocal 9
+                                 setproperty QName(PackageNamespace(""),"velocity")
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_bulletInfo")
+                                 getlocal2
+                                 setproperty QName(PackageNamespace(""),"pivot")
+                                 findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_bulletInfoIsCached")
+                                 pushtrue
+                                 initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_bulletInfoIsCached")
+                        ofs00e1:
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_bulletInfo")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     override public function switchToThisWeapon() : void
+                     {
+                        trait method QName(PackageNamespace(""),"switchToThisWeapon")
+                           flag OVERRIDE
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 1
+                                 initscopedepth 7
+                                 maxscopedepth 8
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                                    getproperty QName(PackageNamespace(""),"world")
+                                    getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                                    getproperty QName(PackageNamespace(""),"FLAMETHROWER_PREPARING")
+                                    callpropvoid QName(PackageNamespace(""),"requestSoundEffect"), 1
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        override public function startShooting() : void
+                        {
+                           trait method QName(PackageNamespace(""),"startShooting")
+                              flag OVERRIDE
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 7
+                                    maxscopedepth 8
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       callsupervoid QName(PackageNamespace(""),"startShooting"), 0
+                                       getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                                       getproperty QName(PackageNamespace(""),"world")
+                                       getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                                       callpropvoid QName(PackageNamespace(""),"requestSoundEffect"), 1
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           override public function stopShooting() : void
+                           {
+                              trait method QName(PackageNamespace(""),"stopShooting")
+                                 flag OVERRIDE
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 1
+                                       initscopedepth 7
+                                       maxscopedepth 8
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          callsupervoid QName(PackageNamespace(""),"stopShooting"), 0
+                                          getlex QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                                          getproperty QName(PackageNamespace(""),"world")
+                                          getlex QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Gun"),"_sound")
+                                          callpropvoid QName(PackageNamespace(""),"requestSoundEffectStop"), 1
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("Flamethrower",[PackageNamespace("com.miniclip.scrapattack.gadgets")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.box2dgame.gadgets"),"BaseWeapon")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Gun")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"UpgradeableGun")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"UpgradeableGun")
+                                 newclass 480
+                                 popscope
+                                 popscope
+                                 popscope
+                                 popscope
+                                 initproperty QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Flamethrower")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

@@ -1,0 +1,258 @@
+{
+ "about": "What tools/box2d_compare.py is told about the Box2D method bodies of the game that differ from Box2DFlash 2.1a. 'changed': the code is not the code of the 2.1a archive; the edits turn the upstream file into the game's code, and the tool checks that they do. 'read': same code, written differently by the decompiler; read by eye for exactly the differences listed.",
+ "changed": [
+  {
+   "class": "Box2D.Dynamics.Contacts.b2ContactFactory",
+   "member": "method Create",
+   "file": "Box2D/Dynamics/Contacts/b2ContactFactory.as",
+   "what": "The game looks for a pooled contact twice: first under (type of A, type of B) as upstream does, then under (type of B, type of A) with the two fixtures swapped. From then on it works with that second register, so the two Reset calls behind createFcn have their arguments the other way round. Where this comes from is not known: a later upstream revision or a change by the game's developers.",
+   "edits": [
+    {
+     "line": 101,
+     "expect": "}",
+     "replace": [
+      "}",
+      "reg = m_registers[type2][type1];",
+      "if (reg.pool)",
+      "{",
+      "\tc = reg.pool;",
+      "\treg.pool = c.m_next;",
+      "\treg.poolCount--;",
+      "\tc.Reset(fixtureB, fixtureA);",
+      "\treturn c;",
+      "}"
+     ]
+    },
+    {
+     "line": 109,
+     "expect": "c.Reset(fixtureA, fixtureB);",
+     "replace": [
+      "\t\tc.Reset(fixtureB, fixtureA);"
+     ]
+    },
+    {
+     "line": 115,
+     "expect": "c.Reset(fixtureB, fixtureA);",
+     "replace": [
+      "\t\tc.Reset(fixtureA, fixtureB);"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "Box2D.Dynamics.b2World",
+   "member": "method SolveTOI",
+   "file": "Box2D/Dynamics/b2World.as",
+   "what": "The game counts the rounds of the time-of-impact loop and leaves the loop after 2,000 rounds. Upstream has no such limit: its loop ends only when no contact is left to resolve. Where this comes from is not known: a later upstream revision or a change by the game's developers.",
+   "edits": [
+    {
+     "line": 1157,
+     "expect": "for (;;)",
+     "replace": [
+      "var toiRounds:int = 0;",
+      "for (;;)"
+     ]
+    },
+    {
+     "line": 1449,
+     "expect": "m_contactManager.FindNewContacts();",
+     "replace": [
+      "\tm_contactManager.FindNewContacts();",
+      "\tif (++toiRounds > 2000)",
+      "\t{",
+      "\t\tbreak;",
+      "\t}"
+     ]
+    }
+   ]
+  }
+ ],
+ "read": [
+  {
+   "class": "Box2D.Collision.Shapes.b2PolygonShape",
+   "member": "method ComputeSubmergedArea",
+   "reason": "A break that can never be reached: it follows an if/else whose two branches both return. The decompiler leaves it out",
+   "sequence": [
+    "after \"center V10 mass 0\": upstream \"break\", game \"\""
+   ]
+  },
+  {
+   "class": "Box2D.Collision.b2Collision",
+   "member": "static method FindMaxSeparation",
+   "reason": "Two if/else statements written the other way round: the decompiler puts the branch that leaves (return, break) first and turns the condition around. Same statements in both branches",
+   "sequence": [
+    "after \"V20 = V15 V17\": upstream \">\", game \"<= V13 P1 0 = V9\"",
+    "after \"V16 V20 = V17\": upstream \"P1 0 = V9 V13\", game \"\"",
+    "after \"V9 P4 P5 V13\": upstream \">\", game \"<=\"",
+    "after \"P5 V13 > V20\": upstream \"\", game \"break\"",
+    "after \"V9 V20 = V13\": upstream \"break\", game \"\""
+   ]
+  },
+  {
+   "class": "Box2D.Collision.b2DynamicTree",
+   "member": "method InsertLeaf",
+   "reason": "A do-while loop that starts with \"if (x) break;\" and ends with \"while (y)\", written by the decompiler as \"while (not x) { ... if (not y) break; }\". Same statements, same order",
+   "sequence": [
+    "after \"P1 parent = V8\": upstream \"\", game \"!\"",
+    "after \"aabb Contains V8 aabb\": upstream \"break\", game \"\"",
+    "after \"V7 = V7 parent\": upstream \"\", game \"!\"",
+    "after \"= V7 parent V7\": upstream \"\", game \"break\""
+   ]
+  },
+  {
+   "class": "Box2D.Collision.b2DynamicTreeBroadPhase",
+   "member": "method UpdatePairs",
+   "reason": "An inner function. The decompiler writes its definition at the top of the method, copies the parameters into named variables, and uses the real names of the variables the inner function shares. Read statement by statement: the same statements in the same order",
+   "sequence": [
+    "after \"\": upstream \"\", game \"callback = P1\"",
+    "after \"m_pairCount = 0\": upstream \"V1\", game \"queryProxy\"",
+    "after \"0 V1 in m_moveBuffer\": upstream \"V2\", game \"QueryCallback = P1\"",
+    "after \"in m_moveBuffer V2 ==\": upstream \"V1\", game \"queryProxy\"",
+    "after \"m_pairCount = new b2DynamicTreePair\": upstream \"V3\", game \"V1\"",
+    "after \"V3 = m_pairBuffer m_pairCount\": upstream \"V3\", game \"V1\"",
+    "after \"m_pairCount V3 proxyA =\": upstream \"V2\", game \"P1\"",
+    "after \"proxyA = V2 <\": upstream \"\", game \"queryProxy P1 queryProxy\"",
+    "after \"= V2 < V1\": upstream \"V2 V1 V3\", game \"\"",
+    "after \"V1 V3 proxyB =\": upstream \"V2\", game \"P1\"",
+    "after \"proxyB = V2 >=\": upstream \"V1 V2 V1\", game \"queryProxy P1 queryProxy\"",
+    "after \"V2 V1 m_pairCount ++\": upstream \"V4\", game \"fatAABB\"",
+    "after \"V4 = m_tree GetFatAABB\": upstream \"V1\", game \"queryProxy\"",
+    "after \"GetFatAABB V1 m_tree Query\": upstream \"V5 V4\", game \"QueryCallback fatAABB\"",
+    "after \"m_moveBuffer length = 0\": upstream \"V6\", game \"i\"",
+    "after \"0 V6 = 0\": upstream \"V6\", game \"i\"",
+    "after \"0 V6 < m_pairCount\": upstream \"V7\", game \"primaryPair\"",
+    "after \"m_pairCount V7 = m_pairBuffer\": upstream \"V6 V8\", game \"i userDataA\"",
+    "after \"V8 = m_tree GetUserData\": upstream \"V7\", game \"primaryPair\"",
+    "after \"m_tree GetUserData V7 proxyA\": upstream \"V9\", game \"userDataB\"",
+    "after \"V9 = m_tree GetUserData\": upstream \"V7\", game \"primaryPair\"",
+    "after \"m_tree GetUserData V7 proxyB\": upstream \"P1 V8 V9 V6\", game \"callback userDataA userDataB i\"",
+    "after \"V8 V9 V6 ++\": upstream \"V6\", game \"i\"",
+    "after \"++ V6 < m_pairCount\": upstream \"V3\", game \"pair\"",
+    "after \"m_pairCount V3 = m_pairBuffer\": upstream \"V6 V3\", game \"i pair\"",
+    "after \"V6 V3 proxyA !=\": upstream \"V7\", game \"primaryPair\"",
+    "after \"!= V7 proxyA ||\": upstream \"V3\", game \"pair\"",
+    "after \"|| V3 proxyB !=\": upstream \"V7\", game \"primaryPair\"",
+    "after \"!= V7 proxyB break\": upstream \"V6\", game \"i\""
+   ]
+  },
+  {
+   "class": "Box2D.Collision.b2TimeOfImpact",
+   "member": "static method TimeOfImpact",
+   "reason": "Two endless loops that end with \"if (x == n) break;\", written by the decompiler as loops that run while x != n; and two breaks in a row (\"if (..) { ..; break; } break;\"), written once",
+   "sequence": [
+    "after \"V7 = 1 break\": upstream \"break\", game \"\"",
+    "after \"++ b2_toiRootIters ++ V17\": upstream \"==\", game \"!=\"",
+    "after \"++ V17 == 50\": upstream \"break\", game \"\"",
+    "after \"++ b2_toiIters ++ V9\": upstream \"==\", game \"!=\"",
+    "after \"++ V9 == V8\": upstream \"break\", game \"\""
+   ]
+  },
+  {
+   "class": "Box2D.Dynamics.Contacts.b2ContactSolver",
+   "member": "method SolveVelocityConstraints",
+   "reason": "A for(;;) block that runs once and is left with break, written by the decompiler as an if/else chain without the loop. Every other atom of the 1,268 is the same, in the same order",
+   "sequence": [
+    "after \"V30 normalImpulse = V43\": upstream \"break\", game \"\"",
+    "after \"V30 normalImpulse = V43\": upstream \"break\", game \"\"",
+    "after \"V30 normalImpulse = V43\": upstream \"break\", game \"\"",
+    "after \"V30 normalImpulse = V43\": upstream \"break break\", game \"\""
+   ]
+  },
+  {
+   "class": "Box2D.Dynamics.b2World",
+   "member": "method QueryAABB",
+   "reason": "An inner function. The decompiler writes its definition at the top of the method, copies the parameters into named variables, and uses the real names of the variables the inner function shares. Read statement by statement: the same statements in the same order",
+   "sequence": [
+    "after \"\": upstream \"V1\", game \"callback = P1 aabb = P2 WorldQueryWrapper = callback broadPhase GetUserData P1 broadPhase\"",
+    "after \"V1 = m_contactManager m_broadPhase\": upstream \"P1 V1 GetUserData V2 V1\", game \"broadPhase\"",
+    "after \"GetUserData V2 V1 Query\": upstream \"V3 P2\", game \"WorldQueryWrapper aabb\""
+   ]
+  },
+  {
+   "class": "Box2D.Dynamics.b2World",
+   "member": "method QueryShape",
+   "reason": "An inner function. The decompiler writes its definition at the top of the method, copies the parameters into named variables, and uses the real names of the variables the inner function shares. Read statement by statement: the same statements in the same order",
+   "sequence": [
+    "after \"\": upstream \"\", game \"callback = P1 shape = P2 transform =\"",
+    "after \"P3\": upstream \"== P3\", game \"WorldQueryWrapper\"",
+    "after \"P3 == P3 =\": upstream \"new b2Transform P3 SetIdentity\", game \"\"",
+    "after \"P3 SetIdentity V1 =\": upstream \"m_contactManager m_broadPhase V2 = V1\", game \"broadPhase\"",
+    "after \"V2 = V1 GetUserData\": upstream \"V3\", game \"P1\"",
+    "after \"as b2Fixture b2Shape TestOverlap\": upstream \"P2 P3 V2\", game \"shape transform V1\"",
+    "after \"P2 P3 V2 GetShape\": upstream \"V2\", game \"V1\"",
+    "after \"GetShape V2 GetBody GetTransform\": upstream \"P1 V2 V4\", game \"callback V1 transform == transform = new b2Transform transform SetIdentity broadPhase = m_contactManager m_broadPhase aabb\"",
+    "after \"V4 = new b2AABB\": upstream \"P2\", game \"shape\"",
+    "after \"new b2AABB P2 ComputeAABB\": upstream \"V4 P3 V1\", game \"aabb transform broadPhase\"",
+    "after \"V4 P3 V1 Query\": upstream \"V5 V4\", game \"WorldQueryWrapper aabb\""
+   ]
+  },
+  {
+   "class": "Box2D.Dynamics.b2World",
+   "member": "method QueryPoint",
+   "reason": "An inner function. The decompiler writes its definition at the top of the method, copies the parameters into named variables, and uses the real names of the variables the inner function shares. Read statement by statement: the same statements in the same order",
+   "sequence": [
+    "after \"\": upstream \"\", game \"callback = P1 p = P2 WorldQueryWrapper =\"",
+    "after \"V1\": upstream \"\", game \"= broadPhase GetUserData P1 as b2Fixture V1 TestPoint p callback V1 broadPhase\"",
+    "after \"V1 = m_contactManager m_broadPhase\": upstream \"V2 = V1 GetUserData V3 as b2Fixture V2 TestPoint P2 P1 V2 V4\", game \"aabb\"",
+    "after \"V4 = new b2AABB\": upstream \"V4\", game \"aabb\"",
+    "after \"b2AABB V4 lowerBound Set\": upstream \"P2\", game \"p\"",
+    "after \"x - b2Settings b2_linearSlop\": upstream \"P2\", game \"p\"",
+    "after \"y - b2Settings b2_linearSlop\": upstream \"V4\", game \"aabb\"",
+    "after \"b2_linearSlop V4 upperBound Set\": upstream \"P2\", game \"p\"",
+    "after \"x + b2Settings b2_linearSlop\": upstream \"P2\", game \"p\"",
+    "after \"y + b2Settings b2_linearSlop\": upstream \"V1\", game \"broadPhase\"",
+    "after \"b2Settings b2_linearSlop V1 Query\": upstream \"V5 V4\", game \"WorldQueryWrapper aabb\""
+   ]
+  },
+  {
+   "class": "Box2D.Dynamics.b2World",
+   "member": "method RayCast",
+   "reason": "An inner function. The decompiler writes its definition at the top of the method, copies the parameters into named variables, and uses the real names of the variables the inner function shares. Read statement by statement: the same statements in the same order",
+   "sequence": [
+    "after \"\": upstream \"\", game \"callback = P1 point1 = P2 point2 = P3 RayCastWrapper =\"",
+    "after \"V1 =\": upstream \"m_contactManager m_broadPhase\", game \"NaN\"",
+    "after \"m_contactManager m_broadPhase V2 =\": upstream \"new b2RayCastOutput\", game \"\"",
+    "after \"new b2RayCastOutput V3 =\": upstream \"V1\", game \"broadPhase\"",
+    "after \"V3 = V1 GetUserData\": upstream \"\", game \"P2\"",
+    "after \"= V1 GetUserData V4\": upstream \"V5\", game \"\"",
+    "after \"= V3 as b2Fixture\": upstream \"V6\", game \"V5\"",
+    "after \"as b2Fixture V6 =\": upstream \"\", game \"V4 RayCast output P1\"",
+    "after \"b2Fixture V6 = V5\": upstream \"RayCast\", game \"V1 = output fraction\"",
+    "after \"= V5 RayCast V2\": upstream \"V7 V6 V8 = V2 fraction V9\", game \"\"",
+    "after \"new b2Vec2 1 -\": upstream \"V8\", game \"V1\"",
+    "after \"1 - V8 *\": upstream \"P2\", game \"point1\"",
+    "after \"* P2 x +\": upstream \"V8\", game \"V1\"",
+    "after \"x + V8 *\": upstream \"P3\", game \"point2\"",
+    "after \"P3 x 1 -\": upstream \"V8\", game \"V1\"",
+    "after \"1 - V8 *\": upstream \"P2\", game \"point1\"",
+    "after \"* P2 y +\": upstream \"V8\", game \"V1\"",
+    "after \"y + V8 *\": upstream \"P3\", game \"point2\"",
+    "after \"V8 * P3 y\": upstream \"\", game \"callback V4 V2 output normal V1\"",
+    "after \"* P3 y P1\": upstream \"V5 V9 V2 normal V8 V7\", game \"\"",
+    "after \"normal V8 V7 maxFraction\": upstream \"V7\", game \"broadPhase = m_contactManager m_broadPhase output = new b2RayCastOutput input\"",
+    "after \"V7 = new b2RayCastInput\": upstream \"P2 P3 V1\", game \"point1 point2 broadPhase\"",
+    "after \"P2 P3 V1 RayCast\": upstream \"V10 V7\", game \"RayCastWrapper input\""
+   ]
+  },
+  {
+   "class": "Box2D.Dynamics.b2World",
+   "member": "method RayCastOne",
+   "reason": "An inner function. The decompiler writes its definition at the top of the method, copies the parameters into named variables, and uses the real names of the variables the inner function shares. Read statement by statement: the same statements in the same order",
+   "sequence": [
+    "after \"\": upstream \"V1\", game \"point1\"",
+    "after \"V1 =\": upstream \"V2 V3\", game \"P1 point2 = P2 RayCastOneWrapper = result = P1 P4\"",
+    "after \"= V2 V3 RayCast\": upstream \"V4 P1 P2 V1\", game \"RayCastOneWrapper point1 point2 result\""
+   ]
+  },
+  {
+   "class": "Box2D.Dynamics.b2World",
+   "member": "method RayCastAll",
+   "reason": "An inner function. The decompiler writes its definition at the top of the method, copies the parameters into named variables, and uses the real names of the variables the inner function shares. Read statement by statement: the same statements in the same order",
+   "sequence": [
+    "after \"\": upstream \"V1\", game \"point1 = P1 point2 = P2 RayCastAllWrapper = result result length = P1 1 result\"",
+    "after \"V1 = new Vector.<b2Fixture>\": upstream \"V1 V1 length = V2 1\", game \"\"",
+    "after \"= V2 1 RayCast\": upstream \"V3 P1 P2 V1\", game \"RayCastAllWrapper point1 point2 result\""
+   ]
+  }
+ ]
+}

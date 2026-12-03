@@ -1,0 +1,325 @@
+package com.miniclip.scrapattack
+{
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.events.TextMessage;
+   import com.miniclip.scrapattack.sound.ScrapAttackAudio;
+   import flash.events.TimerEvent;
+   import flash.utils.Timer;
+   
+   public class GameOverSequence
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _tmr:Timer;
+      
+      private var _world:World;
+      
+      private var _score:Number;
+      
+      private var _record:Boolean;
+      
+      private var _gameWrapper:GameWrapper;
+      
+      public function GameOverSequence(param1:GameWrapper, param2:Boolean)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.scrapattack"),"GameWrapper")
+            param QName(PackageNamespace(""),"Boolean")
+            returns null
+            
+            body
+               maxstack 6
+               localcount 3
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"69"),"_record")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                  pushshort 1000
+                  pushbyte 12
+                  constructprop QName(PackageNamespace("flash.utils"),"Timer"), 2
+                  initproperty QName(PrivateNamespace(null,"69"),"_tmr")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"69"),"_tmr")
+                  getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                  getproperty QName(PackageNamespace(""),"TIMER")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"69"),"handleTimer")
+                  pushfalse
+                  pushbyte 0
+                  pushtrue
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"69"),"_tmr")
+                  callpropvoid QName(PackageNamespace(""),"start"), 0
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                  getproperty QName(PackageNamespace(""),"world")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                  getproperty QName(PackageNamespace(""),"GAME_OVER_THEME")
+                  callpropvoid QName(PackageNamespace(""),"requestSoundEffect"), 1
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function handleTimer(param1:TimerEvent) : void
+      {
+         trait method QName(PrivateNamespace(null,"69"),"handleTimer")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("flash.events"),"TimerEvent")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 5
+                  localcount 4
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushstring ""
+                     setlocal2
+                     jump ofs00a1
+            ofs0009:
+                     label
+                     pushstring "OUT OF ENERGY"
+                     setlocal2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                     getproperty QName(PackageNamespace(""),"world")
+                     findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"TextMessage")
+                     pushbyte 2
+                     getlocal2
+                     pushstring ""
+                     constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"TextMessage"), 3
+                     callpropvoid QName(PackageNamespace(""),"requestMessage"), 1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                     getproperty QName(PackageNamespace(""),"world")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                     getproperty QName(PackageNamespace(""),"VOICE_OUT_OF_ENERGY")
+                     callpropvoid QName(PackageNamespace(""),"requestSoundEffect"), 1
+                     jump ofs00ff
+            ofs0037:
+                     label
+                     jump ofs00ff
+            ofs003c:
+                     label
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"69"),"_record")
+                     iffalse ofs0072
+                     pushstring "NEW HEIGHT RECORD!"
+                     setlocal2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                     getproperty QName(PackageNamespace(""),"world")
+                     findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"TextMessage")
+                     pushbyte 2
+                     getlocal2
+                     pushstring ""
+                     constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"TextMessage"), 3
+                     callpropvoid QName(PackageNamespace(""),"requestMessage"), 1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                     getproperty QName(PackageNamespace(""),"world")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                     getproperty QName(PackageNamespace(""),"VOICE_NEW_HEIGHT_RECORD")
+                     callpropvoid QName(PackageNamespace(""),"requestSoundEffect"), 1
+                     jump ofs0079
+            ofs0072:
+                     getlocal0
+                     pushbyte 4
+                     callpropvoid QName(PrivateNamespace(null,"69"),"reportScore"), 1
+            ofs0079:
+                     jump ofs00ff
+            ofs007d:
+                     label
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"69"),"_record")
+                     iftrue ofs008d
+                     getlocal0
+                     pushbyte 2
+                     callpropvoid QName(PrivateNamespace(null,"69"),"reportScore"), 1
+            ofs008d:
+                     jump ofs00ff
+            ofs0091:
+                     label
+                     getlocal0
+                     pushbyte 2
+                     callpropvoid QName(PrivateNamespace(null,"69"),"reportScore"), 1
+                     jump ofs00ff
+                     jump ofs00a1
+            ofs00a1:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"69"),"_tmr")
+                     getproperty QName(PackageNamespace(""),"currentCount")
+                     setlocal3
+                     pushbyte 1
+                     getlocal3
+                     ifstrictne ofs00b6
+                     pushbyte 0
+                     jump ofs00e9
+            ofs00b6:
+                     pushbyte 2
+                     getlocal3
+                     ifstrictne ofs00c3
+                     pushbyte 1
+                     jump ofs00e9
+            ofs00c3:
+                     pushbyte 3
+                     getlocal3
+                     ifstrictne ofs00d0
+                     pushbyte 2
+                     jump ofs00e9
+            ofs00d0:
+                     pushbyte 4
+                     getlocal3
+                     ifstrictne ofs00dd
+                     pushbyte 3
+                     jump ofs00e9
+            ofs00dd:
+                     jump ofs00e7
+                     pushbyte 4
+                     jump ofs00e7
+            ofs00e7:
+                     pushbyte 4
+            ofs00e9:
+                     kill 3
+                     lookupswitch ofs0091, [ofs0009, ofs0037, ofs003c, ofs007d, ofs0091]
+            ofs00ff:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function reportScore(param1:Number) : void
+         {
+            trait method QName(PrivateNamespace(null,"69"),"reportScore")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 5
+                     localcount 4
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                        iftrue ofs000b
+                        returnvoid
+               ofs000b:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                        getproperty QName(PackageNamespace(""),"world")
+                        iftrue ofs0017
+                        returnvoid
+               ofs0017:
+                        pushstring ""
+                        setlocal2
+                        pushstring ""
+                        getlex QName(PackageNamespace(""),"Math")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                        getproperty QName(PackageNamespace(""),"playerScore")
+                        callproperty QName(PackageNamespace(""),"round"), 1
+                        add
+                        coerce_s
+                        setlocal3
+                        getlocal3
+                        getlex QName(PackageNamespace(""),"RegExp")
+                        pushstring "(\\d)(?=(\\d\\d\\d)+$)"
+                        pushstring "g"
+                        construct 2
+                        pushstring "$1,"
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                        coerce_s
+                        setlocal3
+                        pushstring "TOTAL SCORE: "
+                        getlocal3
+                        add
+                        coerce_s
+                        setlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"69"),"_gameWrapper")
+                        getproperty QName(PackageNamespace(""),"world")
+                        findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"TextMessage")
+                        getlocal1
+                        getlocal2
+                        pushstring ""
+                        constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"TextMessage"), 3
+                        callpropvoid QName(PackageNamespace(""),"requestMessage"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 3
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("GameOverSequence",[PackageNamespace("com.miniclip.scrapattack")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace(""),"Object")
+               newclass 131
+               popscope
+               initproperty QName(PackageNamespace("com.miniclip.scrapattack"),"GameOverSequence")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

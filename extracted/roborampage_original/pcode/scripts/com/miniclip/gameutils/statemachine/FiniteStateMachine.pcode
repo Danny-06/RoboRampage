@@ -1,0 +1,284 @@
+package com.miniclip.gameutils.statemachine
+{
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   
+   public class FiniteStateMachine extends EventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      protected var _currentState:State;
+      
+      protected var _prevState:State;
+      
+      protected var _nextState:State;
+      
+      public function FiniteStateMachine()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      final public function update(param1:Number = 1) : void
+      {
+         trait method QName(PackageNamespace(""),"update")
+            flag FINAL
+            dispid 0
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace(""),"Number")
+               optional Integer(1)
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_currentState")
+                     iffalse ofs0013
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_currentState")
+                     getlocal1
+                     callpropvoid QName(PackageNamespace(""),"update"), 1
+            ofs0013:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         final public function changeState(param1:State) : void
+         {
+            trait method QName(PackageNamespace(""),"changeState")
+               flag FINAL
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"State")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 5
+                     localcount 2
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        iffalse ofs0040
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_currentState")
+                        iffalse ofs0017
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_currentState")
+                        callpropvoid QName(PackageNamespace(""),"exit"), 0
+               ofs0017:
+                        getlocal0
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_currentState")
+                        initproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_prevState")
+                        getlocal0
+                        getlocal1
+                        initproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_currentState")
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_currentState")
+                        getlocal0
+                        callpropvoid QName(PackageNamespace(""),"enter"), 1
+                        findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                        findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                        getlex QName(PackageNamespace("flash.events"),"Event")
+                        getproperty QName(PackageNamespace(""),"CHANGE")
+                        pushfalse
+                        pushfalse
+                        constructprop QName(PackageNamespace("flash.events"),"Event"), 3
+                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+               ofs0040:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            final public function gotoPreviousState() : void
+            {
+               trait method QName(PackageNamespace(""),"gotoPreviousState")
+                  flag FINAL
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_prevState")
+                           callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               final public function gotoNextState() : void
+               {
+                  trait method QName(PackageNamespace(""),"gotoNextState")
+                     flag FINAL
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_nextState")
+                              callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  final public function setNextState(param1:State) : void
+                  {
+                     trait method QName(PackageNamespace(""),"setNextState")
+                        flag FINAL
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"State")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getlocal1
+                                 initproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_nextState")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     final public function get currentState() : State
+                     {
+                        trait getter QName(PackageNamespace(""),"currentState")
+                           flag FINAL
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"State")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_currentState")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("FiniteStateMachine",[PackageNamespace("com.miniclip.gameutils.statemachine")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                           pushscope
+                           getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                           newclass 209
+                           popscope
+                           popscope
+                           initproperty QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"FiniteStateMachine")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

@@ -1,0 +1,530 @@
+package com.miniclip.gameutils
+{
+   import com.miniclip.gamemanager.absoluteURI;
+   import com.miniclip.serialization.json.JSON;
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   import flash.events.ProgressEvent;
+   import flash.net.URLLoader;
+   import flash.net.URLRequest;
+   import flash.system.ApplicationDomain;
+   
+   public class LevelLoader extends EventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      protected var _loaded:Boolean;
+      
+      protected var _levelData:Object;
+      
+      private var _assetLoader:AssetLoader;
+      
+      public function LevelLoader(param1:ApplicationDomain = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("flash.system"),"ApplicationDomain")
+            optional Null()
+            returns null
+            
+            body
+               maxstack 3
+               localcount 2
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("com.miniclip.gameutils"),"AssetLoader")
+                  getlocal1
+                  constructprop QName(PackageNamespace("com.miniclip.gameutils"),"AssetLoader"), 1
+                  initproperty QName(PrivateNamespace(null,"28"),"_assetLoader")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function load(param1:String) : void
+      {
+         trait method QName(PackageNamespace(""),"load")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"String")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     iftrue ofs0008
+                     returnvoid
+            ofs0008:
+                     getlocal0
+                     getlocal1
+                     callpropvoid QName(PrivateNamespace(null,"28"),"loadLevelData"), 1
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         protected function handleAssetsLoaded(param1:Event) : void
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"handleAssetsLoaded")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("flash.events"),"Event")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 2
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        iffalse ofs0018
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"target")
+                        getlex QName(PackageNamespace("flash.events"),"Event")
+                        getproperty QName(PackageNamespace(""),"COMPLETE")
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"handleAssetsLoaded")
+                        callpropvoid Multiname("removeEventListener",[PrivateNamespace(null,"28"),PackageNamespace("com.miniclip.gameutils"),PackageNamespace(""),ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),PrivateNamespace(null,"286"),PackageInternalNs("com.miniclip.gameutils"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.gameutils:LevelLoader"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 2
+               ofs0018:
+                        getlocal0
+                        callpropvoid QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"notifyCompleteEvent"), 0
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            protected function notifyCompleteEvent() : void
+            {
+               trait method QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"notifyCompleteEvent")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 1
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           pushtrue
+                           initproperty QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"_loaded")
+                           findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                           findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                           getlex QName(PackageNamespace("flash.events"),"Event")
+                           getproperty QName(PackageNamespace(""),"COMPLETE")
+                           constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                           callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function loadLevelData(param1:String) : void
+               {
+                  trait method QName(PrivateNamespace(null,"28"),"loadLevelData")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 4
+                           localcount 3
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace("flash.net"),"URLLoader")
+                              constructprop QName(PackageNamespace("flash.net"),"URLLoader"), 0
+                              coerce QName(PackageNamespace("flash.net"),"URLLoader")
+                              setlocal2
+                              getlocal2
+                              getlex QName(PackageNamespace("flash.events"),"Event")
+                              getproperty QName(PackageNamespace(""),"COMPLETE")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"28"),"handleLevelDataLoaded")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlocal2
+                              findpropstrict QName(PackageNamespace("flash.net"),"URLRequest")
+                              findpropstrict QName(PackageNamespace("com.miniclip.gamemanager"),"absoluteURI")
+                              getlocal1
+                              callproperty QName(PackageNamespace("com.miniclip.gamemanager"),"absoluteURI"), 1
+                              constructprop QName(PackageNamespace("flash.net"),"URLRequest"), 1
+                              callpropvoid QName(PackageNamespace(""),"load"), 1
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function loadAssets(param1:Array) : Boolean
+                  {
+                     trait method QName(PrivateNamespace(null,"28"),"loadAssets")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"Array")
+                           returns QName(PackageNamespace(""),"Boolean")
+                           
+                           body
+                              maxstack 3
+                              localcount 3
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"28"),"_assetLoader")
+                                 getlex QName(PackageNamespace("flash.events"),"Event")
+                                 getproperty QName(PackageNamespace(""),"COMPLETE")
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"handleAssetsLoaded")
+                                 callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"28"),"_assetLoader")
+                                 getlex QName(PackageNamespace("flash.events"),"ProgressEvent")
+                                 getproperty QName(PackageNamespace(""),"PROGRESS")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"28"),"handleAssetsProgress")
+                                 callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"28"),"_assetLoader")
+                                 getlocal1
+                                 callproperty QName(PackageNamespace(""),"load"), 1
+                                 convert_b
+                                 setlocal2
+                                 getlocal2
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function handleLevelDataLoaded(param1:Event) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"28"),"handleLevelDataLoaded")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.events"),"Event")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 5
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal1
+                                    iffalse ofs0018
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"target")
+                                    getlex QName(PackageNamespace("flash.events"),"Event")
+                                    getproperty QName(PackageNamespace(""),"COMPLETE")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"28"),"handleLevelDataLoaded")
+                                    callpropvoid Multiname("removeEventListener",[PrivateNamespace(null,"28"),PackageNamespace("com.miniclip.gameutils"),PackageNamespace(""),ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),PrivateNamespace(null,"286"),PackageInternalNs("com.miniclip.gameutils"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.gameutils:LevelLoader"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")]), 2
+                           ofs0018:
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"target")
+                                    getproperty Multiname("data",[PrivateNamespace(null,"28"),PackageNamespace("com.miniclip.gameutils"),PackageNamespace(""),ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),PrivateNamespace(null,"286"),PackageInternalNs("com.miniclip.gameutils"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.gameutils:LevelLoader"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                    coerce_s
+                                    setlocal2
+                                    getlocal0
+                                    getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSON")
+                                    getlocal2
+                                    callproperty QName(PackageNamespace(""),"decode"), 1
+                                    initproperty QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"_levelData")
+                                    getlocal0
+                                    getproperty QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"_levelData")
+                                    getproperty Multiname("assets",[PrivateNamespace(null,"28"),PackageNamespace("com.miniclip.gameutils"),PackageNamespace(""),ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),PrivateNamespace(null,"286"),PackageInternalNs("com.miniclip.gameutils"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.gameutils:LevelLoader"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                    coerce QName(PackageNamespace(""),"Array")
+                                    setlocal3
+                                    pushfalse
+                                    setlocal 4
+                                    getlocal3
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    pushbyte 0
+                                    ifngt ofs004d
+                                    getlocal0
+                                    getlocal3
+                                    callproperty QName(PrivateNamespace(null,"28"),"loadAssets"), 1
+                                    convert_b
+                                    setlocal 4
+                           ofs004d:
+                                    getlocal 4
+                                    iftrue ofs0058
+                                    getlocal0
+                                    callpropvoid QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"notifyCompleteEvent"), 0
+                           ofs0058:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function handleAssetsProgress(param1:ProgressEvent) : void
+                        {
+                           trait method QName(PrivateNamespace(null,"28"),"handleAssetsProgress")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace("flash.events"),"ProgressEvent")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 3
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal1
+                                       getproperty QName(PackageNamespace(""),"target")
+                                       getlex QName(PackageNamespace("com.miniclip.gameutils"),"AssetLoader")
+                                       astypelate
+                                       coerce QName(PackageNamespace("com.miniclip.gameutils"),"AssetLoader")
+                                       setlocal2
+                                       findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                       findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                                       getlex QName(PackageNamespace("flash.events"),"ProgressEvent")
+                                       getproperty QName(PackageNamespace(""),"PROGRESS")
+                                       constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                                       callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function get loaded() : Boolean
+                           {
+                              trait getter QName(PackageNamespace(""),"loaded")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"Boolean")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"_loaded")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function get levelData() : Object
+                              {
+                                 trait getter QName(PackageNamespace(""),"levelData")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"Object")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(ProtectedNamespace("com.miniclip.gameutils:LevelLoader"),"_levelData")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function get bytesLoaded() : Number
+                                 {
+                                    trait getter QName(PackageNamespace(""),"bytesLoaded")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"Number")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"28"),"_assetLoader")
+                                                getproperty QName(PackageNamespace(""),"bytesLoaded")
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function get bytesTotal() : Number
+                                    {
+                                       trait getter QName(PackageNamespace(""),"bytesTotal")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"Number")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 1
+                                                initscopedepth 5
+                                                maxscopedepth 6
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"28"),"_assetLoader")
+                                                   getproperty QName(PackageNamespace(""),"bytesTotal")
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function get percentageLoaded() : Number
+                                       {
+                                          trait getter QName(PackageNamespace(""),"percentageLoaded")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"Number")
+                                                
+                                                body
+                                                   maxstack 3
+                                                   localcount 1
+                                                   initscopedepth 5
+                                                   maxscopedepth 6
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"28"),"_assetLoader")
+                                                      getproperty QName(PackageNamespace(""),"bytesTotal")
+                                                      pushbyte 0
+                                                      ifnle ofs0012
+                                                      pushbyte 0
+                                                      returnvalue
+                                             ofs0012:
+                                                      getlex QName(PackageNamespace(""),"Math")
+                                                      pushbyte 100
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"28"),"_assetLoader")
+                                                      getproperty QName(PackageNamespace(""),"bytesLoaded")
+                                                      multiply
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"28"),"_assetLoader")
+                                                      getproperty QName(PackageNamespace(""),"bytesTotal")
+                                                      divide
+                                                      callproperty QName(PackageNamespace(""),"floor"), 1
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                       }
+                                    }
+                                    
+                                    method
+                                       name null
+                                       returns null
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 1
+                                          initscopedepth 1
+                                          maxscopedepth 4
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             findpropstrict Multiname("LevelLoader",[PackageNamespace("com.miniclip.gameutils")])
+                                             getlex QName(PackageNamespace(""),"Object")
+                                             pushscope
+                                             getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                             pushscope
+                                             getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                             newclass 54
+                                             popscope
+                                             popscope
+                                             initproperty QName(PackageNamespace("com.miniclip.gameutils"),"LevelLoader")
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                    

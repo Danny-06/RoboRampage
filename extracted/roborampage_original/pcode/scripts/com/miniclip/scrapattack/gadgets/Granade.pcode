@@ -1,0 +1,230 @@
+package com.miniclip.scrapattack.gadgets
+{
+   import Box2D.Dynamics.b2FilterData;
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.actors.Projectile;
+   import com.miniclip.box2dgame.types.ContactNotification;
+   import com.miniclip.box2dgame.types.Material;
+   import com.miniclip.scrapattack.actors.Explosion;
+   import flash.geom.Point;
+   
+   public class Granade extends Projectile
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _explosion:Explosion;
+      
+      public function Granade(param1:World, param2:Point = null, param3:Point = null, param4:Material = null, param5:b2FilterData = null, param6:Explosion = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+            param QName(PackageNamespace("flash.geom"),"Point")
+            param QName(PackageNamespace("flash.geom"),"Point")
+            param QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material")
+            param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Explosion")
+            optional Null()
+            optional Null()
+            optional Null()
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 9
+               localcount 7
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  pushfalse
+                  pushtrue
+                  getlocal 4
+                  getlocal 5
+                  pushdouble 0.3
+                  constructsuper 8
+                  findproperty QName(PackageNamespace(""),"lifeSpan")
+                  pushbyte 3
+                  initproperty QName(PackageNamespace(""),"lifeSpan")
+                  findproperty QName(PackageNamespace(""),"damagePoints")
+                  pushbyte 0
+                  initproperty QName(PackageNamespace(""),"damagePoints")
+                  getlocal 6
+                  iftrue ofs003c
+                  findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Explosion")
+                  getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                  getlocal2
+                  pushbyte 3
+                  pushshort 600
+                  pushnull
+                  constructprop QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Explosion"), 5
+                  coerce QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Explosion")
+                  setlocal 6
+         ofs003c:
+                  getlocal0
+                  getlocal 6
+                  initproperty QName(PrivateNamespace(null,"214"),"_explosion")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override protected function onCollision(param1:ContactNotification) : void
+      {
+         trait method QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Granade"),"onCollision")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 7
+                  maxscopedepth 8
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"actorB")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Explosion")
+                     istypelate
+                     iffalse ofs0012
+                     jump ofs0017
+            ofs0012:
+                     getlocal0
+                     callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Granade"),"onTerminate"), 0
+            ofs0017:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override protected function onTerminate() : void
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Granade"),"onTerminate")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 7
+                     maxscopedepth 8
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Granade"),"onExplode"), 0
+                        getlocal0
+                        callsupervoid QName(ProtectedNamespace("com.miniclip.box2dgame.actors:Projectile"),"onTerminate"), 0
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override protected function onExplode() : void
+            {
+               trait method QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:Granade"),"onExplode")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 7
+                        maxscopedepth 8
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"214"),"_explosion")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"position")
+                           callproperty QName(PackageNamespace(""),"clone"), 0
+                           callpropvoid QName(PackageNamespace(""),"setPosition"), 1
+                           getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"214"),"_explosion")
+                           callpropvoid QName(PackageNamespace(""),"addActor"), 1
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+            }
+         }
+         
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 1
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  findpropstrict Multiname("Granade",[PackageNamespace("com.miniclip.scrapattack.gadgets")])
+                  getlex QName(PackageNamespace(""),"Object")
+                  pushscope
+                  getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                  pushscope
+                  getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"BaseActor")
+                  pushscope
+                  getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                  pushscope
+                  getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                  newclass 431
+                  popscope
+                  popscope
+                  popscope
+                  popscope
+                  initproperty QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Granade")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+         

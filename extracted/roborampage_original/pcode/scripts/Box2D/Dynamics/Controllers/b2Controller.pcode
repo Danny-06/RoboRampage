@@ -1,0 +1,465 @@
+package Box2D.Dynamics.Controllers
+{
+   import Box2D.Common.b2internal;
+   import Box2D.Dynamics.b2Body;
+   import Box2D.Dynamics.b2DebugDraw;
+   import Box2D.Dynamics.b2TimeStep;
+   import Box2D.Dynamics.b2World;
+   
+   use namespace b2internal;
+   
+   public class b2Controller
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      b2internal var m_next:b2Controller;
+      
+      b2internal var m_prev:b2Controller;
+      
+      protected var m_bodyList:b2ControllerEdge;
+      
+      protected var m_bodyCount:int;
+      
+      b2internal var m_world:b2World;
+      
+      public function b2Controller()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function Step(param1:b2TimeStep) : void
+      {
+         trait method QName(PackageNamespace(""),"Step")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("Box2D.Dynamics"),"b2TimeStep")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 1
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function Draw(param1:b2DebugDraw) : void
+         {
+            trait method QName(PackageNamespace(""),"Draw")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Box2D.Dynamics"),"b2DebugDraw")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 1
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function AddBody(param1:b2Body) : void
+            {
+               trait method QName(PackageNamespace(""),"AddBody")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 5
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(PackageNamespace("Box2D.Dynamics.Controllers"),"b2ControllerEdge")
+                           constructprop QName(PackageNamespace("Box2D.Dynamics.Controllers"),"b2ControllerEdge"), 0
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Controllers"),"b2ControllerEdge")
+                           setlocal2
+                           getlocal2
+                           getlocal0
+                           setproperty QName(PackageNamespace(""),"controller")
+                           getlocal2
+                           getlocal1
+                           setproperty QName(PackageNamespace(""),"body")
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyList")
+                           setproperty QName(PackageNamespace(""),"nextBody")
+                           getlocal2
+                           pushnull
+                           setproperty QName(PackageNamespace(""),"prevBody")
+                           getlocal0
+                           getlocal2
+                           initproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyList")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"nextBody")
+                           iffalse ofs0039
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"nextBody")
+                           getlocal2
+                           setproperty QName(PackageNamespace(""),"prevBody")
+                  ofs0039:
+                           getlocal0
+                           dup
+                           setlocal3
+                           getproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyCount")
+                           increment_i
+                           setlocal 4
+                           getlocal3
+                           getlocal 4
+                           setproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyCount")
+                           kill 4
+                           kill 3
+                           getlocal2
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_controllerList")
+                           setproperty QName(PackageNamespace(""),"nextController")
+                           getlocal2
+                           pushnull
+                           setproperty QName(PackageNamespace(""),"prevController")
+                           getlocal1
+                           getlocal2
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_controllerList")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"nextController")
+                           iffalse ofs006e
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"nextController")
+                           getlocal2
+                           setproperty QName(PackageNamespace(""),"prevController")
+                  ofs006e:
+                           getlocal1
+                           dup
+                           setlocal3
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_controllerCount")
+                           increment_i
+                           setlocal 4
+                           getlocal3
+                           getlocal 4
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_controllerCount")
+                           kill 4
+                           kill 3
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function RemoveBody(param1:b2Body) : void
+               {
+                  trait method QName(PackageNamespace(""),"RemoveBody")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 5
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal1
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_controllerList")
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Controllers"),"b2ControllerEdge")
+                              setlocal2
+                              jump ofs0017
+                     ofs000e:
+                              label
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"nextController")
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Controllers"),"b2ControllerEdge")
+                              setlocal2
+                     ofs0017:
+                              getlocal2
+                              convert_b
+                              dup
+                              iffalse ofs0026
+                              pop
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"controller")
+                              getlocal0
+                              equals
+                              not
+                     ofs0026:
+                              iftrue ofs000e
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"prevBody")
+                              iffalse ofs003d
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"prevBody")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"nextBody")
+                              setproperty QName(PackageNamespace(""),"nextBody")
+                     ofs003d:
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"nextBody")
+                              iffalse ofs0050
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"nextBody")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"prevBody")
+                              setproperty QName(PackageNamespace(""),"prevBody")
+                     ofs0050:
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"nextController")
+                              iffalse ofs0063
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"nextController")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"prevController")
+                              setproperty QName(PackageNamespace(""),"prevController")
+                     ofs0063:
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"prevController")
+                              iffalse ofs0076
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"prevController")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"nextController")
+                              setproperty QName(PackageNamespace(""),"nextController")
+                     ofs0076:
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyList")
+                              getlocal2
+                              ifne ofs0087
+                              getlocal0
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"nextBody")
+                              initproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyList")
+                     ofs0087:
+                              getlocal1
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_controllerList")
+                              getlocal2
+                              ifne ofs0098
+                              getlocal1
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"nextController")
+                              setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_controllerList")
+                     ofs0098:
+                              getlocal1
+                              dup
+                              setlocal3
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_controllerCount")
+                              decrement_i
+                              setlocal 4
+                              getlocal3
+                              getlocal 4
+                              setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_controllerCount")
+                              kill 4
+                              kill 3
+                              getlocal0
+                              dup
+                              setlocal3
+                              getproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyCount")
+                              decrement_i
+                              setlocal 4
+                              getlocal3
+                              getlocal 4
+                              setproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyCount")
+                              kill 4
+                              kill 3
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function Clear() : void
+                  {
+                     trait method QName(PackageNamespace(""),"Clear")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 jump ofs0013
+                        ofs0006:
+                                 label
+                                 getlocal0
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyList")
+                                 getproperty QName(PackageNamespace(""),"body")
+                                 callpropvoid QName(PackageNamespace(""),"RemoveBody"), 1
+                        ofs0013:
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyList")
+                                 iftrue ofs0006
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function GetNext() : b2Controller
+                     {
+                        trait method QName(PackageNamespace(""),"GetNext")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace("Box2D.Dynamics.Controllers"),"b2Controller")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function GetWorld() : b2World
+                        {
+                           trait method QName(PackageNamespace(""),"GetWorld")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace("Box2D.Dynamics"),"b2World")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function GetBodyList() : b2ControllerEdge
+                           {
+                              trait method QName(PackageNamespace(""),"GetBodyList")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace("Box2D.Dynamics.Controllers"),"b2ControllerEdge")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(ProtectedNamespace("Box2D.Dynamics.Controllers:b2Controller"),"m_bodyList")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 3
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("b2Controller",[PackageNamespace("Box2D.Dynamics.Controllers")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 newclass 299
+                                 popscope
+                                 initproperty QName(PackageNamespace("Box2D.Dynamics.Controllers"),"b2Controller")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

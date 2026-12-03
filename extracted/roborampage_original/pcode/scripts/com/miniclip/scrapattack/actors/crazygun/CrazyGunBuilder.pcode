@@ -1,0 +1,1067 @@
+package com.miniclip.scrapattack.actors.crazygun
+{
+   import Box2D.Dynamics.Joints.b2RevoluteJoint;
+   import Box2D.Dynamics.b2Body;
+   import Box2D.Dynamics.b2FilterData;
+   import Box2D.Dynamics.b2FixtureDef;
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.box2dgame.actors.Projectile;
+   import com.miniclip.box2dgame.types.Material;
+   import com.miniclip.box2dgame.types.PolygonDefinition;
+   import com.miniclip.box2dgame.types.RegularPolygonDefinition;
+   import com.miniclip.scrapattack.GlobalSettings;
+   import com.miniclip.scrapattack.actors.ActorBuilder;
+   import com.miniclip.scrapattack.gadgets.Bullet;
+   import com.miniclip.scrapattack.gadgets.Gun;
+   import com.miniclip.scrapattack.utils.CategoryBits;
+   import com.miniclip.scrapattack.utils.Materials;
+   import com.miniclip.scrapattack.utils.RobotFactory;
+   import flash.geom.Point;
+   
+   public class CrazyGunBuilder extends ActorBuilder
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _wheelOffset:Number = 0.75;
+      
+      private var _wheelDiameter:Number = 1;
+      
+      private var _bulletPrototype:Projectile;
+      
+      private var _factory:RobotFactory;
+      
+      public function CrazyGunBuilder(param1:World, param2:RobotFactory)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+            param QName(PackageNamespace("com.miniclip.scrapattack.utils"),"RobotFactory")
+            returns null
+            
+            body
+               maxstack 3
+               localcount 3
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  pushbyte 1
+                  constructsuper 2
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"152"),"_factory")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function destroy() : void
+      {
+         trait method QName(PackageNamespace(""),"destroy")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     pushnull
+                     initproperty QName(PrivateNamespace(null,"152"),"_factory")
+                     getlocal0
+                     callsupervoid QName(PackageNamespace(""),"destroy"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function getTrunk(param1:b2FilterData) : b2Body
+         {
+            trait method QName(PackageNamespace(""),"getTrunk")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                  returns QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                  
+                  body
+                     maxstack 4
+                     localcount 4
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        callproperty QName(PrivateNamespace(null,"152"),"getHeadFixture"), 0
+                        coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                        setlocal2
+                        getlocal2
+                        getlocal1
+                        setproperty QName(PackageNamespace(""),"filter")
+                        getlex Multiname("Vector",[PrivateNamespace(null,"152"),PackageNamespace(""),PrivateNamespace(null,"370"),PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),PackageInternalNs("com.miniclip.scrapattack.actors.crazygun"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                        getlex QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                        applytype 1
+                        construct 0
+                        coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")>)
+                        setlocal3
+                        getlocal3
+                        getlocal2
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                        getproperty QName(PackageNamespace(""),"partFactory")
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                        getproperty QName(PackageNamespace(""),"world")
+                        getlocal3
+                        pushtrue
+                        callproperty QName(PackageNamespace(""),"createTrunk"), 3
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function getBase(param1:b2FilterData) : b2Body
+            {
+               trait method QName(PackageNamespace(""),"getBase")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                     returns QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     
+                     body
+                        maxstack 8
+                        localcount 6
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex Multiname("Vector",[PrivateNamespace(null,"152"),PackageNamespace(""),PrivateNamespace(null,"370"),PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),PackageInternalNs("com.miniclip.scrapattack.actors.crazygun"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                           getlex QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                           applytype 1
+                           construct 0
+                           coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")>)
+                           setlocal2
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           pushdouble 0.75
+                           pushdouble 0.3
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           pushdouble 0.75
+                           pushdouble 0.66
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           pushdouble -0.75
+                           pushdouble 0.66
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           pushdouble -0.75
+                           pushdouble 0.3
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           pushbyte 0
+                           pushdouble 0
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 5
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material")
+                           pushbyte 0
+                           dup
+                           pushdouble 0.1
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material"), 3
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           setlocal3
+                           getlocal3
+                           getlocal1
+                           setproperty QName(PackageNamespace(""),"filter")
+                           getlocal2
+                           getlocal3
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           pushdouble 0.5
+                           pushdouble 1.2
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           pushdouble 0.5
+                           pushdouble 2.2
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           pushdouble -0.5
+                           pushdouble 2.2
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           pushdouble -0.5
+                           pushdouble 1.2
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 4
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material")
+                           pushbyte 0
+                           dup
+                           pushbyte 20
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material"), 3
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           dup
+                           setlocal 4
+                           getproperty QName(PackageNamespace(""),"filter")
+                           pushbyte 0
+                           setproperty QName(PackageNamespace(""),"maskBits")
+                           getlocal2
+                           getlocal 4
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                           getproperty QName(PackageNamespace(""),"partFactory")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                           getproperty QName(PackageNamespace(""),"world")
+                           getlocal2
+                           pushfalse
+                           callproperty QName(PackageNamespace(""),"createTrunk"), 3
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           dup
+                           setlocal 5
+                           pushbyte 1
+                           callpropvoid QName(PackageNamespace(""),"SetAngularDamping"), 1
+                           getlocal 5
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function getWheel(param1:b2FilterData) : b2Body
+               {
+                  trait method QName(PackageNamespace(""),"getWheel")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                        returns QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                        
+                        body
+                           maxstack 7
+                           localcount 2
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                              getproperty QName(PackageNamespace(""),"partFactory")
+                              getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                              getproperty QName(PackageNamespace(""),"world")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"152"),"_wheelDiameter")
+                              pushbyte 0
+                              getlocal1
+                              pushfalse
+                              getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                              getproperty QName(PackageNamespace(""),"CRAZY_WHEEL")
+                              callproperty QName(PackageNamespace(""),"createWheel"), 6
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function createMotor(param1:b2Body, param2:b2Body, param3:Number) : b2RevoluteJoint
+                  {
+                     trait method QName(PackageNamespace(""),"createMotor")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           param QName(PackageNamespace(""),"Number")
+                           returns QName(PackageNamespace("Box2D.Dynamics.Joints"),"b2RevoluteJoint")
+                           
+                           body
+                              maxstack 9
+                              localcount 5
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                                 getproperty QName(PackageNamespace(""),"partFactory")
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                                 getproperty QName(PackageNamespace(""),"world")
+                                 getlocal1
+                                 getlocal2
+                                 findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                 getlocal3
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"152"),"_wheelOffset")
+                                 multiply
+                                 pushdouble 0.66
+                                 constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                 findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                 pushbyte 0
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"152"),"_wheelDiameter")
+                                 negate
+                                 pushbyte 2
+                                 divide
+                                 constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                 callproperty QName(PackageNamespace(""),"createMotor"), 5
+                                 coerce QName(PackageNamespace("Box2D.Dynamics.Joints"),"b2RevoluteJoint")
+                                 dup
+                                 setlocal 4
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function createWaistJoint(param1:b2Body, param2:b2Body) : b2RevoluteJoint
+                     {
+                        trait method QName(PackageNamespace(""),"createWaistJoint")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                              param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                              returns QName(PackageNamespace("Box2D.Dynamics.Joints"),"b2RevoluteJoint")
+                              
+                              body
+                                 maxstack 8
+                                 localcount 4
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                                    getproperty QName(PackageNamespace(""),"partFactory")
+                                    getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                                    getproperty QName(PackageNamespace(""),"world")
+                                    getlocal1
+                                    getlocal2
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                    pushbyte 0
+                                    dup
+                                    constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                    pushbyte 0
+                                    dup
+                                    constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                    callproperty QName(PackageNamespace(""),"createRevoluteJoint"), 5
+                                    coerce QName(PackageNamespace("Box2D.Dynamics.Joints"),"b2RevoluteJoint")
+                                    setlocal3
+                                    getlocal3
+                                    getlex QName(PackageNamespace(""),"Math")
+                                    getproperty QName(PackageNamespace(""),"PI")
+                                    negate
+                                    pushdouble 2.1
+                                    divide
+                                    getlex QName(PackageNamespace(""),"Math")
+                                    getproperty QName(PackageNamespace(""),"PI")
+                                    pushdouble 2.1
+                                    divide
+                                    callpropvoid QName(PackageNamespace(""),"SetLimits"), 2
+                                    getlocal3
+                                    pushtrue
+                                    callpropvoid QName(PackageNamespace(""),"EnableLimit"), 1
+                                    getlocal3
+                                    pushbyte 20
+                                    callpropvoid QName(PackageNamespace(""),"SetMaxMotorTorque"), 1
+                                    getlocal3
+                                    pushtrue
+                                    callpropvoid QName(PackageNamespace(""),"EnableMotor"), 1
+                                    getlocal3
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function getWeapon(param1:CrazyGun) : Gun
+                        {
+                           trait method QName(PackageNamespace(""),"getWeapon")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),"CrazyGun")
+                                 returns QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Gun")
+                                 
+                                 body
+                                    maxstack 4
+                                    localcount 3
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnull
+                                       coerce QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Gun")
+                                       setlocal2
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Gun")
+                                       getlocal1
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Gun"), 1
+                                       coerce QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Gun")
+                                       setlocal2
+                                       getlocal2
+                                       pushtrue
+                                       setproperty QName(PackageNamespace(""),"automaticRepetition")
+                                       getlocal2
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack"),"GlobalSettings")
+                                       getproperty QName(PackageNamespace(""),"crazyGunWeaponReloadtime")
+                                       pushbyte 20
+                                       add
+                                       getlocal1
+                                       getproperty QName(PackageNamespace(""),"crazyGunConfig")
+                                       getproperty QName(PackageNamespace(""),"aggressiveness")
+                                       pushbyte 4
+                                       multiply
+                                       subtract
+                                       setproperty QName(PackageNamespace(""),"reloadTime")
+                                       getlocal2
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"reloadTime")
+                                       pushbyte 2
+                                       multiply
+                                       setproperty QName(PackageNamespace(""),"reloadTime")
+                                       getlocal2
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack"),"GlobalSettings")
+                                       getproperty QName(PackageNamespace(""),"crazyGunWeaponAmmoSpeed")
+                                       setproperty QName(PackageNamespace(""),"ammunitionSpeed")
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"position")
+                                       pushbyte 0
+                                       setproperty QName(PackageNamespace(""),"x")
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"position")
+                                       pushdouble -0.6
+                                       setproperty QName(PackageNamespace(""),"y")
+                                       getlocal2
+                                       pushdouble 2.2
+                                       setproperty QName(PackageNamespace(""),"length")
+                                       getlocal2
+                                       pushbyte 1
+                                       setproperty QName(PackageNamespace(""),"errorRate")
+                                       getlocal2
+                                       getlocal0
+                                       getlocal1
+                                       getproperty QName(PackageNamespace(""),"world")
+                                       callproperty QName(PrivateNamespace(null,"152"),"getBulletPrototype"), 1
+                                       setproperty QName(PackageNamespace(""),"projectilePrototype")
+                                       getlocal2
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function getDebris(param1:CrazyGun) : Vector.<Actor>
+                           {
+                              trait method QName(PackageNamespace(""),"getDebris")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),"CrazyGun")
+                                    returns TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")>)
+                                    
+                                    body
+                                       maxstack 10
+                                       localcount 9
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushnull
+                                          coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")>)
+                                          setlocal3
+                                          getlex Multiname("Vector",[PrivateNamespace(null,"152"),PackageNamespace(""),PrivateNamespace(null,"370"),PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),PackageInternalNs("com.miniclip.scrapattack.actors.crazygun"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                          getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                          applytype 1
+                                          construct 0
+                                          coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")>)
+                                          setlocal2
+                                          getlex Multiname("Vector",[PrivateNamespace(null,"152"),PackageNamespace(""),PrivateNamespace(null,"370"),PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),PackageInternalNs("com.miniclip.scrapattack.actors.crazygun"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                          getlex QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                          applytype 1
+                                          construct 0
+                                          coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")>)
+                                          setlocal3
+                                          getlocal3
+                                          findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"RegularPolygonDefinition")
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushbyte 0
+                                          dup
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          pushdouble 0.5
+                                          pushbyte 8
+                                          getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                                          getproperty QName(PackageNamespace(""),"INSANESAW_HEAD")
+                                          constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"RegularPolygonDefinition"), 4
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal2
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                                          pushstring "WheelDebris2"
+                                          getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"terrain")
+                                          getlocal3
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          getproperty QName(PackageNamespace(""),"x")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_wheelOffset")
+                                          subtract
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          getproperty QName(PackageNamespace(""),"y")
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble 0.5
+                                          pushbyte -4
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          pushbyte 1
+                                          callproperty QName(PackageNamespace(""),"createDebris"), 7
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal2
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                                          pushstring "WheelDebris2"
+                                          getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"terrain")
+                                          getlocal3
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          getproperty QName(PackageNamespace(""),"x")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_wheelOffset")
+                                          add
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          getproperty QName(PackageNamespace(""),"y")
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.5
+                                          pushbyte -3
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          pushbyte -1
+                                          callproperty QName(PackageNamespace(""),"createDebris"), 7
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlex Multiname("Vector",[PrivateNamespace(null,"152"),PackageNamespace(""),PrivateNamespace(null,"370"),PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),PackageInternalNs("com.miniclip.scrapattack.actors.crazygun"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                          getlex QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                          applytype 1
+                                          construct 0
+                                          coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")>)
+                                          setlocal3
+                                          newarray 0
+                                          coerce QName(PackageNamespace(""),"Array")
+                                          dup
+                                          setlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble 0.5833333333333334
+                                          pushdouble -0.016666666666666666
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble 0.95
+                                          pushdouble 0.55
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble 0.7833333333333333
+                                          pushdouble 0.75
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.8833333333333333
+                                          pushdouble 0.8166666666666667
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.9166666666666666
+                                          pushdouble 0.5166666666666667
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.55
+                                          pushdouble 0.05
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble 0.05
+                                          pushdouble -0.21666666666666667
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                                          getlocal 4
+                                          getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                                          getproperty QName(PackageNamespace(""),"INSANESAW_HEAD")
+                                          constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                                          coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                          setlocal 5
+                                          getlocal3
+                                          getlocal 5
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal2
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                                          pushstring "crazygun.DebrisBase"
+                                          getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"terrain")
+                                          getlocal3
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          callproperty QName(PackageNamespace(""),"clone"), 0
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushbyte 0
+                                          pushbyte -3
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          pushbyte -1
+                                          callproperty QName(PackageNamespace(""),"createDebris"), 7
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlex Multiname("Vector",[PrivateNamespace(null,"152"),PackageNamespace(""),PrivateNamespace(null,"370"),PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),PackageInternalNs("com.miniclip.scrapattack.actors.crazygun"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                          getlex QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                          applytype 1
+                                          construct 0
+                                          coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")>)
+                                          setlocal3
+                                          newarray 0
+                                          coerce QName(PackageNamespace(""),"Array")
+                                          dup
+                                          setlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.18333333333333332
+                                          pushdouble 0.6833333333333333
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.016666666666666666
+                                          pushdouble -0.016666666666666666
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble 0.38333333333333336
+                                          pushdouble 0.15
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble 0.35
+                                          pushdouble 0.45
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.11666666666666667
+                                          pushdouble 0.9166666666666666
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                                          getlocal 4
+                                          getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                                          getproperty QName(PackageNamespace(""),"INSANESAW_HEAD")
+                                          constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                                          coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                          setlocal 6
+                                          getlocal3
+                                          getlocal 6
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          newarray 0
+                                          coerce QName(PackageNamespace(""),"Array")
+                                          dup
+                                          setlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.8833333333333333
+                                          pushdouble -0.85
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.45
+                                          pushdouble -1.15
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.11666666666666667
+                                          pushdouble -0.7833333333333333
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.5833333333333334
+                                          pushdouble -0.21666666666666667
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                                          getlocal 4
+                                          getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                                          getproperty QName(PackageNamespace(""),"INSANESAW_HEAD")
+                                          constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                                          coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                          setlocal 7
+                                          getlocal3
+                                          getlocal 7
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          newarray 0
+                                          coerce QName(PackageNamespace(""),"Array")
+                                          dup
+                                          setlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.6833333333333333
+                                          pushdouble 0.4166666666666667
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.45
+                                          pushdouble -1.15
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble 0.25
+                                          pushdouble -0.38333333333333336
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal 4
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.18333333333333332
+                                          pushdouble 0.6833333333333333
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                                          getlocal 4
+                                          getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                                          getproperty QName(PackageNamespace(""),"INSANESAW_HEAD")
+                                          constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                                          coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                          setlocal 8
+                                          getlocal3
+                                          getlocal 8
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal2
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                                          pushstring "crazygun.DebrisHead"
+                                          getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"terrain")
+                                          getlocal3
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushdouble -0.13
+                                          pushbyte -1
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callproperty QName(PackageNamespace(""),"add"), 1
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushbyte 0
+                                          pushbyte -5
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          pushbyte -1
+                                          callproperty QName(PackageNamespace(""),"createDebris"), 7
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlex Multiname("Vector",[PrivateNamespace(null,"152"),PackageNamespace(""),PrivateNamespace(null,"370"),PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),PackageInternalNs("com.miniclip.scrapattack.actors.crazygun"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors.crazygun:CrazyGunBuilder"),StaticProtectedNs("com.miniclip.scrapattack.actors:ActorBuilder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                          getlex QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                          applytype 1
+                                          construct 0
+                                          coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")>)
+                                          setlocal3
+                                          getlocal3
+                                          findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"RegularPolygonDefinition")
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushbyte 0
+                                          dup
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          pushdouble 0.5
+                                          pushbyte 8
+                                          getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                                          getproperty QName(PackageNamespace(""),"INSANESAW_HEAD")
+                                          constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"RegularPolygonDefinition"), 4
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal2
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                                          pushstring "WheelDebris"
+                                          getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"terrain")
+                                          getlocal3
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_wheelOffset")
+                                          negate
+                                          pushbyte 0
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callproperty QName(PackageNamespace(""),"add"), 1
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushbyte -1
+                                          pushbyte -4
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          pushbyte -1
+                                          callproperty QName(PackageNamespace(""),"createDebris"), 7
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal2
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_factory")
+                                          pushstring "WheelDebris"
+                                          getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors:ActorBuilder"),"_world")
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"terrain")
+                                          getlocal3
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"position")
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"152"),"_wheelOffset")
+                                          pushbyte 0
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          callproperty QName(PackageNamespace(""),"add"), 1
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          pushbyte 1
+                                          pushbyte -5
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          pushbyte 1
+                                          callproperty QName(PackageNamespace(""),"createDebris"), 7
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                          getlocal2
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function getBulletPrototype(param1:World) : Projectile
+                              {
+                                 trait method QName(PrivateNamespace(null,"152"),"getBulletPrototype")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+                                       returns QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                                       
+                                       body
+                                          maxstack 9
+                                          localcount 4
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             pushnull
+                                             coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                                             setlocal3
+                                             pushfalse
+                                             setlocal2
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"152"),"_bulletPrototype")
+                                             iffalse ofs0020
+                                             pushtrue
+                                             setlocal2
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"152"),"_bulletPrototype")
+                                             getproperty QName(PackageNamespace(""),"world")
+                                             getlocal1
+                                             ifeq ofs0020
+                                             pushfalse
+                                             setlocal2
+                                    ofs0020:
+                                             getlocal2
+                                             iftrue ofs0078
+                                             findpropstrict QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                                             constructprop QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData"), 0
+                                             coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                                             setlocal3
+                                             getlocal3
+                                             getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                                             getproperty QName(PackageNamespace(""),"ENEMY_AMMO")
+                                             setproperty QName(PackageNamespace(""),"categoryBits")
+                                             getlocal3
+                                             getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                                             getproperty QName(PackageNamespace(""),"ALL")
+                                             getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                                             getproperty QName(PackageNamespace(""),"ENEMY")
+                                             subtract
+                                             getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                                             getproperty QName(PackageNamespace(""),"ENEMY_AMMO")
+                                             subtract
+                                             setproperty QName(PackageNamespace(""),"maskBits")
+                                             getlocal0
+                                             findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Bullet")
+                                             getlocal1
+                                             pushnull
+                                             pushnull
+                                             pushtrue
+                                             pushfalse
+                                             pushnull
+                                             getlocal3
+                                             constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Bullet"), 7
+                                             initproperty QName(PrivateNamespace(null,"152"),"_bulletPrototype")
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"152"),"_bulletPrototype")
+                                             pushstring "BlimpBullet"
+                                             setproperty QName(PackageNamespace(""),"symbolID")
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"152"),"_bulletPrototype")
+                                             getlex QName(PackageNamespace("com.miniclip.scrapattack"),"GlobalSettings")
+                                             getproperty QName(PackageNamespace(""),"enemyWeaponDamage")
+                                             setproperty QName(PackageNamespace(""),"damagePoints")
+                                    ofs0078:
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"152"),"_bulletPrototype")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 private function getHeadFixture() : b2FixtureDef
+                                 {
+                                    trait method QName(PrivateNamespace(null,"152"),"getHeadFixture")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                          
+                                          body
+                                             maxstack 4
+                                             localcount 3
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                newarray 0
+                                                coerce QName(PackageNamespace(""),"Array")
+                                                setlocal1
+                                                getlocal1
+                                                findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                pushdouble 0.53
+                                                pushdouble 0
+                                                constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                getlocal1
+                                                findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                pushdouble -0.53
+                                                pushdouble 0
+                                                constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                getlocal1
+                                                findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                pushdouble -0.33
+                                                pushdouble -1.7
+                                                constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                getlocal1
+                                                findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                pushdouble 0.33
+                                                pushdouble -1.7
+                                                constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                                                getlocal1
+                                                getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Materials")
+                                                getproperty QName(PackageNamespace(""),"CRAZYGUN_HEAD")
+                                                constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                                                coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                                                setlocal2
+                                                getlocal2
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                 }
+                              }
+                              
+                              method
+                                 name null
+                                 returns null
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 1
+                                    maxscopedepth 4
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       findpropstrict Multiname("CrazyGunBuilder",[PackageNamespace("com.miniclip.scrapattack.actors.crazygun")])
+                                       getlex QName(PackageNamespace(""),"Object")
+                                       pushscope
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"ActorBuilder")
+                                       pushscope
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"ActorBuilder")
+                                       newclass 269
+                                       popscope
+                                       popscope
+                                       initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.crazygun"),"CrazyGunBuilder")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                              

@@ -1,0 +1,540 @@
+package com.miniclip.box2dgame.rendering
+{
+   import flash.display.Bitmap;
+   import flash.display.BitmapData;
+   import flash.display.Sprite;
+   import flash.geom.Rectangle;
+   import flash.utils.getDefinitionByName;
+   
+   public class ScrollingBackground extends Sprite
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 8
+            maxscopedepth 9
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _camera:RendererCamera;
+      
+      private var _depth:Number;
+      
+      public var lockH:Boolean = false;
+      
+      public var lockV:Boolean = false;
+      
+      private var _rect:Rectangle;
+      
+      public function ScrollingBackground(param1:RendererCamera = null, param2:Number = 2)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"RendererCamera")
+            param QName(PackageNamespace(""),"Number")
+            optional Null()
+            optional Integer(2)
+            returns null
+            
+            body
+               maxstack 2
+               localcount 3
+               initscopedepth 9
+               maxscopedepth 10
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"79"),"_camera")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"79"),"_depth")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function update() : void
+      {
+         trait method QName(PackageNamespace(""),"update")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 3
+                  initscopedepth 9
+                  maxscopedepth 10
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_camera")
+                     getproperty QName(PackageNamespace(""),"position")
+                     getproperty QName(PackageNamespace(""),"x")
+                     convert_d
+                     setlocal1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_camera")
+                     getproperty QName(PackageNamespace(""),"position")
+                     getproperty QName(PackageNamespace(""),"y")
+                     convert_d
+                     setlocal2
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"lockH")
+                     iftrue ofs0065
+                     getlocal0
+                     getlocal1
+                     negate
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_depth")
+                     divide
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_rect")
+                     getproperty QName(PackageNamespace(""),"left")
+                     negate
+                     ifngt ofs0049
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_rect")
+                     getproperty QName(PackageNamespace(""),"left")
+                     negate
+                     setproperty QName(PackageNamespace(""),"x")
+            ofs0049:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_rect")
+                     getproperty QName(PackageNamespace(""),"right")
+                     negate
+                     ifnlt ofs0065
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_rect")
+                     getproperty QName(PackageNamespace(""),"right")
+                     negate
+                     setproperty QName(PackageNamespace(""),"x")
+            ofs0065:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"lockV")
+                     iftrue ofs00b0
+                     getlocal0
+                     getlocal2
+                     negate
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_depth")
+                     divide
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_rect")
+                     getproperty QName(PackageNamespace(""),"top")
+                     negate
+                     ifngt ofs0094
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_rect")
+                     getproperty QName(PackageNamespace(""),"top")
+                     negate
+                     setproperty QName(PackageNamespace(""),"y")
+            ofs0094:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_rect")
+                     getproperty QName(PackageNamespace(""),"bottom")
+                     negate
+                     ifnlt ofs00b0
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_rect")
+                     getproperty QName(PackageNamespace(""),"bottom")
+                     negate
+                     setproperty QName(PackageNamespace(""),"y")
+            ofs00b0:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function createPanels() : void
+         {
+            trait method QName(PackageNamespace(""),"createPanels")
+               dispid 0
+               method
+                  name null
+                  flag NEED_ACTIVATION
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 4
+                     localcount 4
+                     initscopedepth 10
+                     maxscopedepth 17
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"first")
+                        slotid 1
+                        type QName(PackageNamespace(""),"int")
+                     end ; trait
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"last")
+                        slotid 2
+                        type QName(PackageNamespace(""),"int")
+                     end ; trait
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"ix")
+                        slotid 3
+                        type QName(PackageNamespace(""),"Number")
+                     end ; trait
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"iy")
+                        slotid 4
+                        type QName(PackageNamespace(""),"Number")
+                     end ; trait
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"i")
+                        slotid 5
+                        type QName(PackageNamespace(""),"int")
+                     end ; trait
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"indx")
+                        slotid 6
+                        type QName(PackageNamespace(""),"String")
+                     end ; trait
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"bgbmdclass")
+                        slotid 7
+                        type QName(PackageNamespace(""),"Class")
+                     end ; trait
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"classname")
+                        slotid 8
+                        type QName(PackageNamespace(""),"String")
+                     end ; trait
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"bmd")
+                        slotid 9
+                        type QName(PackageNamespace("flash.display"),"BitmapData")
+                     end ; trait
+                     trait slot QName(PackageInternalNs("com.miniclip.box2dgame.rendering"),"bg")
+                        slotid 10
+                        type QName(PackageNamespace("flash.display"),"Bitmap")
+                     end ; trait
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        newactivation
+                        dup
+                        setlocal1
+                        pushscope
+                        getscopeobject 1
+                        pushnull
+                        coerce_s
+                        setslot 6
+                        getscopeobject 1
+                        pushnull
+                        coerce QName(PackageNamespace(""),"Class")
+                        setslot 7
+                        getscopeobject 1
+                        pushnull
+                        coerce_s
+                        setslot 8
+                        getscopeobject 1
+                        pushnull
+                        coerce QName(PackageNamespace("flash.display"),"BitmapData")
+                        setslot 9
+                        getscopeobject 1
+                        pushnull
+                        coerce QName(PackageNamespace("flash.display"),"Bitmap")
+                        setslot 10
+                        getscopeobject 1
+                        pushbyte 1
+                        setslot 1
+                        getscopeobject 1
+                        pushbyte 12
+                        setslot 2
+                        getscopeobject 1
+                        pushbyte 0
+                        convert_d
+                        setslot 3
+                        getscopeobject 1
+                        pushshort 600
+                        convert_d
+                        setslot 4
+                        getscopeobject 1
+                        getscopeobject 1
+                        getslot 1
+                        convert_i
+                        setslot 5
+                        jump ofs013b
+               ofs004f:
+                        label
+                        getscopeobject 1
+                        findpropstrict QName(PackageNamespace(""),"String")
+                        getscopeobject 1
+                        getslot 5
+                        callproperty QName(PackageNamespace(""),"String"), 1
+                        coerce_s
+                        setslot 6
+                        getscopeobject 1
+                        getslot 6
+                        getproperty QName(PackageNamespace(""),"length")
+                        pushbyte 2
+                        ifnlt ofs0078
+                        getscopeobject 1
+                        pushstring "0"
+                        getscopeobject 1
+                        getslot 6
+                        add
+                        coerce_s
+                        setslot 6
+               ofs0078:
+                        getscopeobject 1
+                        pushstring "assets.BgSlice"
+                        getscopeobject 1
+                        getslot 6
+                        add
+                        coerce_s
+                        setslot 8
+               ofs0085:
+                        getscopeobject 1
+                        findpropstrict QName(PackageNamespace("flash.utils"),"getDefinitionByName")
+                        getscopeobject 1
+                        getslot 8
+                        callproperty QName(PackageNamespace("flash.utils"),"getDefinitionByName"), 1
+                        getlex QName(PackageNamespace(""),"Class")
+                        astypelate
+                        coerce QName(PackageNamespace(""),"Class")
+                        setslot 7
+               ofs0099:
+                        jump ofs00ad
+               ofs009d:
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        pushscope
+                        newcatch 0
+                        dup
+                        setlocal2
+                        dup
+                        pushscope
+                        swap
+                        setslot 1
+                        popscope
+                        kill 2
+               ofs00ad:
+                        pushbyte -1
+               ofs00af:
+                        jump ofs00d3
+               ofs00b3:
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        pushscope
+                        newcatch 1
+                        dup
+                        setlocal2
+                        pushscope
+                        popscope
+                        kill 2
+                        coerce_a
+                        setlocal3
+                        pushbyte 0
+                        jump ofs00d3
+                        label
+                        pop
+               ofs00c9:
+                        label
+                        getlocal3
+                        kill 3
+                        throw
+                        pushbyte -1
+                        popscope
+                        kill 2
+               ofs00d3:
+                        lookupswitch ofs00db, [ofs00c9]
+               ofs00db:
+                        getscopeobject 1
+                        getslot 7
+                        iffalse ofs0131
+                        getscopeobject 1
+                        getscopeobject 1
+                        getslot 7
+                        construct 0
+                        getlex QName(PackageNamespace("flash.display"),"BitmapData")
+                        astypelate
+                        coerce QName(PackageNamespace("flash.display"),"BitmapData")
+                        setslot 9
+                        getscopeobject 1
+                        getscopeobject 1
+                        getslot 4
+                        getscopeobject 1
+                        getslot 9
+                        getproperty QName(PackageNamespace(""),"height")
+                        subtract
+                        convert_d
+                        setslot 4
+                        getscopeobject 1
+                        findpropstrict QName(PackageNamespace("flash.display"),"Bitmap")
+                        getscopeobject 1
+                        getslot 9
+                        constructprop QName(PackageNamespace("flash.display"),"Bitmap"), 1
+                        coerce QName(PackageNamespace("flash.display"),"Bitmap")
+                        setslot 10
+                        getscopeobject 1
+                        getslot 10
+                        getscopeobject 1
+                        getslot 3
+                        setproperty QName(PackageNamespace(""),"x")
+                        getscopeobject 1
+                        getslot 10
+                        getscopeobject 1
+                        getslot 4
+                        setproperty QName(PackageNamespace(""),"y")
+                        getlocal0
+                        getscopeobject 1
+                        getslot 10
+                        callpropvoid QName(PackageNamespace(""),"addChild"), 1
+               ofs0131:
+                        getscopeobject 1
+                        getslot 5
+                        increment_i
+                        getscopeobject 1
+                        swap
+                        setslot 5
+               ofs013b:
+                        getscopeobject 1
+                        getslot 5
+                        getscopeobject 1
+                        getslot 2
+                        ifle ofs004f
+                        getlocal0
+                        getlocal0
+                        getlocal0
+                        callproperty QName(PackageNamespace(""),"getBounds"), 1
+                        initproperty QName(PrivateNamespace(null,"79"),"_rect")
+                        returnvoid
+                     end ; code
+                     try from ofs0085 to ofs0099 target ofs009d type null name QName(PackageNamespace(""),"e") end
+                     try from ofs0085 to ofs00af target ofs00b3 type null name null end
+                  end ; body
+               end ; method
+            }
+            
+            public function get camera() : RendererCamera
+            {
+               trait getter QName(PackageNamespace(""),"camera")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"RendererCamera")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 9
+                        maxscopedepth 10
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"79"),"_camera")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function set camera(param1:RendererCamera) : void
+               {
+                  trait setter QName(PackageNamespace(""),"camera")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"RendererCamera")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 2
+                           initscopedepth 9
+                           maxscopedepth 10
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal1
+                              initproperty QName(PrivateNamespace(null,"79"),"_camera")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            import assets.BgSlice12;
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 1
+                  maxscopedepth 8
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getscopeobject 0
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.display"),"DisplayObject")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.display"),"InteractiveObject")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.display"),"Sprite")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.display"),"Sprite")
+                     newclass 152
+                     popscope
+                     popscope
+                     popscope
+                     popscope
+                     popscope
+                     popscope
+                     initproperty QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ScrollingBackground")
+                     getlex QName(PackageNamespace("assets"),"BgSlice12")
+                     coerce_a
+                     setlocal1
+                     getlocal1
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+            

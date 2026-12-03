@@ -1,0 +1,1607 @@
+package com.miniclip.scrapattack.sound
+{
+   import com.miniclip.scrapattack.sound.soundpools.CrossFadingPool;
+   import com.miniclip.scrapattack.sound.soundpools.LimitedPool;
+   import com.miniclip.scrapattack.sound.soundpools.RandomPool;
+   import com.miniclip.scrapattack.sound.soundpools.SoundPool;
+   import flash.events.TimerEvent;
+   import flash.utils.Dictionary;
+   
+   public class ScrapAttackAudio extends SoundManager
+   {
+      
+      public static const SOUND_VOLUME_VOICE:Number = 1;
+      
+      public static const SOUND_VOLUME_MUSIC:Number = 0.9;
+      
+      public static const SOUND_VOLUME_HIGH:Number = 0.6;
+      
+      public static const SOUND_VOLUME_MEDIUM:Number = 0.3;
+      
+      public static const SOUND_VOLUME_LOW:Number = 0.1;
+      
+      public static const TITLE_THEME:String = "TitleTheme";
+      
+      public static const GAME_THEME_01:String = "GameTheme01";
+      
+      public static const GAME_THEME_02:String = "GameTheme02";
+      
+      public static const GAME_THEME_03:String = "GameTheme03";
+      
+      public static const GAME_OVER_THEME:String = "GameOverTheme";
+      
+      public static const BOSS_FIGHT_THEME:String = "BossFightTheme";
+      
+      public static const TEST:String = "test";
+      
+      public static const ROBO_ME_HURT_01:String = "RoboMeHurt01";
+      
+      public static const ROBO_ME_FOOTSTEPS:String = "RoboMeFootsteps03";
+      
+      public static const BULLET_RICOCHET:String = "Ricochet01";
+      
+      public static const BULLET_RICOCHET_02:String = "Ricochet02";
+      
+      public static const BULLET_RICOCHET_03:String = "Ricochet03";
+      
+      public static const ROBO_ME_CHAIN_GUN_PREPARING:String = "RoboMeChainGunPreparing";
+      
+      public static const ROBO_ME_CHAIN_GUN_ROUND_01:String = "RoboMeChainGunRound05";
+      
+      public static const ROBO_ME_CHAIN_GUN_ROUND_02:String = "RoboMeChainGunRound06";
+      
+      public static const ROBO_ME_CHAIN_GUN_ROUND_03:String = "RoboMeChainGunRound07";
+      
+      public static const ROBO_ME_CHAIN_GUN_ROUND_04:String = "RoboMeChainGunRound08";
+      
+      public static const BAZOOKA_PREPARING:String = "BazookaPreparing";
+      
+      public static const BAZOOKA_MISSILE_FIRED_01:String = "BazookaMissileFired01";
+      
+      public static const BAZOOKA_MISSILE_FIRED_02:String = "BazookaMissileFired02";
+      
+      public static const BAZOOKA_MISSILE_FIRED_03:String = "BazookaMissileFired03";
+      
+      public static const BAZOOKA_MISSILE_FIRED_04:String = "BazookaMissileFired04";
+      
+      public static const TAZER_PREPARING:String = "TazerPreparing";
+      
+      public static const TAZER_BUZZING_01:String = "TazerBuzzing04";
+      
+      public static const TAZER_BUZZING_02:String = "TazerBuzzing01";
+      
+      public static const TAZER_BUZZING_03:String = "TazerBuzzing02";
+      
+      public static const TAZER_BUZZING_04:String = "TazerBuzzing03";
+      
+      public static const FLAMETHROWER_PREPARING:String = "FlamethrowerPreparing";
+      
+      public static const FLAMETHROWER_01:String = "Flamethrower04";
+      
+      public static const FLAMETHROWER_02:String = "Flamethrower04";
+      
+      public static const FLAMETHROWER_03:String = "Flamethrower04";
+      
+      public static const FLAMETHROWER_04:String = "Flamethrower04";
+      
+      public static const EXPLOSION_SMALL:String = "LargeExplosion05";
+      
+      public static const EXPLOSION_MEDIUM:String = "LargeExplosion04";
+      
+      public static const EXPLOSION_LARGE:String = "LargeExplosion03";
+      
+      public static const PICKED_UP_BONUS_11:String = "PickedUpBonus11";
+      
+      public static const PICKED_UP_BONUS_15:String = "PickedUpBonus15";
+      
+      public static const ENEMY_CHAIN_GUN_ROUND:String = "EnemyChainGunRound07";
+      
+      public static const ENEMY_HURT:String = "EnemyHit";
+      
+      public static const INSANE_SAW_CACKLE:String = "InsaneSawAttack";
+      
+      public static const INSANE_SAW_SAW_SPINNING:String = "InsaneSawSawSpinning";
+      
+      public static const JET_PACK_01:String = "JetPack01";
+      
+      public static const CRAZY_GUN_CACKLE:String = "CrazyGunCackle07";
+      
+      public static const CRAZY_GUN_THROWING_GRENADE:String = "CrazyGunThrowingGrenade08";
+      
+      public static const BLIMP_REVEALING_WEAPON:String = "BlimpRevealingWeapon02";
+      
+      public static const BLIMP_RETRACTING_WEAPON:String = "BlimpRetractingWeapon02";
+      
+      public static const BLIMP_DIVING:String = "BlimpDivingToDropGranades08";
+      
+      public static const VOICE_AWESOME:String = "VoiceAwesome";
+      
+      public static const VOICE_COME_ON:String = "VoiceComeOn";
+      
+      public static const VOICE_MACHINEGUN_UPGRADE:String = "VoiceMachineGunUpgrade";
+      
+      public static const VOICE_BAZOOKA:String = "VoiceBazooka";
+      
+      public static const VOICE_BAZOOKA_UPGRADE:String = "VoiceBazookaUpgrade";
+      
+      public static const VOICE_TAZER:String = "VoiceTazer";
+      
+      public static const VOICE_TAZER_UPGRADE:String = "VoiceTazerUpgrade";
+      
+      public static const VOICE_FLAMETHROWER:String = "VoiceFlamethrower";
+      
+      public static const VOICE_FLAMETHROWER_UPGRADE:String = "VoiceFlamethrowerUpgrade";
+      
+      public static const VOICE_HEAVY_ENEMY_ATTACKING:String = "VoiceHeavyEnemyAttacking";
+      
+      public static const VOICE_NEW_AWARD_BAZOOKA_ON_MAX:String = "VoiceNewAwardBazookaOnMax";
+      
+      public static const VOICE_BAZOOKA_ON_MAX:String = "VoiceBazookaOnMax";
+      
+      public static const VOICE_NEW_AWARD_FLAMETHROWER_ON_MAX:String = "VoiceNewAwardFlamethrowerOnMax";
+      
+      public static const VOICE_FLAMETHROWER_ON_MAX:String = "VoiceFlamethrowerOnMax";
+      
+      public static const VOICE_NEW_AWARD_TAZER_ON_MAX:String = "VoiceNewAwardTazerOnMax";
+      
+      public static const VOICE_TAZER_ON_MAX:String = "VoiceTazerOnMax";
+      
+      public static const VOICE_NEW_AWARD_MINIGUN_ON_MAX:String = "VoiceNewAwardMinigunOnMax";
+      
+      public static const VOICE_MINIGUN_ON_MAX:String = "VoiceMinigunOnMax";
+      
+      public static const VOICE_NEW_AWARD_CLOSE_CALL:String = "VoiceNewAwardCloseCall";
+      
+      public static const VOICE_NEW_AWARD_HUGE_KILL:String = "VoiceNewAwardHugeKill";
+      
+      public static const VOICE_NEW_AWARD_ROBOCITY:String = "VoiceNewAwardRoboCity";
+      
+      public static const VOICE_NEW_AWARD_SPACE:String = "VoiceNewAwardSpace";
+      
+      public static const VOICE_NEW_AWARD_STRATOSPHERE:String = "VoiceNewAwardStratosphere";
+      
+      public static const VOICE_NEW_AWARD_TRIPLE_KILL:String = "VoiceNewAwardTripleKill";
+      
+      public static const VOICE_NEW_AWARD_BIG_WRECKAGE:String = "VoiceNewAwardBigWreckage";
+      
+      public static const VOICE_NEW_AWARD_BULLET_DODGER:String = "VoiceNewAwardBulletDodger";
+      
+      public static const VOICE_ENERGY_LOW:String = "VoiceEnergyLow";
+      
+      public static const VOICE_ENERGY_RESTORED:String = "VoiceEnergyRestored";
+      
+      public static const VOICE_OUT_OF_ENERGY:String = "VoiceOutOfEnergy";
+      
+      public static const VOICE_NEW_HEIGHT_RECORD:String = "VoiceNewHeightRecord";
+      
+      public static const VOICE_JUNK_DROP:String = "VoiceJunkDrop";
+      
+      public static const VOICE_HIGHSCORES:String = "VoiceHighscores";
+      
+      public static const VOICE_MISSILES_FOLLOW_CROSSHAIRS:String = "VoiceMissilesFollowCrosshairs";
+      
+      public static const VOICE_USE_MOUSE_AND_KEYS:String = "VoiceUseMouseToShootAndArrowKeysToMove";
+      
+      public static const VOICE_USE_MOUSE_WHEEL:String = "VoiceUseMouseWheelToChangeWeapons";
+      
+      public static const VOICE_WELCOME:String = "VoiceWelcomeToRoboRampage";
+      
+      public static const PLAY:String = "playSound";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+               findproperty QName(PackageNamespace(""),"SOUND_VOLUME_MUSIC")
+               pushdouble 0.9
+               initproperty QName(PackageNamespace(""),"SOUND_VOLUME_MUSIC")
+               findproperty QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+               pushdouble 0.6
+               initproperty QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+               findproperty QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+               pushdouble 0.3
+               initproperty QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+               findproperty QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+               pushdouble 0.1
+               initproperty QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+               findproperty QName(PackageNamespace(""),"TITLE_THEME")
+               pushstring "TitleTheme"
+               initproperty QName(PackageNamespace(""),"TITLE_THEME")
+               findproperty QName(PackageNamespace(""),"GAME_THEME_01")
+               pushstring "GameTheme01"
+               initproperty QName(PackageNamespace(""),"GAME_THEME_01")
+               findproperty QName(PackageNamespace(""),"GAME_THEME_02")
+               pushstring "GameTheme02"
+               initproperty QName(PackageNamespace(""),"GAME_THEME_02")
+               findproperty QName(PackageNamespace(""),"GAME_THEME_03")
+               pushstring "GameTheme03"
+               initproperty QName(PackageNamespace(""),"GAME_THEME_03")
+               findproperty QName(PackageNamespace(""),"GAME_OVER_THEME")
+               pushstring "GameOverTheme"
+               initproperty QName(PackageNamespace(""),"GAME_OVER_THEME")
+               findproperty QName(PackageNamespace(""),"BOSS_FIGHT_THEME")
+               pushstring "BossFightTheme"
+               initproperty QName(PackageNamespace(""),"BOSS_FIGHT_THEME")
+               findproperty QName(PackageNamespace(""),"TEST")
+               pushstring "test"
+               initproperty QName(PackageNamespace(""),"TEST")
+               findproperty QName(PackageNamespace(""),"ROBO_ME_HURT_01")
+               pushstring "RoboMeHurt01"
+               initproperty QName(PackageNamespace(""),"ROBO_ME_HURT_01")
+               findproperty QName(PackageNamespace(""),"ROBO_ME_FOOTSTEPS")
+               pushstring "RoboMeFootsteps03"
+               initproperty QName(PackageNamespace(""),"ROBO_ME_FOOTSTEPS")
+               findproperty QName(PackageNamespace(""),"BULLET_RICOCHET")
+               pushstring "Ricochet01"
+               initproperty QName(PackageNamespace(""),"BULLET_RICOCHET")
+               findproperty QName(PackageNamespace(""),"BULLET_RICOCHET_02")
+               pushstring "Ricochet02"
+               initproperty QName(PackageNamespace(""),"BULLET_RICOCHET_02")
+               findproperty QName(PackageNamespace(""),"BULLET_RICOCHET_03")
+               pushstring "Ricochet03"
+               initproperty QName(PackageNamespace(""),"BULLET_RICOCHET_03")
+               findproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_PREPARING")
+               pushstring "RoboMeChainGunPreparing"
+               initproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_PREPARING")
+               findproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_01")
+               pushstring "RoboMeChainGunRound05"
+               initproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_01")
+               findproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_02")
+               pushstring "RoboMeChainGunRound06"
+               initproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_02")
+               findproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_03")
+               pushstring "RoboMeChainGunRound07"
+               initproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_03")
+               findproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_04")
+               pushstring "RoboMeChainGunRound08"
+               initproperty QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_04")
+               findproperty QName(PackageNamespace(""),"BAZOOKA_PREPARING")
+               pushstring "BazookaPreparing"
+               initproperty QName(PackageNamespace(""),"BAZOOKA_PREPARING")
+               findproperty QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_01")
+               pushstring "BazookaMissileFired01"
+               initproperty QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_01")
+               findproperty QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_02")
+               pushstring "BazookaMissileFired02"
+               initproperty QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_02")
+               findproperty QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_03")
+               pushstring "BazookaMissileFired03"
+               initproperty QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_03")
+               findproperty QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_04")
+               pushstring "BazookaMissileFired04"
+               initproperty QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_04")
+               findproperty QName(PackageNamespace(""),"TAZER_PREPARING")
+               pushstring "TazerPreparing"
+               initproperty QName(PackageNamespace(""),"TAZER_PREPARING")
+               findproperty QName(PackageNamespace(""),"TAZER_BUZZING_01")
+               pushstring "TazerBuzzing04"
+               initproperty QName(PackageNamespace(""),"TAZER_BUZZING_01")
+               findproperty QName(PackageNamespace(""),"TAZER_BUZZING_02")
+               pushstring "TazerBuzzing01"
+               initproperty QName(PackageNamespace(""),"TAZER_BUZZING_02")
+               findproperty QName(PackageNamespace(""),"TAZER_BUZZING_03")
+               pushstring "TazerBuzzing02"
+               initproperty QName(PackageNamespace(""),"TAZER_BUZZING_03")
+               findproperty QName(PackageNamespace(""),"TAZER_BUZZING_04")
+               pushstring "TazerBuzzing03"
+               initproperty QName(PackageNamespace(""),"TAZER_BUZZING_04")
+               findproperty QName(PackageNamespace(""),"FLAMETHROWER_PREPARING")
+               pushstring "FlamethrowerPreparing"
+               initproperty QName(PackageNamespace(""),"FLAMETHROWER_PREPARING")
+               findproperty QName(PackageNamespace(""),"FLAMETHROWER_01")
+               pushstring "Flamethrower04"
+               initproperty QName(PackageNamespace(""),"FLAMETHROWER_01")
+               findproperty QName(PackageNamespace(""),"FLAMETHROWER_02")
+               pushstring "Flamethrower04"
+               initproperty QName(PackageNamespace(""),"FLAMETHROWER_02")
+               findproperty QName(PackageNamespace(""),"FLAMETHROWER_03")
+               pushstring "Flamethrower04"
+               initproperty QName(PackageNamespace(""),"FLAMETHROWER_03")
+               findproperty QName(PackageNamespace(""),"FLAMETHROWER_04")
+               pushstring "Flamethrower04"
+               initproperty QName(PackageNamespace(""),"FLAMETHROWER_04")
+               findproperty QName(PackageNamespace(""),"EXPLOSION_SMALL")
+               pushstring "LargeExplosion05"
+               initproperty QName(PackageNamespace(""),"EXPLOSION_SMALL")
+               findproperty QName(PackageNamespace(""),"EXPLOSION_MEDIUM")
+               pushstring "LargeExplosion04"
+               initproperty QName(PackageNamespace(""),"EXPLOSION_MEDIUM")
+               findproperty QName(PackageNamespace(""),"EXPLOSION_LARGE")
+               pushstring "LargeExplosion03"
+               initproperty QName(PackageNamespace(""),"EXPLOSION_LARGE")
+               findproperty QName(PackageNamespace(""),"PICKED_UP_BONUS_11")
+               pushstring "PickedUpBonus11"
+               initproperty QName(PackageNamespace(""),"PICKED_UP_BONUS_11")
+               findproperty QName(PackageNamespace(""),"PICKED_UP_BONUS_15")
+               pushstring "PickedUpBonus15"
+               initproperty QName(PackageNamespace(""),"PICKED_UP_BONUS_15")
+               findproperty QName(PackageNamespace(""),"ENEMY_CHAIN_GUN_ROUND")
+               pushstring "EnemyChainGunRound07"
+               initproperty QName(PackageNamespace(""),"ENEMY_CHAIN_GUN_ROUND")
+               findproperty QName(PackageNamespace(""),"ENEMY_HURT")
+               pushstring "EnemyHit"
+               initproperty QName(PackageNamespace(""),"ENEMY_HURT")
+               findproperty QName(PackageNamespace(""),"INSANE_SAW_CACKLE")
+               pushstring "InsaneSawAttack"
+               initproperty QName(PackageNamespace(""),"INSANE_SAW_CACKLE")
+               findproperty QName(PackageNamespace(""),"INSANE_SAW_SAW_SPINNING")
+               pushstring "InsaneSawSawSpinning"
+               initproperty QName(PackageNamespace(""),"INSANE_SAW_SAW_SPINNING")
+               findproperty QName(PackageNamespace(""),"JET_PACK_01")
+               pushstring "JetPack01"
+               initproperty QName(PackageNamespace(""),"JET_PACK_01")
+               findproperty QName(PackageNamespace(""),"CRAZY_GUN_CACKLE")
+               pushstring "CrazyGunCackle07"
+               initproperty QName(PackageNamespace(""),"CRAZY_GUN_CACKLE")
+               findproperty QName(PackageNamespace(""),"CRAZY_GUN_THROWING_GRENADE")
+               pushstring "CrazyGunThrowingGrenade08"
+               initproperty QName(PackageNamespace(""),"CRAZY_GUN_THROWING_GRENADE")
+               findproperty QName(PackageNamespace(""),"BLIMP_REVEALING_WEAPON")
+               pushstring "BlimpRevealingWeapon02"
+               initproperty QName(PackageNamespace(""),"BLIMP_REVEALING_WEAPON")
+               findproperty QName(PackageNamespace(""),"BLIMP_RETRACTING_WEAPON")
+               pushstring "BlimpRetractingWeapon02"
+               initproperty QName(PackageNamespace(""),"BLIMP_RETRACTING_WEAPON")
+               findproperty QName(PackageNamespace(""),"BLIMP_DIVING")
+               pushstring "BlimpDivingToDropGranades08"
+               initproperty QName(PackageNamespace(""),"BLIMP_DIVING")
+               findproperty QName(PackageNamespace(""),"VOICE_AWESOME")
+               pushstring "VoiceAwesome"
+               initproperty QName(PackageNamespace(""),"VOICE_AWESOME")
+               findproperty QName(PackageNamespace(""),"VOICE_COME_ON")
+               pushstring "VoiceComeOn"
+               initproperty QName(PackageNamespace(""),"VOICE_COME_ON")
+               findproperty QName(PackageNamespace(""),"VOICE_MACHINEGUN_UPGRADE")
+               pushstring "VoiceMachineGunUpgrade"
+               initproperty QName(PackageNamespace(""),"VOICE_MACHINEGUN_UPGRADE")
+               findproperty QName(PackageNamespace(""),"VOICE_BAZOOKA")
+               pushstring "VoiceBazooka"
+               initproperty QName(PackageNamespace(""),"VOICE_BAZOOKA")
+               findproperty QName(PackageNamespace(""),"VOICE_BAZOOKA_UPGRADE")
+               pushstring "VoiceBazookaUpgrade"
+               initproperty QName(PackageNamespace(""),"VOICE_BAZOOKA_UPGRADE")
+               findproperty QName(PackageNamespace(""),"VOICE_TAZER")
+               pushstring "VoiceTazer"
+               initproperty QName(PackageNamespace(""),"VOICE_TAZER")
+               findproperty QName(PackageNamespace(""),"VOICE_TAZER_UPGRADE")
+               pushstring "VoiceTazerUpgrade"
+               initproperty QName(PackageNamespace(""),"VOICE_TAZER_UPGRADE")
+               findproperty QName(PackageNamespace(""),"VOICE_FLAMETHROWER")
+               pushstring "VoiceFlamethrower"
+               initproperty QName(PackageNamespace(""),"VOICE_FLAMETHROWER")
+               findproperty QName(PackageNamespace(""),"VOICE_FLAMETHROWER_UPGRADE")
+               pushstring "VoiceFlamethrowerUpgrade"
+               initproperty QName(PackageNamespace(""),"VOICE_FLAMETHROWER_UPGRADE")
+               findproperty QName(PackageNamespace(""),"VOICE_HEAVY_ENEMY_ATTACKING")
+               pushstring "VoiceHeavyEnemyAttacking"
+               initproperty QName(PackageNamespace(""),"VOICE_HEAVY_ENEMY_ATTACKING")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_BAZOOKA_ON_MAX")
+               pushstring "VoiceNewAwardBazookaOnMax"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_BAZOOKA_ON_MAX")
+               findproperty QName(PackageNamespace(""),"VOICE_BAZOOKA_ON_MAX")
+               pushstring "VoiceBazookaOnMax"
+               initproperty QName(PackageNamespace(""),"VOICE_BAZOOKA_ON_MAX")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_FLAMETHROWER_ON_MAX")
+               pushstring "VoiceNewAwardFlamethrowerOnMax"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_FLAMETHROWER_ON_MAX")
+               findproperty QName(PackageNamespace(""),"VOICE_FLAMETHROWER_ON_MAX")
+               pushstring "VoiceFlamethrowerOnMax"
+               initproperty QName(PackageNamespace(""),"VOICE_FLAMETHROWER_ON_MAX")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_TAZER_ON_MAX")
+               pushstring "VoiceNewAwardTazerOnMax"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_TAZER_ON_MAX")
+               findproperty QName(PackageNamespace(""),"VOICE_TAZER_ON_MAX")
+               pushstring "VoiceTazerOnMax"
+               initproperty QName(PackageNamespace(""),"VOICE_TAZER_ON_MAX")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_MINIGUN_ON_MAX")
+               pushstring "VoiceNewAwardMinigunOnMax"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_MINIGUN_ON_MAX")
+               findproperty QName(PackageNamespace(""),"VOICE_MINIGUN_ON_MAX")
+               pushstring "VoiceMinigunOnMax"
+               initproperty QName(PackageNamespace(""),"VOICE_MINIGUN_ON_MAX")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_CLOSE_CALL")
+               pushstring "VoiceNewAwardCloseCall"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_CLOSE_CALL")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_HUGE_KILL")
+               pushstring "VoiceNewAwardHugeKill"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_HUGE_KILL")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_ROBOCITY")
+               pushstring "VoiceNewAwardRoboCity"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_ROBOCITY")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_SPACE")
+               pushstring "VoiceNewAwardSpace"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_SPACE")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_STRATOSPHERE")
+               pushstring "VoiceNewAwardStratosphere"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_STRATOSPHERE")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_TRIPLE_KILL")
+               pushstring "VoiceNewAwardTripleKill"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_TRIPLE_KILL")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_BIG_WRECKAGE")
+               pushstring "VoiceNewAwardBigWreckage"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_BIG_WRECKAGE")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_BULLET_DODGER")
+               pushstring "VoiceNewAwardBulletDodger"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_AWARD_BULLET_DODGER")
+               findproperty QName(PackageNamespace(""),"VOICE_ENERGY_LOW")
+               pushstring "VoiceEnergyLow"
+               initproperty QName(PackageNamespace(""),"VOICE_ENERGY_LOW")
+               findproperty QName(PackageNamespace(""),"VOICE_ENERGY_RESTORED")
+               pushstring "VoiceEnergyRestored"
+               initproperty QName(PackageNamespace(""),"VOICE_ENERGY_RESTORED")
+               findproperty QName(PackageNamespace(""),"VOICE_OUT_OF_ENERGY")
+               pushstring "VoiceOutOfEnergy"
+               initproperty QName(PackageNamespace(""),"VOICE_OUT_OF_ENERGY")
+               findproperty QName(PackageNamespace(""),"VOICE_NEW_HEIGHT_RECORD")
+               pushstring "VoiceNewHeightRecord"
+               initproperty QName(PackageNamespace(""),"VOICE_NEW_HEIGHT_RECORD")
+               findproperty QName(PackageNamespace(""),"VOICE_JUNK_DROP")
+               pushstring "VoiceJunkDrop"
+               initproperty QName(PackageNamespace(""),"VOICE_JUNK_DROP")
+               findproperty QName(PackageNamespace(""),"VOICE_HIGHSCORES")
+               pushstring "VoiceHighscores"
+               initproperty QName(PackageNamespace(""),"VOICE_HIGHSCORES")
+               findproperty QName(PackageNamespace(""),"VOICE_MISSILES_FOLLOW_CROSSHAIRS")
+               pushstring "VoiceMissilesFollowCrosshairs"
+               initproperty QName(PackageNamespace(""),"VOICE_MISSILES_FOLLOW_CROSSHAIRS")
+               findproperty QName(PackageNamespace(""),"VOICE_USE_MOUSE_AND_KEYS")
+               pushstring "VoiceUseMouseToShootAndArrowKeysToMove"
+               initproperty QName(PackageNamespace(""),"VOICE_USE_MOUSE_AND_KEYS")
+               findproperty QName(PackageNamespace(""),"VOICE_USE_MOUSE_WHEEL")
+               pushstring "VoiceUseMouseWheelToChangeWeapons"
+               initproperty QName(PackageNamespace(""),"VOICE_USE_MOUSE_WHEEL")
+               findproperty QName(PackageNamespace(""),"VOICE_WELCOME")
+               pushstring "VoiceWelcomeToRoboRampage"
+               initproperty QName(PackageNamespace(""),"VOICE_WELCOME")
+               findproperty QName(PackageNamespace(""),"PLAY")
+               pushstring "playSound"
+               initproperty QName(PackageNamespace(""),"PLAY")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _soundList:Dictionary;
+      
+      private var _soundFXInitialized:Boolean = false;
+      
+      private var _musicPool:SoundPool;
+      
+      public function ScrapAttackAudio()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                  constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 0
+                  initproperty QName(PrivateNamespace(null,"8"),"_soundList")
+                  getlocal0
+                  callpropvoid QName(PrivateNamespace(null,"8"),"loadBackgroundMusic"), 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function loadBackgroundMusic() : void
+      {
+         trait method QName(PrivateNamespace(null,"8"),"loadBackgroundMusic")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 6
+                  localcount 2
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"CrossFadingPool")
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"CrossFadingPool"), 0
+                     initproperty QName(PrivateNamespace(null,"8"),"_musicPool")
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"8"),"_musicPool")
+                     getlex QName(PackageNamespace(""),"TITLE_THEME")
+                     pushstring "assets.audio.TitleTheme"
+                     getlex QName(PackageNamespace(""),"SOUND_VOLUME_MUSIC")
+                     pushtrue
+                     callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                     findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"8"),"_musicPool")
+                     callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool"), 0
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                     setlocal1
+                     getlocal0
+                     getlocal1
+                     getlex QName(PackageNamespace(""),"PLAY")
+                     pushstring "assets.audio.PlayButtonBazookaPreparing"
+                     pushdouble 0.3
+                     pushfalse
+                     callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                     findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                     getlocal1
+                     callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function initSoundFX() : void
+         {
+            trait method QName(PackageNamespace(""),"initSoundFX")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 7
+                     localcount 2
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"8"),"_soundFXInitialized")
+                        iftrue ofs073b
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"8"),"_musicPool")
+                        getlex QName(PackageNamespace(""),"GAME_THEME_01")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"GAME_THEME_01")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MUSIC")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"8"),"_musicPool")
+                        getlex QName(PackageNamespace(""),"GAME_THEME_02")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"GAME_THEME_02")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MUSIC")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"8"),"_musicPool")
+                        getlex QName(PackageNamespace(""),"GAME_THEME_03")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"GAME_THEME_03")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MUSIC")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"8"),"_musicPool")
+                        getlex QName(PackageNamespace(""),"GAME_OVER_THEME")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"GAME_OVER_THEME")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MUSIC")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"8"),"_musicPool")
+                        getlex QName(PackageNamespace(""),"BOSS_FIGHT_THEME")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"BOSS_FIGHT_THEME")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MUSIC")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BLIMP_REVEALING_WEAPON")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"BLIMP_REVEALING_WEAPON")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BLIMP_RETRACTING_WEAPON")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"BLIMP_RETRACTING_WEAPON")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BLIMP_DIVING")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"BLIMP_DIVING")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"PICKED_UP_BONUS_11")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"PICKED_UP_BONUS_11")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"PICKED_UP_BONUS_15")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"PICKED_UP_BONUS_15")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        getproperty QName(PackageNamespace(""),"TYPE_LEAVE_OLD_SOUND")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool"), 1
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_WELCOME")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_WELCOME")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_JUNK_DROP")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_JUNK_DROP")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_AWESOME")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_AWESOME")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_COME_ON")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_COME_ON")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_MACHINEGUN_UPGRADE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_MACHINEGUN_UPGRADE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_BAZOOKA")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_BAZOOKA")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_BAZOOKA_UPGRADE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_BAZOOKA_UPGRADE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_TAZER")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_TAZER")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_TAZER_UPGRADE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_TAZER_UPGRADE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_FLAMETHROWER")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_FLAMETHROWER")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_FLAMETHROWER_UPGRADE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_FLAMETHROWER_UPGRADE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_HEAVY_ENEMY_ATTACKING")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_HEAVY_ENEMY_ATTACKING")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_BAZOOKA_ON_MAX")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_BAZOOKA_ON_MAX")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_BAZOOKA_ON_MAX")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_BAZOOKA_ON_MAX")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        pushfalse
+                        pushshort 1000
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 6
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_FLAMETHROWER_ON_MAX")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_FLAMETHROWER_ON_MAX")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_FLAMETHROWER_ON_MAX")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_FLAMETHROWER_ON_MAX")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        pushfalse
+                        pushshort 1000
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 6
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_TAZER_ON_MAX")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_TAZER_ON_MAX")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_TAZER_ON_MAX")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_TAZER_ON_MAX")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        pushfalse
+                        pushshort 1000
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 6
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_MINIGUN_ON_MAX")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_MINIGUN_ON_MAX")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_MINIGUN_ON_MAX")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_MINIGUN_ON_MAX")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        pushfalse
+                        pushshort 1000
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 6
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_CLOSE_CALL")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_CLOSE_CALL")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_HUGE_KILL")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_HUGE_KILL")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_ROBOCITY")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_ROBOCITY")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_SPACE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_SPACE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_STRATOSPHERE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_STRATOSPHERE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_TRIPLE_KILL")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_TRIPLE_KILL")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_BIG_WRECKAGE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_BIG_WRECKAGE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_BULLET_DODGER")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_AWARD_BULLET_DODGER")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_HIGHSCORES")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_HIGHSCORES")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_MISSILES_FOLLOW_CROSSHAIRS")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_MISSILES_FOLLOW_CROSSHAIRS")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_ENERGY_LOW")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_ENERGY_LOW")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_ENERGY_RESTORED")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_ENERGY_RESTORED")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_OUT_OF_ENERGY")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_OUT_OF_ENERGY")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_HEIGHT_RECORD")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_NEW_HEIGHT_RECORD")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_USE_MOUSE_AND_KEYS")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_USE_MOUSE_AND_KEYS")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"VOICE_USE_MOUSE_WHEEL")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"VOICE_USE_MOUSE_WHEEL")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_VOICE")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"RandomPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"RandomPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BULLET_RICOCHET")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"BULLET_RICOCHET")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BULLET_RICOCHET_02")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"BULLET_RICOCHET_02")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BULLET_RICOCHET_03")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"BULLET_RICOCHET_03")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"ROBO_ME_FOOTSTEPS")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"ROBO_ME_FOOTSTEPS")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"ROBO_ME_HURT_01")
+                        pushstring "assets.audio.RoboMeHurt01"
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_01")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_01")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_02")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_02")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_03")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_03")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_04")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_ROUND_04")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_01")
+                        pushstring "assets.audio.BazookaMissileFired01"
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_02")
+                        pushstring "assets.audio.BazookaMissileFired02"
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_03")
+                        pushstring "assets.audio.BazookaMissileFired03"
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BAZOOKA_MISSILE_FIRED_04")
+                        pushstring "assets.audio.BazookaMissileFired04"
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_01")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_01")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_02")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_02")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_03")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_03")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_04")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_04")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"EXPLOSION_SMALL")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"EXPLOSION_SMALL")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"EXPLOSION_MEDIUM")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"EXPLOSION_MEDIUM")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"EXPLOSION_LARGE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"EXPLOSION_LARGE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"ENEMY_CHAIN_GUN_ROUND")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"ENEMY_CHAIN_GUN_ROUND")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"INSANE_SAW_CACKLE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"INSANE_SAW_CACKLE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        getproperty QName(PackageNamespace(""),"TYPE_LEAVE_OLD_SOUND")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool"), 1
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"INSANE_SAW_SAW_SPINNING")
+                        pushstring "assets.audio.InsaneSawSawSpinning"
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"CRAZY_GUN_CACKLE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"CRAZY_GUN_CACKLE")
+                        add
+                        pushdouble 0.3
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"CRAZY_GUN_THROWING_GRENADE")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"CRAZY_GUN_THROWING_GRENADE")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"JET_PACK_01")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"JET_PACK_01")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_MEDIUM")
+                        pushtrue
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 5
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"ENEMY_HURT")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"ENEMY_HURT")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_LOW")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool"), 0
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"TAZER_BUZZING_01")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"TAZER_BUZZING_01")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"TAZER_BUZZING_02")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"TAZER_BUZZING_02")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"TAZER_BUZZING_03")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"TAZER_BUZZING_03")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"TAZER_BUZZING_04")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"TAZER_BUZZING_04")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool")
+                        getproperty QName(PackageNamespace(""),"TYPE_REPLACE_OLD_SOUND")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"LimitedPool"), 1
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_PREPARING")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"ROBO_ME_CHAIN_GUN_PREPARING")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        pushfalse
+                        pushbyte 10
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 6
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"BAZOOKA_PREPARING")
+                        pushstring "assets.audio.BazookaPreparing"
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_PREPARING")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"FLAMETHROWER_PREPARING")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        getlocal0
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"TAZER_PREPARING")
+                        pushstring "assets.audio."
+                        getlex QName(PackageNamespace(""),"TAZER_PREPARING")
+                        add
+                        getlex QName(PackageNamespace(""),"SOUND_VOLUME_HIGH")
+                        callpropvoid QName(PrivateNamespace(null,"8"),"loadSound"), 4
+                        findpropstrict QName(PackageNamespace(""),"addSoundPool")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"addSoundPool"), 1
+                        getlocal0
+                        pushtrue
+                        initproperty QName(PrivateNamespace(null,"8"),"_soundFXInitialized")
+               ofs073b:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function loadSound(param1:SoundPool, param2:String, param3:String, param4:Number = 1, param5:Boolean = false, param6:Number = 0) : void
+            {
+               trait method QName(PrivateNamespace(null,"8"),"loadSound")
+                  dispid 0
+                  method
+                     name null
+                     flag HAS_OPTIONAL
+                     param QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                     param QName(PackageNamespace(""),"String")
+                     param QName(PackageNamespace(""),"String")
+                     param QName(PackageNamespace(""),"Number")
+                     param QName(PackageNamespace(""),"Boolean")
+                     param QName(PackageNamespace(""),"Number")
+                     optional Integer(1)
+                     optional False()
+                     optional Integer(0)
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 7
+                        localcount 7
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal1
+                           findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundProperties")
+                           getlocal2
+                           getlocal3
+                           getlocal 4
+                           getlocal 5
+                           getlocal 6
+                           constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundProperties"), 5
+                           callpropvoid QName(PackageNamespace(""),"loadSound"), 1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"8"),"_soundList")
+                           getlocal2
+                           getlocal1
+                           setproperty MultinameL([PrivateNamespace(null,"8"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound"),PrivateNamespace(null,"274"),PackageInternalNs("com.miniclip.scrapattack.sound"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound:ScrapAttackAudio"),StaticProtectedNs("com.miniclip.scrapattack.sound:ScrapAttackAudio"),StaticProtectedNs("com.miniclip.scrapattack.sound:SoundManager"),StaticProtectedNs("Object")])
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function play(param1:String, param2:int = -1, param3:int = -1) : void
+               {
+                  trait method QName(PackageNamespace(""),"play")
+                     dispid 0
+                     method
+                        name null
+                        flag HAS_OPTIONAL
+                        param QName(PackageNamespace(""),"String")
+                        param QName(PackageNamespace(""),"int")
+                        param QName(PackageNamespace(""),"int")
+                        optional Integer(-1)
+                        optional Integer(-1)
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 6
+                           localcount 6
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"PlayDelay")
+                              setlocal 4
+                              pushnull
+                              coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                              setlocal 5
+                              getlocal3
+                              pushbyte 0
+                              ifngt ofs003f
+                              findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound"),"PlayDelay")
+                              getlocal3
+                              getlocal1
+                              getlocal2
+                              constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound"),"PlayDelay"), 3
+                              coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"PlayDelay")
+                              dup
+                              setlocal 4
+                              getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                              getproperty QName(PackageNamespace(""),"TIMER")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"8"),"handlePlayDelayTimerComplete")
+                              pushfalse
+                              pushbyte 0
+                              pushfalse
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                              getlocal 4
+                              callpropvoid QName(PackageNamespace(""),"start"), 0
+                              jump ofs005c
+                     ofs003f:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"8"),"_soundList")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"8"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound"),PrivateNamespace(null,"274"),PackageInternalNs("com.miniclip.scrapattack.sound"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound:ScrapAttackAudio"),StaticProtectedNs("com.miniclip.scrapattack.sound:ScrapAttackAudio"),StaticProtectedNs("com.miniclip.scrapattack.sound:SoundManager"),StaticProtectedNs("Object")])
+                              getlex QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                              astypelate
+                              coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                              dup
+                              setlocal 5
+                              pushnull
+                              ifeq ofs005c
+                              getlocal 5
+                              getlocal1
+                              getlocal2
+                              callpropvoid QName(PackageNamespace(""),"play"), 2
+                     ofs005c:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function stop(param1:String) : void
+                  {
+                     trait method QName(PackageNamespace(""),"stop")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"String")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 3
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"8"),"_soundList")
+                                 getlocal1
+                                 getproperty MultinameL([PrivateNamespace(null,"8"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound"),PrivateNamespace(null,"274"),PackageInternalNs("com.miniclip.scrapattack.sound"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound:ScrapAttackAudio"),StaticProtectedNs("com.miniclip.scrapattack.sound:ScrapAttackAudio"),StaticProtectedNs("com.miniclip.scrapattack.sound:SoundManager"),StaticProtectedNs("Object")])
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                                 astypelate
+                                 coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                                 setlocal2
+                                 getlocal2
+                                 pushnull
+                                 ifeq ofs001c
+                                 getlocal2
+                                 getlocal1
+                                 callpropvoid QName(PackageNamespace(""),"stop"), 1
+                        ofs001c:
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function handlePlayDelayTimerComplete(param1:TimerEvent) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"8"),"handlePlayDelayTimerComplete")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.events"),"TimerEvent")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 4
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"target")
+                                    getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"PlayDelay")
+                                    astypelate
+                                    coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"PlayDelay")
+                                    setlocal2
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"8"),"_soundList")
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"name")
+                                    getproperty MultinameL([PrivateNamespace(null,"8"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound"),PrivateNamespace(null,"274"),PackageInternalNs("com.miniclip.scrapattack.sound"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound:ScrapAttackAudio"),StaticProtectedNs("com.miniclip.scrapattack.sound:ScrapAttackAudio"),StaticProtectedNs("com.miniclip.scrapattack.sound:SoundManager"),StaticProtectedNs("Object")])
+                                    getlex QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                                    astypelate
+                                    coerce QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                                    setlocal3
+                                    getlocal3
+                                    pushnull
+                                    ifeq ofs0032
+                                    getlocal3
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"name")
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"position")
+                                    callpropvoid QName(PackageNamespace(""),"play"), 2
+                           ofs0032:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("ScrapAttackAudio",[PackageNamespace("com.miniclip.scrapattack.sound")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundManager")
+                           pushscope
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundManager")
+                           newclass 14
+                           popscope
+                           popscope
+                           initproperty QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

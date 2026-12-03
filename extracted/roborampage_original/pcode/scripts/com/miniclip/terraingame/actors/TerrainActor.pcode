@@ -1,0 +1,908 @@
+package com.miniclip.terraingame.actors
+{
+   import Box2D.Dynamics.b2Body;
+   import Box2D.Dynamics.b2BodyDef;
+   import Box2D.Dynamics.b2FilterData;
+   import Box2D.Dynamics.b2Fixture;
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.box2dgame.actors.BaseActor;
+   import com.miniclip.box2dgame.events.GameEvent;
+   import com.miniclip.box2dgame.types.ContactNotification;
+   import com.miniclip.box2dgame.types.Material;
+   import com.miniclip.box2dgame.types.PolygonDefinition;
+   import com.miniclip.scrapattack.gadgets.Bullet;
+   import com.miniclip.scrapattack.sound.ScrapAttackAudio;
+   import com.miniclip.scrapattack.utils.CategoryBits;
+   import com.miniclip.terraingame.types.TerrainSurface;
+   import com.miniclip.terraingame.utils.terrainblender.Box2DTerrainBlender;
+   import flash.events.Event;
+   import flash.geom.Point;
+   
+   public class TerrainActor extends BaseActor
+   {
+      
+      public static const ELEVATION_ROBOCITY:uint = 2000;
+      
+      public static const ELEVATION_STRATOSPHERE:uint = 5000;
+      
+      public static const ELEVATION_SPACE:uint = 8000;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"ELEVATION_ROBOCITY")
+               pushshort 2000
+               initproperty QName(PackageNamespace(""),"ELEVATION_ROBOCITY")
+               findproperty QName(PackageNamespace(""),"ELEVATION_STRATOSPHERE")
+               pushshort 5000
+               initproperty QName(PackageNamespace(""),"ELEVATION_STRATOSPHERE")
+               findproperty QName(PackageNamespace(""),"ELEVATION_SPACE")
+               pushshort 8000
+               initproperty QName(PackageNamespace(""),"ELEVATION_SPACE")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _terrainSurface:TerrainSurface;
+      
+      private var _protectedActor:Actor;
+      
+      private var _material:Material;
+      
+      private var _body:b2Body;
+      
+      public var offsetH:Number = 0;
+      
+      private var _filterData:b2FilterData;
+      
+      private var _cachedHighestElevation:Number;
+      
+      public function TerrainActor(param1:World, param2:Number = 10, param3:Number = 0.5, param4:Material = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material")
+            optional Integer(10)
+            optional Double(0.5)
+            optional Null()
+            returns null
+            
+            body
+               maxstack 5
+               localcount 6
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface")
+                  getlocal2
+                  getlocal3
+                  pushdouble 0.2
+                  constructprop QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface"), 3
+                  initproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                  pushbyte 0
+                  dup
+                  callpropvoid QName(PackageNamespace(""),"addNode"), 2
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                  getlocal2
+                  pushbyte 0
+                  callpropvoid QName(PackageNamespace(""),"addNode"), 2
+                  getlocal 4
+                  iftrue ofs0037
+                  findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material")
+                  constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material"), 0
+                  coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material")
+                  setlocal 4
+         ofs0037:
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PrivateNamespace(null,"70"),"_material")
+                  findpropstrict QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                  constructprop QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData"), 0
+                  coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                  dup
+                  setlocal 5
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                  getproperty QName(PackageNamespace(""),"TERRAIN")
+                  setproperty QName(PackageNamespace(""),"categoryBits")
+                  getlocal0
+                  getlocal1
+                  getlocal 5
+                  constructsuper 2
+                  findproperty QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_health")
+                  pushbyte 0
+                  initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_health")
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(PrivateNamespace(null,"70"),"_cachedHighestElevation")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function protectActor(param1:Actor) : void
+      {
+         trait method QName(PackageNamespace(""),"protectActor")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     initproperty QName(PrivateNamespace(null,"70"),"_protectedActor")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override protected function createBodies(param1:b2FilterData) : void
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.terraingame.actors:TerrainActor"),"createBodies")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 4
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PrivateNamespace(null,"70"),"_filterData")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                        pushbyte 0
+                        dup
+                        constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                        coerce QName(PackageNamespace("flash.geom"),"Point")
+                        setlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"70"),"_body")
+                        iffalse ofs002c
+                        findpropstrict QName(PackageNamespace(""),"b2Vect2Point")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"70"),"_body")
+                        callproperty QName(PackageNamespace(""),"GetPosition"), 0
+                        callproperty QName(PackageNamespace(""),"b2Vect2Point"), 1
+                        coerce QName(PackageNamespace("flash.geom"),"Point")
+                        setlocal2
+               ofs002c:
+                        findpropstrict QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"clearBodies")
+                        callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"clearBodies"), 0
+                        findpropstrict QName(PackageNamespace("Box2D.Dynamics"),"b2BodyDef")
+                        constructprop QName(PackageNamespace("Box2D.Dynamics"),"b2BodyDef"), 0
+                        coerce QName(PackageNamespace("Box2D.Dynamics"),"b2BodyDef")
+                        setlocal3
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"position")
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"y")
+                        callpropvoid QName(PackageNamespace(""),"Set"), 2
+                        getlocal0
+                        getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                        getproperty QName(PackageNamespace(""),"world")
+                        getlocal3
+                        callproperty QName(PackageNamespace(""),"CreateBody"), 1
+                        initproperty QName(PrivateNamespace(null,"70"),"_body")
+                        findpropstrict QName(PackageNamespace(""),"addBody")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"70"),"_body")
+                        callpropvoid QName(PackageNamespace(""),"addBody"), 1
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"70"),"createFixtures"), 0
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function createFixtures() : void
+            {
+               trait method QName(PrivateNamespace(null,"70"),"createFixtures")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 4
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"70"),"_body")
+                           iftrue ofs000b
+                           returnvoid
+                  ofs000b:
+                           getlocal0
+                           callproperty QName(PackageNamespace(""),"getConvexPolygons"), 0
+                           coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")>)
+                           setlocal1
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"length")
+                           convert_u
+                           setlocal2
+                           pushbyte 0
+                           setlocal3
+                           jump ofs0031
+                  ofs0021:
+                           label
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"70"),"_body")
+                           getlocal1
+                           getlocal3
+                           getproperty MultinameL([PrivateNamespace(null,"70"),PackageNamespace(""),PrivateNamespace(null,"319"),PackageNamespace("com.miniclip.terraingame.actors"),PackageInternalNs("com.miniclip.terraingame.actors"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                           callpropvoid QName(PackageNamespace(""),"CreateFixture"), 1
+                           inclocal_i 3
+                  ofs0031:
+                           getlocal3
+                           getlocal2
+                           iflt ofs0021
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function getConvexPolygons() : Vector.<PolygonDefinition>
+               {
+                  trait method QName(PackageNamespace(""),"getConvexPolygons")
+                     dispid 0
+                     method
+                        name null
+                        returns TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")>)
+                        
+                        body
+                           maxstack 7
+                           localcount 13
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnan
+                              setlocal3
+                              pushnan
+                              setlocal 4
+                              pushnan
+                              setlocal 5
+                              pushnan
+                              setlocal 6
+                              pushnan
+                              setlocal 7
+                              pushnull
+                              coerce QName(PackageNamespace(""),"Array")
+                              setlocal 8
+                              pushnull
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                              setlocal 9
+                              pushbyte 0
+                              convert_u
+                              setlocal 10
+                              pushbyte 0
+                              setlocal 11
+                              getlex Multiname("Vector",[PrivateNamespace(null,"70"),PackageNamespace(""),PackageNamespace("__AS3__.vec"),PrivateNamespace(null,"319"),PackageNamespace("com.miniclip.terraingame.actors"),PackageInternalNs("com.miniclip.terraingame.actors"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              getlex QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                              applytype 1
+                              construct 0
+                              coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")>)
+                              setlocal1
+                              pushbyte 0
+                              setlocal2
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              iffalse ofs025c
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"lowestElevation")
+                              pushbyte 1
+                              add
+                              convert_d
+                              setlocal3
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getproperty QName(PackageNamespace(""),"length")
+                              convert_u
+                              setlocal 10
+                              pushbyte 0
+                              setlocal 11
+                              jump ofs0107
+                     ofs005e:
+                              label
+                              getlocal 11
+                              pushbyte 0
+                              add
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"gridH")
+                              multiply
+                              convert_d
+                              setlocal 4
+                              getlocal 11
+                              pushbyte 1
+                              add
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"gridH")
+                              multiply
+                              convert_d
+                              setlocal 5
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 11
+                              getproperty MultinameL([PrivateNamespace(null,"70"),PackageNamespace(""),PrivateNamespace(null,"319"),PackageNamespace("com.miniclip.terraingame.actors"),PackageInternalNs("com.miniclip.terraingame.actors"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              convert_d
+                              setlocal 6
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 11
+                              pushbyte 1
+                              add
+                              getproperty MultinameL([PrivateNamespace(null,"70"),PackageNamespace(""),PrivateNamespace(null,"319"),PackageNamespace("com.miniclip.terraingame.actors"),PackageInternalNs("com.miniclip.terraingame.actors"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              convert_d
+                              setlocal 7
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 6
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 5
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 7
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 5
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 7
+                              pushbyte 5
+                              add
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 6
+                              pushbyte 5
+                              add
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              newarray 4
+                              coerce QName(PackageNamespace(""),"Array")
+                              setlocal 8
+                              findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                              getlocal 8
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_material")
+                              constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                              dup
+                              setlocal 9
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_filterData")
+                              setproperty QName(PackageNamespace(""),"filter")
+                              getlocal1
+                              getlocal 9
+                              callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                              inclocal_i 11
+                     ofs0107:
+                              getlocal 11
+                              getlocal 10
+                              decrement
+                              iflt ofs005e
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getproperty QName(PackageNamespace(""),"length")
+                              pushbyte 0
+                              ifngt ofs025c
+                              pushbyte -10
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"gridH")
+                              multiply
+                              convert_d
+                              setlocal 4
+                              pushbyte 0
+                              convert_d
+                              setlocal 5
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal 5
+                              getproperty MultinameL([PrivateNamespace(null,"70"),PackageNamespace(""),PrivateNamespace(null,"319"),PackageNamespace("com.miniclip.terraingame.actors"),PackageInternalNs("com.miniclip.terraingame.actors"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              dup
+                              setlocal 12
+                              convert_d
+                              setlocal 7
+                              getlocal 12
+                              kill 12
+                              convert_d
+                              setlocal 6
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 6
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 5
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 7
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 5
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 7
+                              pushbyte 5
+                              add
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 6
+                              pushbyte 5
+                              add
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              newarray 4
+                              coerce QName(PackageNamespace(""),"Array")
+                              setlocal 8
+                              findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                              getlocal 8
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_material")
+                              constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                              dup
+                              setlocal 9
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_filterData")
+                              setproperty QName(PackageNamespace(""),"filter")
+                              getlocal1
+                              getlocal 9
+                              callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getproperty QName(PackageNamespace(""),"length")
+                              decrement
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"gridH")
+                              multiply
+                              convert_d
+                              dup
+                              setlocal 4
+                              pushbyte 10
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"gridH")
+                              multiply
+                              add
+                              convert_d
+                              setlocal 5
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                              getproperty QName(PackageNamespace(""),"surfaceNodes")
+                              getproperty QName(PackageNamespace(""),"length")
+                              decrement
+                              getproperty MultinameL([PrivateNamespace(null,"70"),PackageNamespace(""),PrivateNamespace(null,"319"),PackageNamespace("com.miniclip.terraingame.actors"),PackageInternalNs("com.miniclip.terraingame.actors"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.terraingame.actors:TerrainActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              dup
+                              setlocal 12
+                              convert_d
+                              setlocal 7
+                              getlocal 12
+                              kill 12
+                              convert_d
+                              setlocal 6
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 6
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 5
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 7
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 5
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 7
+                              pushbyte 5
+                              add
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"offsetH")
+                              add
+                              getlocal 6
+                              pushbyte 5
+                              add
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              newarray 4
+                              coerce QName(PackageNamespace(""),"Array")
+                              setlocal 8
+                              findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                              getlocal 8
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_material")
+                              constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                              dup
+                              setlocal 9
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"70"),"_filterData")
+                              setproperty QName(PackageNamespace(""),"filter")
+                              getlocal1
+                              getlocal 9
+                              callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     ofs025c:
+                              getlocal1
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  override protected function onCollision(param1:ContactNotification) : void
+                  {
+                     trait method QName(ProtectedNamespace("com.miniclip.terraingame.actors:TerrainActor"),"onCollision")
+                        flag OVERRIDE
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 2
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getlocal1
+                                 callsupervoid QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"onCollision"), 1
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"actorB")
+                                 getlex QName(PackageNamespace("com.miniclip.terraingame.actors"),"TerrainAwareActor")
+                                 istypelate
+                                 iffalse ofs0025
+                                 getlocal0
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"actorB")
+                                 getlex QName(PackageNamespace("com.miniclip.terraingame.actors"),"TerrainAwareActor")
+                                 astypelate
+                                 callpropvoid QName(PrivateNamespace(null,"70"),"detectTunneling"), 1
+                                 jump ofs003d
+                        ofs0025:
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"actorB")
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Bullet")
+                                 istypelate
+                                 iffalse ofs003d
+                                 getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                                 getproperty QName(PackageNamespace(""),"BULLET_RICOCHET")
+                                 callpropvoid QName(PackageNamespace(""),"requestSoundEffect"), 1
+                        ofs003d:
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function detectTunneling(param1:TerrainAwareActor) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"70"),"detectTunneling")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("com.miniclip.terraingame.actors"),"TerrainAwareActor")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 3
+                                 initscopedepth 6
+                                 maxscopedepth 7
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                                    getlocal1
+                                    getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    callproperty QName(PackageNamespace(""),"getElevationAt"), 1
+                                    getlex QName(PackageNamespace(""),"position")
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    add
+                                    convert_d
+                                    setlocal2
+                                    getlocal2
+                                    getlocal1
+                                    getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    pushdouble 0.5
+                                    subtract
+                                    ifnlt ofs0037
+                                    getlocal1
+                                    getlocal2
+                                    getlocal1
+                                    getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    subtract
+                                    callpropvoid QName(Namespace("com.miniclip.terraingame.actors:TerrainAwareActor"),"preventTerrainTunneling"), 1
+                           ofs0037:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function mergeFixtures(param1:Vector.<b2Fixture>) : Boolean
+                        {
+                           trait method QName(PackageNamespace(""),"mergeFixtures")
+                              dispid 0
+                              method
+                                 name null
+                                 param TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")>)
+                                 returns QName(PackageNamespace(""),"Boolean")
+                                 
+                                 body
+                                    maxstack 6
+                                    localcount 4
+                                    initscopedepth 6
+                                    maxscopedepth 7
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       findpropstrict QName(PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),"Box2DTerrainBlender")
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"surface")
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"position")
+                                       findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"offsetH")
+                                       pushbyte 0
+                                       constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                       callproperty QName(PackageNamespace(""),"add"), 1
+                                       constructprop QName(PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),"Box2DTerrainBlender"), 2
+                                       coerce QName(PackageNamespace("com.miniclip.terraingame.utils.terrainblender"),"Box2DTerrainBlender")
+                                       setlocal2
+                                       getlocal2
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"70"),"_protectedActor")
+                                       callpropvoid QName(PackageNamespace(""),"protect"), 1
+                                       getlocal2
+                                       getlocal1
+                                       callproperty QName(PackageNamespace(""),"blend"), 1
+                                       convert_b
+                                       setlocal3
+                                       getlocal3
+                                       iffalse ofs003f
+                                       getlocal0
+                                       callpropvoid QName(PackageNamespace(""),"updateShapes"), 0
+                              ofs003f:
+                                       getlocal3
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function updateShapes() : void
+                           {
+                              trait method QName(PackageNamespace(""),"updateShapes")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 3
+                                       localcount 2
+                                       initscopedepth 6
+                                       maxscopedepth 7
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                                          getproperty QName(PackageNamespace(""),"length")
+                                          pushbyte 0
+                                          ifne ofs000f
+                                          returnvoid
+                                 ofs000f:
+                                          findpropstrict QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"clearFixtures")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"70"),"_body")
+                                          callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"clearFixtures"), 1
+                                          getlocal0
+                                          callpropvoid QName(PrivateNamespace(null,"70"),"createFixtures"), 0
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                                          getproperty QName(PackageNamespace(""),"highestElevation")
+                                          convert_d
+                                          setlocal1
+                                          getlocal0
+                                          getlocal1
+                                          initproperty QName(PrivateNamespace(null,"70"),"_cachedHighestElevation")
+                                          findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                          findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent")
+                                          getlex QName(PackageNamespace("flash.events"),"Event")
+                                          getproperty QName(PackageNamespace(""),"CHANGE")
+                                          constructprop QName(PackageNamespace("com.miniclip.box2dgame.events"),"GameEvent"), 1
+                                          callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function get highestElevation() : Number
+                              {
+                                 trait getter QName(PackageNamespace(""),"highestElevation")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"Number")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 6
+                                          maxscopedepth 7
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"70"),"_cachedHighestElevation")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function get surface() : TerrainSurface
+                                 {
+                                    trait getter QName(PackageNamespace(""),"surface")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 6
+                                             maxscopedepth 7
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"70"),"_terrainSurface")
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                 }
+                              }
+                              
+                              method
+                                 name null
+                                 returns null
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 1
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       findpropstrict Multiname("TerrainActor",[PackageNamespace("com.miniclip.terraingame.actors")])
+                                       getlex QName(PackageNamespace(""),"Object")
+                                       pushscope
+                                       getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                       pushscope
+                                       getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"BaseActor")
+                                       pushscope
+                                       getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"BaseActor")
+                                       newclass 132
+                                       popscope
+                                       popscope
+                                       popscope
+                                       initproperty QName(PackageNamespace("com.miniclip.terraingame.actors"),"TerrainActor")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                              

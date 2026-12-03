@@ -1,0 +1,223 @@
+package com.miniclip.scrapattack.actors.dronebopper.states
+{
+   import com.miniclip.gameutils.statemachine.FiniteStateMachine;
+   import com.miniclip.scrapattack.actors.EnemyRobot;
+   import flash.geom.Point;
+   
+   public class DropState extends DroneBopperState
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 7
+            maxscopedepth 8
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _weaponsBits:uint;
+      
+      public function DropState(param1:EnemyRobot, param2:uint = 0)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors"),"EnemyRobot")
+            param QName(PackageNamespace(""),"uint")
+            optional Integer(0)
+            returns null
+            
+            body
+               maxstack 4
+               localcount 3
+               initscopedepth 8
+               maxscopedepth 9
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"229"),"_weaponsBits")
+                  getlocal0
+                  getlocal1
+                  pushstring "drop"
+                  pushbyte 2
+                  constructsuper 3
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function enter(param1:FiniteStateMachine) : void
+      {
+         trait method QName(PackageNamespace(""),"enter")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"FiniteStateMachine")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 5
+                  localcount 3
+                  initscopedepth 8
+                  maxscopedepth 9
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace("flash.geom"),"Point")
+                     setlocal2
+                     getlocal0
+                     getlocal1
+                     callsupervoid QName(PackageNamespace(""),"enter"), 1
+                     findproperty QName(PackageNamespace(""),"nextState")
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"fsm")
+                     getproperty QName(PackageNamespace(""),"flyState")
+                     initproperty QName(PackageNamespace(""),"nextState")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                     getproperty QName(PackageNamespace(""),"cargo")
+                     pushnull
+                     ifeq ofs007f
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                     getproperty QName(PackageNamespace(""),"position")
+                     callproperty QName(PackageNamespace(""),"clone"), 0
+                     coerce QName(PackageNamespace("flash.geom"),"Point")
+                     setlocal2
+                     getlocal2
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"y")
+                     pushbyte 4
+                     add
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                     getproperty QName(PackageNamespace(""),"cargo")
+                     getlocal2
+                     findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                     pushbyte 0
+                     pushbyte -1
+                     constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                     callproperty QName(PackageNamespace(""),"add"), 1
+                     callpropvoid QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"setPosition"), 1
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                     getproperty QName(PackageNamespace(""),"cargo")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                     getproperty QName(PackageNamespace(""),"linearVelocity")
+                     callproperty QName(PackageNamespace(""),"clone"), 0
+                     callpropvoid QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"setLinearVelocity"), 1
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                     getproperty QName(PackageNamespace(""),"world")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                     getproperty QName(PackageNamespace(""),"cargo")
+                     callpropvoid QName(PackageNamespace(""),"addActor"), 1
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"cargo")
+            ofs007f:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function navigate(param1:Number) : void
+         {
+            trait method QName(PackageNamespace(""),"navigate")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 2
+                     initscopedepth 8
+                     maxscopedepth 9
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_flyTarget")
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                        getproperty QName(PackageNamespace(""),"target")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                        getproperty QName(PackageNamespace(""),"x")
+                        setproperty QName(PackageNamespace(""),"x")
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_flyTarget")
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                        getproperty QName(PackageNamespace(""),"terrain")
+                        getproperty QName(PackageNamespace(""),"surface")
+                        getproperty QName(PackageNamespace(""),"highestElevation")
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.dronebopper.states:DroneBopperState"),"_owner")
+                        getproperty QName(PackageNamespace(""),"terrain")
+                        getproperty QName(PackageNamespace(""),"position")
+                        getproperty QName(PackageNamespace(""),"y")
+                        add
+                        pushbyte 12
+                        subtract
+                        setproperty QName(PackageNamespace(""),"y")
+                        getlocal0
+                        getlocal1
+                        callsupervoid QName(PackageNamespace(""),"navigate"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("DropState",[PackageNamespace("com.miniclip.scrapattack.actors.dronebopper.states")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"State")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"Transition")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.scrapattack.fsm"),"EnemyRobotState")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.dronebopper.states"),"DroneBopperState")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.dronebopper.states"),"DroneBopperState")
+               newclass 460
+               popscope
+               popscope
+               popscope
+               popscope
+               popscope
+               initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.dronebopper.states"),"DropState")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

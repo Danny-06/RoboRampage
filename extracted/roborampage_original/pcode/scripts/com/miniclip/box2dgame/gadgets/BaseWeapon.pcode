@@ -1,0 +1,839 @@
+package com.miniclip.box2dgame.gadgets
+{
+   import com.miniclip.box2dgame.actors.CharacterActor;
+   import com.miniclip.box2dgame.actors.Projectile;
+   import flash.geom.Point;
+   
+   public class BaseWeapon implements Weapon
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _ammunition:Number = -1;
+      
+      private var _ammunitionSpeed:Number = 16;
+      
+      protected var _reloadTime:Number = 5;
+      
+      protected var _actionTime:Number = 1;
+      
+      protected var _cnt:int = 0;
+      
+      private var _position:Point;
+      
+      protected var _ready:Boolean = true;
+      
+      protected var _inUse:Boolean = false;
+      
+      private var _length:Number = 0.6;
+      
+      private var _automaticRepetition:Boolean = false;
+      
+      protected var _pushed:Boolean;
+      
+      protected var _owner:CharacterActor;
+      
+      protected var _target:Point;
+      
+      protected var _shooting:Boolean;
+      
+      public function BaseWeapon(param1:CharacterActor)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"CharacterActor")
+            returns null
+            
+            body
+               maxstack 4
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                  pushbyte 0
+                  dup
+                  constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                  initproperty QName(PrivateNamespace(null,"173"),"_position")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      final public function step(param1:Number) : void
+      {
+         trait method QName(PackageNamespace(""),"step")
+            flag FINAL
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"Number")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 4
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_pushed")
+                     iffalse ofs0031
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_ready")
+                     iffalse ofs0018
+                     getlocal0
+                     pushbyte 0
+                     initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_cnt")
+            ofs0018:
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_cnt")
+                     pushbyte 0
+                     ifne ofs0031
+                     getlocal0
+                     callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"perform"), 0
+                     getlocal0
+                     pushfalse
+                     initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_ready")
+                     getlocal0
+                     pushtrue
+                     initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_inUse")
+            ofs0031:
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_cnt")
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_reloadTime")
+                     greaterequals
+                     dup
+                     iffalse ofs0050
+                     pop
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"173"),"_automaticRepetition")
+                     convert_b
+                     dup
+                     iftrue ofs0050
+                     pop
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_pushed")
+                     not
+            ofs0050:
+                     iffalse ofs0059
+                     getlocal0
+                     pushtrue
+                     initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_ready")
+            ofs0059:
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_cnt")
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_actionTime")
+                     ifnge ofs006a
+                     getlocal0
+                     pushfalse
+                     initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_inUse")
+            ofs006a:
+                     getlocal0
+                     dup
+                     setlocal2
+                     getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_cnt")
+                     increment_i
+                     setlocal3
+                     getlocal2
+                     getlocal3
+                     setproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_cnt")
+                     kill 3
+                     kill 2
+                     getlocal0
+                     pushfalse
+                     initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_pushed")
+                     getlocal0
+                     callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"onStep"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         protected function onStep() : void
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"onStep")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            final public function activate(param1:Point) : Boolean
+            {
+               trait method QName(PackageNamespace(""),"activate")
+                  flag FINAL
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("flash.geom"),"Point")
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_shooting")
+                           iftrue ofs0014
+                           getlocal0
+                           pushtrue
+                           initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_shooting")
+                           getlocal0
+                           callpropvoid QName(PackageNamespace(""),"startShooting"), 0
+                  ofs0014:
+                           getlocal0
+                           pushtrue
+                           initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_pushed")
+                           getlocal0
+                           getlocal1
+                           initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_target")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_ready")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function switchToThisWeapon() : void
+               {
+                  trait method QName(PackageNamespace(""),"switchToThisWeapon")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function switchToAnotherWeapon() : void
+                  {
+                     trait method QName(PackageNamespace(""),"switchToAnotherWeapon")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 callpropvoid QName(PackageNamespace(""),"stopShooting"), 0
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function startShooting() : void
+                     {
+                        trait method QName(PackageNamespace(""),"startShooting")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function stopShooting() : void
+                        {
+                           trait method QName(PackageNamespace(""),"stopShooting")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       pushfalse
+                                       initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_shooting")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           protected function perform() : Boolean
+                           {
+                              trait method QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"perform")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"Boolean")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushfalse
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              protected function getNewProjectile() : Projectile
+                              {
+                                 trait method QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"getNewProjectile")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 1
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                                             getlocal0
+                                             getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_owner")
+                                             getproperty QName(PackageNamespace(""),"world")
+                                             constructprop QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile"), 1
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function get ammunition() : Number
+                                 {
+                                    trait getter QName(PackageNamespace(""),"ammunition")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"Number")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"173"),"_ammunition")
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function set ammunition(param1:Number) : void
+                                    {
+                                       trait setter QName(PackageNamespace(""),"ammunition")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"Number")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 2
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getlocal1
+                                                   initproperty QName(PrivateNamespace(null,"173"),"_ammunition")
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function get ammunitionSpeed() : Number
+                                       {
+                                          trait getter QName(PackageNamespace(""),"ammunitionSpeed")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"Number")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 1
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"173"),"_ammunitionSpeed")
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function set ammunitionSpeed(param1:Number) : void
+                                          {
+                                             trait setter QName(PackageNamespace(""),"ammunitionSpeed")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"Number")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getlocal1
+                                                         initproperty QName(PrivateNamespace(null,"173"),"_ammunitionSpeed")
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function get reloadTime() : Number
+                                             {
+                                                trait getter QName(PackageNamespace(""),"reloadTime")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      returns QName(PackageNamespace(""),"Number")
+                                                      
+                                                      body
+                                                         maxstack 1
+                                                         localcount 1
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_reloadTime")
+                                                            returnvalue
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function set reloadTime(param1:Number) : void
+                                                {
+                                                   trait setter QName(PackageNamespace(""),"reloadTime")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace(""),"Number")
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 2
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               getlocal1
+                                                               initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_reloadTime")
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function get position() : Point
+                                                   {
+                                                      trait getter QName(PackageNamespace(""),"position")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace("flash.geom"),"Point")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 1
+                                                               initscopedepth 4
+                                                               maxscopedepth 5
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"173"),"_position")
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function set position(param1:Point) : void
+                                                      {
+                                                         trait setter QName(PackageNamespace(""),"position")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               param QName(PackageNamespace("flash.geom"),"Point")
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 2
+                                                                  localcount 2
+                                                                  initscopedepth 4
+                                                                  maxscopedepth 5
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     getlocal1
+                                                                     initproperty QName(PrivateNamespace(null,"173"),"_position")
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function get ready() : Boolean
+                                                         {
+                                                            trait getter QName(PackageNamespace(""),"ready")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace(""),"Boolean")
+                                                                  
+                                                                  body
+                                                                     maxstack 1
+                                                                     localcount 1
+                                                                     initscopedepth 4
+                                                                     maxscopedepth 5
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal0
+                                                                        getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_ready")
+                                                                        returnvalue
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function get automaticRepetition() : Boolean
+                                                            {
+                                                               trait getter QName(PackageNamespace(""),"automaticRepetition")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     returns QName(PackageNamespace(""),"Boolean")
+                                                                     
+                                                                     body
+                                                                        maxstack 1
+                                                                        localcount 1
+                                                                        initscopedepth 4
+                                                                        maxscopedepth 5
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"173"),"_automaticRepetition")
+                                                                           returnvalue
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function set automaticRepetition(param1:Boolean) : void
+                                                               {
+                                                                  trait setter QName(PackageNamespace(""),"automaticRepetition")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        param QName(PackageNamespace(""),"Boolean")
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 2
+                                                                           localcount 2
+                                                                           initscopedepth 4
+                                                                           maxscopedepth 5
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlocal0
+                                                                              getlocal1
+                                                                              initproperty QName(PrivateNamespace(null,"173"),"_automaticRepetition")
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  public function get length() : Number
+                                                                  {
+                                                                     trait getter QName(PackageNamespace(""),"length")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           returns QName(PackageNamespace(""),"Number")
+                                                                           
+                                                                           body
+                                                                              maxstack 1
+                                                                              localcount 1
+                                                                              initscopedepth 4
+                                                                              maxscopedepth 5
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"173"),"_length")
+                                                                                 returnvalue
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     public function set length(param1:Number) : void
+                                                                     {
+                                                                        trait setter QName(PackageNamespace(""),"length")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              param QName(PackageNamespace(""),"Number")
+                                                                              returns QName(PackageNamespace(""),"void")
+                                                                              
+                                                                              body
+                                                                                 maxstack 2
+                                                                                 localcount 2
+                                                                                 initscopedepth 4
+                                                                                 maxscopedepth 5
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlocal0
+                                                                                    getlocal1
+                                                                                    initproperty QName(PrivateNamespace(null,"173"),"_length")
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        public function get inUse() : Boolean
+                                                                        {
+                                                                           trait getter QName(PackageNamespace(""),"inUse")
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 returns QName(PackageNamespace(""),"Boolean")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 1
+                                                                                    localcount 1
+                                                                                    initscopedepth 4
+                                                                                    maxscopedepth 5
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       getlocal0
+                                                                                       getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_inUse")
+                                                                                       returnvalue
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                           
+                                                                           public function set target(param1:Point) : void
+                                                                           {
+                                                                              trait setter QName(PackageNamespace(""),"target")
+                                                                                 dispid 0
+                                                                                 method
+                                                                                    name null
+                                                                                    param QName(PackageNamespace("flash.geom"),"Point")
+                                                                                    returns QName(PackageNamespace(""),"void")
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 2
+                                                                                       localcount 2
+                                                                                       initscopedepth 4
+                                                                                       maxscopedepth 5
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          getlocal0
+                                                                                          getlocal1
+                                                                                          initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_target")
+                                                                                          returnvoid
+                                                                                       end ; code
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                              }
+                                                                              
+                                                                              public function get isShooting() : Boolean
+                                                                              {
+                                                                                 trait getter QName(PackageNamespace(""),"isShooting")
+                                                                                    dispid 0
+                                                                                    method
+                                                                                       name null
+                                                                                       returns QName(PackageNamespace(""),"Boolean")
+                                                                                       
+                                                                                       body
+                                                                                          maxstack 1
+                                                                                          localcount 1
+                                                                                          initscopedepth 4
+                                                                                          maxscopedepth 5
+                                                                                          
+                                                                                          code
+                                                                                             getlocal0
+                                                                                             pushscope
+                                                                                             getlocal0
+                                                                                             getproperty QName(ProtectedNamespace("com.miniclip.box2dgame.gadgets:BaseWeapon"),"_shooting")
+                                                                                             returnvalue
+                                                                                          end ; code
+                                                                                       end ; body
+                                                                                    end ; method
+                                                                                 }
+                                                                              }
+                                                                           }
+                                                                           
+                                                                           method
+                                                                              name null
+                                                                              returns null
+                                                                              
+                                                                              body
+                                                                                 maxstack 2
+                                                                                 localcount 1
+                                                                                 initscopedepth 1
+                                                                                 maxscopedepth 3
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    findpropstrict Multiname("BaseWeapon",[PackageNamespace("com.miniclip.box2dgame.gadgets")])
+                                                                                    getlex QName(PackageNamespace(""),"Object")
+                                                                                    pushscope
+                                                                                    getlex QName(PackageNamespace(""),"Object")
+                                                                                    newclass 321
+                                                                                    popscope
+                                                                                    initproperty QName(PackageNamespace("com.miniclip.box2dgame.gadgets"),"BaseWeapon")
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                           

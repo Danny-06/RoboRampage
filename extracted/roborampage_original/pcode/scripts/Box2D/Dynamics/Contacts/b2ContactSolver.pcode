@@ -1,0 +1,3124 @@
+package Box2D.Dynamics.Contacts
+{
+   import Box2D.Collision.*;
+   import Box2D.Collision.Shapes.b2Shape;
+   import Box2D.Common.*;
+   import Box2D.Common.Math.*;
+   import Box2D.Dynamics.*;
+   
+   use namespace b2internal;
+   
+   public class b2ContactSolver
+   {
+      
+      private static var s_worldManifold:b2WorldManifold;
+      
+      private static var s_psm:b2PositionSolverManifold;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PrivateNamespace(null,"167"),"s_worldManifold")
+               findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2WorldManifold")
+               constructprop QName(PackageNamespace("Box2D.Collision"),"b2WorldManifold"), 0
+               setproperty QName(PrivateNamespace(null,"167"),"s_worldManifold")
+               findproperty QName(PrivateNamespace(null,"167"),"s_psm")
+               findpropstrict QName(PackageInternalNs("Box2D.Dynamics.Contacts"),"b2PositionSolverManifold")
+               constructprop QName(PackageInternalNs("Box2D.Dynamics.Contacts"),"b2PositionSolverManifold"), 0
+               setproperty QName(PrivateNamespace(null,"167"),"s_psm")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var m_step:b2TimeStep;
+      
+      private var m_allocator:*;
+      
+      b2internal var m_constraints:Vector.<b2ContactConstraint>;
+      
+      private var m_constraintCount:int;
+      
+      public function b2ContactSolver()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 3
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("Box2D.Dynamics"),"b2TimeStep")
+                  constructprop QName(PackageNamespace("Box2D.Dynamics"),"b2TimeStep"), 0
+                  initproperty QName(PrivateNamespace(null,"167"),"m_step")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                  applytype 1
+                  construct 0
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_constraints")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function Initialize(param1:b2TimeStep, param2:Vector.<b2Contact>, param3:int, param4:*) : void
+      {
+         trait method QName(PackageNamespace(""),"Initialize")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("Box2D.Dynamics"),"b2TimeStep")
+               param TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")>)
+               param QName(PackageNamespace(""),"int")
+               param null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 6
+                  localcount 63
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                     setlocal 5
+                     pushbyte 0
+                     setlocal 6
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                     setlocal 7
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Mat22")
+                     setlocal 8
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 9
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 10
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Collision.Shapes"),"b2Shape")
+                     setlocal 11
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Collision.Shapes"),"b2Shape")
+                     setlocal 12
+                     pushnan
+                     setlocal 13
+                     pushnan
+                     setlocal 14
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     setlocal 15
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     setlocal 16
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Collision"),"b2Manifold")
+                     setlocal 17
+                     pushnan
+                     setlocal 18
+                     pushnan
+                     setlocal 19
+                     pushnan
+                     setlocal 20
+                     pushnan
+                     setlocal 21
+                     pushnan
+                     setlocal 22
+                     pushnan
+                     setlocal 23
+                     pushnan
+                     setlocal 24
+                     pushnan
+                     setlocal 25
+                     pushnan
+                     setlocal 26
+                     pushnan
+                     setlocal 27
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                     setlocal 28
+                     pushbyte 0
+                     convert_u
+                     setlocal 29
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Collision"),"b2ManifoldPoint")
+                     setlocal 30
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                     setlocal 31
+                     pushnan
+                     setlocal 32
+                     pushnan
+                     setlocal 33
+                     pushnan
+                     setlocal 34
+                     pushnan
+                     setlocal 35
+                     pushnan
+                     setlocal 36
+                     pushnan
+                     setlocal 37
+                     pushnan
+                     setlocal 38
+                     pushnan
+                     setlocal 39
+                     pushnan
+                     setlocal 40
+                     pushnan
+                     setlocal 41
+                     pushnan
+                     setlocal 42
+                     pushnan
+                     setlocal 43
+                     pushnan
+                     setlocal 44
+                     pushnan
+                     setlocal 45
+                     pushnan
+                     setlocal 46
+                     pushnan
+                     setlocal 47
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                     setlocal 48
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                     setlocal 49
+                     pushnan
+                     setlocal 50
+                     pushnan
+                     setlocal 51
+                     pushnan
+                     setlocal 52
+                     pushnan
+                     setlocal 53
+                     pushnan
+                     setlocal 54
+                     pushnan
+                     setlocal 55
+                     pushnan
+                     setlocal 56
+                     pushnan
+                     setlocal 57
+                     pushnan
+                     setlocal 58
+                     pushnan
+                     setlocal 59
+                     pushnan
+                     setlocal 60
+                     pushnan
+                     setlocal 61
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"167"),"m_step")
+                     getlocal1
+                     callpropvoid QName(PackageNamespace(""),"Set"), 1
+                     getlocal0
+                     getlocal 4
+                     initproperty QName(PrivateNamespace(null,"167"),"m_allocator")
+                     getlocal0
+                     getlocal3
+                     initproperty QName(PrivateNamespace(null,"167"),"m_constraintCount")
+                     jump ofs0106
+            ofs00f0:
+                     label
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_constraints")
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_constraints")
+                     getproperty QName(PackageNamespace(""),"length")
+                     findpropstrict QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                     constructprop QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint"), 0
+                     setproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+            ofs0106:
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_constraints")
+                     getproperty QName(PackageNamespace(""),"length")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"167"),"m_constraintCount")
+                     iflt ofs00f0
+                     pushbyte 0
+                     setlocal 6
+                     jump ofs068b
+            ofs011d:
+                     label
+                     getlocal2
+                     getlocal 6
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                     dup
+                     setlocal 5
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_fixtureA")
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 9
+                     getlocal 5
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_fixtureB")
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 10
+                     getlocal 9
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                     coerce QName(PackageNamespace("Box2D.Collision.Shapes"),"b2Shape")
+                     setlocal 11
+                     getlocal 10
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                     coerce QName(PackageNamespace("Box2D.Collision.Shapes"),"b2Shape")
+                     setlocal 12
+                     getlocal 11
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_radius")
+                     convert_d
+                     setlocal 13
+                     getlocal 12
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_radius")
+                     convert_d
+                     setlocal 14
+                     getlocal 9
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     setlocal 15
+                     getlocal 10
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     setlocal 16
+                     getlocal 5
+                     callproperty QName(PackageNamespace(""),"GetManifold"), 0
+                     coerce QName(PackageNamespace("Box2D.Collision"),"b2Manifold")
+                     setlocal 17
+                     getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                     getlocal 9
+                     callproperty QName(PackageNamespace(""),"GetFriction"), 0
+                     getlocal 10
+                     callproperty QName(PackageNamespace(""),"GetFriction"), 0
+                     callproperty QName(PackageNamespace(""),"b2MixFriction"), 2
+                     convert_d
+                     setlocal 18
+                     getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                     getlocal 9
+                     callproperty QName(PackageNamespace(""),"GetRestitution"), 0
+                     getlocal 10
+                     callproperty QName(PackageNamespace(""),"GetRestitution"), 0
+                     callproperty QName(PackageNamespace(""),"b2MixRestitution"), 2
+                     convert_d
+                     setlocal 19
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                     getproperty QName(PackageNamespace(""),"x")
+                     convert_d
+                     setlocal 20
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                     getproperty QName(PackageNamespace(""),"y")
+                     convert_d
+                     setlocal 21
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                     getproperty QName(PackageNamespace(""),"x")
+                     convert_d
+                     setlocal 22
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                     getproperty QName(PackageNamespace(""),"y")
+                     convert_d
+                     setlocal 23
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                     convert_d
+                     setlocal 24
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                     convert_d
+                     setlocal 25
+                     getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                     getlocal 17
+                     getproperty QName(PackageNamespace(""),"m_pointCount")
+                     pushbyte 0
+                     greaterthan
+                     callpropvoid QName(PackageNamespace(""),"b2Assert"), 1
+                     getlex QName(PrivateNamespace(null,"167"),"s_worldManifold")
+                     getlocal 17
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_xf")
+                     getlocal 13
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_xf")
+                     getlocal 14
+                     callpropvoid QName(PackageNamespace(""),"Initialize"), 5
+                     getlex QName(PrivateNamespace(null,"167"),"s_worldManifold")
+                     getproperty QName(PackageNamespace(""),"m_normal")
+                     getproperty QName(PackageNamespace(""),"x")
+                     convert_d
+                     setlocal 26
+                     getlex QName(PrivateNamespace(null,"167"),"s_worldManifold")
+                     getproperty QName(PackageNamespace(""),"m_normal")
+                     getproperty QName(PackageNamespace(""),"y")
+                     convert_d
+                     setlocal 27
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_constraints")
+                     getlocal 6
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                     dup
+                     setlocal 28
+                     getlocal 15
+                     setproperty QName(PackageNamespace(""),"bodyA")
+                     getlocal 28
+                     getlocal 16
+                     setproperty QName(PackageNamespace(""),"bodyB")
+                     getlocal 28
+                     getlocal 17
+                     setproperty QName(PackageNamespace(""),"manifold")
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"normal")
+                     getlocal 26
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"normal")
+                     getlocal 27
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal 28
+                     getlocal 17
+                     getproperty QName(PackageNamespace(""),"m_pointCount")
+                     setproperty QName(PackageNamespace(""),"pointCount")
+                     getlocal 28
+                     getlocal 18
+                     setproperty QName(PackageNamespace(""),"friction")
+                     getlocal 28
+                     getlocal 19
+                     setproperty QName(PackageNamespace(""),"restitution")
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"localPlaneNormal")
+                     getlocal 17
+                     getproperty QName(PackageNamespace(""),"m_localPlaneNormal")
+                     getproperty QName(PackageNamespace(""),"x")
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"localPlaneNormal")
+                     getlocal 17
+                     getproperty QName(PackageNamespace(""),"m_localPlaneNormal")
+                     getproperty QName(PackageNamespace(""),"y")
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"localPoint")
+                     getlocal 17
+                     getproperty QName(PackageNamespace(""),"m_localPoint")
+                     getproperty QName(PackageNamespace(""),"x")
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"localPoint")
+                     getlocal 17
+                     getproperty QName(PackageNamespace(""),"m_localPoint")
+                     getproperty QName(PackageNamespace(""),"y")
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal 28
+                     getlocal 13
+                     getlocal 14
+                     add
+                     setproperty QName(PackageNamespace(""),"radius")
+                     getlocal 28
+                     getlocal 17
+                     getproperty QName(PackageNamespace(""),"m_type")
+                     setproperty QName(PackageNamespace(""),"type")
+                     pushbyte 0
+                     convert_u
+                     setlocal 29
+                     jump ofs052a
+            ofs02cc:
+                     label
+                     getlocal 17
+                     getproperty QName(PackageNamespace(""),"m_points")
+                     getlocal 29
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     coerce QName(PackageNamespace("Box2D.Collision"),"b2ManifoldPoint")
+                     setlocal 30
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"points")
+                     getlocal 29
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                     dup
+                     setlocal 31
+                     getlocal 30
+                     getproperty QName(PackageNamespace(""),"m_normalImpulse")
+                     setproperty QName(PackageNamespace(""),"normalImpulse")
+                     getlocal 31
+                     getlocal 30
+                     getproperty QName(PackageNamespace(""),"m_tangentImpulse")
+                     setproperty QName(PackageNamespace(""),"tangentImpulse")
+                     getlocal 31
+                     getproperty QName(PackageNamespace(""),"localPoint")
+                     getlocal 30
+                     getproperty QName(PackageNamespace(""),"m_localPoint")
+                     callpropvoid QName(PackageNamespace(""),"SetV"), 1
+                     getlocal 31
+                     getproperty QName(PackageNamespace(""),"rA")
+                     getlex QName(PrivateNamespace(null,"167"),"s_worldManifold")
+                     getproperty QName(PackageNamespace(""),"m_points")
+                     getlocal 29
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                     getproperty QName(PackageNamespace(""),"c")
+                     getproperty QName(PackageNamespace(""),"x")
+                     subtract
+                     dup
+                     setlocal 62
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 62
+                     kill 62
+                     convert_d
+                     setlocal 32
+                     getlocal 31
+                     getproperty QName(PackageNamespace(""),"rA")
+                     getlex QName(PrivateNamespace(null,"167"),"s_worldManifold")
+                     getproperty QName(PackageNamespace(""),"m_points")
+                     getlocal 29
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                     getproperty QName(PackageNamespace(""),"c")
+                     getproperty QName(PackageNamespace(""),"y")
+                     subtract
+                     dup
+                     setlocal 62
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal 62
+                     kill 62
+                     convert_d
+                     setlocal 33
+                     getlocal 31
+                     getproperty QName(PackageNamespace(""),"rB")
+                     getlex QName(PrivateNamespace(null,"167"),"s_worldManifold")
+                     getproperty QName(PackageNamespace(""),"m_points")
+                     getlocal 29
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                     getproperty QName(PackageNamespace(""),"c")
+                     getproperty QName(PackageNamespace(""),"x")
+                     subtract
+                     dup
+                     setlocal 62
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 62
+                     kill 62
+                     convert_d
+                     setlocal 34
+                     getlocal 31
+                     getproperty QName(PackageNamespace(""),"rB")
+                     getlex QName(PrivateNamespace(null,"167"),"s_worldManifold")
+                     getproperty QName(PackageNamespace(""),"m_points")
+                     getlocal 29
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                     getproperty QName(PackageNamespace(""),"c")
+                     getproperty QName(PackageNamespace(""),"y")
+                     subtract
+                     dup
+                     setlocal 62
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal 62
+                     kill 62
+                     convert_d
+                     setlocal 35
+                     getlocal 32
+                     getlocal 27
+                     multiply
+                     getlocal 33
+                     getlocal 26
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 36
+                     getlocal 34
+                     getlocal 27
+                     multiply
+                     getlocal 35
+                     getlocal 26
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 37
+                     getlocal 36
+                     getlocal 36
+                     multiply
+                     convert_d
+                     setlocal 36
+                     getlocal 37
+                     getlocal 37
+                     multiply
+                     convert_d
+                     setlocal 37
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                     add
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                     getlocal 36
+                     multiply
+                     add
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                     getlocal 37
+                     multiply
+                     add
+                     convert_d
+                     setlocal 38
+                     getlocal 31
+                     pushbyte 1
+                     getlocal 38
+                     divide
+                     setproperty QName(PackageNamespace(""),"normalMass")
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_mass")
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                     multiply
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_mass")
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                     multiply
+                     add
+                     convert_d
+                     dup
+                     setlocal 39
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_mass")
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                     multiply
+                     getlocal 36
+                     multiply
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_mass")
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                     multiply
+                     getlocal 37
+                     multiply
+                     add
+                     add
+                     convert_d
+                     setlocal 39
+                     getlocal 31
+                     pushbyte 1
+                     getlocal 39
+                     divide
+                     setproperty QName(PackageNamespace(""),"equalizedMass")
+                     getlocal 27
+                     convert_d
+                     setlocal 40
+                     getlocal 26
+                     negate
+                     convert_d
+                     setlocal 41
+                     getlocal 32
+                     getlocal 41
+                     multiply
+                     getlocal 33
+                     getlocal 40
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 42
+                     getlocal 34
+                     getlocal 41
+                     multiply
+                     getlocal 35
+                     getlocal 40
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 43
+                     getlocal 42
+                     getlocal 42
+                     multiply
+                     convert_d
+                     setlocal 42
+                     getlocal 43
+                     getlocal 43
+                     multiply
+                     convert_d
+                     setlocal 43
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                     add
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                     getlocal 42
+                     multiply
+                     add
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                     getlocal 43
+                     multiply
+                     add
+                     convert_d
+                     setlocal 44
+                     getlocal 31
+                     pushbyte 1
+                     getlocal 44
+                     divide
+                     setproperty QName(PackageNamespace(""),"tangentMass")
+                     getlocal 31
+                     pushdouble 0
+                     setproperty QName(PackageNamespace(""),"velocityBias")
+                     getlocal 22
+                     getlocal 25
+                     negate
+                     getlocal 35
+                     multiply
+                     add
+                     getlocal 20
+                     subtract
+                     getlocal 24
+                     negate
+                     getlocal 33
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 45
+                     getlocal 23
+                     getlocal 25
+                     getlocal 34
+                     multiply
+                     add
+                     getlocal 21
+                     subtract
+                     getlocal 24
+                     getlocal 32
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 46
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"normal")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal 45
+                     multiply
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"normal")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal 46
+                     multiply
+                     add
+                     convert_d
+                     dup
+                     setlocal 47
+                     getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                     getproperty QName(PackageNamespace(""),"b2_velocityThreshold")
+                     negate
+                     ifnlt ofs0524
+                     getlocal 31
+                     getlocal 31
+                     getproperty QName(PackageNamespace(""),"velocityBias")
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"restitution")
+                     negate
+                     getlocal 47
+                     multiply
+                     add
+                     setproperty QName(PackageNamespace(""),"velocityBias")
+            ofs0524:
+                     getlocal 29
+                     increment
+                     convert_u
+                     setlocal 29
+            ofs052a:
+                     getlocal 29
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"pointCount")
+                     iflt ofs02cc
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"pointCount")
+                     pushbyte 2
+                     ifne ofs0689
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"points")
+                     pushbyte 0
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                     setlocal 48
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"points")
+                     pushbyte 1
+                     getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                     setlocal 49
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                     convert_d
+                     setlocal 50
+                     getlocal 15
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                     convert_d
+                     setlocal 51
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                     convert_d
+                     setlocal 52
+                     getlocal 16
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                     convert_d
+                     setlocal 53
+                     getlocal 48
+                     getproperty QName(PackageNamespace(""),"rA")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal 27
+                     multiply
+                     getlocal 48
+                     getproperty QName(PackageNamespace(""),"rA")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal 26
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 54
+                     getlocal 48
+                     getproperty QName(PackageNamespace(""),"rB")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal 27
+                     multiply
+                     getlocal 48
+                     getproperty QName(PackageNamespace(""),"rB")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal 26
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 55
+                     getlocal 49
+                     getproperty QName(PackageNamespace(""),"rA")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal 27
+                     multiply
+                     getlocal 49
+                     getproperty QName(PackageNamespace(""),"rA")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal 26
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 56
+                     getlocal 49
+                     getproperty QName(PackageNamespace(""),"rB")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal 27
+                     multiply
+                     getlocal 49
+                     getproperty QName(PackageNamespace(""),"rB")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal 26
+                     multiply
+                     subtract
+                     convert_d
+                     setlocal 57
+                     getlocal 50
+                     getlocal 52
+                     add
+                     getlocal 51
+                     getlocal 54
+                     multiply
+                     getlocal 54
+                     multiply
+                     add
+                     getlocal 53
+                     getlocal 55
+                     multiply
+                     getlocal 55
+                     multiply
+                     add
+                     convert_d
+                     setlocal 58
+                     getlocal 50
+                     getlocal 52
+                     add
+                     getlocal 51
+                     getlocal 56
+                     multiply
+                     getlocal 56
+                     multiply
+                     add
+                     getlocal 53
+                     getlocal 57
+                     multiply
+                     getlocal 57
+                     multiply
+                     add
+                     convert_d
+                     setlocal 59
+                     getlocal 50
+                     getlocal 52
+                     add
+                     getlocal 51
+                     getlocal 54
+                     multiply
+                     getlocal 56
+                     multiply
+                     add
+                     getlocal 53
+                     getlocal 55
+                     multiply
+                     getlocal 57
+                     multiply
+                     add
+                     convert_d
+                     setlocal 60
+                     pushbyte 100
+                     convert_d
+                     setlocal 61
+                     getlocal 58
+                     getlocal 58
+                     multiply
+                     getlocal 61
+                     getlocal 58
+                     getlocal 59
+                     multiply
+                     getlocal 60
+                     getlocal 60
+                     multiply
+                     subtract
+                     multiply
+                     ifnlt ofs0682
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"K")
+                     getproperty QName(PackageNamespace(""),"col1")
+                     getlocal 58
+                     getlocal 60
+                     callpropvoid QName(PackageNamespace(""),"Set"), 2
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"K")
+                     getproperty QName(PackageNamespace(""),"col2")
+                     getlocal 60
+                     getlocal 59
+                     callpropvoid QName(PackageNamespace(""),"Set"), 2
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"K")
+                     getlocal 28
+                     getproperty QName(PackageNamespace(""),"normalMass")
+                     callpropvoid QName(PackageNamespace(""),"GetInverse"), 1
+                     jump ofs0689
+            ofs0682:
+                     getlocal 28
+                     pushbyte 1
+                     setproperty QName(PackageNamespace(""),"pointCount")
+            ofs0689:
+                     inclocal_i 6
+            ofs068b:
+                     getlocal 6
+                     getlocal3
+                     iflt ofs011d
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function InitVelocityConstraints(param1:b2TimeStep) : void
+         {
+            trait method QName(PackageNamespace(""),"InitVelocityConstraints")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Box2D.Dynamics"),"b2TimeStep")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 6
+                     localcount 24
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                        setlocal2
+                        pushnull
+                        coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                        setlocal3
+                        pushnull
+                        coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Mat22")
+                        setlocal 4
+                        pushnull
+                        coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                        setlocal 6
+                        pushnull
+                        coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                        setlocal 7
+                        pushnull
+                        coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                        setlocal 8
+                        pushnan
+                        setlocal 9
+                        pushnan
+                        setlocal 10
+                        pushnan
+                        setlocal 11
+                        pushnan
+                        setlocal 12
+                        pushnan
+                        setlocal 13
+                        pushnan
+                        setlocal 14
+                        pushnan
+                        setlocal 15
+                        pushnan
+                        setlocal 16
+                        pushnan
+                        setlocal 17
+                        pushbyte 0
+                        setlocal 18
+                        pushbyte 0
+                        setlocal 19
+                        pushnull
+                        coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                        setlocal 20
+                        pushnan
+                        setlocal 21
+                        pushnan
+                        setlocal 22
+                        pushnull
+                        coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                        setlocal 23
+                        pushbyte 0
+                        setlocal 5
+                        jump ofs0212
+               ofs005d:
+                        label
+                        getlocal0
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_constraints")
+                        getlocal 5
+                        getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                        coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                        dup
+                        setlocal 6
+                        getproperty QName(PackageNamespace(""),"bodyA")
+                        coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                        setlocal 7
+                        getlocal 6
+                        getproperty QName(PackageNamespace(""),"bodyB")
+                        coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                        setlocal 8
+                        getlocal 7
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                        convert_d
+                        setlocal 9
+                        getlocal 7
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                        convert_d
+                        setlocal 10
+                        getlocal 8
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                        convert_d
+                        setlocal 11
+                        getlocal 8
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                        convert_d
+                        setlocal 12
+                        getlocal 6
+                        getproperty QName(PackageNamespace(""),"normal")
+                        getproperty QName(PackageNamespace(""),"x")
+                        convert_d
+                        setlocal 13
+                        getlocal 6
+                        getproperty QName(PackageNamespace(""),"normal")
+                        getproperty QName(PackageNamespace(""),"y")
+                        convert_d
+                        dup
+                        setlocal 14
+                        convert_d
+                        setlocal 15
+                        getlocal 13
+                        negate
+                        convert_d
+                        setlocal 16
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"warmStarting")
+                        iffalse ofs01d9
+                        getlocal 6
+                        getproperty QName(PackageNamespace(""),"pointCount")
+                        convert_i
+                        setlocal 19
+                        pushbyte 0
+                        setlocal 18
+                        jump ofs01cd
+               ofs00d5:
+                        label
+                        getlocal 6
+                        getproperty QName(PackageNamespace(""),"points")
+                        getlocal 18
+                        getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                        coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                        dup
+                        dup
+                        setlocal 20
+                        getproperty QName(PackageNamespace(""),"normalImpulse")
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"dtRatio")
+                        multiply
+                        setproperty QName(PackageNamespace(""),"normalImpulse")
+                        getlocal 20
+                        getlocal 20
+                        getproperty QName(PackageNamespace(""),"tangentImpulse")
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"dtRatio")
+                        multiply
+                        setproperty QName(PackageNamespace(""),"tangentImpulse")
+                        getlocal 20
+                        getproperty QName(PackageNamespace(""),"normalImpulse")
+                        getlocal 13
+                        multiply
+                        getlocal 20
+                        getproperty QName(PackageNamespace(""),"tangentImpulse")
+                        getlocal 15
+                        multiply
+                        add
+                        convert_d
+                        setlocal 21
+                        getlocal 20
+                        getproperty QName(PackageNamespace(""),"normalImpulse")
+                        getlocal 14
+                        multiply
+                        getlocal 20
+                        getproperty QName(PackageNamespace(""),"tangentImpulse")
+                        getlocal 16
+                        multiply
+                        add
+                        convert_d
+                        setlocal 22
+                        getlocal 7
+                        getlocal 7
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                        getlocal 10
+                        getlocal 20
+                        getproperty QName(PackageNamespace(""),"rA")
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal 22
+                        multiply
+                        getlocal 20
+                        getproperty QName(PackageNamespace(""),"rA")
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal 21
+                        multiply
+                        subtract
+                        multiply
+                        subtract
+                        setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                        getlocal 7
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                        getlocal 7
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal 9
+                        getlocal 21
+                        multiply
+                        subtract
+                        setproperty QName(PackageNamespace(""),"x")
+                        getlocal 7
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                        getlocal 7
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal 9
+                        getlocal 22
+                        multiply
+                        subtract
+                        setproperty QName(PackageNamespace(""),"y")
+                        getlocal 8
+                        getlocal 8
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                        getlocal 12
+                        getlocal 20
+                        getproperty QName(PackageNamespace(""),"rB")
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal 22
+                        multiply
+                        getlocal 20
+                        getproperty QName(PackageNamespace(""),"rB")
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal 21
+                        multiply
+                        subtract
+                        multiply
+                        add
+                        setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                        getlocal 8
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                        getlocal 8
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal 11
+                        getlocal 21
+                        multiply
+                        add
+                        setproperty QName(PackageNamespace(""),"x")
+                        getlocal 8
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                        getlocal 8
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal 11
+                        getlocal 22
+                        multiply
+                        add
+                        setproperty QName(PackageNamespace(""),"y")
+                        inclocal_i 18
+               ofs01cd:
+                        getlocal 18
+                        getlocal 19
+                        iflt ofs00d5
+                        jump ofs0210
+               ofs01d9:
+                        getlocal 6
+                        getproperty QName(PackageNamespace(""),"pointCount")
+                        convert_i
+                        setlocal 19
+                        pushbyte 0
+                        setlocal 18
+                        jump ofs0208
+               ofs01e9:
+                        label
+                        getlocal 6
+                        getproperty QName(PackageNamespace(""),"points")
+                        getlocal 18
+                        getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                        coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                        dup
+                        setlocal 23
+                        pushdouble 0
+                        setproperty QName(PackageNamespace(""),"normalImpulse")
+                        getlocal 23
+                        pushdouble 0
+                        setproperty QName(PackageNamespace(""),"tangentImpulse")
+                        inclocal_i 18
+               ofs0208:
+                        getlocal 18
+                        getlocal 19
+                        iflt ofs01e9
+               ofs0210:
+                        inclocal_i 5
+               ofs0212:
+                        getlocal 5
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"167"),"m_constraintCount")
+                        iflt ofs005d
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function SolveVelocityConstraints() : void
+            {
+               trait method QName(PackageNamespace(""),"SolveVelocityConstraints")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 5
+                        localcount 58
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushbyte 0
+                           setlocal1
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                           setlocal2
+                           pushnan
+                           setlocal3
+                           pushnan
+                           setlocal 4
+                           pushnan
+                           setlocal 5
+                           pushnan
+                           setlocal 6
+                           pushnan
+                           setlocal 7
+                           pushnan
+                           setlocal 8
+                           pushnan
+                           setlocal 9
+                           pushnan
+                           setlocal 10
+                           pushnan
+                           setlocal 11
+                           pushnan
+                           setlocal 12
+                           pushnan
+                           setlocal 13
+                           pushnan
+                           setlocal 14
+                           pushnan
+                           setlocal 15
+                           pushnan
+                           setlocal 16
+                           pushnan
+                           setlocal 17
+                           pushnan
+                           setlocal 18
+                           pushnan
+                           setlocal 19
+                           pushnan
+                           setlocal 20
+                           pushnan
+                           setlocal 21
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Mat22")
+                           setlocal 22
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           setlocal 23
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                           setlocal 25
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           setlocal 26
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           setlocal 27
+                           pushnan
+                           setlocal 28
+                           pushnan
+                           setlocal 29
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           setlocal 30
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           setlocal 31
+                           pushnan
+                           setlocal 32
+                           pushnan
+                           setlocal 33
+                           pushnan
+                           setlocal 34
+                           pushnan
+                           setlocal 35
+                           pushnan
+                           setlocal 36
+                           pushnan
+                           setlocal 37
+                           pushnan
+                           setlocal 38
+                           pushnan
+                           setlocal 39
+                           pushnan
+                           setlocal 40
+                           pushnan
+                           setlocal 41
+                           pushbyte 0
+                           setlocal 42
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                           setlocal 43
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                           setlocal 44
+                           pushnan
+                           setlocal 45
+                           pushnan
+                           setlocal 46
+                           pushnan
+                           setlocal 47
+                           pushnan
+                           setlocal 48
+                           pushnan
+                           setlocal 49
+                           pushnan
+                           setlocal 50
+                           pushnan
+                           setlocal 51
+                           pushnan
+                           setlocal 52
+                           pushnan
+                           setlocal 53
+                           pushnan
+                           setlocal 54
+                           pushnan
+                           setlocal 55
+                           pushnan
+                           setlocal 56
+                           pushnan
+                           setlocal 57
+                           pushbyte 0
+                           setlocal 24
+                           jump ofs0a23
+                  ofs00ca:
+                           label
+                           getlocal0
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_constraints")
+                           getlocal 24
+                           getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                           dup
+                           setlocal 25
+                           getproperty QName(PackageNamespace(""),"bodyA")
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           setlocal 26
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"bodyB")
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           setlocal 27
+                           getlocal 26
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                           convert_d
+                           setlocal 28
+                           getlocal 27
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                           convert_d
+                           setlocal 29
+                           getlocal 26
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           setlocal 30
+                           getlocal 27
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_linearVelocity")
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           setlocal 31
+                           getlocal 26
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                           convert_d
+                           setlocal 32
+                           getlocal 26
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                           convert_d
+                           setlocal 33
+                           getlocal 27
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                           convert_d
+                           setlocal 34
+                           getlocal 27
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                           convert_d
+                           setlocal 35
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"normal")
+                           getproperty QName(PackageNamespace(""),"x")
+                           convert_d
+                           setlocal 36
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"normal")
+                           getproperty QName(PackageNamespace(""),"y")
+                           convert_d
+                           dup
+                           setlocal 37
+                           convert_d
+                           setlocal 38
+                           getlocal 36
+                           negate
+                           convert_d
+                           setlocal 39
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"friction")
+                           convert_d
+                           setlocal 40
+                           pushbyte 0
+                           setlocal1
+                           jump ofs0286
+                  ofs015b:
+                           label
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"points")
+                           getlocal1
+                           getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                           setlocal2
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 29
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           multiply
+                           subtract
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           subtract
+                           getlocal 28
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           multiply
+                           add
+                           convert_d
+                           setlocal 7
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           multiply
+                           add
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           subtract
+                           getlocal 28
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 8
+                           getlocal 7
+                           getlocal 38
+                           multiply
+                           getlocal 8
+                           getlocal 39
+                           multiply
+                           add
+                           convert_d
+                           setlocal 10
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"tangentMass")
+                           getlocal 10
+                           negate
+                           multiply
+                           convert_d
+                           setlocal 11
+                           getlocal 40
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"normalImpulse")
+                           multiply
+                           convert_d
+                           setlocal 12
+                           getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"tangentImpulse")
+                           getlocal 11
+                           add
+                           getlocal 12
+                           negate
+                           getlocal 12
+                           callproperty QName(PackageNamespace(""),"Clamp"), 3
+                           convert_d
+                           dup
+                           setlocal 13
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"tangentImpulse")
+                           subtract
+                           convert_d
+                           dup
+                           setlocal 11
+                           getlocal 38
+                           multiply
+                           convert_d
+                           setlocal 14
+                           getlocal 11
+                           getlocal 39
+                           multiply
+                           convert_d
+                           setlocal 15
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 32
+                           getlocal 14
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 32
+                           getlocal 15
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 28
+                           getlocal 33
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 15
+                           multiply
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 14
+                           multiply
+                           subtract
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 28
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 34
+                           getlocal 14
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 34
+                           getlocal 15
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal 35
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 15
+                           multiply
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 14
+                           multiply
+                           subtract
+                           multiply
+                           add
+                           convert_d
+                           setlocal 29
+                           getlocal2
+                           getlocal 13
+                           setproperty QName(PackageNamespace(""),"tangentImpulse")
+                           inclocal_i 1
+                  ofs0286:
+                           getlocal1
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"pointCount")
+                           iflt ofs015b
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"pointCount")
+                           convert_i
+                           setlocal 42
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"pointCount")
+                           pushbyte 1
+                           ifne ofs03d6
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"points")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                           setlocal2
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 29
+                           negate
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           multiply
+                           add
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           subtract
+                           getlocal 28
+                           negate
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 7
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           multiply
+                           add
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           subtract
+                           getlocal 28
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 8
+                           getlocal 7
+                           getlocal 36
+                           multiply
+                           getlocal 8
+                           getlocal 37
+                           multiply
+                           add
+                           convert_d
+                           setlocal 9
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"normalMass")
+                           negate
+                           getlocal 9
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"velocityBias")
+                           subtract
+                           multiply
+                           convert_d
+                           setlocal 11
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"normalImpulse")
+                           getlocal 11
+                           add
+                           convert_d
+                           dup
+                           setlocal 13
+                           pushbyte 0
+                           greaterthan
+                           iffalse ofs0332
+                           getlocal 13
+                           convert_d
+                           jump ofs0335
+                  ofs0332:
+                           pushdouble 0
+                           convert_d
+                  ofs0335:
+                           convert_d
+                           dup
+                           setlocal 13
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"normalImpulse")
+                           subtract
+                           convert_d
+                           dup
+                           setlocal 11
+                           getlocal 36
+                           multiply
+                           convert_d
+                           setlocal 14
+                           getlocal 11
+                           getlocal 37
+                           multiply
+                           convert_d
+                           setlocal 15
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 32
+                           getlocal 14
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 32
+                           getlocal 15
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 28
+                           getlocal 33
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 15
+                           multiply
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 14
+                           multiply
+                           subtract
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 28
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 34
+                           getlocal 14
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 34
+                           getlocal 15
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal 35
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 15
+                           multiply
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 14
+                           multiply
+                           subtract
+                           multiply
+                           add
+                           convert_d
+                           setlocal 29
+                           getlocal2
+                           getlocal 13
+                           setproperty QName(PackageNamespace(""),"normalImpulse")
+                           jump ofs0a13
+                  ofs03d6:
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"points")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                           setlocal 43
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"points")
+                           pushbyte 1
+                           getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                           setlocal 44
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"normalImpulse")
+                           convert_d
+                           setlocal 45
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"normalImpulse")
+                           convert_d
+                           setlocal 46
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 29
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           multiply
+                           subtract
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           subtract
+                           getlocal 28
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           multiply
+                           add
+                           convert_d
+                           setlocal 47
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           multiply
+                           add
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           subtract
+                           getlocal 28
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 48
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 29
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           multiply
+                           subtract
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           subtract
+                           getlocal 28
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           multiply
+                           add
+                           convert_d
+                           setlocal 49
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           multiply
+                           add
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           subtract
+                           getlocal 28
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 50
+                           getlocal 47
+                           getlocal 36
+                           multiply
+                           getlocal 48
+                           getlocal 37
+                           multiply
+                           add
+                           convert_d
+                           setlocal 51
+                           getlocal 49
+                           getlocal 36
+                           multiply
+                           getlocal 50
+                           getlocal 37
+                           multiply
+                           add
+                           convert_d
+                           setlocal 52
+                           getlocal 51
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"velocityBias")
+                           subtract
+                           convert_d
+                           setlocal 53
+                           getlocal 52
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"velocityBias")
+                           subtract
+                           convert_d
+                           setlocal 54
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"K")
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Mat22")
+                           setlocal 22
+                           getlocal 53
+                           getlocal 22
+                           getproperty QName(PackageNamespace(""),"col1")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 45
+                           multiply
+                           getlocal 22
+                           getproperty QName(PackageNamespace(""),"col2")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 46
+                           multiply
+                           add
+                           subtract
+                           convert_d
+                           setlocal 53
+                           getlocal 54
+                           getlocal 22
+                           getproperty QName(PackageNamespace(""),"col1")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 45
+                           multiply
+                           getlocal 22
+                           getproperty QName(PackageNamespace(""),"col2")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 46
+                           multiply
+                           add
+                           subtract
+                           convert_d
+                           setlocal 54
+                           pushdouble 0.001
+                           convert_d
+                           setlocal 55
+                           jump ofs0a0f
+                  ofs051b:
+                           label
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"normalMass")
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Mat22")
+                           dup
+                           setlocal 22
+                           getproperty QName(PackageNamespace(""),"col1")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 53
+                           multiply
+                           getlocal 22
+                           getproperty QName(PackageNamespace(""),"col2")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 54
+                           multiply
+                           add
+                           negate
+                           convert_d
+                           setlocal 56
+                           getlocal 22
+                           getproperty QName(PackageNamespace(""),"col1")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 53
+                           multiply
+                           getlocal 22
+                           getproperty QName(PackageNamespace(""),"col2")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 54
+                           multiply
+                           add
+                           negate
+                           convert_d
+                           setlocal 57
+                           getlocal 56
+                           pushdouble 0
+                           greaterequals
+                           dup
+                           iffalse ofs056b
+                           pop
+                           getlocal 57
+                           pushdouble 0
+                           greaterequals
+                  ofs056b:
+                           iffalse ofs066d
+                           getlocal 56
+                           getlocal 45
+                           subtract
+                           convert_d
+                           setlocal 16
+                           getlocal 57
+                           getlocal 46
+                           subtract
+                           convert_d
+                           setlocal 17
+                           getlocal 16
+                           getlocal 36
+                           multiply
+                           convert_d
+                           setlocal 18
+                           getlocal 16
+                           getlocal 37
+                           multiply
+                           convert_d
+                           setlocal 19
+                           getlocal 17
+                           getlocal 36
+                           multiply
+                           convert_d
+                           setlocal 20
+                           getlocal 17
+                           getlocal 37
+                           multiply
+                           convert_d
+                           setlocal 21
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 32
+                           getlocal 18
+                           getlocal 20
+                           add
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 32
+                           getlocal 19
+                           getlocal 21
+                           add
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 28
+                           getlocal 33
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 19
+                           multiply
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 18
+                           multiply
+                           subtract
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 21
+                           multiply
+                           add
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 20
+                           multiply
+                           subtract
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 28
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 34
+                           getlocal 18
+                           getlocal 20
+                           add
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 34
+                           getlocal 19
+                           getlocal 21
+                           add
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal 35
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 19
+                           multiply
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 18
+                           multiply
+                           subtract
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 21
+                           multiply
+                           add
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 20
+                           multiply
+                           subtract
+                           multiply
+                           add
+                           convert_d
+                           setlocal 29
+                           getlocal 43
+                           getlocal 56
+                           setproperty QName(PackageNamespace(""),"normalImpulse")
+                           getlocal 44
+                           getlocal 57
+                           setproperty QName(PackageNamespace(""),"normalImpulse")
+                           jump ofs0a13
+                  ofs066d:
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"normalMass")
+                           negate
+                           getlocal 53
+                           multiply
+                           convert_d
+                           setlocal 56
+                           pushdouble 0
+                           convert_d
+                           setlocal 57
+                           pushdouble 0
+                           convert_d
+                           setlocal 51
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"K")
+                           getproperty QName(PackageNamespace(""),"col1")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 56
+                           multiply
+                           getlocal 54
+                           add
+                           convert_d
+                           setlocal 52
+                           getlocal 56
+                           pushdouble 0
+                           greaterequals
+                           dup
+                           iffalse ofs06a7
+                           pop
+                           getlocal 52
+                           pushdouble 0
+                           greaterequals
+                  ofs06a7:
+                           iffalse ofs07a9
+                           getlocal 56
+                           getlocal 45
+                           subtract
+                           convert_d
+                           setlocal 16
+                           getlocal 57
+                           getlocal 46
+                           subtract
+                           convert_d
+                           setlocal 17
+                           getlocal 16
+                           getlocal 36
+                           multiply
+                           convert_d
+                           setlocal 18
+                           getlocal 16
+                           getlocal 37
+                           multiply
+                           convert_d
+                           setlocal 19
+                           getlocal 17
+                           getlocal 36
+                           multiply
+                           convert_d
+                           setlocal 20
+                           getlocal 17
+                           getlocal 37
+                           multiply
+                           convert_d
+                           setlocal 21
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 32
+                           getlocal 18
+                           getlocal 20
+                           add
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 32
+                           getlocal 19
+                           getlocal 21
+                           add
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 28
+                           getlocal 33
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 19
+                           multiply
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 18
+                           multiply
+                           subtract
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 21
+                           multiply
+                           add
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 20
+                           multiply
+                           subtract
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 28
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 34
+                           getlocal 18
+                           getlocal 20
+                           add
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 34
+                           getlocal 19
+                           getlocal 21
+                           add
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal 35
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 19
+                           multiply
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 18
+                           multiply
+                           subtract
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 21
+                           multiply
+                           add
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 20
+                           multiply
+                           subtract
+                           multiply
+                           add
+                           convert_d
+                           setlocal 29
+                           getlocal 43
+                           getlocal 56
+                           setproperty QName(PackageNamespace(""),"normalImpulse")
+                           getlocal 44
+                           getlocal 57
+                           setproperty QName(PackageNamespace(""),"normalImpulse")
+                           jump ofs0a13
+                  ofs07a9:
+                           pushdouble 0
+                           convert_d
+                           setlocal 56
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"normalMass")
+                           negate
+                           getlocal 54
+                           multiply
+                           convert_d
+                           setlocal 57
+                           getlocal 25
+                           getproperty QName(PackageNamespace(""),"K")
+                           getproperty QName(PackageNamespace(""),"col2")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 57
+                           multiply
+                           getlocal 53
+                           add
+                           convert_d
+                           setlocal 51
+                           pushdouble 0
+                           convert_d
+                           setlocal 52
+                           getlocal 57
+                           pushdouble 0
+                           greaterequals
+                           dup
+                           iffalse ofs07e3
+                           pop
+                           getlocal 51
+                           pushdouble 0
+                           greaterequals
+                  ofs07e3:
+                           iffalse ofs08e5
+                           getlocal 56
+                           getlocal 45
+                           subtract
+                           convert_d
+                           setlocal 16
+                           getlocal 57
+                           getlocal 46
+                           subtract
+                           convert_d
+                           setlocal 17
+                           getlocal 16
+                           getlocal 36
+                           multiply
+                           convert_d
+                           setlocal 18
+                           getlocal 16
+                           getlocal 37
+                           multiply
+                           convert_d
+                           setlocal 19
+                           getlocal 17
+                           getlocal 36
+                           multiply
+                           convert_d
+                           setlocal 20
+                           getlocal 17
+                           getlocal 37
+                           multiply
+                           convert_d
+                           setlocal 21
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 32
+                           getlocal 18
+                           getlocal 20
+                           add
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 32
+                           getlocal 19
+                           getlocal 21
+                           add
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 28
+                           getlocal 33
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 19
+                           multiply
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 18
+                           multiply
+                           subtract
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 21
+                           multiply
+                           add
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 20
+                           multiply
+                           subtract
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 28
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 34
+                           getlocal 18
+                           getlocal 20
+                           add
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 34
+                           getlocal 19
+                           getlocal 21
+                           add
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal 35
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 19
+                           multiply
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 18
+                           multiply
+                           subtract
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 21
+                           multiply
+                           add
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 20
+                           multiply
+                           subtract
+                           multiply
+                           add
+                           convert_d
+                           setlocal 29
+                           getlocal 43
+                           getlocal 56
+                           setproperty QName(PackageNamespace(""),"normalImpulse")
+                           getlocal 44
+                           getlocal 57
+                           setproperty QName(PackageNamespace(""),"normalImpulse")
+                           jump ofs0a13
+                  ofs08e5:
+                           pushdouble 0
+                           convert_d
+                           setlocal 56
+                           pushdouble 0
+                           convert_d
+                           setlocal 57
+                           getlocal 53
+                           convert_d
+                           setlocal 51
+                           getlocal 54
+                           convert_d
+                           setlocal 52
+                           getlocal 51
+                           pushdouble 0
+                           greaterequals
+                           dup
+                           iffalse ofs0909
+                           pop
+                           getlocal 52
+                           pushdouble 0
+                           greaterequals
+                  ofs0909:
+                           iffalse ofs0a0b
+                           getlocal 56
+                           getlocal 45
+                           subtract
+                           convert_d
+                           setlocal 16
+                           getlocal 57
+                           getlocal 46
+                           subtract
+                           convert_d
+                           setlocal 17
+                           getlocal 16
+                           getlocal 36
+                           multiply
+                           convert_d
+                           setlocal 18
+                           getlocal 16
+                           getlocal 37
+                           multiply
+                           convert_d
+                           setlocal 19
+                           getlocal 17
+                           getlocal 36
+                           multiply
+                           convert_d
+                           setlocal 20
+                           getlocal 17
+                           getlocal 37
+                           multiply
+                           convert_d
+                           setlocal 21
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 32
+                           getlocal 18
+                           getlocal 20
+                           add
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 30
+                           getlocal 30
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 32
+                           getlocal 19
+                           getlocal 21
+                           add
+                           multiply
+                           subtract
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 28
+                           getlocal 33
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 19
+                           multiply
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 18
+                           multiply
+                           subtract
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 21
+                           multiply
+                           add
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rA")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 20
+                           multiply
+                           subtract
+                           multiply
+                           subtract
+                           convert_d
+                           setlocal 28
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 34
+                           getlocal 18
+                           getlocal 20
+                           add
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal 31
+                           getlocal 31
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 34
+                           getlocal 19
+                           getlocal 21
+                           add
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal 29
+                           getlocal 35
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 19
+                           multiply
+                           getlocal 43
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 18
+                           multiply
+                           subtract
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal 21
+                           multiply
+                           add
+                           getlocal 44
+                           getproperty QName(PackageNamespace(""),"rB")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal 20
+                           multiply
+                           subtract
+                           multiply
+                           add
+                           convert_d
+                           setlocal 29
+                           getlocal 43
+                           getlocal 56
+                           setproperty QName(PackageNamespace(""),"normalImpulse")
+                           getlocal 44
+                           getlocal 57
+                           setproperty QName(PackageNamespace(""),"normalImpulse")
+                           jump ofs0a13
+                  ofs0a0b:
+                           jump ofs0a13
+                  ofs0a0f:
+                           jump ofs051b
+                  ofs0a13:
+                           getlocal 26
+                           getlocal 28
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                           getlocal 27
+                           getlocal 29
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_angularVelocity")
+                           inclocal_i 24
+                  ofs0a23:
+                           getlocal 24
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"167"),"m_constraintCount")
+                           iflt ofs00ca
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function FinalizeVelocityConstraints() : void
+               {
+                  trait method QName(PackageNamespace(""),"FinalizeVelocityConstraints")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 7
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                              setlocal2
+                              pushnull
+                              coerce QName(PackageNamespace("Box2D.Collision"),"b2Manifold")
+                              setlocal3
+                              pushbyte 0
+                              setlocal 4
+                              pushnull
+                              coerce QName(PackageNamespace("Box2D.Collision"),"b2ManifoldPoint")
+                              setlocal 5
+                              pushnull
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                              setlocal 6
+                              pushbyte 0
+                              setlocal1
+                              jump ofs007f
+                     ofs0023:
+                              label
+                              getlocal0
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_constraints")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                              setlocal2
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"manifold")
+                              coerce QName(PackageNamespace("Box2D.Collision"),"b2Manifold")
+                              setlocal3
+                              pushbyte 0
+                              setlocal 4
+                              jump ofs0073
+                     ofs0040:
+                              label
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"m_points")
+                              getlocal 4
+                              getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                              coerce QName(PackageNamespace("Box2D.Collision"),"b2ManifoldPoint")
+                              setlocal 5
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"points")
+                              getlocal 4
+                              getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                              setlocal 6
+                              getlocal 5
+                              getlocal 6
+                              getproperty QName(PackageNamespace(""),"normalImpulse")
+                              setproperty QName(PackageNamespace(""),"m_normalImpulse")
+                              getlocal 5
+                              getlocal 6
+                              getproperty QName(PackageNamespace(""),"tangentImpulse")
+                              setproperty QName(PackageNamespace(""),"m_tangentImpulse")
+                              inclocal_i 4
+                     ofs0073:
+                              getlocal 4
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"pointCount")
+                              iflt ofs0040
+                              inclocal_i 1
+                     ofs007f:
+                              getlocal1
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"167"),"m_constraintCount")
+                              iflt ofs0023
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function SolvePositionConstraints(param1:Number) : Boolean
+                  {
+                     trait method QName(PackageNamespace(""),"SolvePositionConstraints")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"Number")
+                           returns QName(PackageNamespace(""),"Boolean")
+                           
+                           body
+                              maxstack 6
+                              localcount 24
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                                 setlocal 4
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                                 setlocal 5
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                                 setlocal 6
+                                 pushnan
+                                 setlocal 7
+                                 pushnan
+                                 setlocal 8
+                                 pushnan
+                                 setlocal 9
+                                 pushnan
+                                 setlocal 10
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 11
+                                 pushbyte 0
+                                 setlocal 12
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                                 setlocal 13
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 14
+                                 pushnan
+                                 setlocal 15
+                                 pushnan
+                                 setlocal 16
+                                 pushnan
+                                 setlocal 17
+                                 pushnan
+                                 setlocal 18
+                                 pushnan
+                                 setlocal 19
+                                 pushnan
+                                 setlocal 20
+                                 pushnan
+                                 setlocal 21
+                                 pushnan
+                                 setlocal 22
+                                 pushnan
+                                 setlocal 23
+                                 pushdouble 0
+                                 convert_d
+                                 setlocal2
+                                 pushbyte 0
+                                 setlocal3
+                                 jump ofs0262
+                        ofs0058:
+                                 label
+                                 getlocal0
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_constraints")
+                                 getlocal3
+                                 getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                                 coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraint")
+                                 dup
+                                 setlocal 4
+                                 getproperty QName(PackageNamespace(""),"bodyA")
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                                 setlocal 5
+                                 getlocal 4
+                                 getproperty QName(PackageNamespace(""),"bodyB")
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                                 setlocal 6
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_mass")
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                                 multiply
+                                 convert_d
+                                 setlocal 7
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_mass")
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                                 multiply
+                                 convert_d
+                                 setlocal 8
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_mass")
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invMass")
+                                 multiply
+                                 convert_d
+                                 setlocal 9
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_mass")
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_invI")
+                                 multiply
+                                 convert_d
+                                 setlocal 10
+                                 getlex QName(PrivateNamespace(null,"167"),"s_psm")
+                                 getlocal 4
+                                 callpropvoid QName(PackageNamespace(""),"Initialize"), 1
+                                 getlex QName(PrivateNamespace(null,"167"),"s_psm")
+                                 getproperty QName(PackageNamespace(""),"m_normal")
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 11
+                                 pushbyte 0
+                                 setlocal 12
+                                 jump ofs0255
+                        ofs00ca:
+                                 label
+                                 getlocal 4
+                                 getproperty QName(PackageNamespace(""),"points")
+                                 getlocal 12
+                                 getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                                 coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactConstraintPoint")
+                                 setlocal 13
+                                 getlex QName(PrivateNamespace(null,"167"),"s_psm")
+                                 getproperty QName(PackageNamespace(""),"m_points")
+                                 getlocal 12
+                                 getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                                 coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                 setlocal 14
+                                 getlex QName(PrivateNamespace(null,"167"),"s_psm")
+                                 getproperty QName(PackageNamespace(""),"m_separations")
+                                 getlocal 12
+                                 getproperty MultinameL([PrivateNamespace(null,"167"),PackageNamespace("Box2D.Collision"),PackageInternalNs("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Dynamics"),PrivateNamespace(null,"385"),PackageNamespace(""),PackageNamespace("Box2D.Dynamics.Contacts"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),Namespace("http://www.box2d.org/ns/b2internal"),ProtectedNamespace("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Box2D.Dynamics.Contacts:b2ContactSolver"),StaticProtectedNs("Object")])
+                                 convert_d
+                                 setlocal 15
+                                 getlocal 14
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 subtract
+                                 convert_d
+                                 setlocal 16
+                                 getlocal 14
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 subtract
+                                 convert_d
+                                 setlocal 17
+                                 getlocal 14
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 subtract
+                                 convert_d
+                                 setlocal 18
+                                 getlocal 14
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 subtract
+                                 convert_d
+                                 setlocal 19
+                                 getlocal2
+                                 getlocal 15
+                                 lessthan
+                                 iffalse ofs0155
+                                 getlocal2
+                                 convert_d
+                                 jump ofs0158
+                        ofs0155:
+                                 getlocal 15
+                                 convert_d
+                        ofs0158:
+                                 convert_d
+                                 setlocal2
+                                 getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                 getlocal1
+                                 getlocal 15
+                                 getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                                 getproperty QName(PackageNamespace(""),"b2_linearSlop")
+                                 add
+                                 multiply
+                                 getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                                 getproperty QName(PackageNamespace(""),"b2_maxLinearCorrection")
+                                 negate
+                                 pushdouble 0
+                                 callproperty QName(PackageNamespace(""),"Clamp"), 3
+                                 convert_d
+                                 setlocal 20
+                                 getlocal 13
+                                 getproperty QName(PackageNamespace(""),"equalizedMass")
+                                 negate
+                                 getlocal 20
+                                 multiply
+                                 convert_d
+                                 dup
+                                 setlocal 21
+                                 getlocal 11
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 multiply
+                                 convert_d
+                                 setlocal 22
+                                 getlocal 21
+                                 getlocal 11
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 multiply
+                                 convert_d
+                                 setlocal 23
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 getlocal 7
+                                 getlocal 22
+                                 multiply
+                                 subtract
+                                 setproperty QName(PackageNamespace(""),"x")
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 getlocal 7
+                                 getlocal 23
+                                 multiply
+                                 subtract
+                                 setproperty QName(PackageNamespace(""),"y")
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getlocal 5
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal 8
+                                 getlocal 16
+                                 getlocal 23
+                                 multiply
+                                 getlocal 17
+                                 getlocal 22
+                                 multiply
+                                 subtract
+                                 multiply
+                                 subtract
+                                 setproperty QName(PackageNamespace(""),"a")
+                                 getlocal 5
+                                 callpropvoid QName(Namespace("http://www.box2d.org/ns/b2internal"),"SynchronizeTransform"), 0
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 getlocal 9
+                                 getlocal 22
+                                 multiply
+                                 add
+                                 setproperty QName(PackageNamespace(""),"x")
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"c")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 getlocal 9
+                                 getlocal 23
+                                 multiply
+                                 add
+                                 setproperty QName(PackageNamespace(""),"y")
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getlocal 6
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sweep")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal 10
+                                 getlocal 18
+                                 getlocal 23
+                                 multiply
+                                 getlocal 19
+                                 getlocal 22
+                                 multiply
+                                 subtract
+                                 multiply
+                                 add
+                                 setproperty QName(PackageNamespace(""),"a")
+                                 getlocal 6
+                                 callpropvoid QName(Namespace("http://www.box2d.org/ns/b2internal"),"SynchronizeTransform"), 0
+                                 inclocal_i 12
+                        ofs0255:
+                                 getlocal 12
+                                 getlocal 4
+                                 getproperty QName(PackageNamespace(""),"pointCount")
+                                 iflt ofs00ca
+                                 inclocal_i 3
+                        ofs0262:
+                                 getlocal3
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"167"),"m_constraintCount")
+                                 iflt ofs0058
+                                 getlocal2
+                                 pushdouble -1.5
+                                 getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                                 getproperty QName(PackageNamespace(""),"b2_linearSlop")
+                                 multiply
+                                 greaterthan
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 3
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("b2ContactSolver",[PackageNamespace("Box2D.Dynamics.Contacts")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace(""),"Object")
+                        newclass 303
+                        popscope
+                        initproperty QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactSolver")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

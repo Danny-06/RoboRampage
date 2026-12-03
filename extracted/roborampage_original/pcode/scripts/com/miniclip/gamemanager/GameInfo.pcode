@@ -1,0 +1,1358 @@
+package com.miniclip.gamemanager
+{
+   import com.miniclip.blackbox.BlackBox;
+   import com.miniclip.events.BlackBoxEvent;
+   import com.miniclip.hack;
+   import core.uri;
+   import flash.display.StageQuality;
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   import flash.net.URLVariables;
+   
+   use namespace hack;
+   
+   public class GameInfo extends EventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _blackbox:BlackBox;
+      
+      private var _complete:Boolean;
+      
+      private var _preload:*;
+      
+      private var _name:String;
+      
+      private var _id:uint;
+      
+      private var _SWFversion:uint;
+      
+      private var _ASversion:uint;
+      
+      private var _raw:uri;
+      
+      private var _iconfilename:uri;
+      
+      private var _bigiconfilename:uri;
+      
+      public var filename:String;
+      
+      public var iconfilename:String;
+      
+      public var bigiconfilename:String;
+      
+      public var quality:String;
+      
+      public function GameInfo(param1:BlackBox, param2:String = "", param3:uint = 0, param4:String = "", param5:String = "", param6:String = "", param7:String = "")
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"uint")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            optional Utf8("")
+            optional Integer(0)
+            optional Utf8("")
+            optional Utf8("")
+            optional Utf8("")
+            optional Utf8("")
+            returns null
+            
+            body
+               maxstack 3
+               localcount 8
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  findproperty QName(PrivateNamespace(null,"34"),"_blackbox")
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"34"),"_blackbox")
+                  findproperty QName(PrivateNamespace(null,"34"),"_complete")
+                  pushfalse
+                  initproperty QName(PrivateNamespace(null,"34"),"_complete")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PackageNamespace(""),"name")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PackageNamespace(""),"id")
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PackageNamespace(""),"filename")
+                  getlocal0
+                  getlocal 5
+                  initproperty QName(PackageNamespace(""),"iconfilename")
+                  getlocal0
+                  getlocal 6
+                  initproperty QName(PackageNamespace(""),"bigiconfilename")
+                  getlocal 7
+                  pushstring ""
+                  ifne ofs0040
+                  getlex QName(PackageNamespace("flash.display"),"StageQuality")
+                  getproperty QName(PackageNamespace(""),"HIGH")
+                  coerce_s
+                  setlocal 7
+         ofs0040:
+                  getlocal0
+                  getlocal 7
+                  initproperty QName(PackageNamespace(""),"quality")
+                  getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                  getproperty QName(PackageNamespace(""),"ready")
+                  iffalse ofs005b
+                  findpropstrict QName(PrivateNamespace(null,"34"),"onReady")
+                  callpropvoid QName(PrivateNamespace(null,"34"),"onReady"), 0
+                  jump ofs006a
+         ofs005b:
+                  getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                  getlex QName(PackageNamespace("com.miniclip.events"),"BlackBoxEvent")
+                  getproperty QName(PackageNamespace(""),"READY")
+                  getlex QName(PrivateNamespace(null,"34"),"onReady")
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         ofs006a:
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function onReady(param1:BlackBoxEvent = null) : void
+      {
+         trait method QName(PrivateNamespace(null,"34"),"onReady")
+            dispid 0
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace("com.miniclip.events"),"BlackBoxEvent")
+               optional Null()
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 2
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                     getlex QName(PackageNamespace("com.miniclip.events"),"BlackBoxEvent")
+                     getproperty QName(PackageNamespace(""),"READY")
+                     getlex QName(PrivateNamespace(null,"34"),"onReady")
+                     callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                     findpropstrict QName(PrivateNamespace(null,"34"),"_updateInfoFromParameters")
+                     callpropvoid QName(PrivateNamespace(null,"34"),"_updateInfoFromParameters"), 0
+                     findpropstrict QName(PrivateNamespace(null,"34"),"_updateInfoFromConfig")
+                     callpropvoid QName(PrivateNamespace(null,"34"),"_updateInfoFromConfig"), 0
+                     findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                     findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                     getlex QName(PackageNamespace("flash.events"),"Event")
+                     getproperty QName(PackageNamespace(""),"COMPLETE")
+                     constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                     callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                     findproperty QName(PrivateNamespace(null,"34"),"_complete")
+                     pushtrue
+                     initproperty QName(PrivateNamespace(null,"34"),"_complete")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function _getIconURL(param1:String) : uri
+         {
+            trait method QName(PrivateNamespace(null,"34"),"_getIconURL")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace("core"),"uri")
+                  
+                  body
+                     maxstack 4
+                     localcount 3
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict QName(PackageNamespace("core"),"uri")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"url")
+                        callproperty QName(PackageNamespace(""),"toString"), 0
+                        constructprop QName(PackageNamespace("core"),"uri"), 1
+                        coerce QName(PackageNamespace("core"),"uri")
+                        setlocal2
+                        getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                        callproperty QName(PackageNamespace(""),"isLocal"), 0
+                        convert_b
+                        dup
+                        iftrue ofs002a
+                        pop
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"host")
+                        getlex QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+                        getproperty QName(PackageNamespace(""),"developerServer")
+                        equals
+               ofs002a:
+                        iffalse ofs0042
+                        getlocal2
+                        getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                        getproperty QName(PackageNamespace(""),"modulePath")
+                        getlocal0
+                        getlocal1
+                        getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        add
+                        setproperty QName(PackageNamespace(""),"path")
+                        jump ofs0091
+               ofs0042:
+                        getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                        callproperty QName(PackageNamespace(""),"isAllowed"), 0
+                        iffalse ofs0084
+                        getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                        getproperty QName(PackageNamespace(""),"module")
+                        getproperty QName(PackageNamespace(""),"path")
+                        pushstring ""
+                        ifeq ofs0073
+                        getlocal2
+                        getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                        getproperty QName(PackageNamespace(""),"module")
+                        getproperty QName(PackageNamespace(""),"path")
+                        getlocal0
+                        getlocal1
+                        getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        add
+                        setproperty QName(PackageNamespace(""),"path")
+                        jump ofs0080
+               ofs0073:
+                        getlocal2
+                        pushstring "/"
+                        getlocal0
+                        getlocal1
+                        getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        add
+                        setproperty QName(PackageNamespace(""),"path")
+               ofs0080:
+                        jump ofs0091
+               ofs0084:
+                        getlocal2
+                        pushstring "/"
+                        getlocal0
+                        getlocal1
+                        getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        add
+                        setproperty QName(PackageNamespace(""),"path")
+               ofs0091:
+                        getlocal2
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function _verifyFilename() : void
+            {
+               trait method QName(PrivateNamespace(null,"34"),"_verifyFilename")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 1
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace(""),"filename")
+                           pushbyte 0
+                           pushbyte 7
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                           pushstring "http://"
+                           equals
+                           dup
+                           iftrue ofs0026
+                           pop
+                           getlex QName(PackageNamespace(""),"filename")
+                           pushbyte 0
+                           pushbyte 8
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                           pushstring "https://"
+                           equals
+                  ofs0026:
+                           dup
+                           iftrue ofs003b
+                           pop
+                           getlex QName(PackageNamespace(""),"filename")
+                           pushbyte 0
+                           pushbyte 6
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                           pushstring "ftp://"
+                           equals
+                  ofs003b:
+                           iffalse ofs0047
+                           findproperty QName(PackageNamespace(""),"filename")
+                           pushstring ""
+                           initproperty QName(PackageNamespace(""),"filename")
+                  ofs0047:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function _verifyPreload() : void
+               {
+                  trait method QName(PrivateNamespace(null,"34"),"_verifyPreload")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 1
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PrivateNamespace(null,"34"),"_preload")
+                              convert_b
+                              dup
+                              iffalse ofs0017
+                              pop
+                              findpropstrict QName(PackageNamespace(""),"isNaN")
+                              getlex QName(PrivateNamespace(null,"34"),"_preload")
+                              callproperty QName(PackageNamespace(""),"isNaN"), 1
+                              convert_b
+                     ofs0017:
+                              iffalse ofs0029
+                              getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                              getproperty QName(PackageNamespace(""),"globalconfig")
+                              pushtrue
+                              setproperty Multiname("preloadEntireGame",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              jump ofs0044
+                     ofs0029:
+                              getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                              getproperty QName(PackageNamespace(""),"globalconfig")
+                              pushfalse
+                              setproperty Multiname("preloadEntireGame",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                              getproperty QName(PackageNamespace(""),"globalconfig")
+                              findpropstrict QName(PackageNamespace(""),"Number")
+                              getlex QName(PrivateNamespace(null,"34"),"_preload")
+                              callproperty QName(PackageNamespace(""),"Number"), 1
+                              setproperty Multiname("howManyBytesToPreload",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                     ofs0044:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function _updateFrom(param1:Object, param2:String = "params") : void
+                  {
+                     trait method QName(PrivateNamespace(null,"34"),"_updateFrom")
+                        dispid 0
+                        method
+                           name null
+                           flag HAS_OPTIONAL
+                           param QName(PackageNamespace(""),"Object")
+                           param QName(PackageNamespace(""),"String")
+                           optional Utf8("params")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 12
+                              localcount 5
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushstring "params"
+                                 pushstring "fn"
+                                 pushstring "mc_gamename"
+                                 pushstring "mc_hsname"
+                                 pushstring "mc_icon"
+                                 pushstring "mc_iconBig"
+                                 newarray 5
+                                 pushstring "names"
+                                 pushstring "filename"
+                                 pushstring "name"
+                                 pushstring "id"
+                                 pushstring "iconfilename"
+                                 pushstring "bigiconfilename"
+                                 newarray 5
+                                 newobject 2
+                                 coerce QName(PackageNamespace(""),"Object")
+                                 setlocal3
+                                 pushstring "filename"
+                                 getlocal1
+                                 getlocal3
+                                 getlocal2
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 pushbyte 0
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 pushstring "name"
+                                 getlocal1
+                                 getlocal3
+                                 getlocal2
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 pushbyte 1
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 pushstring "id"
+                                 getlocal1
+                                 getlocal3
+                                 getlocal2
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 pushbyte 2
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 pushstring "icon"
+                                 getlocal1
+                                 getlocal3
+                                 getlocal2
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 pushbyte 3
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 pushstring "bigicon"
+                                 getlocal1
+                                 getlocal3
+                                 getlocal2
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 pushbyte 4
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 newobject 5
+                                 coerce QName(PackageNamespace(""),"Object")
+                                 dup
+                                 setlocal 4
+                                 getproperty Multiname("filename",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 iffalse ofs0117
+                                 findproperty QName(PackageNamespace(""),"filename")
+                                 getlocal 4
+                                 getproperty Multiname("filename",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 initproperty QName(PackageNamespace(""),"filename")
+                                 findpropstrict QName(PrivateNamespace(null,"34"),"_verifyFilename")
+                                 callpropvoid QName(PrivateNamespace(null,"34"),"_verifyFilename"), 0
+                                 getlocal 4
+                                 getproperty Multiname("name",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 iffalse ofs00b7
+                                 findproperty QName(PackageNamespace(""),"name")
+                                 getlocal 4
+                                 getproperty Multiname("name",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 initproperty QName(PackageNamespace(""),"name")
+                        ofs00b7:
+                                 getlocal 4
+                                 getproperty Multiname("id",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 iffalse ofs00d2
+                                 findproperty QName(PackageNamespace(""),"id")
+                                 findpropstrict QName(PackageNamespace(""),"parseInt")
+                                 getlocal 4
+                                 getproperty Multiname("id",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"parseInt"), 1
+                                 initproperty QName(PackageNamespace(""),"id")
+                        ofs00d2:
+                                 getlocal 4
+                                 getproperty Multiname("icon",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 iffalse ofs00e6
+                                 findproperty QName(PackageNamespace(""),"iconfilename")
+                                 getlocal 4
+                                 getproperty Multiname("icon",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 initproperty QName(PackageNamespace(""),"iconfilename")
+                        ofs00e6:
+                                 getlocal 4
+                                 getproperty Multiname("bigicon",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 iffalse ofs00fa
+                                 findproperty QName(PackageNamespace(""),"bigiconfilename")
+                                 getlocal 4
+                                 getproperty Multiname("bigicon",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 initproperty QName(PackageNamespace(""),"bigiconfilename")
+                        ofs00fa:
+                                 getlocal1
+                                 getproperty Multiname("preload",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 iffalse ofs0113
+                                 findproperty QName(PrivateNamespace(null,"34"),"_preload")
+                                 getlocal1
+                                 getproperty Multiname("preload",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 initproperty QName(PrivateNamespace(null,"34"),"_preload")
+                                 findpropstrict QName(PrivateNamespace(null,"34"),"_verifyPreload")
+                                 callpropvoid QName(PrivateNamespace(null,"34"),"_verifyPreload"), 0
+                        ofs0113:
+                                 jump ofs0117
+                        ofs0117:
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function _updateInfoFromConfig() : void
+                     {
+                        trait method QName(PrivateNamespace(null,"34"),"_updateInfoFromConfig")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 2
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                    getproperty QName(PackageNamespace(""),"module")
+                                    getproperty QName(PackageNamespace(""),"config")
+                                    getproperty QName(PackageNamespace(""),"blockLocalConfig")
+                                    iffalse ofs0013
+                                    returnvoid
+                           ofs0013:
+                                    getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                    getproperty QName(PackageNamespace(""),"module")
+                                    getproperty QName(PackageNamespace(""),"localconfig")
+                                    coerce QName(PackageNamespace(""),"Object")
+                                    setlocal1
+                                    findpropstrict QName(PrivateNamespace(null,"34"),"_updateFrom")
+                                    getlocal1
+                                    pushstring "params"
+                                    callpropvoid QName(PrivateNamespace(null,"34"),"_updateFrom"), 2
+                                    findpropstrict QName(PrivateNamespace(null,"34"),"_updateFrom")
+                                    getlocal1
+                                    pushstring "names"
+                                    callpropvoid QName(PrivateNamespace(null,"34"),"_updateFrom"), 2
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function _updateInfoFromParameters() : void
+                        {
+                           trait method QName(PrivateNamespace(null,"34"),"_updateInfoFromParameters")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 3
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnull
+                                       coerce_s
+                                       setlocal1
+                                       pushnull
+                                       coerce QName(PackageNamespace(""),"Array")
+                                       setlocal2
+                                       getlex QName(PackageNamespace(""),"variables")
+                                       getproperty Multiname("cfg",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       iffalse ofs006e
+                                       getlex QName(PackageNamespace(""),"variables")
+                                       getproperty Multiname("cfg",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       coerce_s
+                                       setlocal1
+                                       getlocal1
+                                       pushstring ","
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                                       pushbyte -1
+                                       ifngt ofs0038
+                                       getlocal1
+                                       pushstring ","
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                       coerce QName(PackageNamespace(""),"Array")
+                                       setlocal2
+                                       jump ofs003e
+                              ofs0038:
+                                       getlocal1
+                                       newarray 1
+                                       coerce QName(PackageNamespace(""),"Array")
+                                       setlocal2
+                              ofs003e:
+                                       getlocal2
+                                       pushstring "menu"
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                                       pushbyte -1
+                                       ifngt ofs0056
+                                       getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                       getproperty QName(PackageNamespace(""),"globalconfig")
+                                       pushtrue
+                                       setproperty Multiname("showInitialMenu",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              ofs0056:
+                                       getlocal2
+                                       pushstring "no_hsb"
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                                       pushbyte -1
+                                       ifngt ofs006e
+                                       getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                       getproperty QName(PackageNamespace(""),"globalconfig")
+                                       pushfalse
+                                       setproperty Multiname("showHighScoresBox",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              ofs006e:
+                                       findpropstrict QName(PrivateNamespace(null,"34"),"_updateFrom")
+                                       getlex QName(PackageNamespace(""),"variables")
+                                       pushstring "params"
+                                       callpropvoid QName(PrivateNamespace(null,"34"),"_updateFrom"), 2
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function _cleanSpaces(param1:String) : String
+                           {
+                              trait method QName(PrivateNamespace(null,"34"),"_cleanSpaces")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"String")
+                                    returns QName(PackageNamespace(""),"String")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 2
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal1
+                                          pushstring "%20"
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                          pushstring " "
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                                          coerce_s
+                                          setlocal1
+                                          getlocal1
+                                          pushstring "+"
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                          pushstring " "
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                                          coerce_s
+                                          setlocal1
+                                          getlocal1
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function get name() : String
+                              {
+                                 trait getter QName(PackageNamespace(""),"name")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"String")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlex QName(PrivateNamespace(null,"34"),"_name")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function set name(param1:String) : void
+                                 {
+                                    trait setter QName(PackageNamespace(""),"name")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"String")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 2
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                findproperty QName(PrivateNamespace(null,"34"),"_name")
+                                                findpropstrict QName(PrivateNamespace(null,"34"),"_cleanSpaces")
+                                                getlocal1
+                                                callproperty QName(PrivateNamespace(null,"34"),"_cleanSpaces"), 1
+                                                initproperty QName(PrivateNamespace(null,"34"),"_name")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function get id() : uint
+                                    {
+                                       trait getter QName(PackageNamespace(""),"id")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"uint")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 1
+                                                initscopedepth 5
+                                                maxscopedepth 6
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                                   callproperty QName(PackageNamespace(""),"isLocal"), 0
+                                                   iffalse ofs0011
+                                                   pushshort 1808
+                                                   returnvalue
+                                          ofs0011:
+                                                   getlex QName(PrivateNamespace(null,"34"),"_id")
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function set id(param1:uint) : void
+                                       {
+                                          trait setter QName(PackageNamespace(""),"id")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"uint")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 2
+                                                   initscopedepth 5
+                                                   maxscopedepth 6
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      findproperty QName(PrivateNamespace(null,"34"),"_id")
+                                                      getlocal1
+                                                      initproperty QName(PrivateNamespace(null,"34"),"_id")
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function get complete() : Boolean
+                                          {
+                                             trait getter QName(PackageNamespace(""),"complete")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"Boolean")
+                                                   
+                                                   body
+                                                      maxstack 1
+                                                      localcount 1
+                                                      initscopedepth 5
+                                                      maxscopedepth 6
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlex QName(PrivateNamespace(null,"34"),"_complete")
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function get url() : uri
+                                             {
+                                                trait getter QName(PackageNamespace(""),"url")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      returns QName(PackageNamespace("core"),"uri")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 3
+                                                         initscopedepth 5
+                                                         maxscopedepth 6
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            pushnull
+                                                            coerce_s
+                                                            setlocal1
+                                                            pushnull
+                                                            coerce QName(PackageNamespace("core"),"uri")
+                                                            setlocal2
+                                                            getlex QName(PrivateNamespace(null,"34"),"_raw")
+                                                            iftrue ofs004d
+                                                            getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                                            callproperty QName(PackageNamespace(""),"isLibrary"), 0
+                                                            iffalse ofs0029
+                                                            getlex QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+                                                            getproperty QName(PackageNamespace(""),"current")
+                                                            getproperty QName(PackageNamespace(""),"moduleURL")
+                                                            coerce_s
+                                                            setlocal1
+                                                            jump ofs0031
+                                                   ofs0029:
+                                                            getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                                            getproperty QName(PackageNamespace(""),"moduleURL")
+                                                            coerce_s
+                                                            setlocal1
+                                                   ofs0031:
+                                                            findpropstrict QName(PackageNamespace("core"),"uri")
+                                                            getlocal1
+                                                            constructprop QName(PackageNamespace("core"),"uri"), 1
+                                                            coerce QName(PackageNamespace("core"),"uri")
+                                                            setlocal2
+                                                            getlocal2
+                                                            pushstring ""
+                                                            setproperty QName(PackageNamespace(""),"query")
+                                                            getlocal2
+                                                            pushstring ""
+                                                            setproperty QName(PackageNamespace(""),"fragment")
+                                                            findproperty QName(PrivateNamespace(null,"34"),"_raw")
+                                                            getlocal2
+                                                            initproperty QName(PrivateNamespace(null,"34"),"_raw")
+                                                   ofs004d:
+                                                            getlex QName(PrivateNamespace(null,"34"),"_raw")
+                                                            returnvalue
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function get SWFversion() : uint
+                                                {
+                                                   trait getter QName(PackageNamespace(""),"SWFversion")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"uint")
+                                                         
+                                                         body
+                                                            maxstack 1
+                                                            localcount 1
+                                                            initscopedepth 5
+                                                            maxscopedepth 6
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlex QName(PrivateNamespace(null,"34"),"_SWFversion")
+                                                               returnvalue
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   hack function set SWFversion(param1:uint) : void
+                                                   {
+                                                      trait setter QName(PackageInternalNs("com.miniclip:hack"),"SWFversion")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            param QName(PackageNamespace(""),"uint")
+                                                            returns QName(PackageNamespace(""),"void")
+                                                            
+                                                            body
+                                                               maxstack 2
+                                                               localcount 2
+                                                               initscopedepth 5
+                                                               maxscopedepth 6
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  findproperty QName(PrivateNamespace(null,"34"),"_SWFversion")
+                                                                  getlocal1
+                                                                  initproperty QName(PrivateNamespace(null,"34"),"_SWFversion")
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function get ASversion() : uint
+                                                      {
+                                                         trait getter QName(PackageNamespace(""),"ASversion")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"uint")
+                                                               
+                                                               body
+                                                                  maxstack 1
+                                                                  localcount 1
+                                                                  initscopedepth 5
+                                                                  maxscopedepth 6
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlex QName(PrivateNamespace(null,"34"),"_ASversion")
+                                                                     returnvalue
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         hack function set ASversion(param1:uint) : void
+                                                         {
+                                                            trait setter QName(PackageInternalNs("com.miniclip:hack"),"ASversion")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  param QName(PackageNamespace(""),"uint")
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 2
+                                                                     localcount 2
+                                                                     initscopedepth 5
+                                                                     maxscopedepth 6
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        findproperty QName(PrivateNamespace(null,"34"),"_ASversion")
+                                                                        getlocal1
+                                                                        initproperty QName(PrivateNamespace(null,"34"),"_ASversion")
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function get iconURL() : uri
+                                                            {
+                                                               trait getter QName(PackageNamespace(""),"iconURL")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     returns QName(PackageNamespace("core"),"uri")
+                                                                     
+                                                                     body
+                                                                        maxstack 3
+                                                                        localcount 1
+                                                                        initscopedepth 5
+                                                                        maxscopedepth 6
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlex QName(PrivateNamespace(null,"34"),"_iconfilename")
+                                                                           iftrue ofs0019
+                                                                           findproperty QName(PrivateNamespace(null,"34"),"_iconfilename")
+                                                                           findpropstrict QName(PrivateNamespace(null,"34"),"_getIconURL")
+                                                                           pushstring "iconfilename"
+                                                                           callproperty QName(PrivateNamespace(null,"34"),"_getIconURL"), 1
+                                                                           initproperty QName(PrivateNamespace(null,"34"),"_iconfilename")
+                                                                  ofs0019:
+                                                                           getlex QName(PrivateNamespace(null,"34"),"_iconfilename")
+                                                                           returnvalue
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function get bigIconURL() : uri
+                                                               {
+                                                                  trait getter QName(PackageNamespace(""),"bigIconURL")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        returns QName(PackageNamespace("core"),"uri")
+                                                                        
+                                                                        body
+                                                                           maxstack 3
+                                                                           localcount 1
+                                                                           initscopedepth 5
+                                                                           maxscopedepth 6
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlex QName(PrivateNamespace(null,"34"),"_bigiconfilename")
+                                                                              iftrue ofs0019
+                                                                              findproperty QName(PrivateNamespace(null,"34"),"_bigiconfilename")
+                                                                              findpropstrict QName(PrivateNamespace(null,"34"),"_getIconURL")
+                                                                              pushstring "bigiconfilename"
+                                                                              callproperty QName(PrivateNamespace(null,"34"),"_getIconURL"), 1
+                                                                              initproperty QName(PrivateNamespace(null,"34"),"_bigiconfilename")
+                                                                     ofs0019:
+                                                                              getlex QName(PrivateNamespace(null,"34"),"_bigiconfilename")
+                                                                              returnvalue
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  public function get gameURL() : uri
+                                                                  {
+                                                                     trait getter QName(PackageNamespace(""),"gameURL")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           returns QName(PackageNamespace("core"),"uri")
+                                                                           
+                                                                           body
+                                                                              maxstack 3
+                                                                              localcount 2
+                                                                              initscopedepth 5
+                                                                              maxscopedepth 6
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 findpropstrict QName(PackageNamespace("core"),"uri")
+                                                                                 getlocal0
+                                                                                 getproperty QName(PackageNamespace(""),"url")
+                                                                                 callproperty QName(PackageNamespace(""),"toString"), 0
+                                                                                 constructprop QName(PackageNamespace("core"),"uri"), 1
+                                                                                 coerce QName(PackageNamespace("core"),"uri")
+                                                                                 setlocal1
+                                                                                 getlocal1
+                                                                                 pushstring ""
+                                                                                 setproperty QName(PackageNamespace(""),"query")
+                                                                                 getlocal1
+                                                                                 pushstring ""
+                                                                                 setproperty QName(PackageNamespace(""),"fragment")
+                                                                                 getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                                                                 callproperty QName(PackageNamespace(""),"isLocal"), 0
+                                                                                 convert_b
+                                                                                 dup
+                                                                                 iftrue ofs0036
+                                                                                 pop
+                                                                                 getlocal1
+                                                                                 getproperty QName(PackageNamespace(""),"host")
+                                                                                 getlex QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+                                                                                 getproperty QName(PackageNamespace(""),"developerServer")
+                                                                                 equals
+                                                                        ofs0036:
+                                                                                 iffalse ofs004c
+                                                                                 getlocal1
+                                                                                 getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                                                                 getproperty QName(PackageNamespace(""),"modulePath")
+                                                                                 getlex QName(PackageNamespace(""),"filename")
+                                                                                 add
+                                                                                 setproperty QName(PackageNamespace(""),"path")
+                                                                                 jump ofs008a
+                                                                        ofs004c:
+                                                                                 getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                                                                 callproperty QName(PackageNamespace(""),"isAllowed"), 0
+                                                                                 iffalse ofs007f
+                                                                                 getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                                                                 getproperty QName(PackageNamespace(""),"globalconfig")
+                                                                                 getproperty Multiname("allowContentDeliveryNetwork",[PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                 iffalse ofs006d
+                                                                                 getlocal1
+                                                                                 getlex QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+                                                                                 getproperty QName(PackageNamespace(""),"CDNServer")
+                                                                                 setproperty QName(PackageNamespace(""),"host")
+                                                                        ofs006d:
+                                                                                 getlocal1
+                                                                                 getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                                                                 getproperty QName(PackageNamespace(""),"modulePath")
+                                                                                 getlex QName(PackageNamespace(""),"filename")
+                                                                                 add
+                                                                                 setproperty QName(PackageNamespace(""),"path")
+                                                                                 jump ofs008a
+                                                                        ofs007f:
+                                                                                 getlocal1
+                                                                                 pushstring "/"
+                                                                                 getlex QName(PackageNamespace(""),"filename")
+                                                                                 add
+                                                                                 setproperty QName(PackageNamespace(""),"path")
+                                                                        ofs008a:
+                                                                                 getlocal1
+                                                                                 returnvalue
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     public function get variables() : URLVariables
+                                                                     {
+                                                                        trait getter QName(PackageNamespace(""),"variables")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              returns QName(PackageNamespace("flash.net"),"URLVariables")
+                                                                              
+                                                                              body
+                                                                                 maxstack 1
+                                                                                 localcount 1
+                                                                                 initscopedepth 5
+                                                                                 maxscopedepth 6
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlex QName(PrivateNamespace(null,"34"),"_blackbox")
+                                                                                    getproperty QName(PackageNamespace(""),"variables")
+                                                                                    returnvalue
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        public function getVariablesStartingWith(param1:String) : URLVariables
+                                                                        {
+                                                                           trait method QName(PackageNamespace(""),"getVariablesStartingWith")
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 param QName(PackageNamespace(""),"String")
+                                                                                 returns QName(PackageNamespace("flash.net"),"URLVariables")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 4
+                                                                                    localcount 7
+                                                                                    initscopedepth 5
+                                                                                    maxscopedepth 6
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       pushnull
+                                                                                       coerce_s
+                                                                                       setlocal 4
+                                                                                       findpropstrict QName(PackageNamespace("flash.net"),"URLVariables")
+                                                                                       constructprop QName(PackageNamespace("flash.net"),"URLVariables"), 0
+                                                                                       coerce QName(PackageNamespace("flash.net"),"URLVariables")
+                                                                                       setlocal2
+                                                                                       getlocal1
+                                                                                       getproperty QName(PackageNamespace(""),"length")
+                                                                                       convert_u
+                                                                                       setlocal3
+                                                                                       pushbyte 0
+                                                                                       setlocal 5
+                                                                                       getlex QName(PackageNamespace(""),"variables")
+                                                                                       coerce_a
+                                                                                       setlocal 6
+                                                                                       jump ofs0046
+                                                                              ofs0022:
+                                                                                       label
+                                                                                       getlocal 6
+                                                                                       getlocal 5
+                                                                                       nextname
+                                                                                       coerce_s
+                                                                                       dup
+                                                                                       setlocal 4
+                                                                                       pushbyte 0
+                                                                                       getlocal3
+                                                                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                                                                                       getlocal1
+                                                                                       ifne ofs0046
+                                                                                       getlocal2
+                                                                                       getlocal 4
+                                                                                       getlex QName(PackageNamespace(""),"variables")
+                                                                                       getlocal 4
+                                                                                       getproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                       setproperty MultinameL([PrivateNamespace(null,"34"),PackageNamespace(""),PrivateNamespace(null,"295"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("com.miniclip.gamemanager:GameInfo"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                              ofs0046:
+                                                                                       hasnext2 6, 5
+                                                                                       iftrue ofs0022
+                                                                                       kill 6
+                                                                                       kill 5
+                                                                                       getlocal2
+                                                                                       returnvalue
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                           
+                                                                           override public function toString() : String
+                                                                           {
+                                                                              trait method QName(PackageNamespace(""),"toString")
+                                                                                 flag OVERRIDE
+                                                                                 dispid 0
+                                                                                 method
+                                                                                    name null
+                                                                                    returns QName(PackageNamespace(""),"String")
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 3
+                                                                                       localcount 2
+                                                                                       initscopedepth 5
+                                                                                       maxscopedepth 6
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          pushstring ""
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring "[GameInfo"
+                                                                                          add
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring " name="
+                                                                                          getlex QName(PackageNamespace(""),"name")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring " id="
+                                                                                          getlex QName(PackageNamespace(""),"id")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring " filename="
+                                                                                          getlex QName(PackageNamespace(""),"filename")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring " iconfilename="
+                                                                                          getlex QName(PackageNamespace(""),"iconfilename")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring " bigiconfilename="
+                                                                                          getlex QName(PackageNamespace(""),"bigiconfilename")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring " quality="
+                                                                                          getlex QName(PackageNamespace(""),"quality")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring "\rurl="
+                                                                                          getlex QName(PackageNamespace(""),"url")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring "\riconURL="
+                                                                                          getlex QName(PackageNamespace(""),"iconURL")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring "\rbigIconURL="
+                                                                                          getlex QName(PackageNamespace(""),"bigIconURL")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring "\rgameURL="
+                                                                                          getlex QName(PackageNamespace(""),"gameURL")
+                                                                                          add
+                                                                                          add
+                                                                                          coerce_s
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          pushstring " ]"
+                                                                                          add
+                                                                                          setlocal1
+                                                                                          getlocal1
+                                                                                          returnvalue
+                                                                                       end ; code
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                              }
+                                                                           }
+                                                                        }
+                                                                        
+                                                                        method
+                                                                           name null
+                                                                           returns null
+                                                                           
+                                                                           body
+                                                                              maxstack 2
+                                                                              localcount 1
+                                                                              initscopedepth 1
+                                                                              maxscopedepth 4
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 findpropstrict Multiname("GameInfo",[PackageNamespace("com.miniclip.gamemanager")])
+                                                                                 getlex QName(PackageNamespace(""),"Object")
+                                                                                 pushscope
+                                                                                 getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                                 pushscope
+                                                                                 getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                                 newclass 77
+                                                                                 popscope
+                                                                                 popscope
+                                                                                 initproperty QName(PackageNamespace("com.miniclip.gamemanager"),"GameInfo")
+                                                                                 returnvoid
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                        

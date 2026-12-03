@@ -1,0 +1,379 @@
+package com.miniclip.scrapattack.actors.blimps
+{
+   import flash.geom.Point;
+   
+   public class BlimpNavigator
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _blimp:Blimp;
+      
+      public var targetLocation:Point;
+      
+      public var flyVector:Point;
+      
+      private var _cnt:int = 0;
+      
+      private var _frequency:Number;
+      
+      private var _speed:Number;
+      
+      private var _topSpeed:Number;
+      
+      public function BlimpNavigator(param1:Blimp, param2:Number = 1, param3:Number = 0.05, param4:Number = 2)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"Blimp")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            optional Integer(1)
+            optional Double(0.05)
+            optional Integer(2)
+            returns null
+            
+            body
+               maxstack 2
+               localcount 5
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"220"),"_blimp")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"220"),"_frequency")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"220"),"_speed")
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PrivateNamespace(null,"220"),"_topSpeed")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                  constructprop QName(PackageNamespace("flash.geom"),"Point"), 0
+                  initproperty QName(PackageNamespace(""),"flyVector")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function update() : void
+      {
+         trait method QName(PackageNamespace(""),"update")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"220"),"_cnt")
+                     pushbyte 0
+                     ifne ofs0015
+                     getlocal0
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"220"),"calculateFlyVector"), 0
+                     initproperty QName(PackageNamespace(""),"flyVector")
+            ofs0015:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"220"),"_blimp")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"flyVector")
+                     callproperty QName(PackageNamespace(""),"clone"), 0
+                     callpropvoid QName(PackageNamespace(""),"fly"), 1
+                     getlocal0
+                     dup
+                     setlocal1
+                     getproperty QName(PrivateNamespace(null,"220"),"_cnt")
+                     decrement_i
+                     setlocal2
+                     getlocal1
+                     getlocal2
+                     setproperty QName(PrivateNamespace(null,"220"),"_cnt")
+                     kill 2
+                     kill 1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"220"),"_cnt")
+                     pushbyte 0
+                     ifnlt ofs0048
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"220"),"_frequency")
+                     initproperty QName(PrivateNamespace(null,"220"),"_cnt")
+            ofs0048:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function calculateFlyVector() : Point
+         {
+            trait method QName(PrivateNamespace(null,"220"),"calculateFlyVector")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("flash.geom"),"Point")
+                  
+                  body
+                     maxstack 4
+                     localcount 7
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("flash.geom"),"Point")
+                        setlocal2
+                        pushnan
+                        setlocal3
+                        pushnan
+                        setlocal 4
+                        pushnan
+                        setlocal 5
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"targetLocation")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"220"),"_blimp")
+                        getproperty QName(PackageNamespace(""),"position")
+                        callproperty QName(PackageNamespace(""),"subtract"), 1
+                        coerce QName(PackageNamespace("flash.geom"),"Point")
+                        setlocal1
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"length")
+                        pushdouble 0.01
+                        ifngt ofs0082
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"220"),"_blimp")
+                        getproperty QName(PackageNamespace(""),"linearVelocity")
+                        coerce QName(PackageNamespace("flash.geom"),"Point")
+                        setlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"220"),"_topSpeed")
+                        convert_d
+                        setlocal3
+                        getlocal1
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"x")
+                        pushbyte 3
+                        multiply
+                        subtract
+                        setproperty QName(PackageNamespace(""),"x")
+                        getlocal1
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"y")
+                        pushbyte 3
+                        multiply
+                        subtract
+                        setproperty QName(PackageNamespace(""),"y")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"220"),"_speed")
+                        convert_d
+                        setlocal 4
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"220"),"_speed")
+                        convert_d
+                        setlocal 5
+                        getlocal1
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal 4
+                        multiply
+                        setproperty QName(PackageNamespace(""),"x")
+                        getlocal1
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal 5
+                        multiply
+                        setproperty QName(PackageNamespace(""),"y")
+                        jump ofs0093
+               ofs0082:
+                        getlocal1
+                        getlocal1
+                        pushbyte 0
+                        dup
+                        setlocal 6
+                        setproperty QName(PackageNamespace(""),"y")
+                        getlocal 6
+                        kill 6
+                        setproperty QName(PackageNamespace(""),"x")
+               ofs0093:
+                        getlocal1
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get speed() : Number
+            {
+               trait getter QName(PackageNamespace(""),"speed")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Number")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"220"),"_speed")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function set speed(param1:Number) : void
+               {
+                  trait setter QName(PackageNamespace(""),"speed")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"Number")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 2
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal1
+                              initproperty QName(PrivateNamespace(null,"220"),"_speed")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get topSpeed() : Number
+                  {
+                     trait getter QName(PackageNamespace(""),"topSpeed")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"Number")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"220"),"_topSpeed")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function set topSpeed(param1:Number) : void
+                     {
+                        trait setter QName(PackageNamespace(""),"topSpeed")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"Number")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getlocal1
+                                    initproperty QName(PrivateNamespace(null,"220"),"_topSpeed")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 3
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("BlimpNavigator",[PackageNamespace("com.miniclip.scrapattack.actors.blimps")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace(""),"Object")
+                           newclass 445
+                           popscope
+                           initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"BlimpNavigator")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

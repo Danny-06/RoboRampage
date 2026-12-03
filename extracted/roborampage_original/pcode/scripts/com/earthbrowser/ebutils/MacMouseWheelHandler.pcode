@@ -1,0 +1,242 @@
+package com.earthbrowser.ebutils
+{
+   import flash.display.InteractiveObject;
+   import flash.display.Stage;
+   import flash.events.MouseEvent;
+   import flash.external.ExternalInterface;
+   
+   public class MacMouseWheelHandler
+   {
+      
+      private static var _init:Boolean = false;
+      
+      private static var _currItem:InteractiveObject;
+      
+      private static var _clonedEvent:MouseEvent;
+      
+      private static const c_jscode:XML;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 3
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PrivateNamespace(null,"266"),"_init")
+               pushfalse
+               setproperty QName(PrivateNamespace(null,"266"),"_init")
+               findproperty QName(PrivateNamespace(null,"266"),"c_jscode")
+               getlex QName(PackageNamespace(""),"XML")
+               pushstring "<script><![CDATA[\n\t\tfunction()\n\t\t{\n\t\t\t// create unique namespace\n\t\t\tif(typeof eb == \"undefined\" || !eb)\teb = {};\n\t\t\t\n\t\t\tvar userAgent = navigator.userAgent.toLowerCase();\n\t\t\teb.platform = {\n\t\t\t\twin:/win/.test(userAgent),\n\t\t\t\tmac:/mac/.test(userAgent)\n\t\t\t};\n\t\t\teb.browser = {\n\t\t\t\tversion: (userAgent.match(/.+(?:rv|it|ra|ie)[\\/: ]([\\d.]+)/) || [])[1],\n\t\t\t\tsafari: /webkit/.test(userAgent),\n\t\t\t\topera: /opera/.test(userAgent),\n\t\t\t\tmsie: /msie/.test(userAgent) && !/opera/.test(userAgent),\n\t\t\t\tmozilla: /mozilla/.test(userAgent) && !/(compatible|webkit)/.test(userAgent),\n\t\t\t\tchrome: /chrome/.test(userAgent)\n\t\t\t};\n\t\t\t\n\t\t\t// find the function we added\n\t\t\teb.findSwf = function(id) {\n\t\t\t\tvar objects = document.getElementsByTagName(\"object\");\n\t\t\t\tfor(var i = 0; i < objects.length; i++)\n\t\t\t\t\tif(typeof objects[i][id] != \"undefined\")\n\t\t\t\t\t\treturn objects[i];\n\t\t\t\t\n\t\t\t\tvar embeds = document.getElementsByTagName(\"embed\");\n\t\t\t\tfor(var j = 0; j < embeds.length; j++)\n\t\t\t\t\tif(typeof embeds[j][id] != \"undefined\")\n\t\t\t\t\t\treturn embeds[j];\n\t\t\t\t\t\n\t\t\t\treturn null;\n\t\t\t}\n\t\t\t\n\t\t\teb.InitMacMouseWheel = function(id) {\t\n\t\t\t\tvar swf = eb.findSwf(id);\n\t\t\t\tif(swf && eb.platform.mac) {\n\t\t\t\t\t\n\t\t\t\t\tvar mouseOver = false;\n\n\t\t\t\t\t/// Mouse move detection for mouse wheel support\n\t\t\t\t\tfunction _mousemove(event) {\n\t\t\t\t\t\tmouseOver = event && event.target && (event.target == swf);\n\t\t\t\t\t}\n\n\t\t\t\t\t/// Mousewheel support\n\t\t\t\t\tvar _mousewheel = function(event) {\n\t\t\t\t\t\tif(mouseOver) {\n\t\t\t\t\t\t\tvar delta = 0;\n\t\t\t\t\t\t\tif(event.wheelDelta)\t\tdelta = event.wheelDelta / (eb.browser.opera ? 12 : 120);\n\t\t\t\t\t\t\telse if(event.detail)\t\tdelta = -event.detail;\n\t\t\t\t\t\t\tif(event.preventDefault)\tevent.preventDefault();\n\t\t\t\t\t\t\tswf.externalMouseEvent(delta);\n\t\t\t\t\t\t\treturn true;\n\t\t\t\t\t\t}\n\t\t\t\t\t\treturn false;\n\t\t\t\t\t}\n\n\t\t\t\t\t// install mouse listeners\n\t\t\t\t\tif(typeof window.addEventListener != \'undefined\') {\n\t\t\t\t\t\twindow.addEventListener(\'DOMMouseScroll\', _mousewheel, false);\n\t\t\t\t\t\twindow.addEventListener(\'DOMMouseMove\', _mousemove, false);\n\t\t\t\t\t}\n\t\t\t\t\twindow.onmousewheel = document.onmousewheel = _mousewheel;\n\t\t\t\t\twindow.onmousemove = document.onmousemove = _mousemove;\n\t\t\t\t}\n\t\t\t}\t\n\t\t}\n\t]]></script>"
+               construct 1
+               initproperty QName(PrivateNamespace(null,"266"),"c_jscode")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function MacMouseWheelHandler()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function init(param1:Stage) : void
+      {
+         trait method QName(PackageNamespace(""),"init")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               flag NEED_ACTIVATION
+               param QName(PackageNamespace("flash.display"),"Stage")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 5
+                  localcount 3
+                  initscopedepth 4
+                  maxscopedepth 6
+                  trait slot QName(PackageInternalNs("com.earthbrowser.ebutils"),"stage")
+                     slotid 1
+                     type QName(PackageNamespace("flash.display"),"Stage")
+                  end ; trait
+                  trait slot QName(PackageInternalNs("com.earthbrowser.ebutils"),"id")
+                     slotid 2
+                     type QName(PackageNamespace(""),"String")
+                  end ; trait
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     newactivation
+                     dup
+                     setlocal2
+                     pushscope
+                     getscopeobject 1
+                     pushnull
+                     coerce_s
+                     setslot 2
+                     getscopeobject 1
+                     getlocal1
+                     setslot 1
+                     getlex QName(PrivateNamespace(null,"266"),"_init")
+                     iftrue ofs0086
+                     findproperty QName(PrivateNamespace(null,"266"),"_init")
+                     pushtrue
+                     setproperty QName(PrivateNamespace(null,"266"),"_init")
+                     getscopeobject 1
+                     getslot 1
+                     getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+                     getproperty QName(PackageNamespace(""),"MOUSE_MOVE")
+                     newfunction 4638
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                     getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+                     getproperty QName(PackageNamespace(""),"available")
+                     iffalse ofs0086
+                     getscopeobject 1
+                     pushstring "eb_"
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlex QName(PackageNamespace(""),"Math")
+                     callproperty QName(PackageNamespace(""),"random"), 0
+                     pushint 1000000
+                     multiply
+                     callproperty QName(PackageNamespace(""),"floor"), 1
+                     add
+                     coerce_s
+                     setslot 2
+                     getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+                     getscopeobject 1
+                     getslot 2
+                     newfunction 4639
+                     callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+                     getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+                     getlex QName(PrivateNamespace(null,"266"),"c_jscode")
+                     callpropvoid QName(PackageNamespace(""),"call"), 1
+                     getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+                     pushstring "eb.InitMacMouseWheel"
+                     getscopeobject 1
+                     getslot 2
+                     callpropvoid QName(PackageNamespace(""),"call"), 2
+                     getlex QName(PackageNamespace("flash.external"),"ExternalInterface")
+                     pushstring "externalMouseEvent"
+                     getlex QName(PrivateNamespace(null,"266"),"_externalMouseEvent")
+                     callpropvoid QName(PackageNamespace(""),"addCallback"), 2
+            ofs0086:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private static function _externalMouseEvent(param1:Number) : void
+         {
+            trait method QName(PrivateNamespace(null,"266"),"_externalMouseEvent")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 14
+                     localcount 2
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PrivateNamespace(null,"266"),"_currItem")
+                        convert_b
+                        dup
+                        iffalse ofs0010
+                        pop
+                        getlex QName(PrivateNamespace(null,"266"),"_clonedEvent")
+                        convert_b
+               ofs0010:
+                        iffalse ofs0057
+                        getlex QName(PrivateNamespace(null,"266"),"_currItem")
+                        findpropstrict QName(PackageNamespace("flash.events"),"MouseEvent")
+                        getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+                        getproperty QName(PackageNamespace(""),"MOUSE_WHEEL")
+                        pushtrue
+                        pushfalse
+                        getlex QName(PrivateNamespace(null,"266"),"_clonedEvent")
+                        getproperty QName(PackageNamespace(""),"localX")
+                        getlex QName(PrivateNamespace(null,"266"),"_clonedEvent")
+                        getproperty QName(PackageNamespace(""),"localY")
+                        getlex QName(PrivateNamespace(null,"266"),"_clonedEvent")
+                        getproperty QName(PackageNamespace(""),"relatedObject")
+                        getlex QName(PrivateNamespace(null,"266"),"_clonedEvent")
+                        getproperty QName(PackageNamespace(""),"ctrlKey")
+                        getlex QName(PrivateNamespace(null,"266"),"_clonedEvent")
+                        getproperty QName(PackageNamespace(""),"altKey")
+                        getlex QName(PrivateNamespace(null,"266"),"_clonedEvent")
+                        getproperty QName(PackageNamespace(""),"shiftKey")
+                        getlex QName(PrivateNamespace(null,"266"),"_clonedEvent")
+                        getproperty QName(PackageNamespace(""),"buttonDown")
+                        findpropstrict QName(PackageNamespace(""),"int")
+                        getlocal1
+                        callproperty QName(PackageNamespace(""),"int"), 1
+                        constructprop QName(PackageNamespace("flash.events"),"MouseEvent"), 11
+                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+               ofs0057:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 3
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("MacMouseWheelHandler",[PackageNamespace("com.earthbrowser.ebutils")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace(""),"Object")
+               newclass 497
+               popscope
+               initproperty QName(PackageNamespace("com.earthbrowser.ebutils"),"MacMouseWheelHandler")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

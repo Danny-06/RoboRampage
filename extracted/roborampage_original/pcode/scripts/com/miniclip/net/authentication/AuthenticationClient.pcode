@@ -1,0 +1,1738 @@
+package com.miniclip.net.authentication
+{
+   import com.miniclip.blackbox.BlackBox;
+   import com.miniclip.events.AuthenticationEvent;
+   import com.miniclip.logger;
+   import com.miniclip.net.amf.AMFClient;
+   import com.miniclip.net.amf.AMFDataEvent;
+   import com.miniclip.net.amf.AMFErrorEvent;
+   import com.miniclip.net.amf.AMFEvent;
+   import com.miniclip.net.amf.AMFTimeoutEvent;
+   import com.miniclip.net.config;
+   import flash.events.EventDispatcher;
+   import flash.net.ObjectEncoding;
+   import flash.net.SharedObject;
+   
+   public class AuthenticationClient extends EventDispatcher
+   {
+      
+      private static var _sessionID:String;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _cookieName:String;
+      
+      private var _lastCall:uint = 0;
+      
+      private var _amf:AMFClient;
+      
+      public function AuthenticationClient(param1:String = null, param2:String = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 4
+               localcount 3
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  findproperty QName(PrivateNamespace(null,"181"),"_cookieName")
+                  getlex QName(PackageNamespace("com.miniclip.net"),"config")
+                  getproperty QName(PackageNamespace(""),"AuthSOName")
+                  initproperty QName(PrivateNamespace(null,"181"),"_cookieName")
+                  getlocal0
+                  constructsuper 0
+                  getlocal1
+                  pushnull
+                  ifne ofs0021
+                  getlex QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+                  getproperty QName(PackageNamespace(""),"current")
+                  getproperty QName(PackageNamespace(""),"gatewayURL")
+                  coerce_s
+                  setlocal1
+         ofs0021:
+                  findproperty QName(PrivateNamespace(null,"181"),"_amf")
+                  findpropstrict QName(PackageNamespace("com.miniclip.net.amf"),"AMFClient")
+                  getlocal1
+                  getlocal2
+                  constructprop QName(PackageNamespace("com.miniclip.net.amf"),"AMFClient"), 2
+                  initproperty QName(PrivateNamespace(null,"181"),"_amf")
+                  findpropstrict QName(PrivateNamespace(null,"181"),"_hookEvents")
+                  callpropvoid QName(PrivateNamespace(null,"181"),"_hookEvents"), 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function get defaultGateway() : String
+      {
+         trait getter QName(PackageNamespace(""),"defaultGateway")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFClient")
+                     getproperty QName(PackageNamespace(""),"defaultGateway")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function set defaultGateway(param1:String) : void
+         {
+            trait setter QName(PackageNamespace(""),"defaultGateway")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFClient")
+                        getlocal1
+                        setproperty QName(PackageNamespace(""),"defaultGateway")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function get defaultServiceName() : String
+            {
+               trait getter QName(PackageNamespace(""),"defaultServiceName")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFClient")
+                           getproperty QName(PackageNamespace(""),"defaultServiceName")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public static function set defaultServiceName(param1:String) : void
+               {
+                  trait setter QName(PackageNamespace(""),"defaultServiceName")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 2
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFClient")
+                              getlocal1
+                              setproperty QName(PackageNamespace(""),"defaultServiceName")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public static function get sessionID() : String
+                  {
+                     trait getter QName(PackageNamespace(""),"sessionID")
+                        flag FINAL
+                        dispid 7
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"String")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlex QName(PrivateNamespace(null,"181"),"_sessionID")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public static function set sessionID(param1:String) : void
+                     {
+                        trait setter QName(PackageNamespace(""),"sessionID")
+                           flag FINAL
+                           dispid 8
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"String")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    findproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                    getlocal1
+                                    setproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public static function bindUserDetails(param1:Object) : UserDetails
+                        {
+                           trait method QName(PackageNamespace(""),"bindUserDetails")
+                              flag FINAL
+                              dispid 9
+                              method
+                                 name null
+                                 param QName(PackageNamespace(""),"Object")
+                                 returns QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 4
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnull
+                                       coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                       setlocal2
+                                       pushnull
+                                       coerce QName(PackageNamespace(""),"Object")
+                                       setlocal3
+                                       getlocal1
+                                       pushnull
+                                       ifeq ofs00a7
+                                       findpropstrict QName(PackageNamespace(""),"Object")
+                                       constructprop QName(PackageNamespace(""),"Object"), 0
+                                       coerce QName(PackageNamespace(""),"Object")
+                                       setlocal3
+                                       getlocal1
+                                       getproperty Multiname("avatar",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       iffalse ofs002d
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("avatar",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("avatar",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       jump ofs0043
+                              ofs002d:
+                                       getlocal1
+                                       getproperty Multiname("avatar_string",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       iffalse ofs0043
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("avatar_string",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getproperty Multiname("length",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       pushbyte 0
+                                       greaterthan
+                                       setproperty Multiname("avatar",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              ofs0043:
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("challenges_won",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("challenges",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("username",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("email",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("friend_count",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("friends",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("id",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("id",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("sid",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("sid",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("location",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("location",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("nickname",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("nickname",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("world_rank",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("worldRank",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("star_rank",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("starRank",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("player_avatar_url",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("playerAvatarURL",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       getlocal1
+                                       getproperty Multiname("player_page_url",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       setproperty Multiname("playerPageURL",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       findpropstrict QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                       getlocal3
+                                       constructprop QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails"), 1
+                                       coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                       setlocal2
+                              ofs00a7:
+                                       getlocal2
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function _hookEvents() : void
+                           {
+                              trait method QName(PrivateNamespace(null,"181"),"_hookEvents")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 6
+                                       localcount 1
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                          getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                          getproperty QName(PackageNamespace(""),"ERROR")
+                                          getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleError")
+                                          pushfalse
+                                          pushbyte 0
+                                          pushtrue
+                                          callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                          getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                          getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                          getproperty QName(PackageNamespace(""),"TIMEOUT")
+                                          getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleTimeout")
+                                          pushfalse
+                                          pushbyte 0
+                                          pushtrue
+                                          callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function getCookieUserCredentials() : UserCredentials
+                              {
+                                 trait method QName(PackageNamespace(""),"getCookieUserCredentials")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace("com.miniclip.net.authentication"),"UserCredentials")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 3
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             pushnull
+                                             coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserCredentials")
+                                             setlocal1
+                                             findpropstrict QName(PrivateNamespace(null,"181"),"relocateSharedObject")
+                                             callpropvoid QName(PrivateNamespace(null,"181"),"relocateSharedObject"), 0
+                                             findpropstrict QName(PrivateNamespace(null,"181"),"getLocalSharedObject")
+                                             callproperty QName(PrivateNamespace(null,"181"),"getLocalSharedObject"), 0
+                                             coerce QName(PackageNamespace("flash.net"),"SharedObject")
+                                             setlocal2
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"data")
+                                             getproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                             pushnull
+                                             ifeq ofs0037
+                                             findpropstrict QName(PackageNamespace("com.miniclip.net.authentication"),"UserCredentials")
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"data")
+                                             getproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                             constructprop QName(PackageNamespace("com.miniclip.net.authentication"),"UserCredentials"), 1
+                                             coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserCredentials")
+                                             setlocal1
+                                    ofs0037:
+                                             getlocal2
+                                             callpropvoid QName(PackageNamespace(""),"flush"), 0
+                                             getlocal1
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function setCookieUserCredentials(param1:UserCredentials) : void
+                                 {
+                                    trait method QName(PackageNamespace(""),"setCookieUserCredentials")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace("com.miniclip.net.authentication"),"UserCredentials")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 3
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                findpropstrict QName(PrivateNamespace(null,"181"),"getLocalSharedObject")
+                                                callproperty QName(PrivateNamespace(null,"181"),"getLocalSharedObject"), 0
+                                                coerce QName(PackageNamespace("flash.net"),"SharedObject")
+                                                setlocal2
+                                                getlocal2
+                                                getproperty QName(PackageNamespace(""),"data")
+                                                getlocal1
+                                                setproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                getlocal2
+                                                callpropvoid QName(PackageNamespace(""),"flush"), 0
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function deleteCookieUserData() : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"deleteCookieUserData")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 2
+                                                initscopedepth 5
+                                                maxscopedepth 6
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   findpropstrict QName(PrivateNamespace(null,"181"),"getLocalSharedObject")
+                                                   callproperty QName(PrivateNamespace(null,"181"),"getLocalSharedObject"), 0
+                                                   coerce QName(PackageNamespace("flash.net"),"SharedObject")
+                                                   setlocal1
+                                                   getlocal1
+                                                   getproperty QName(PackageNamespace(""),"data")
+                                                   deleteproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                   pop
+                                                   getlocal1
+                                                   callpropvoid QName(PackageNamespace(""),"flush"), 0
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function deleteCookieUserCredentials() : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"deleteCookieUserCredentials")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 2
+                                                   initscopedepth 5
+                                                   maxscopedepth 6
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      findpropstrict QName(PrivateNamespace(null,"181"),"getLocalSharedObject")
+                                                      callproperty QName(PrivateNamespace(null,"181"),"getLocalSharedObject"), 0
+                                                      coerce QName(PackageNamespace("flash.net"),"SharedObject")
+                                                      setlocal1
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"data")
+                                                      deleteproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                      pop
+                                                      getlocal1
+                                                      callpropvoid QName(PackageNamespace(""),"flush"), 0
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function deleteCookieUserPassword() : void
+                                          {
+                                             trait method QName(PackageNamespace(""),"deleteCookieUserPassword")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 5
+                                                      maxscopedepth 6
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         findpropstrict QName(PrivateNamespace(null,"181"),"getLocalSharedObject")
+                                                         callproperty QName(PrivateNamespace(null,"181"),"getLocalSharedObject"), 0
+                                                         coerce QName(PackageNamespace("flash.net"),"SharedObject")
+                                                         setlocal1
+                                                         getlocal1
+                                                         getproperty QName(PackageNamespace(""),"data")
+                                                         getproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                         iffalse ofs002e
+                                                         getlocal1
+                                                         getproperty QName(PackageNamespace(""),"data")
+                                                         getproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                         pushnull
+                                                         setproperty Multiname("password",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                         getlocal1
+                                                         getproperty QName(PackageNamespace(""),"data")
+                                                         getproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                         pushnull
+                                                         setproperty Multiname("hashedPwd",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                ofs002e:
+                                                         getlocal1
+                                                         callpropvoid QName(PackageNamespace(""),"flush"), 0
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function checkLoggedIn(param1:Boolean = true) : void
+                                             {
+                                                trait method QName(PackageNamespace(""),"checkLoggedIn")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      flag HAS_OPTIONAL
+                                                      param QName(PackageNamespace(""),"Boolean")
+                                                      optional True()
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 3
+                                                         localcount 2
+                                                         initscopedepth 5
+                                                         maxscopedepth 6
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                            getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                            getproperty QName(PackageNamespace(""),"DATA")
+                                                            getlex QName(PrivateNamespace(null,"181"),"handleGetMemberDetailsForCheckLoggedIn")
+                                                            callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                                            findproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                            pushbyte 1
+                                                            initproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                            getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                            pushstring "getMemberDetailsExtended"
+                                                            callpropvoid QName(PackageNamespace(""),"call"), 1
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function getMemberDetails() : void
+                                                {
+                                                   trait method QName(PackageNamespace(""),"getMemberDetails")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 6
+                                                            localcount 1
+                                                            initscopedepth 5
+                                                            maxscopedepth 6
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                               getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                               getproperty QName(PackageNamespace(""),"DATA")
+                                                               getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleGetMemberDetails")
+                                                               pushfalse
+                                                               pushbyte 0
+                                                               pushtrue
+                                                               callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                                               findproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                               pushbyte 1
+                                                               initproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                               getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                               pushstring "getMemberDetailsExtended"
+                                                               callpropvoid QName(PackageNamespace(""),"call"), 1
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function login(param1:String, param2:String, param3:Boolean = false, param4:Boolean = false) : void
+                                                   {
+                                                      trait method QName(PackageNamespace(""),"login")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            flag HAS_OPTIONAL
+                                                            param QName(PackageNamespace(""),"String")
+                                                            param QName(PackageNamespace(""),"String")
+                                                            param QName(PackageNamespace(""),"Boolean")
+                                                            param QName(PackageNamespace(""),"Boolean")
+                                                            optional False()
+                                                            optional False()
+                                                            returns QName(PackageNamespace(""),"void")
+                                                            
+                                                            body
+                                                               maxstack 6
+                                                               localcount 5
+                                                               initscopedepth 5
+                                                               maxscopedepth 6
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                  getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                  getproperty QName(PackageNamespace(""),"DATA")
+                                                                  getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleLogin")
+                                                                  pushfalse
+                                                                  pushbyte 0
+                                                                  pushtrue
+                                                                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                                                  findproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                  pushbyte 2
+                                                                  initproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                  getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                  pushstring "login"
+                                                                  getlocal1
+                                                                  getlocal2
+                                                                  getlocal3
+                                                                  getlocal 4
+                                                                  callpropvoid QName(PackageNamespace(""),"call"), 5
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function logout() : void
+                                                      {
+                                                         trait method QName(PackageNamespace(""),"logout")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 6
+                                                                  localcount 1
+                                                                  initscopedepth 5
+                                                                  maxscopedepth 6
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                     getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                     getproperty QName(PackageNamespace(""),"DATA")
+                                                                     getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleLogout")
+                                                                     pushfalse
+                                                                     pushbyte 0
+                                                                     pushtrue
+                                                                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                                                     findproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                     pushbyte 3
+                                                                     initproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                     getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                     pushstring "logout"
+                                                                     callpropvoid QName(PackageNamespace(""),"call"), 1
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function usernameExists(param1:String) : void
+                                                         {
+                                                            trait method QName(PackageNamespace(""),"usernameExists")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  param QName(PackageNamespace(""),"String")
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 6
+                                                                     localcount 2
+                                                                     initscopedepth 5
+                                                                     maxscopedepth 6
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                        getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                        getproperty QName(PackageNamespace(""),"DATA")
+                                                                        getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleUsernameExists")
+                                                                        pushfalse
+                                                                        pushbyte 0
+                                                                        pushtrue
+                                                                        callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                                                        findproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                        pushbyte 4
+                                                                        initproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                        getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                        pushstring "usernameExists"
+                                                                        getlocal1
+                                                                        callpropvoid QName(PackageNamespace(""),"call"), 2
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function nicknameExists(param1:String) : void
+                                                            {
+                                                               trait method QName(PackageNamespace(""),"nicknameExists")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     param QName(PackageNamespace(""),"String")
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 6
+                                                                        localcount 2
+                                                                        initscopedepth 5
+                                                                        maxscopedepth 6
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                           getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                           getproperty QName(PackageNamespace(""),"DATA")
+                                                                           getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleNicknameExists")
+                                                                           pushfalse
+                                                                           pushbyte 0
+                                                                           pushtrue
+                                                                           callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                                                           findproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                           pushbyte 5
+                                                                           initproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                           getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                           pushstring "nicknameExists"
+                                                                           getlocal1
+                                                                           callpropvoid QName(PackageNamespace(""),"call"), 2
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function signup(param1:String, param2:String, param3:String, param4:Date) : void
+                                                               {
+                                                                  trait method QName(PackageNamespace(""),"signup")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        param QName(PackageNamespace(""),"String")
+                                                                        param QName(PackageNamespace(""),"String")
+                                                                        param QName(PackageNamespace(""),"String")
+                                                                        param QName(PackageNamespace(""),"Date")
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 6
+                                                                           localcount 6
+                                                                           initscopedepth 5
+                                                                           maxscopedepth 6
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                              getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                              getproperty QName(PackageNamespace(""),"DATA")
+                                                                              getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleSignup")
+                                                                              pushfalse
+                                                                              pushbyte 0
+                                                                              pushtrue
+                                                                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                                                              getlocal 4
+                                                                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getFullYear"), 0
+                                                                              pushstring "-"
+                                                                              add
+                                                                              findpropstrict QName(PackageNamespace(""),"String")
+                                                                              getlocal 4
+                                                                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getMonth"), 0
+                                                                              pushbyte 1
+                                                                              add
+                                                                              callproperty QName(PackageNamespace(""),"String"), 1
+                                                                              add
+                                                                              pushstring "-"
+                                                                              add
+                                                                              getlocal 4
+                                                                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getDate"), 0
+                                                                              add
+                                                                              coerce_s
+                                                                              setlocal 5
+                                                                              findproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                              pushbyte 6
+                                                                              initproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                              getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                              pushstring "signup"
+                                                                              getlocal1
+                                                                              getlocal2
+                                                                              getlocal3
+                                                                              getlocal 5
+                                                                              callpropvoid QName(PackageNamespace(""),"call"), 5
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  public function resetPassword(param1:String) : void
+                                                                  {
+                                                                     trait method QName(PackageNamespace(""),"resetPassword")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           param QName(PackageNamespace(""),"String")
+                                                                           returns QName(PackageNamespace(""),"void")
+                                                                           
+                                                                           body
+                                                                              maxstack 6
+                                                                              localcount 2
+                                                                              initscopedepth 5
+                                                                              maxscopedepth 6
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                 getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                 getproperty QName(PackageNamespace(""),"DATA")
+                                                                                 getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleResetPassword")
+                                                                                 pushfalse
+                                                                                 pushbyte 0
+                                                                                 pushtrue
+                                                                                 callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                                                                 findproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                                 pushbyte 7
+                                                                                 initproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                                 getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                 pushstring "remindPassword"
+                                                                                 getlocal1
+                                                                                 callpropvoid QName(PackageNamespace(""),"call"), 2
+                                                                                 returnvoid
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     public function getGameStats(param1:uint) : void
+                                                                     {
+                                                                        trait method QName(PackageNamespace(""),"getGameStats")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              param QName(PackageNamespace(""),"uint")
+                                                                              returns QName(PackageNamespace(""),"void")
+                                                                              
+                                                                              body
+                                                                                 maxstack 6
+                                                                                 localcount 2
+                                                                                 initscopedepth 5
+                                                                                 maxscopedepth 6
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                    getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                    getproperty QName(PackageNamespace(""),"DATA")
+                                                                                    getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleGameStats")
+                                                                                    pushfalse
+                                                                                    pushbyte 0
+                                                                                    pushtrue
+                                                                                    callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                                                                    findproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                                    pushbyte 8
+                                                                                    initproperty QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                                    getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                    pushstring "getGameStats"
+                                                                                    getlocal1
+                                                                                    callpropvoid QName(PackageNamespace(""),"call"), 2
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        private function getLocalSharedObject() : SharedObject
+                                                                        {
+                                                                           trait method QName(PrivateNamespace(null,"181"),"getLocalSharedObject")
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 returns QName(PackageNamespace("flash.net"),"SharedObject")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 3
+                                                                                    localcount 2
+                                                                                    initscopedepth 5
+                                                                                    maxscopedepth 6
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       getlex QName(PackageNamespace("flash.net"),"SharedObject")
+                                                                                       getlex QName(PrivateNamespace(null,"181"),"_cookieName")
+                                                                                       pushstring "/"
+                                                                                       callproperty QName(PackageNamespace(""),"getLocal"), 2
+                                                                                       coerce QName(PackageNamespace("flash.net"),"SharedObject")
+                                                                                       setlocal1
+                                                                                       getlocal1
+                                                                                       getlex QName(PackageNamespace("flash.net"),"ObjectEncoding")
+                                                                                       getproperty QName(PackageNamespace(""),"AMF0")
+                                                                                       setproperty QName(PackageNamespace(""),"objectEncoding")
+                                                                                       getlocal1
+                                                                                       returnvalue
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                           
+                                                                           private function handleGetMemberDetailsForCheckLoggedIn(param1:AMFEvent) : void
+                                                                           {
+                                                                              trait method QName(PrivateNamespace(null,"181"),"handleGetMemberDetailsForCheckLoggedIn")
+                                                                                 dispid 0
+                                                                                 method
+                                                                                    name null
+                                                                                    param QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                    returns QName(PackageNamespace(""),"void")
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 4
+                                                                                       localcount 4
+                                                                                       initscopedepth 5
+                                                                                       maxscopedepth 6
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          pushnull
+                                                                                          coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                                                                          setlocal2
+                                                                                          getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                          getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                          getproperty QName(PackageNamespace(""),"DATA")
+                                                                                          getlex QName(PrivateNamespace(null,"181"),"handleGetMemberDetailsForCheckLoggedIn")
+                                                                                          callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                          pushfalse
+                                                                                          setlocal3
+                                                                                          getlocal1
+                                                                                          getproperty QName(PackageNamespace(""),"data")
+                                                                                          pushnull
+                                                                                          equals
+                                                                                          not
+                                                                                          coerce_a
+                                                                                          convert_b
+                                                                                          dup
+                                                                                          iffalse ofs0031
+                                                                                          pop
+                                                                                          getlocal1
+                                                                                          getproperty QName(PackageNamespace(""),"data")
+                                                                                          getproperty Multiname("id",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                          coerce_a
+                                                                                          convert_b
+                                                                                 ofs0031:
+                                                                                          dup
+                                                                                          iffalse ofs0041
+                                                                                          pop
+                                                                                          getlocal1
+                                                                                          getproperty QName(PackageNamespace(""),"data")
+                                                                                          getproperty Multiname("id",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                          pushbyte 0
+                                                                                          greaterthan
+                                                                                 ofs0041:
+                                                                                          iffalse ofs0047
+                                                                                          pushtrue
+                                                                                          setlocal3
+                                                                                 ofs0047:
+                                                                                          getlocal3
+                                                                                          iffalse ofs0065
+                                                                                          findpropstrict QName(PackageNamespace(""),"bindUserDetails")
+                                                                                          getlocal1
+                                                                                          getproperty QName(PackageNamespace(""),"data")
+                                                                                          callproperty QName(PackageNamespace(""),"bindUserDetails"), 1
+                                                                                          coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                                                                          setlocal2
+                                                                                          findproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                                                                          getlocal2
+                                                                                          getproperty QName(PackageNamespace(""),"sessionid")
+                                                                                          setproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                                                                 ofs0065:
+                                                                                          findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                          findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                          getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                          getproperty QName(PackageNamespace(""),"USER_DETAILS")
+                                                                                          getlocal2
+                                                                                          constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                          callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                          returnvoid
+                                                                                       end ; code
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                              }
+                                                                              
+                                                                              protected function handleGetMemberDetails(param1:AMFDataEvent) : void
+                                                                              {
+                                                                                 trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleGetMemberDetails")
+                                                                                    dispid 0
+                                                                                    method
+                                                                                       name null
+                                                                                       param QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent")
+                                                                                       returns QName(PackageNamespace(""),"void")
+                                                                                       
+                                                                                       body
+                                                                                          maxstack 4
+                                                                                          localcount 4
+                                                                                          initscopedepth 5
+                                                                                          maxscopedepth 6
+                                                                                          
+                                                                                          code
+                                                                                             getlocal0
+                                                                                             pushscope
+                                                                                             pushnull
+                                                                                             coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                                                                             setlocal2
+                                                                                             getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                             getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                             getproperty QName(PackageNamespace(""),"DATA")
+                                                                                             getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleGetMemberDetails")
+                                                                                             callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                             pushfalse
+                                                                                             setlocal3
+                                                                                             getlocal1
+                                                                                             getproperty QName(PackageNamespace(""),"data")
+                                                                                             pushnull
+                                                                                             equals
+                                                                                             not
+                                                                                             coerce_a
+                                                                                             convert_b
+                                                                                             dup
+                                                                                             iffalse ofs0031
+                                                                                             pop
+                                                                                             getlocal1
+                                                                                             getproperty QName(PackageNamespace(""),"data")
+                                                                                             getproperty Multiname("id",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                             coerce_a
+                                                                                             convert_b
+                                                                                    ofs0031:
+                                                                                             dup
+                                                                                             iffalse ofs0041
+                                                                                             pop
+                                                                                             getlocal1
+                                                                                             getproperty QName(PackageNamespace(""),"data")
+                                                                                             getproperty Multiname("id",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                             pushbyte 0
+                                                                                             greaterthan
+                                                                                    ofs0041:
+                                                                                             iffalse ofs0047
+                                                                                             pushtrue
+                                                                                             setlocal3
+                                                                                    ofs0047:
+                                                                                             getlocal3
+                                                                                             iffalse ofs0065
+                                                                                             findpropstrict QName(PackageNamespace(""),"bindUserDetails")
+                                                                                             getlocal1
+                                                                                             getproperty QName(PackageNamespace(""),"data")
+                                                                                             callproperty QName(PackageNamespace(""),"bindUserDetails"), 1
+                                                                                             coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                                                                             setlocal2
+                                                                                             findproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                                                                             getlocal2
+                                                                                             getproperty QName(PackageNamespace(""),"sessionid")
+                                                                                             setproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                                                                    ofs0065:
+                                                                                             findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                             findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                             getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                             getproperty QName(PackageNamespace(""),"USER_DETAILS")
+                                                                                             getlocal2
+                                                                                             constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                             callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                             returnvoid
+                                                                                          end ; code
+                                                                                       end ; body
+                                                                                    end ; method
+                                                                                 }
+                                                                                 
+                                                                                 protected function handleLogin(param1:AMFDataEvent) : void
+                                                                                 {
+                                                                                    trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleLogin")
+                                                                                       dispid 0
+                                                                                       method
+                                                                                          name null
+                                                                                          param QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent")
+                                                                                          returns QName(PackageNamespace(""),"void")
+                                                                                          
+                                                                                          body
+                                                                                             maxstack 4
+                                                                                             localcount 4
+                                                                                             initscopedepth 5
+                                                                                             maxscopedepth 6
+                                                                                             
+                                                                                             code
+                                                                                                getlocal0
+                                                                                                pushscope
+                                                                                                pushnull
+                                                                                                coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                                                                                setlocal2
+                                                                                                getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                                getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                                getproperty QName(PackageNamespace(""),"DATA")
+                                                                                                getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleLogin")
+                                                                                                callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                                getlocal1
+                                                                                                getproperty QName(PackageNamespace(""),"data")
+                                                                                                getproperty Multiname("success",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                iffalse ofs0054
+                                                                                                findpropstrict QName(PackageNamespace(""),"bindUserDetails")
+                                                                                                getlocal1
+                                                                                                getproperty QName(PackageNamespace(""),"data")
+                                                                                                getproperty Multiname("result",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                callproperty QName(PackageNamespace(""),"bindUserDetails"), 1
+                                                                                                coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                                                                                setlocal2
+                                                                                                findproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                                                                                getlocal2
+                                                                                                getproperty QName(PackageNamespace(""),"sessionid")
+                                                                                                setproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                                                                                findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                getproperty QName(PackageNamespace(""),"LOGIN")
+                                                                                                getlocal2
+                                                                                                constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                jump ofs00f0
+                                                                                       ofs0054:
+                                                                                                jump ofs00a2
+                                                                                       ofs0058:
+                                                                                                label
+                                                                                                findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                getproperty QName(PackageNamespace(""),"LOGIN_FAILED_USERNAME")
+                                                                                                pushnull
+                                                                                                constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                jump ofs00f0
+                                                                                       ofs006f:
+                                                                                                label
+                                                                                                findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                getproperty QName(PackageNamespace(""),"LOGIN_FAILED_PASSWORD")
+                                                                                                pushnull
+                                                                                                constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                jump ofs00f0
+                                                                                       ofs0086:
+                                                                                                label
+                                                                                                findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                getproperty QName(PackageNamespace(""),"LOGIN_FAILED_USER_BANNED")
+                                                                                                pushnull
+                                                                                                constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                jump ofs00f0
+                                                                                       ofs009d:
+                                                                                                label
+                                                                                                jump ofs00f0
+                                                                                       ofs00a2:
+                                                                                                getlocal1
+                                                                                                getproperty QName(PackageNamespace(""),"data")
+                                                                                                getproperty Multiname("result",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                setlocal3
+                                                                                                pushbyte -1
+                                                                                                getlocal3
+                                                                                                ifstrictne ofs00b7
+                                                                                                pushbyte 0
+                                                                                                jump ofs00dd
+                                                                                       ofs00b7:
+                                                                                                pushbyte -2
+                                                                                                getlocal3
+                                                                                                ifstrictne ofs00c4
+                                                                                                pushbyte 1
+                                                                                                jump ofs00dd
+                                                                                       ofs00c4:
+                                                                                                pushbyte -3
+                                                                                                getlocal3
+                                                                                                ifstrictne ofs00d1
+                                                                                                pushbyte 2
+                                                                                                jump ofs00dd
+                                                                                       ofs00d1:
+                                                                                                jump ofs00db
+                                                                                                pushbyte 3
+                                                                                                jump ofs00db
+                                                                                       ofs00db:
+                                                                                                pushbyte 3
+                                                                                       ofs00dd:
+                                                                                                kill 3
+                                                                                                lookupswitch ofs009d, [ofs0058, ofs006f, ofs0086, ofs009d]
+                                                                                       ofs00f0:
+                                                                                                returnvoid
+                                                                                             end ; code
+                                                                                          end ; body
+                                                                                       end ; method
+                                                                                    }
+                                                                                    
+                                                                                    protected function handleLogout(param1:AMFDataEvent) : void
+                                                                                    {
+                                                                                       trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleLogout")
+                                                                                          dispid 0
+                                                                                          method
+                                                                                             name null
+                                                                                             param QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent")
+                                                                                             returns QName(PackageNamespace(""),"void")
+                                                                                             
+                                                                                             body
+                                                                                                maxstack 4
+                                                                                                localcount 2
+                                                                                                initscopedepth 5
+                                                                                                maxscopedepth 6
+                                                                                                
+                                                                                                code
+                                                                                                   getlocal0
+                                                                                                   pushscope
+                                                                                                   getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                                   getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                                   getproperty QName(PackageNamespace(""),"DATA")
+                                                                                                   getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleLogout")
+                                                                                                   callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                                   findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                   findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                   getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                   getproperty QName(PackageNamespace(""),"LOGOUT")
+                                                                                                   pushnull
+                                                                                                   constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                   callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                   returnvoid
+                                                                                                end ; code
+                                                                                             end ; body
+                                                                                          end ; method
+                                                                                       }
+                                                                                       
+                                                                                       protected function handleUsernameExists(param1:AMFDataEvent) : void
+                                                                                       {
+                                                                                          trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleUsernameExists")
+                                                                                             dispid 0
+                                                                                             method
+                                                                                                name null
+                                                                                                param QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent")
+                                                                                                returns QName(PackageNamespace(""),"void")
+                                                                                                
+                                                                                                body
+                                                                                                   maxstack 4
+                                                                                                   localcount 2
+                                                                                                   initscopedepth 5
+                                                                                                   maxscopedepth 6
+                                                                                                   
+                                                                                                   code
+                                                                                                      getlocal0
+                                                                                                      pushscope
+                                                                                                      getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                                      getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                                      getproperty QName(PackageNamespace(""),"DATA")
+                                                                                                      getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleUsernameExists")
+                                                                                                      callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                                      findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                      findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                      getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                      getproperty QName(PackageNamespace(""),"USERNAME_EXISTS")
+                                                                                                      getlocal1
+                                                                                                      getproperty QName(PackageNamespace(""),"data")
+                                                                                                      constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                      callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                      returnvoid
+                                                                                                   end ; code
+                                                                                                end ; body
+                                                                                             end ; method
+                                                                                          }
+                                                                                          
+                                                                                          protected function handleNicknameExists(param1:AMFDataEvent) : void
+                                                                                          {
+                                                                                             trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleNicknameExists")
+                                                                                                dispid 0
+                                                                                                method
+                                                                                                   name null
+                                                                                                   param QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent")
+                                                                                                   returns QName(PackageNamespace(""),"void")
+                                                                                                   
+                                                                                                   body
+                                                                                                      maxstack 4
+                                                                                                      localcount 2
+                                                                                                      initscopedepth 5
+                                                                                                      maxscopedepth 6
+                                                                                                      
+                                                                                                      code
+                                                                                                         getlocal0
+                                                                                                         pushscope
+                                                                                                         getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                                         getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                                         getproperty QName(PackageNamespace(""),"DATA")
+                                                                                                         getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleNicknameExists")
+                                                                                                         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                                         findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                         findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                         getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                         getproperty QName(PackageNamespace(""),"NICKNAME_EXISTS")
+                                                                                                         getlocal1
+                                                                                                         getproperty QName(PackageNamespace(""),"data")
+                                                                                                         constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                         callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                         returnvoid
+                                                                                                      end ; code
+                                                                                                   end ; body
+                                                                                                end ; method
+                                                                                             }
+                                                                                             
+                                                                                             protected function handleSignup(param1:AMFDataEvent) : void
+                                                                                             {
+                                                                                                trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleSignup")
+                                                                                                   dispid 0
+                                                                                                   method
+                                                                                                      name null
+                                                                                                      param QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent")
+                                                                                                      returns QName(PackageNamespace(""),"void")
+                                                                                                      
+                                                                                                      body
+                                                                                                         maxstack 4
+                                                                                                         localcount 3
+                                                                                                         initscopedepth 5
+                                                                                                         maxscopedepth 6
+                                                                                                         
+                                                                                                         code
+                                                                                                            getlocal0
+                                                                                                            pushscope
+                                                                                                            pushnull
+                                                                                                            coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                                                                                            setlocal2
+                                                                                                            getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                                            getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                                            getproperty QName(PackageNamespace(""),"DATA")
+                                                                                                            getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleSignup")
+                                                                                                            callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                                            getlocal1
+                                                                                                            getproperty QName(PackageNamespace(""),"data")
+                                                                                                            getproperty Multiname("success",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                            iffalse ofs0054
+                                                                                                            findpropstrict QName(PackageNamespace(""),"bindUserDetails")
+                                                                                                            getlocal1
+                                                                                                            getproperty QName(PackageNamespace(""),"data")
+                                                                                                            getproperty Multiname("result",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                            callproperty QName(PackageNamespace(""),"bindUserDetails"), 1
+                                                                                                            coerce QName(PackageNamespace("com.miniclip.net.authentication"),"UserDetails")
+                                                                                                            setlocal2
+                                                                                                            findproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                                                                                            getlocal2
+                                                                                                            getproperty QName(PackageNamespace(""),"sessionid")
+                                                                                                            setproperty QName(PrivateNamespace(null,"181"),"_sessionID")
+                                                                                                            findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                            findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                            getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                            getproperty QName(PackageNamespace(""),"SIGNUP")
+                                                                                                            getlocal2
+                                                                                                            constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                            callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                            jump ofs006c
+                                                                                                   ofs0054:
+                                                                                                            findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                            findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                            getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                            getproperty QName(PackageNamespace(""),"SIGNUP_FAILED")
+                                                                                                            getlocal1
+                                                                                                            getproperty QName(PackageNamespace(""),"data")
+                                                                                                            getproperty Multiname("result",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                            constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                            callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                   ofs006c:
+                                                                                                            returnvoid
+                                                                                                         end ; code
+                                                                                                      end ; body
+                                                                                                   end ; method
+                                                                                                }
+                                                                                                
+                                                                                                protected function handleResetPassword(param1:AMFDataEvent) : void
+                                                                                                {
+                                                                                                   trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleResetPassword")
+                                                                                                      dispid 0
+                                                                                                      method
+                                                                                                         name null
+                                                                                                         param QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent")
+                                                                                                         returns QName(PackageNamespace(""),"void")
+                                                                                                         
+                                                                                                         body
+                                                                                                            maxstack 4
+                                                                                                            localcount 2
+                                                                                                            initscopedepth 5
+                                                                                                            maxscopedepth 6
+                                                                                                            
+                                                                                                            code
+                                                                                                               getlocal0
+                                                                                                               pushscope
+                                                                                                               getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                                               getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                                               getproperty QName(PackageNamespace(""),"DATA")
+                                                                                                               getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleResetPassword")
+                                                                                                               callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                                               getlocal1
+                                                                                                               getproperty QName(PackageNamespace(""),"data")
+                                                                                                               getproperty Multiname("success",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                               iffalse ofs0039
+                                                                                                               findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                               findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                               getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                               getproperty QName(PackageNamespace(""),"PASSWORD_RESET")
+                                                                                                               getlocal1
+                                                                                                               getproperty QName(PackageNamespace(""),"data")
+                                                                                                               getproperty Multiname("result",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                               constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                               callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                               jump ofs0051
+                                                                                                      ofs0039:
+                                                                                                               findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                               findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                               getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                               getproperty QName(PackageNamespace(""),"PASSWORD_RESET_FAILED")
+                                                                                                               getlocal1
+                                                                                                               getproperty QName(PackageNamespace(""),"data")
+                                                                                                               getproperty Multiname("result",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                               constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                               callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                      ofs0051:
+                                                                                                               returnvoid
+                                                                                                            end ; code
+                                                                                                         end ; body
+                                                                                                      end ; method
+                                                                                                   }
+                                                                                                   
+                                                                                                   protected function handleGameStats(param1:AMFDataEvent) : void
+                                                                                                   {
+                                                                                                      trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleGameStats")
+                                                                                                         dispid 0
+                                                                                                         method
+                                                                                                            name null
+                                                                                                            param QName(PackageNamespace("com.miniclip.net.amf"),"AMFDataEvent")
+                                                                                                            returns QName(PackageNamespace(""),"void")
+                                                                                                            
+                                                                                                            body
+                                                                                                               maxstack 4
+                                                                                                               localcount 2
+                                                                                                               initscopedepth 5
+                                                                                                               maxscopedepth 6
+                                                                                                               
+                                                                                                               code
+                                                                                                                  getlocal0
+                                                                                                                  pushscope
+                                                                                                                  getlex QName(PrivateNamespace(null,"181"),"_amf")
+                                                                                                                  getlex QName(PackageNamespace("com.miniclip.net.amf"),"AMFEvent")
+                                                                                                                  getproperty QName(PackageNamespace(""),"DATA")
+                                                                                                                  getlex QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleGameStats")
+                                                                                                                  callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                                                  findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                                  findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                                  getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                                  getproperty QName(PackageNamespace(""),"GAME_STATS")
+                                                                                                                  getlocal1
+                                                                                                                  getproperty QName(PackageNamespace(""),"data")
+                                                                                                                  constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                                  callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                                  returnvoid
+                                                                                                               end ; code
+                                                                                                            end ; body
+                                                                                                         end ; method
+                                                                                                      }
+                                                                                                      
+                                                                                                      protected function handleError(param1:AMFErrorEvent) : void
+                                                                                                      {
+                                                                                                         trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleError")
+                                                                                                            dispid 0
+                                                                                                            method
+                                                                                                               name null
+                                                                                                               param QName(PackageNamespace("com.miniclip.net.amf"),"AMFErrorEvent")
+                                                                                                               returns QName(PackageNamespace(""),"void")
+                                                                                                               
+                                                                                                               body
+                                                                                                                  maxstack 4
+                                                                                                                  localcount 2
+                                                                                                                  initscopedepth 5
+                                                                                                                  maxscopedepth 6
+                                                                                                                  
+                                                                                                                  code
+                                                                                                                     getlocal0
+                                                                                                                     pushscope
+                                                                                                                     getlocal1
+                                                                                                                     getproperty QName(PackageNamespace(""),"code")
+                                                                                                                     pushstring "NetConnection.Connect.Closed"
+                                                                                                                     ifne ofs0011
+                                                                                                                     jump ofs0039
+                                                                                                            ofs0011:
+                                                                                                                     getlex QName(PackageNamespace("com.miniclip"),"logger")
+                                                                                                                     pushstring "error: "
+                                                                                                                     findpropstrict QName(PackageNamespace(""),"String")
+                                                                                                                     getlocal1
+                                                                                                                     getproperty QName(PackageNamespace(""),"description")
+                                                                                                                     callproperty QName(PackageNamespace(""),"String"), 1
+                                                                                                                     add
+                                                                                                                     callpropvoid QName(Namespace("com.miniclip.loggers:Loggable"),"error"), 1
+                                                                                                                     findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                                     findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                                     getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                                     getproperty QName(PackageNamespace(""),"ERROR")
+                                                                                                                     getlex QName(PrivateNamespace(null,"181"),"_lastCall")
+                                                                                                                     constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                                     callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                            ofs0039:
+                                                                                                                     returnvoid
+                                                                                                                  end ; code
+                                                                                                               end ; body
+                                                                                                            end ; method
+                                                                                                         }
+                                                                                                         
+                                                                                                         protected function handleTimeout(param1:AMFTimeoutEvent) : void
+                                                                                                         {
+                                                                                                            trait method QName(ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),"handleTimeout")
+                                                                                                               dispid 0
+                                                                                                               method
+                                                                                                                  name null
+                                                                                                                  param QName(PackageNamespace("com.miniclip.net.amf"),"AMFTimeoutEvent")
+                                                                                                                  returns QName(PackageNamespace(""),"void")
+                                                                                                                  
+                                                                                                                  body
+                                                                                                                     maxstack 4
+                                                                                                                     localcount 2
+                                                                                                                     initscopedepth 5
+                                                                                                                     maxscopedepth 6
+                                                                                                                     
+                                                                                                                     code
+                                                                                                                        getlocal0
+                                                                                                                        pushscope
+                                                                                                                        getlex QName(PackageNamespace("com.miniclip"),"logger")
+                                                                                                                        pushstring "timeout: "
+                                                                                                                        findpropstrict QName(PackageNamespace(""),"String")
+                                                                                                                        getlocal1
+                                                                                                                        getproperty QName(PackageNamespace(""),"data")
+                                                                                                                        callproperty QName(PackageNamespace(""),"String"), 1
+                                                                                                                        add
+                                                                                                                        callpropvoid QName(Namespace("com.miniclip.loggers:Loggable"),"error"), 1
+                                                                                                                        findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                                        findpropstrict QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                                        getlex QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent")
+                                                                                                                        getproperty QName(PackageNamespace(""),"ERROR")
+                                                                                                                        pushbyte 9
+                                                                                                                        constructprop QName(PackageNamespace("com.miniclip.events"),"AuthenticationEvent"), 2
+                                                                                                                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                                        returnvoid
+                                                                                                                     end ; code
+                                                                                                                  end ; body
+                                                                                                               end ; method
+                                                                                                            }
+                                                                                                            
+                                                                                                            private function relocateSharedObject() : void
+                                                                                                            {
+                                                                                                               trait method QName(PrivateNamespace(null,"181"),"relocateSharedObject")
+                                                                                                                  dispid 0
+                                                                                                                  method
+                                                                                                                     name null
+                                                                                                                     returns QName(PackageNamespace(""),"void")
+                                                                                                                     
+                                                                                                                     body
+                                                                                                                        maxstack 2
+                                                                                                                        localcount 3
+                                                                                                                        initscopedepth 5
+                                                                                                                        maxscopedepth 6
+                                                                                                                        
+                                                                                                                        code
+                                                                                                                           getlocal0
+                                                                                                                           pushscope
+                                                                                                                           findpropstrict QName(PrivateNamespace(null,"181"),"getLocalSharedObject")
+                                                                                                                           callproperty QName(PrivateNamespace(null,"181"),"getLocalSharedObject"), 0
+                                                                                                                           coerce QName(PackageNamespace("flash.net"),"SharedObject")
+                                                                                                                           setlocal1
+                                                                                                                           getlex QName(PackageNamespace("flash.net"),"SharedObject")
+                                                                                                                           getlex QName(PrivateNamespace(null,"181"),"_cookieName")
+                                                                                                                           callproperty QName(PackageNamespace(""),"getLocal"), 1
+                                                                                                                           coerce QName(PackageNamespace("flash.net"),"SharedObject")
+                                                                                                                           setlocal2
+                                                                                                                           getlocal1
+                                                                                                                           getproperty QName(PackageNamespace(""),"data")
+                                                                                                                           getproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                                           not
+                                                                                                                           dup
+                                                                                                                           iffalse ofs0031
+                                                                                                                           pop
+                                                                                                                           getlocal2
+                                                                                                                           getproperty QName(PackageNamespace(""),"data")
+                                                                                                                           getproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                                           convert_b
+                                                                                                                  ofs0031:
+                                                                                                                           iffalse ofs0053
+                                                                                                                           getlocal1
+                                                                                                                           getproperty QName(PackageNamespace(""),"data")
+                                                                                                                           getlocal2
+                                                                                                                           getproperty QName(PackageNamespace(""),"data")
+                                                                                                                           getproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                                           setproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                                           getlocal2
+                                                                                                                           getproperty QName(PackageNamespace(""),"data")
+                                                                                                                           deleteproperty Multiname("userCredentials",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                                           pop
+                                                                                                                           getlocal2
+                                                                                                                           getproperty QName(PackageNamespace(""),"data")
+                                                                                                                           deleteproperty Multiname("userDetails",[PrivateNamespace(null,"181"),PackageNamespace(""),PackageNamespace("com.miniclip.net.authentication"),PrivateNamespace(null,"390"),PackageInternalNs("com.miniclip.net.authentication"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("com.miniclip.net.authentication:AuthenticationClient"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                                                                                           pop
+                                                                                                                  ofs0053:
+                                                                                                                           getlocal1
+                                                                                                                           callpropvoid QName(PackageNamespace(""),"flush"), 0
+                                                                                                                           returnvoid
+                                                                                                                        end ; code
+                                                                                                                     end ; body
+                                                                                                                  end ; method
+                                                                                                               }
+                                                                                                            }
+                                                                                                         }
+                                                                                                         
+                                                                                                         method
+                                                                                                            name null
+                                                                                                            returns null
+                                                                                                            
+                                                                                                            body
+                                                                                                               maxstack 2
+                                                                                                               localcount 1
+                                                                                                               initscopedepth 1
+                                                                                                               maxscopedepth 4
+                                                                                                               
+                                                                                                               code
+                                                                                                                  getlocal0
+                                                                                                                  pushscope
+                                                                                                                  findpropstrict Multiname("AuthenticationClient",[PackageNamespace("com.miniclip.net.authentication")])
+                                                                                                                  getlex QName(PackageNamespace(""),"Object")
+                                                                                                                  pushscope
+                                                                                                                  getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                                                                  pushscope
+                                                                                                                  getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                                                                  newclass 355
+                                                                                                                  popscope
+                                                                                                                  popscope
+                                                                                                                  initproperty QName(PackageNamespace("com.miniclip.net.authentication"),"AuthenticationClient")
+                                                                                                                  returnvoid
+                                                                                                               end ; code
+                                                                                                            end ; body
+                                                                                                         end ; method
+                                                                                                         

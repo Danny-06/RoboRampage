@@ -1,0 +1,898 @@
+package com.miniclip.scrapattack.controllers
+{
+   import com.miniclip.box2dgame.actions.Action;
+   import com.miniclip.box2dgame.actions.Jump;
+   import com.miniclip.box2dgame.actions.Shoot;
+   import com.miniclip.box2dgame.actions.Stand;
+   import com.miniclip.box2dgame.actions.StopShooting;
+   import com.miniclip.box2dgame.actions.Walk;
+   import com.miniclip.scrapattack.actions.Aim;
+   import com.miniclip.scrapattack.actions.ChangeWeapon;
+   import com.miniclip.scrapattack.actions.Duck;
+   import com.miniclip.scrapattack.actions.JetPackAction;
+   import com.miniclip.scrapattack.actors.robome.RoboMe;
+   import com.miniclip.scrapattack.actors.robome.states.Ducking;
+   import flash.geom.Point;
+   import flash.ui.Keyboard;
+   
+   public class HeroController extends CharacterController
+   {
+      
+      public static const HERO_DUAL_DEFINITIONS:Object;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 37
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"HERO_DUAL_DEFINITIONS")
+               pushstring "left"
+               getlex QName(PackageNamespace("flash.ui"),"Keyboard")
+               getproperty QName(PackageNamespace(""),"LEFT")
+               pushstring "right"
+               getlex QName(PackageNamespace("flash.ui"),"Keyboard")
+               getproperty QName(PackageNamespace(""),"RIGHT")
+               pushstring "up"
+               getlex QName(PackageNamespace("flash.ui"),"Keyboard")
+               getproperty QName(PackageNamespace(""),"UP")
+               pushstring "down"
+               getlex QName(PackageNamespace("flash.ui"),"Keyboard")
+               getproperty QName(PackageNamespace(""),"DOWN")
+               pushstring "altLeft"
+               pushbyte 65
+               pushstring "altRight"
+               pushbyte 68
+               pushstring "altUp"
+               pushbyte 87
+               pushstring "altDown"
+               pushbyte 83
+               pushstring "alt2Left"
+               pushbyte 100
+               pushstring "alt2Right"
+               pushbyte 102
+               pushstring "alt2Up"
+               pushbyte 104
+               pushstring "alt2Down"
+               pushbyte 98
+               pushstring "action"
+               getlex QName(PackageNamespace(""),"InputManager")
+               getproperty QName(PackageNamespace(""),"MOUSE_LEFT")
+               pushstring "altAction"
+               getlex QName(PackageNamespace(""),"InputManager")
+               getproperty QName(PackageNamespace(""),"MOUSE_LEFT")
+               pushstring "weaponPrev"
+               getlex QName(PackageNamespace("flash.ui"),"Keyboard")
+               getproperty QName(PackageNamespace(""),"DELETE")
+               pushstring "weaponNext"
+               getlex QName(PackageNamespace("flash.ui"),"Keyboard")
+               getproperty QName(PackageNamespace(""),"PAGE_DOWN")
+               pushstring "altWeaponPrev"
+               pushbyte 81
+               pushstring "altWeaponNext"
+               pushbyte 69
+               newobject 18
+               initproperty QName(PackageNamespace(""),"HERO_DUAL_DEFINITIONS")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      protected var _definitions:Object;
+      
+      protected var _allowed:Object;
+      
+      protected var _lastMouseLeftState:Boolean = false;
+      
+      public function HeroController(param1:Object = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"Object")
+            optional Null()
+            returns null
+            
+            body
+               maxstack 11
+               localcount 2
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  pushstring "up"
+                  pushtrue
+                  pushstring "left"
+                  pushtrue
+                  pushstring "right"
+                  pushtrue
+                  pushstring "down"
+                  pushtrue
+                  pushstring "weapon"
+                  pushtrue
+                  newobject 5
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_allowed")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  callpropvoid QName(PrivateNamespace(null,"157"),"init"), 1
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function init(param1:Object = null) : void
+      {
+         trait method QName(PrivateNamespace(null,"157"),"init")
+            dispid 0
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace(""),"Object")
+               optional Null()
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     pushnull
+                     ifne ofs000e
+                     getlex QName(PackageNamespace(""),"HERO_DUAL_DEFINITIONS")
+                     coerce QName(PackageNamespace(""),"Object")
+                     setlocal1
+            ofs000e:
+                     getlocal0
+                     getlocal1
+                     initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function step(param1:Number) : void
+         {
+            trait method QName(PackageNamespace(""),"step")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 3
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                        setlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"157"),"robome")
+                        getproperty QName(PackageNamespace(""),"currentState")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Ducking")
+                        istypelate
+                        iffalse ofs0021
+                        getlocal0
+                        callproperty QName(PrivateNamespace(null,"157"),"stepOnGround"), 0
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                        setlocal2
+                        jump ofs0041
+               ofs0021:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"157"),"robome")
+                        getproperty QName(PackageNamespace(""),"onGround")
+                        iffalse ofs0037
+                        getlocal0
+                        callproperty QName(PrivateNamespace(null,"157"),"stepOnGround"), 0
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                        jump ofs003e
+               ofs0037:
+                        getlocal0
+                        callproperty QName(PrivateNamespace(null,"157"),"stepOnAir"), 0
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+               ofs003e:
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                        setlocal2
+               ofs0041:
+                        getlocal2
+                        iftrue ofs004e
+                        getlocal0
+                        callproperty QName(PrivateNamespace(null,"157"),"stepWalking"), 0
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                        setlocal2
+               ofs004e:
+                        getlocal2
+                        iffalse ofs005b
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                        getlocal2
+                        callpropvoid QName(PackageNamespace(""),"performAction"), 1
+               ofs005b:
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"157"),"stepAction"), 0
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"157"),"stepWeapons"), 0
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function stepOnGround() : Action
+            {
+               trait method QName(PrivateNamespace(null,"157"),"stepOnGround")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                     
+                     body
+                        maxstack 3
+                        localcount 4
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushnull
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                           setlocal1
+                           getlex QName(PackageNamespace(""),"InputManager")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                           getproperty Multiname("up",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"isDown"), 1
+                           convert_b
+                           dup
+                           iftrue ofs002a
+                           pop
+                           getlex QName(PackageNamespace(""),"InputManager")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                           getproperty Multiname("altUp",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"isDown"), 1
+                           convert_b
+                  ofs002a:
+                           dup
+                           iftrue ofs003f
+                           pop
+                           getlex QName(PackageNamespace(""),"InputManager")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                           getproperty Multiname("alt2Up",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"isDown"), 1
+                           convert_b
+                  ofs003f:
+                           convert_b
+                           setlocal2
+                           getlex QName(PackageNamespace(""),"InputManager")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                           getproperty Multiname("down",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"isDown"), 1
+                           convert_b
+                           dup
+                           iftrue ofs0065
+                           pop
+                           getlex QName(PackageNamespace(""),"InputManager")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                           getproperty Multiname("altDown",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"isDown"), 1
+                           convert_b
+                  ofs0065:
+                           dup
+                           iftrue ofs007a
+                           pop
+                           getlex QName(PackageNamespace(""),"InputManager")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                           getproperty Multiname("alt2Down",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"isDown"), 1
+                           convert_b
+                  ofs007a:
+                           convert_b
+                           setlocal3
+                           getlocal2
+                           iffalse ofs00a2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_allowed")
+                           getproperty Multiname("up",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                           iffalse ofs0096
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Jump")
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Jump"), 0
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                           setlocal1
+                  ofs0096:
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_allowed")
+                           pushfalse
+                           setproperty Multiname("up",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                           jump ofs00e5
+                  ofs00a2:
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_allowed")
+                           pushtrue
+                           setproperty Multiname("up",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                           getlocal3
+                           iffalse ofs00cc
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"157"),"robome")
+                           getproperty QName(PackageNamespace(""),"currentState")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Ducking")
+                           istypelate
+                           iftrue ofs00c8
+                           findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Duck")
+                           constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Duck"), 0
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                           setlocal1
+                  ofs00c8:
+                           jump ofs00e5
+                  ofs00cc:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"157"),"robome")
+                           getproperty QName(PackageNamespace(""),"currentState")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Ducking")
+                           istypelate
+                           iffalse ofs00e5
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Stand")
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Stand"), 0
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                           setlocal1
+                  ofs00e5:
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                           findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"JetPackAction")
+                           pushfalse
+                           constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"JetPackAction"), 1
+                           callpropvoid QName(PackageNamespace(""),"performAction"), 1
+                           getlocal1
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function stepOnAir() : Action
+               {
+                  trait method QName(PrivateNamespace(null,"157"),"stepOnAir")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                        
+                        body
+                           maxstack 3
+                           localcount 4
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushfalse
+                              setlocal3
+                              pushfalse
+                              setlocal1
+                              getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                              getproperty QName(PackageNamespace(""),"linearVelocity")
+                              getproperty QName(PackageNamespace(""),"y")
+                              pushbyte 0
+                              greaterthan
+                              dup
+                              iftrue ofs0025
+                              pop
+                              getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                              getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+                              astypelate
+                              getproperty QName(PackageNamespace(""),"jetpack")
+                              getproperty QName(PackageNamespace(""),"activated")
+                              convert_b
+                     ofs0025:
+                              iffalse ofs0067
+                              getlex QName(PackageNamespace(""),"InputManager")
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                              getproperty Multiname("up",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                              callproperty QName(PackageNamespace(""),"isDown"), 1
+                              convert_b
+                              dup
+                              iftrue ofs004d
+                              pop
+                              getlex QName(PackageNamespace(""),"InputManager")
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                              getproperty Multiname("altUp",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                              callproperty QName(PackageNamespace(""),"isDown"), 1
+                              convert_b
+                     ofs004d:
+                              dup
+                              iftrue ofs0062
+                              pop
+                              getlex QName(PackageNamespace(""),"InputManager")
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                              getproperty Multiname("alt2Up",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                              callproperty QName(PackageNamespace(""),"isDown"), 1
+                              convert_b
+                     ofs0062:
+                              convert_b
+                              setlocal3
+                              getlocal3
+                              convert_b
+                              setlocal1
+                     ofs0067:
+                              getlex QName(PackageNamespace(""),"InputManager")
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                              getproperty Multiname("down",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                              callproperty QName(PackageNamespace(""),"isDown"), 1
+                              convert_b
+                              dup
+                              iftrue ofs008b
+                              pop
+                              getlex QName(PackageNamespace(""),"InputManager")
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                              getproperty Multiname("altDown",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                              callproperty QName(PackageNamespace(""),"isDown"), 1
+                              convert_b
+                     ofs008b:
+                              dup
+                              iftrue ofs00a0
+                              pop
+                              getlex QName(PackageNamespace(""),"InputManager")
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                              getproperty Multiname("alt2Down",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                              callproperty QName(PackageNamespace(""),"isDown"), 1
+                              convert_b
+                     ofs00a0:
+                              convert_b
+                              setlocal2
+                              getlocal2
+                              iffalse ofs00c4
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"157"),"robome")
+                              getproperty QName(PackageNamespace(""),"currentState")
+                              getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Ducking")
+                              istypelate
+                              iftrue ofs00c4
+                              getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                              findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Duck")
+                              constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Duck"), 0
+                              callpropvoid QName(PackageNamespace(""),"performAction"), 1
+                     ofs00c4:
+                              getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                              findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"JetPackAction")
+                              getlocal1
+                              constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"JetPackAction"), 1
+                              callpropvoid QName(PackageNamespace(""),"performAction"), 1
+                              pushnull
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function stepWalking() : Action
+                  {
+                     trait method QName(PrivateNamespace(null,"157"),"stepWalking")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                           
+                           body
+                              maxstack 2
+                              localcount 4
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                                 setlocal1
+                                 getlex QName(PackageNamespace(""),"InputManager")
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                 getproperty Multiname("right",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"isDown"), 1
+                                 convert_b
+                                 dup
+                                 iftrue ofs002a
+                                 pop
+                                 getlex QName(PackageNamespace(""),"InputManager")
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                 getproperty Multiname("altRight",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"isDown"), 1
+                                 convert_b
+                        ofs002a:
+                                 dup
+                                 iftrue ofs003f
+                                 pop
+                                 getlex QName(PackageNamespace(""),"InputManager")
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                 getproperty Multiname("alt2Right",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"isDown"), 1
+                                 convert_b
+                        ofs003f:
+                                 convert_b
+                                 setlocal2
+                                 getlex QName(PackageNamespace(""),"InputManager")
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                 getproperty Multiname("left",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"isDown"), 1
+                                 convert_b
+                                 dup
+                                 iftrue ofs0065
+                                 pop
+                                 getlex QName(PackageNamespace(""),"InputManager")
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                 getproperty Multiname("altLeft",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"isDown"), 1
+                                 convert_b
+                        ofs0065:
+                                 dup
+                                 iftrue ofs007a
+                                 pop
+                                 getlex QName(PackageNamespace(""),"InputManager")
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                 getproperty Multiname("alt2Left",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"isDown"), 1
+                                 convert_b
+                        ofs007a:
+                                 convert_b
+                                 setlocal3
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"157"),"robome")
+                                 getproperty QName(PackageNamespace(""),"currentState")
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Ducking")
+                                 istypelate
+                                 iftrue ofs00c9
+                                 findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Stand")
+                                 constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Stand"), 0
+                                 coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                                 setlocal1
+                                 getlocal3
+                                 convert_b
+                                 dup
+                                 iffalse ofs009f
+                                 pop
+                                 getlocal2
+                                 not
+                        ofs009f:
+                                 iffalse ofs00af
+                                 findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Walk")
+                                 pushbyte -1
+                                 constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Walk"), 1
+                                 coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                                 setlocal1
+                        ofs00af:
+                                 getlocal2
+                                 convert_b
+                                 dup
+                                 iffalse ofs00b9
+                                 pop
+                                 getlocal3
+                                 not
+                        ofs00b9:
+                                 iffalse ofs00c9
+                                 findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Walk")
+                                 pushbyte 1
+                                 constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Walk"), 1
+                                 coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                                 setlocal1
+                        ofs00c9:
+                                 getlocal1
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function stepAction() : void
+                     {
+                        trait method QName(PrivateNamespace(null,"157"),"stepAction")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 4
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlex QName(PackageNamespace(""),"InputManager")
+                                    callproperty QName(PackageNamespace(""),"getMousePosition"), 0
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    setlocal1
+                                    getlocal1
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    getlex QName(PackageNamespace(""),"InputManager")
+                                    getproperty QName(PackageNamespace(""),"renderScale")
+                                    divide
+                                    setproperty QName(PackageNamespace(""),"x")
+                                    getlocal1
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    getlex QName(PackageNamespace(""),"InputManager")
+                                    getproperty QName(PackageNamespace(""),"renderScale")
+                                    divide
+                                    setproperty QName(PackageNamespace(""),"y")
+                                    getlex QName(PackageNamespace(""),"InputManager")
+                                    getlocal0
+                                    getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                    getproperty Multiname("action",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                    callproperty QName(PackageNamespace(""),"isDown"), 1
+                                    convert_b
+                                    dup
+                                    iftrue ofs004e
+                                    pop
+                                    getlex QName(PackageNamespace(""),"InputManager")
+                                    getlocal0
+                                    getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                    getproperty Multiname("altAction",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                    callproperty QName(PackageNamespace(""),"isDown"), 1
+                                    convert_b
+                           ofs004e:
+                                    convert_b
+                                    setlocal2
+                                    getlocal2
+                                    iffalse ofs0063
+                                    findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Shoot")
+                                    getlocal1
+                                    constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Shoot"), 1
+                                    coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                                    jump ofs006d
+                           ofs0063:
+                                    findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Aim")
+                                    getlocal1
+                                    constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Aim"), 1
+                                    coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                           ofs006d:
+                                    coerce QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                                    setlocal3
+                                    getlocal0
+                                    getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_lastMouseLeftState")
+                                    pushtrue
+                                    equals
+                                    dup
+                                    iffalse ofs007f
+                                    pop
+                                    getlocal2
+                                    pushfalse
+                                    equals
+                           ofs007f:
+                                    iffalse ofs0096
+                                    getlocal0
+                                    pushfalse
+                                    initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_lastMouseLeftState")
+                                    getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                                    findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"StopShooting")
+                                    constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"StopShooting"), 0
+                                    callpropvoid QName(PackageNamespace(""),"performAction"), 1
+                           ofs0096:
+                                    getlocal0
+                                    getlocal2
+                                    initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_lastMouseLeftState")
+                                    getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                                    getlocal3
+                                    callpropvoid QName(PackageNamespace(""),"performAction"), 1
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function stepWeapons() : void
+                        {
+                           trait method QName(PrivateNamespace(null,"157"),"stepWeapons")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 5
+                                    localcount 4
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlex QName(PackageNamespace(""),"InputManager")
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                       getproperty Multiname("weaponPrev",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                       callproperty QName(PackageNamespace(""),"isDown"), 1
+                                       convert_b
+                                       dup
+                                       iftrue ofs0026
+                                       pop
+                                       getlex QName(PackageNamespace(""),"InputManager")
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                       getproperty Multiname("altWeaponPrev",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                       callproperty QName(PackageNamespace(""),"isDown"), 1
+                                       convert_b
+                              ofs0026:
+                                       convert_b
+                                       setlocal1
+                                       getlex QName(PackageNamespace(""),"InputManager")
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                       getproperty Multiname("weaponNext",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                       callproperty QName(PackageNamespace(""),"isDown"), 1
+                                       convert_b
+                                       dup
+                                       iftrue ofs004c
+                                       pop
+                                       getlex QName(PackageNamespace(""),"InputManager")
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_definitions")
+                                       getproperty Multiname("altWeaponNext",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                       callproperty QName(PackageNamespace(""),"isDown"), 1
+                                       convert_b
+                              ofs004c:
+                                       convert_b
+                                       setlocal2
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_allowed")
+                                       getproperty Multiname("weapon",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                                       iffalse ofs0093
+                                       getlocal2
+                                       iffalse ofs0076
+                                       getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"ChangeWeapon")
+                                       pushbyte 1
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"ChangeWeapon"), 1
+                                       callpropvoid QName(PackageNamespace(""),"performAction"), 1
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_allowed")
+                                       pushfalse
+                                       setproperty Multiname("weapon",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                              ofs0076:
+                                       getlocal1
+                                       iffalse ofs0093
+                                       getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"ChangeWeapon")
+                                       pushbyte -1
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"ChangeWeapon"), 1
+                                       callpropvoid QName(PackageNamespace(""),"performAction"), 1
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_allowed")
+                                       pushfalse
+                                       setproperty Multiname("weapon",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                              ofs0093:
+                                       getlocal1
+                                       not
+                                       dup
+                                       iffalse ofs009d
+                                       pop
+                                       getlocal2
+                                       not
+                              ofs009d:
+                                       iffalse ofs00a9
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),"_allowed")
+                                       pushtrue
+                                       setproperty Multiname("weapon",[PrivateNamespace(null,"157"),PackageNamespace(""),ProtectedNamespace("com.miniclip.scrapattack.controllers:HeroController"),PrivateNamespace(null,"373"),PackageNamespace("com.miniclip.scrapattack.controllers"),PackageInternalNs("com.miniclip.scrapattack.controllers"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.controllers:HeroController"),StaticProtectedNs("com.miniclip.scrapattack.controllers:CharacterController"),StaticProtectedNs("Object")])
+                              ofs00a9:
+                                       getlex QName(PackageNamespace(""),"InputManager")
+                                       callproperty QName(PackageNamespace(""),"getMouseWheelDelta"), 0
+                                       convert_d
+                                       setlocal3
+                                       getlocal3
+                                       pushbyte 0
+                                       ifeq ofs00d1
+                                       getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"ChangeWeapon")
+                                       getlocal3
+                                       getlex QName(PackageNamespace(""),"Math")
+                                       getlocal3
+                                       callproperty QName(PackageNamespace(""),"abs"), 1
+                                       divide
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"ChangeWeapon"), 1
+                                       callpropvoid QName(PackageNamespace(""),"performAction"), 1
+                              ofs00d1:
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function get robome() : RoboMe
+                           {
+                              trait getter QName(PrivateNamespace(null,"157"),"robome")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 1
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlex QName(ProtectedNamespace("com.miniclip.scrapattack.controllers:CharacterController"),"_character")
+                                          getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+                                          astypelate
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("HeroController",[PackageNamespace("com.miniclip.scrapattack.controllers")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.controllers"),"CharacterController")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.controllers"),"CharacterController")
+                                 newclass 279
+                                 popscope
+                                 popscope
+                                 initproperty QName(PackageNamespace("com.miniclip.scrapattack.controllers"),"HeroController")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

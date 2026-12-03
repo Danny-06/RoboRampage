@@ -1,0 +1,794 @@
+package Box2D.Collision
+{
+   import Box2D.Common.Math.*;
+   
+   public class b2DynamicTreeBroadPhase implements IBroadPhase
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var m_tree:b2DynamicTree;
+      
+      private var m_proxyCount:int;
+      
+      private var m_moveBuffer:Vector.<b2DynamicTreeNode>;
+      
+      private var m_pairBuffer:Vector.<b2DynamicTreePair>;
+      
+      private var m_pairCount:int = 0;
+      
+      public function b2DynamicTreeBroadPhase()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 3
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2DynamicTree")
+                  constructprop QName(PackageNamespace("Box2D.Collision"),"b2DynamicTree"), 0
+                  initproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"236"),PackageNamespace(""),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Common.Math"),PackageInternalNs("Box2D.Collision"),PrivateNamespace(null,"426"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeNode")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"236"),"m_moveBuffer")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"236"),PackageNamespace(""),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Common.Math"),PackageInternalNs("Box2D.Collision"),PrivateNamespace(null,"426"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreePair")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"236"),"m_pairBuffer")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function CreateProxy(param1:b2AABB, param2:*) : *
+      {
+         trait method QName(PackageNamespace(""),"CreateProxy")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+               param null
+               returns null
+               
+               body
+                  maxstack 3
+                  localcount 6
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                     getlocal1
+                     getlocal2
+                     callproperty QName(PackageNamespace(""),"CreateProxy"), 2
+                     coerce QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeNode")
+                     setlocal3
+                     getlocal0
+                     dup
+                     setlocal 4
+                     getproperty QName(PrivateNamespace(null,"236"),"m_proxyCount")
+                     increment_i
+                     setlocal 5
+                     getlocal 4
+                     getlocal 5
+                     setproperty QName(PrivateNamespace(null,"236"),"m_proxyCount")
+                     kill 5
+                     kill 4
+                     getlocal0
+                     getlocal3
+                     callpropvoid QName(PrivateNamespace(null,"236"),"BufferMove"), 1
+                     getlocal3
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function DestroyProxy(param1:*) : void
+         {
+            trait method QName(PackageNamespace(""),"DestroyProxy")
+               dispid 0
+               method
+                  name null
+                  param null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 4
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        callpropvoid QName(PrivateNamespace(null,"236"),"UnBufferMove"), 1
+                        getlocal0
+                        dup
+                        setlocal2
+                        getproperty QName(PrivateNamespace(null,"236"),"m_proxyCount")
+                        decrement_i
+                        setlocal3
+                        getlocal2
+                        getlocal3
+                        setproperty QName(PrivateNamespace(null,"236"),"m_proxyCount")
+                        kill 3
+                        kill 2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"DestroyProxy"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function MoveProxy(param1:*, param2:b2AABB, param3:b2Vec2) : void
+            {
+               trait method QName(PackageNamespace(""),"MoveProxy")
+                  dispid 0
+                  method
+                     name null
+                     param null
+                     param QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                     param QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 4
+                        localcount 5
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                           getlocal1
+                           getlocal2
+                           getlocal3
+                           callproperty QName(PackageNamespace(""),"MoveProxy"), 3
+                           convert_b
+                           dup
+                           setlocal 4
+                           iffalse ofs001b
+                           getlocal0
+                           getlocal1
+                           callpropvoid QName(PrivateNamespace(null,"236"),"BufferMove"), 1
+                  ofs001b:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function TestOverlap(param1:*, param2:*) : Boolean
+               {
+                  trait method QName(PackageNamespace(""),"TestOverlap")
+                     dispid 0
+                     method
+                        name null
+                        param null
+                        param null
+                        returns QName(PackageNamespace(""),"Boolean")
+                        
+                        body
+                           maxstack 2
+                           localcount 5
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"GetFatAABB"), 1
+                              coerce QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                              setlocal3
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                              getlocal2
+                              callproperty QName(PackageNamespace(""),"GetFatAABB"), 1
+                              coerce QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                              setlocal 4
+                              getlocal3
+                              getlocal 4
+                              callproperty QName(PackageNamespace(""),"TestOverlap"), 1
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function GetUserData(param1:*) : *
+                  {
+                     trait method QName(PackageNamespace(""),"GetUserData")
+                        dispid 0
+                        method
+                           name null
+                           param null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                                 getlocal1
+                                 callproperty QName(PackageNamespace(""),"GetUserData"), 1
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function GetFatAABB(param1:*) : b2AABB
+                     {
+                        trait method QName(PackageNamespace(""),"GetFatAABB")
+                           dispid 0
+                           method
+                              name null
+                              param null
+                              returns QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                                    getlocal1
+                                    callproperty QName(PackageNamespace(""),"GetFatAABB"), 1
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function GetProxyCount() : int
+                        {
+                           trait method QName(PackageNamespace(""),"GetProxyCount")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"int")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"236"),"m_proxyCount")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function UpdatePairs(param1:Function) : void
+                           {
+                              trait method QName(PackageNamespace(""),"UpdatePairs")
+                                 dispid 0
+                                 method
+                                    name null
+                                    flag NEED_ACTIVATION
+                                    param QName(PackageNamespace(""),"Function")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 5
+                                       initscopedepth 5
+                                       maxscopedepth 7
+                                       trait slot QName(PackageInternalNs("Box2D.Collision"),"callback")
+                                          slotid 1
+                                          type QName(PackageNamespace(""),"Function")
+                                       end ; trait
+                                       trait slot QName(PackageInternalNs("Box2D.Collision"),"queryProxy")
+                                          slotid 2
+                                          type QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeNode")
+                                       end ; trait
+                                       trait slot QName(PackageInternalNs("Box2D.Collision"),"i")
+                                          slotid 3
+                                          type QName(PackageNamespace(""),"int")
+                                       end ; trait
+                                       trait slot QName(PackageInternalNs("Box2D.Collision"),"QueryCallback")
+                                          slotid 4
+                                          type QName(PackageNamespace(""),"Function")
+                                       end ; trait
+                                       trait slot QName(PackageInternalNs("Box2D.Collision"),"fatAABB")
+                                          slotid 5
+                                          type QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                                       end ; trait
+                                       trait slot QName(PackageInternalNs("Box2D.Collision"),"primaryPair")
+                                          slotid 6
+                                          type QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreePair")
+                                       end ; trait
+                                       trait slot QName(PackageInternalNs("Box2D.Collision"),"userDataA")
+                                          slotid 7
+                                          type null
+                                       end ; trait
+                                       trait slot QName(PackageInternalNs("Box2D.Collision"),"userDataB")
+                                          slotid 8
+                                          type null
+                                       end ; trait
+                                       trait slot QName(PackageInternalNs("Box2D.Collision"),"pair")
+                                          slotid 9
+                                          type QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreePair")
+                                       end ; trait
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          newactivation
+                                          dup
+                                          setlocal2
+                                          pushscope
+                                          getscopeobject 1
+                                          pushnull
+                                          coerce QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeNode")
+                                          setslot 2
+                                          getscopeobject 1
+                                          pushbyte 0
+                                          setslot 3
+                                          getscopeobject 1
+                                          pushnull
+                                          coerce QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                                          setslot 5
+                                          getscopeobject 1
+                                          pushnull
+                                          coerce QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreePair")
+                                          setslot 6
+                                          getscopeobject 1
+                                          pushundefined
+                                          coerce_a
+                                          setslot 7
+                                          getscopeobject 1
+                                          pushundefined
+                                          coerce_a
+                                          setslot 8
+                                          getscopeobject 1
+                                          pushnull
+                                          coerce QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreePair")
+                                          setslot 9
+                                          getscopeobject 1
+                                          getlocal1
+                                          setslot 1
+                                          getlocal0
+                                          pushbyte 0
+                                          initproperty QName(PrivateNamespace(null,"236"),"m_pairCount")
+                                          pushbyte 0
+                                          setlocal3
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_moveBuffer")
+                                          coerce_a
+                                          setlocal 4
+                                          jump ofs0089
+                                 ofs0051:
+                                          label
+                                          getscopeobject 1
+                                          getlocal 4
+                                          getlocal3
+                                          nextvalue
+                                          coerce QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeNode")
+                                          setslot 2
+                                          getscopeobject 1
+                                          newfunction 4601
+                                          coerce QName(PackageNamespace(""),"Function")
+                                          setslot 4
+                                          getscopeobject 1
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                                          getscopeobject 1
+                                          getslot 2
+                                          callproperty QName(PackageNamespace(""),"GetFatAABB"), 1
+                                          coerce QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                                          setslot 5
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                                          getscopeobject 1
+                                          getslot 4
+                                          getscopeobject 1
+                                          getslot 5
+                                          callpropvoid QName(PackageNamespace(""),"Query"), 2
+                                 ofs0089:
+                                          hasnext2 4, 3
+                                          iftrue ofs0051
+                                          kill 4
+                                          kill 3
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_moveBuffer")
+                                          pushbyte 0
+                                          setproperty QName(PackageNamespace(""),"length")
+                                          getscopeobject 1
+                                          pushbyte 0
+                                          setslot 3
+                                          jump ofs0157
+                                 ofs00a7:
+                                          label
+                                          getscopeobject 1
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_pairBuffer")
+                                          getscopeobject 1
+                                          getslot 3
+                                          getproperty MultinameL([PrivateNamespace(null,"236"),PackageNamespace(""),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Common.Math"),PackageInternalNs("Box2D.Collision"),PrivateNamespace(null,"426"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Object")])
+                                          coerce QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreePair")
+                                          setslot 6
+                                          getscopeobject 1
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                                          getscopeobject 1
+                                          getslot 6
+                                          getproperty QName(PackageNamespace(""),"proxyA")
+                                          callproperty QName(PackageNamespace(""),"GetUserData"), 1
+                                          coerce_a
+                                          setslot 7
+                                          getscopeobject 1
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                                          getscopeobject 1
+                                          getslot 6
+                                          getproperty QName(PackageNamespace(""),"proxyB")
+                                          callproperty QName(PackageNamespace(""),"GetUserData"), 1
+                                          coerce_a
+                                          setslot 8
+                                          getscopeobject 1
+                                          getslot 1
+                                          getglobalscope
+                                          getscopeobject 1
+                                          getslot 7
+                                          getscopeobject 1
+                                          getslot 8
+                                          call 2
+                                          pop
+                                          getscopeobject 1
+                                          getslot 3
+                                          increment_i
+                                          getscopeobject 1
+                                          swap
+                                          setslot 3
+                                          jump ofs014b
+                                 ofs0100:
+                                          label
+                                          getscopeobject 1
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_pairBuffer")
+                                          getscopeobject 1
+                                          getslot 3
+                                          getproperty MultinameL([PrivateNamespace(null,"236"),PackageNamespace(""),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Common.Math"),PackageInternalNs("Box2D.Collision"),PrivateNamespace(null,"426"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Object")])
+                                          coerce QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreePair")
+                                          setslot 9
+                                          getscopeobject 1
+                                          getslot 9
+                                          getproperty QName(PackageNamespace(""),"proxyA")
+                                          getscopeobject 1
+                                          getslot 6
+                                          getproperty QName(PackageNamespace(""),"proxyA")
+                                          equals
+                                          not
+                                          dup
+                                          iftrue ofs0139
+                                          pop
+                                          getscopeobject 1
+                                          getslot 9
+                                          getproperty QName(PackageNamespace(""),"proxyB")
+                                          getscopeobject 1
+                                          getslot 6
+                                          getproperty QName(PackageNamespace(""),"proxyB")
+                                          equals
+                                          not
+                                 ofs0139:
+                                          iffalse ofs0141
+                                          jump ofs0157
+                                 ofs0141:
+                                          getscopeobject 1
+                                          getslot 3
+                                          increment_i
+                                          getscopeobject 1
+                                          swap
+                                          setslot 3
+                                 ofs014b:
+                                          getscopeobject 1
+                                          getslot 3
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_pairCount")
+                                          iflt ofs0100
+                                 ofs0157:
+                                          getscopeobject 1
+                                          getslot 3
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"236"),"m_pairCount")
+                                          iflt ofs00a7
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function Query(param1:Function, param2:b2AABB) : void
+                              {
+                                 trait method QName(PackageNamespace(""),"Query")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace(""),"Function")
+                                       param QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 3
+                                          localcount 3
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                                             getlocal1
+                                             getlocal2
+                                             callpropvoid QName(PackageNamespace(""),"Query"), 2
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function RayCast(param1:Function, param2:b2RayCastInput) : void
+                                 {
+                                    trait method QName(PackageNamespace(""),"RayCast")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"Function")
+                                          param QName(PackageNamespace("Box2D.Collision"),"b2RayCastInput")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 3
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                                                getlocal1
+                                                getlocal2
+                                                callpropvoid QName(PackageNamespace(""),"RayCast"), 2
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function Validate() : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"Validate")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 1
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function Rebalance(param1:int) : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"Rebalance")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"int")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 2
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"236"),"m_tree")
+                                                      getlocal1
+                                                      callpropvoid QName(PackageNamespace(""),"Rebalance"), 1
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          private function BufferMove(param1:b2DynamicTreeNode) : void
+                                          {
+                                             trait method QName(PrivateNamespace(null,"236"),"BufferMove")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeNode")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 3
+                                                      localcount 2
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"236"),"m_moveBuffer")
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"236"),"m_moveBuffer")
+                                                         getproperty QName(PackageNamespace(""),"length")
+                                                         getlocal1
+                                                         setproperty MultinameL([PrivateNamespace(null,"236"),PackageNamespace(""),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Common.Math"),PackageInternalNs("Box2D.Collision"),PrivateNamespace(null,"426"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Box2D.Collision:b2DynamicTreeBroadPhase"),StaticProtectedNs("Object")])
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             private function UnBufferMove(param1:b2DynamicTreeNode) : void
+                                             {
+                                                trait method QName(PrivateNamespace(null,"236"),"UnBufferMove")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeNode")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 3
+                                                         localcount 3
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"236"),"m_moveBuffer")
+                                                            getlocal1
+                                                            callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                                                            convert_i
+                                                            setlocal2
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"236"),"m_moveBuffer")
+                                                            getlocal2
+                                                            pushbyte 1
+                                                            callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"splice"), 2
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                private function ComparePairs(param1:b2DynamicTreePair, param2:b2DynamicTreePair) : int
+                                                {
+                                                   trait method QName(PrivateNamespace(null,"236"),"ComparePairs")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreePair")
+                                                         param QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreePair")
+                                                         returns QName(PackageNamespace(""),"int")
+                                                         
+                                                         body
+                                                            maxstack 1
+                                                            localcount 3
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               pushbyte 0
+                                                               returnvalue
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                }
+                                             }
+                                             
+                                             method
+                                                name null
+                                                returns null
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 1
+                                                   initscopedepth 1
+                                                   maxscopedepth 3
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      findpropstrict Multiname("b2DynamicTreeBroadPhase",[PackageNamespace("Box2D.Collision")])
+                                                      getlex QName(PackageNamespace(""),"Object")
+                                                      pushscope
+                                                      getlex QName(PackageNamespace(""),"Object")
+                                                      newclass 490
+                                                      popscope
+                                                      initproperty QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeBroadPhase")
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                             

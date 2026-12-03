@@ -1,0 +1,701 @@
+package com.miniclip.scrapattack.actors
+{
+   import Box2D.Dynamics.b2Body;
+   import Box2D.Dynamics.b2BodyDef;
+   import Box2D.Dynamics.b2FilterData;
+   import Box2D.Dynamics.b2Fixture;
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.actors.BaseActor;
+   import com.miniclip.box2dgame.types.ContactNotification;
+   import com.miniclip.box2dgame.types.Material;
+   import com.miniclip.box2dgame.types.PolygonDefinition;
+   import com.miniclip.scrapattack.utils.CategoryBits;
+   import com.miniclip.terraingame.actors.TerrainActor;
+   import flash.geom.Point;
+   import flash.geom.Rectangle;
+   
+   public class CageActor extends BaseActor
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _leftWall:b2Fixture;
+      
+      private var _rightWall:b2Fixture;
+      
+      private var _ceiling:b2Fixture;
+      
+      private var _bottom:b2Fixture;
+      
+      private var _leftBlock:b2Fixture;
+      
+      private var _rightBlock:b2Fixture;
+      
+      private var _body:b2Body;
+      
+      private var _rectangle:Rectangle;
+      
+      public var blockWidth:Number = 4;
+      
+      public function CageActor(param1:World, param2:Rectangle)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+            param QName(PackageNamespace("flash.geom"),"Rectangle")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 3
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"64"),"_rectangle")
+                  getlocal0
+                  getlocal1
+                  constructsuper 1
+                  findproperty QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_health")
+                  pushbyte -1
+                  initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_health")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override protected function onCollision(param1:ContactNotification) : void
+      {
+         trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors:CageActor"),"onCollision")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"fixtureA")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"64"),"_bottom")
+                     ifne ofs0024
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"actorB")
+                     getlex QName(PackageNamespace("com.miniclip.terraingame.actors"),"TerrainActor")
+                     istypelate
+                     iftrue ofs0024
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"actorB")
+                     callpropvoid QName(PackageNamespace(""),"destroyActor"), 1
+            ofs0024:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override protected function createBodies(param1:b2FilterData) : void
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors:CageActor"),"createBodies")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 3
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict QName(PackageNamespace("Box2D.Dynamics"),"b2BodyDef")
+                        constructprop QName(PackageNamespace("Box2D.Dynamics"),"b2BodyDef"), 0
+                        coerce QName(PackageNamespace("Box2D.Dynamics"),"b2BodyDef")
+                        setlocal2
+                        getlocal0
+                        getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                        getproperty QName(PackageNamespace(""),"world")
+                        getlocal2
+                        callproperty QName(PackageNamespace(""),"CreateBody"), 1
+                        initproperty QName(PrivateNamespace(null,"64"),"_body")
+                        findpropstrict QName(PackageNamespace(""),"addBody")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"64"),"_body")
+                        callpropvoid QName(PackageNamespace(""),"addBody"), 1
+                        getlocal0
+                        callpropvoid QName(PackageNamespace(""),"reBuild"), 0
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function reBuild() : void
+            {
+               trait method QName(PackageNamespace(""),"reBuild")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 8
+                        localcount 14
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"clearFixtures")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_body")
+                           callpropvoid QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"clearFixtures"), 1
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material")
+                           pushbyte 0
+                           dup
+                           dup
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material"), 3
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material")
+                           setlocal1
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           convert_d
+                           setlocal2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_rectangle")
+                           callproperty QName(PackageNamespace(""),"clone"), 0
+                           coerce QName(PackageNamespace("flash.geom"),"Rectangle")
+                           setlocal3
+                           getlocal3
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           subtract
+                           setproperty QName(PackageNamespace(""),"left")
+                           getlocal3
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           add
+                           setproperty QName(PackageNamespace(""),"right")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal2
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           getlocal2
+                           subtract
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal2
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           getlocal2
+                           subtract
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal2
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal2
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 4
+                           getlocal1
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           dup
+                           setlocal 4
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"CAGE")
+                           setproperty QName(PackageNamespace(""),"categoryBits")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal2
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal2
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 4
+                           getlocal1
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           dup
+                           setlocal 5
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"CAGE")
+                           setproperty QName(PackageNamespace(""),"categoryBits")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal2
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal2
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 4
+                           getlocal1
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           dup
+                           setlocal 6
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"CAGE")
+                           setproperty QName(PackageNamespace(""),"categoryBits")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal2
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal2
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal2
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           getlocal2
+                           add
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal2
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           getlocal2
+                           add
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 4
+                           getlocal1
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           dup
+                           setlocal 7
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"CAGE")
+                           setproperty QName(PackageNamespace(""),"categoryBits")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 4
+                           getlocal1
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           dup
+                           setlocal 8
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"CAGE")
+                           setproperty QName(PackageNamespace(""),"categoryBits")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 4
+                           getlocal1
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           dup
+                           setlocal 9
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"CAGE")
+                           setproperty QName(PackageNamespace(""),"categoryBits")
+                           getlocal 8
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"HERO")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"HERO_AMMO")
+                           add
+                           setproperty QName(PackageNamespace(""),"maskBits")
+                           getlocal 9
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"HERO")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"HERO_AMMO")
+                           add
+                           setproperty QName(PackageNamespace(""),"maskBits")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           pushbyte 2
+                           divide
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           pushbyte 2
+                           divide
+                           add
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"left")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 4
+                           getlocal1
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           dup
+                           setlocal 10
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"CAGE")
+                           setproperty QName(PackageNamespace(""),"categoryBits")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           pushbyte 2
+                           divide
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"top")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"right")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blockWidth")
+                           pushbyte 2
+                           divide
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"bottom")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                           newarray 4
+                           getlocal1
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition"), 2
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"PolygonDefinition")
+                           dup
+                           setlocal 11
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"CAGE")
+                           setproperty QName(PackageNamespace(""),"categoryBits")
+                           getlocal 10
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"DEBRIS")
+                           setproperty QName(PackageNamespace(""),"maskBits")
+                           getlocal 11
+                           getproperty QName(PackageNamespace(""),"filter")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                           getproperty QName(PackageNamespace(""),"DEBRIS")
+                           setproperty QName(PackageNamespace(""),"maskBits")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_body")
+                           getlocal 5
+                           callproperty QName(PackageNamespace(""),"CreateFixture"), 1
+                           initproperty QName(PrivateNamespace(null,"64"),"_leftWall")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_body")
+                           getlocal 6
+                           callproperty QName(PackageNamespace(""),"CreateFixture"), 1
+                           initproperty QName(PrivateNamespace(null,"64"),"_rightWall")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_body")
+                           getlocal 4
+                           callproperty QName(PackageNamespace(""),"CreateFixture"), 1
+                           initproperty QName(PrivateNamespace(null,"64"),"_ceiling")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_body")
+                           getlocal 7
+                           callproperty QName(PackageNamespace(""),"CreateFixture"), 1
+                           initproperty QName(PrivateNamespace(null,"64"),"_bottom")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_body")
+                           getlocal 8
+                           callproperty QName(PackageNamespace(""),"CreateFixture"), 1
+                           initproperty QName(PrivateNamespace(null,"64"),"_leftBlock")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_body")
+                           getlocal 9
+                           callproperty QName(PackageNamespace(""),"CreateFixture"), 1
+                           initproperty QName(PrivateNamespace(null,"64"),"_rightBlock")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_body")
+                           getlocal 10
+                           callproperty QName(PackageNamespace(""),"CreateFixture"), 1
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                           setlocal 12
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"64"),"_body")
+                           getlocal 11
+                           callproperty QName(PackageNamespace(""),"CreateFixture"), 1
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                           setlocal 13
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function get rectangle() : Rectangle
+               {
+                  trait getter QName(PackageNamespace(""),"rectangle")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace("flash.geom"),"Rectangle")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"64"),"_rectangle")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("CageActor",[PackageNamespace("com.miniclip.scrapattack.actors")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                     pushscope
+                     getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"BaseActor")
+                     pushscope
+                     getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"BaseActor")
+                     newclass 124
+                     popscope
+                     popscope
+                     popscope
+                     initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors"),"CageActor")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

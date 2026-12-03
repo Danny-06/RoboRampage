@@ -1,0 +1,295 @@
+package com.miniclip.box2dgame
+{
+   import Box2D.Collision.b2WorldManifold;
+   import Box2D.Dynamics.Contacts.b2Contact;
+   import Box2D.Dynamics.b2ContactListener;
+   import com.miniclip.box2dgame.types.ContactNotification;
+   import flash.geom.Point;
+   
+   public class WorldContactListener extends b2ContactListener
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _queue:Vector.<ContactNotification>;
+      
+      public function WorldContactListener()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 3
+               localcount 1
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"67"),PrivateNamespace(null,"315"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame"),PackageInternalNs("com.miniclip.box2dgame"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame:WorldContactListener"),StaticProtectedNs("com.miniclip.box2dgame:WorldContactListener"),StaticProtectedNs("Box2D.Dynamics:b2ContactListener"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"67"),"_queue")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function step() : void
+      {
+         trait method QName(PackageNamespace(""),"step")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"67"),"processQueue"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function BeginContact(param1:b2Contact) : void
+         {
+            trait method QName(PackageNamespace(""),"BeginContact")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 4
+                     localcount 5
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        callproperty QName(PrivateNamespace(null,"67"),"getContactNotification"), 1
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                        setlocal2
+                        getlocal2
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                        setlocal3
+                        findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"fixtureB")
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"fixtureA")
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"location")
+                        constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification"), 3
+                        coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                        setlocal 4
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"actorA")
+                        convert_b
+                        dup
+                        iffalse ofs0034
+                        pop
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"actorB")
+                        convert_b
+               ofs0034:
+                        iffalse ofs004b
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"67"),"_queue")
+                        getlocal3
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"67"),"_queue")
+                        getlocal 4
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+               ofs004b:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function processQueue() : void
+            {
+               trait method QName(PrivateNamespace(null,"67"),"processQueue")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 5
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushnull
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                           setlocal3
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"67"),"_queue")
+                           getproperty QName(PackageNamespace(""),"length")
+                           convert_u
+                           setlocal1
+                           pushbyte 0
+                           setlocal2
+                           jump ofs003c
+                  ofs0016:
+                           label
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"67"),"_queue")
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"shift"), 0
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                           setlocal3
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"actorA")
+                           dup
+                           setlocal 4
+                           getlex QName(PackageNamespace("com.miniclip.box2dgame"),"boxgame")
+                           coerce QName(PackageNamespace(""),"Namespace")
+                           getproperty RTQName("notifyCollision")
+                           getlocal 4
+                           getlocal3
+                           call 1
+                           pop
+                           kill 4
+                           inclocal_i 2
+                  ofs003c:
+                           getlocal2
+                           getlocal1
+                           iflt ofs0016
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function getContactNotification(param1:b2Contact) : ContactNotification
+               {
+                  trait method QName(PrivateNamespace(null,"67"),"getContactNotification")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                        returns QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                        
+                        body
+                           maxstack 4
+                           localcount 5
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 0
+                              coerce QName(PackageNamespace("flash.geom"),"Point")
+                              setlocal2
+                              findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2WorldManifold")
+                              constructprop QName(PackageNamespace("Box2D.Collision"),"b2WorldManifold"), 0
+                              coerce QName(PackageNamespace("Box2D.Collision"),"b2WorldManifold")
+                              setlocal3
+                              getlocal1
+                              getlocal3
+                              callpropvoid QName(PackageNamespace(""),"GetWorldManifold"), 1
+                              getlocal2
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"m_points")
+                              pushbyte 0
+                              getproperty MultinameL([PrivateNamespace(null,"67"),PrivateNamespace(null,"315"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame"),PackageInternalNs("com.miniclip.box2dgame"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame:WorldContactListener"),StaticProtectedNs("com.miniclip.box2dgame:WorldContactListener"),StaticProtectedNs("Box2D.Dynamics:b2ContactListener"),StaticProtectedNs("Object")])
+                              getproperty QName(PackageNamespace(""),"x")
+                              setproperty QName(PackageNamespace(""),"x")
+                              getlocal2
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"m_points")
+                              pushbyte 0
+                              getproperty MultinameL([PrivateNamespace(null,"67"),PrivateNamespace(null,"315"),PackageNamespace(""),PackageNamespace("com.miniclip.box2dgame"),PackageInternalNs("com.miniclip.box2dgame"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.box2dgame:WorldContactListener"),StaticProtectedNs("com.miniclip.box2dgame:WorldContactListener"),StaticProtectedNs("Box2D.Dynamics:b2ContactListener"),StaticProtectedNs("Object")])
+                              getproperty QName(PackageNamespace(""),"y")
+                              setproperty QName(PackageNamespace(""),"y")
+                              findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"GetFixtureA"), 0
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"GetFixtureB"), 0
+                              getlocal2
+                              constructprop QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification"), 3
+                              coerce QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                              dup
+                              setlocal 4
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("WorldContactListener",[PackageNamespace("com.miniclip.box2dgame")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace("Box2D.Dynamics"),"b2ContactListener")
+                     pushscope
+                     getlex QName(PackageNamespace("Box2D.Dynamics"),"b2ContactListener")
+                     newclass 128
+                     popscope
+                     popscope
+                     initproperty QName(PackageNamespace("com.miniclip.box2dgame"),"WorldContactListener")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

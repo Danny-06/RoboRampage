@@ -1,0 +1,698 @@
+package com.miniclip.gameutils
+{
+   import com.miniclip.gamemanager.absoluteURI;
+   import flash.display.Loader;
+   import flash.display.LoaderInfo;
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   import flash.events.IOErrorEvent;
+   import flash.events.ProgressEvent;
+   import flash.events.TimerEvent;
+   import flash.net.URLRequest;
+   import flash.system.ApplicationDomain;
+   import flash.system.LoaderContext;
+   import flash.system.Security;
+   import flash.system.SecurityDomain;
+   import flash.utils.Dictionary;
+   import flash.utils.Timer;
+   
+   public class AssetLoader extends EventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _fileNames:Array;
+      
+      private var _loaders:Array;
+      
+      private var _loadersMeta:Dictionary;
+      
+      private var _bytesTotal:Number;
+      
+      private var _bytesLoaded:Number;
+      
+      private var _appDomain:ApplicationDomain;
+      
+      private var _secDomain:SecurityDomain;
+      
+      private var _notificationTimer:Timer;
+      
+      public function AssetLoader(param1:ApplicationDomain = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("flash.system"),"ApplicationDomain")
+            optional Null()
+            returns null
+            
+            body
+               maxstack 3
+               localcount 2
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  newarray 0
+                  initproperty QName(PrivateNamespace(null,"56"),"_fileNames")
+                  getlocal0
+                  newarray 0
+                  initproperty QName(PrivateNamespace(null,"56"),"_loaders")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                  pushtrue
+                  constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 1
+                  initproperty QName(PrivateNamespace(null,"56"),"_loadersMeta")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"56"),"_appDomain")
+                  getlocal0
+                  getlex QName(PackageNamespace("flash.system"),"Security")
+                  getproperty QName(PackageNamespace(""),"sandboxType")
+                  getlex QName(PackageNamespace("flash.system"),"Security")
+                  getproperty QName(PackageNamespace(""),"REMOTE")
+                  ifeq ofs003b
+                  pushnull
+                  coerce QName(PackageNamespace("flash.system"),"SecurityDomain")
+                  jump ofs0044
+         ofs003b:
+                  getlex QName(PackageNamespace("flash.system"),"SecurityDomain")
+                  getproperty QName(PackageNamespace(""),"currentDomain")
+                  coerce QName(PackageNamespace("flash.system"),"SecurityDomain")
+         ofs0044:
+                  initproperty QName(PrivateNamespace(null,"56"),"_secDomain")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get bytesTotal() : Number
+      {
+         trait getter QName(PackageNamespace(""),"bytesTotal")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"Number")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"56"),"_bytesTotal")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get bytesLoaded() : Number
+         {
+            trait getter QName(PackageNamespace(""),"bytesLoaded")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"Number")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"56"),"_bytesLoaded")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function load(param1:*) : Boolean
+            {
+               trait method QName(PackageNamespace(""),"load")
+                  dispid 0
+                  method
+                     name null
+                     param null
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 2
+                        localcount 5
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushundefined
+                           coerce_a
+                           setlocal2
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"Array")
+                           istypelate
+                           iffalse ofs0041
+                           pushbyte 0
+                           setlocal3
+                           getlocal1
+                           coerce_a
+                           setlocal 4
+                           jump ofs0036
+                  ofs0018:
+                           label
+                           getlocal 4
+                           getlocal3
+                           nextvalue
+                           coerce_a
+                           setlocal2
+                           getlocal2
+                           getlex QName(PackageNamespace(""),"String")
+                           istypelate
+                           iffalse ofs0036
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"56"),"_fileNames")
+                           getlocal2
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           getlocal0
+                           getlocal2
+                           callpropvoid QName(PrivateNamespace(null,"56"),"loadFile"), 1
+                  ofs0036:
+                           hasnext2 4, 3
+                           iftrue ofs0018
+                           kill 4
+                           kill 3
+                  ofs0041:
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"String")
+                           istypelate
+                           iffalse ofs0058
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"56"),"_fileNames")
+                           getlocal1
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           getlocal0
+                           getlocal2
+                           callpropvoid QName(PrivateNamespace(null,"56"),"loadFile"), 1
+                  ofs0058:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"56"),"_fileNames")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           greaterthan
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function loadFile(param1:String) : void
+               {
+                  trait method QName(PrivateNamespace(null,"56"),"loadFile")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 6
+                           localcount 3
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace("flash.display"),"Loader")
+                              constructprop QName(PackageNamespace("flash.display"),"Loader"), 0
+                              coerce QName(PackageNamespace("flash.display"),"Loader")
+                              setlocal2
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"56"),"_loadersMeta")
+                              getlocal2
+                              pushstring "ready"
+                              pushfalse
+                              pushstring "url"
+                              getlocal1
+                              newobject 2
+                              setproperty MultinameL([PrivateNamespace(null,"56"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"306"),PackageNamespace("com.miniclip.gameutils"),PackageInternalNs("com.miniclip.gameutils"),ProtectedNamespace("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"56"),"_loaders")
+                              getlocal2
+                              callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                              getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                              getproperty QName(PackageNamespace(""),"IO_ERROR")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"56"),"handleFileError")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                              getlex QName(PackageNamespace("flash.events"),"ProgressEvent")
+                              getproperty QName(PackageNamespace(""),"PROGRESS")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"56"),"handleFileProgress")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                              getlex QName(PackageNamespace("flash.events"),"Event")
+                              getproperty QName(PackageNamespace(""),"COMPLETE")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"56"),"handleFileLoaded")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlocal2
+                              findpropstrict QName(PackageNamespace("flash.net"),"URLRequest")
+                              findpropstrict QName(PackageNamespace("com.miniclip.gamemanager"),"absoluteURI")
+                              getlocal1
+                              callproperty QName(PackageNamespace("com.miniclip.gamemanager"),"absoluteURI"), 1
+                              constructprop QName(PackageNamespace("flash.net"),"URLRequest"), 1
+                              findpropstrict QName(PackageNamespace("flash.system"),"LoaderContext")
+                              pushfalse
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"56"),"_appDomain")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"56"),"_secDomain")
+                              constructprop QName(PackageNamespace("flash.system"),"LoaderContext"), 3
+                              callpropvoid QName(PackageNamespace(""),"load"), 2
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function handleFileProgress(param1:ProgressEvent) : void
+                  {
+                     trait method QName(PrivateNamespace(null,"56"),"handleFileProgress")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("flash.events"),"ProgressEvent")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 3
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"target")
+                                 getlex QName(PackageNamespace("flash.display"),"LoaderInfo")
+                                 astypelate
+                                 coerce QName(PackageNamespace("flash.display"),"LoaderInfo")
+                                 setlocal2
+                                 getlocal0
+                                 callpropvoid QName(PrivateNamespace(null,"56"),"calculateProgress"), 0
+                                 findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                 findpropstrict QName(PackageNamespace("flash.events"),"ProgressEvent")
+                                 getlex QName(PackageNamespace("flash.events"),"ProgressEvent")
+                                 getproperty QName(PackageNamespace(""),"PROGRESS")
+                                 constructprop QName(PackageNamespace("flash.events"),"ProgressEvent"), 1
+                                 callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function handleFileLoaded(param1:Event) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"56"),"handleFileLoaded")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.events"),"Event")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 4
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"target")
+                                    getlex QName(PackageNamespace("flash.display"),"LoaderInfo")
+                                    astypelate
+                                    coerce QName(PackageNamespace("flash.display"),"LoaderInfo")
+                                    setlocal2
+                                    getlocal2
+                                    getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                                    getproperty QName(PackageNamespace(""),"IO_ERROR")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"56"),"handleFileError")
+                                    callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                    getlocal2
+                                    getlex QName(PackageNamespace("flash.events"),"Event")
+                                    getproperty QName(PackageNamespace(""),"COMPLETE")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"56"),"handleFileLoaded")
+                                    callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                    getlocal2
+                                    getlex QName(PackageNamespace("flash.events"),"ProgressEvent")
+                                    getproperty QName(PackageNamespace(""),"PROGRESS")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"56"),"handleFileProgress")
+                                    callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"56"),"_loadersMeta")
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"loader")
+                                    getproperty MultinameL([PrivateNamespace(null,"56"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"306"),PackageNamespace("com.miniclip.gameutils"),PackageInternalNs("com.miniclip.gameutils"),ProtectedNamespace("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                    pushtrue
+                                    setproperty Multiname("ready",[PrivateNamespace(null,"56"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"306"),PackageNamespace("com.miniclip.gameutils"),PackageInternalNs("com.miniclip.gameutils"),ProtectedNamespace("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                    getlocal0
+                                    callproperty QName(PrivateNamespace(null,"56"),"checkIfAllReady"), 0
+                                    convert_b
+                                    setlocal3
+                                    getlocal3
+                                    iffalse ofs0056
+                                    getlocal0
+                                    callpropvoid QName(PrivateNamespace(null,"56"),"notifyReady"), 0
+                           ofs0056:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function notifyReady() : void
+                        {
+                           trait method QName(PrivateNamespace(null,"56"),"notifyReady")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 4
+                                    localcount 1
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                                       pushshort 500
+                                       pushbyte 1
+                                       constructprop QName(PackageNamespace("flash.utils"),"Timer"), 2
+                                       initproperty QName(PrivateNamespace(null,"56"),"_notificationTimer")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"56"),"_notificationTimer")
+                                       getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                       getproperty QName(PackageNamespace(""),"TIMER_COMPLETE")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"56"),"handleNotificationTimer")
+                                       callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"56"),"_notificationTimer")
+                                       callpropvoid QName(PackageNamespace(""),"start"), 0
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function handleNotificationTimer(param1:TimerEvent) : void
+                           {
+                              trait method QName(PrivateNamespace(null,"56"),"handleNotificationTimer")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("flash.events"),"TimerEvent")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 3
+                                       localcount 2
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"target")
+                                          getlex QName(PackageNamespace("flash.utils"),"Timer")
+                                          astypelate
+                                          getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                          getproperty QName(PackageNamespace(""),"TIMER_COMPLETE")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"56"),"handleNotificationTimer")
+                                          callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                          findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                          findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                                          getlex QName(PackageNamespace("flash.events"),"Event")
+                                          getproperty QName(PackageNamespace(""),"COMPLETE")
+                                          constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                                          callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function handleFileError(param1:IOErrorEvent) : void
+                              {
+                                 trait method QName(PrivateNamespace(null,"56"),"handleFileError")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 2
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                             getlocal1
+                                             callproperty QName(PackageNamespace(""),"clone"), 0
+                                             callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 private function checkIfAllReady() : Boolean
+                                 {
+                                    trait method QName(PrivateNamespace(null,"56"),"checkIfAllReady")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"Boolean")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 5
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                pushnull
+                                                coerce QName(PackageNamespace(""),"Object")
+                                                setlocal2
+                                                pushtrue
+                                                setlocal1
+                                                pushbyte 0
+                                                setlocal3
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"56"),"_loadersMeta")
+                                                coerce_a
+                                                setlocal 4
+                                                jump ofs002d
+                                       ofs0016:
+                                                label
+                                                getlocal 4
+                                                getlocal3
+                                                nextvalue
+                                                coerce QName(PackageNamespace(""),"Object")
+                                                setlocal2
+                                                getlocal1
+                                                convert_b
+                                                dup
+                                                iffalse ofs002b
+                                                pop
+                                                getlocal2
+                                                getproperty Multiname("ready",[PrivateNamespace(null,"56"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"306"),PackageNamespace("com.miniclip.gameutils"),PackageInternalNs("com.miniclip.gameutils"),ProtectedNamespace("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                convert_b
+                                       ofs002b:
+                                                convert_b
+                                                setlocal1
+                                       ofs002d:
+                                                hasnext2 4, 3
+                                                iftrue ofs0016
+                                                kill 4
+                                                kill 3
+                                                getlocal1
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    private function calculateProgress() : void
+                                    {
+                                       trait method QName(PrivateNamespace(null,"56"),"calculateProgress")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 4
+                                                localcount 5
+                                                initscopedepth 5
+                                                maxscopedepth 6
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   pushnull
+                                                   coerce QName(PackageNamespace("flash.display"),"Loader")
+                                                   setlocal 4
+                                                   pushbyte 0
+                                                   convert_d
+                                                   setlocal1
+                                                   pushbyte 0
+                                                   convert_d
+                                                   setlocal2
+                                                   pushbyte 0
+                                                   setlocal3
+                                                   jump ofs005a
+                                          ofs0017:
+                                                   label
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"56"),"_loaders")
+                                                   getlocal3
+                                                   getproperty MultinameL([PrivateNamespace(null,"56"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"306"),PackageNamespace("com.miniclip.gameutils"),PackageInternalNs("com.miniclip.gameutils"),ProtectedNamespace("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("com.miniclip.gameutils:AssetLoader"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                   coerce QName(PackageNamespace("flash.display"),"Loader")
+                                                   dup
+                                                   setlocal 4
+                                                   getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                                                   getproperty QName(PackageNamespace(""),"bytesTotal")
+                                                   pushbyte 0
+                                                   ifngt ofs004e
+                                                   getlocal1
+                                                   getlocal 4
+                                                   getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                                                   getproperty QName(PackageNamespace(""),"bytesTotal")
+                                                   add
+                                                   convert_d
+                                                   setlocal1
+                                                   getlocal2
+                                                   getlocal 4
+                                                   getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                                                   getproperty QName(PackageNamespace(""),"bytesLoaded")
+                                                   add
+                                                   convert_d
+                                                   setlocal2
+                                                   jump ofs0058
+                                          ofs004e:
+                                                   getlocal1
+                                                   getlocal1
+                                                   getlocal3
+                                                   pushbyte 1
+                                                   add
+                                                   divide
+                                                   add
+                                                   convert_d
+                                                   setlocal1
+                                          ofs0058:
+                                                   inclocal_i 3
+                                          ofs005a:
+                                                   getlocal3
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"56"),"_loaders")
+                                                   getproperty QName(PackageNamespace(""),"length")
+                                                   iflt ofs0017
+                                                   getlocal0
+                                                   getlocal1
+                                                   initproperty QName(PrivateNamespace(null,"56"),"_bytesTotal")
+                                                   getlocal0
+                                                   getlocal2
+                                                   initproperty QName(PrivateNamespace(null,"56"),"_bytesLoaded")
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                    }
+                                 }
+                                 
+                                 method
+                                    name null
+                                    returns null
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 1
+                                       initscopedepth 1
+                                       maxscopedepth 4
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          findpropstrict Multiname("AssetLoader",[PackageNamespace("com.miniclip.gameutils")])
+                                          getlex QName(PackageNamespace(""),"Object")
+                                          pushscope
+                                          getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                          pushscope
+                                          getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                          newclass 111
+                                          popscope
+                                          popscope
+                                          initproperty QName(PackageNamespace("com.miniclip.gameutils"),"AssetLoader")
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                                 

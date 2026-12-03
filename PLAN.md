@@ -1,14 +1,15 @@
 # Robo Rampage: Flash to web port plan
 
-Prepared 2 December 2026. Phase 0 (setup) was completed on 3 December 2026; nothing has been decompiled or
-ported yet. Every number below comes from a read-only inventory of the SWF files.
+Prepared 2 December 2026. Phase 0 (setup) was completed on 3 December 2026, and Phase 1 (extract and
+decompile) passed its gate the same day; nothing has been ported yet. Every number in sections 2 to 6 comes
+from a read-only inventory of the SWF files; what Phase 1 measured is under Phase 1 in section 7.
 
 | Phase | What | Status |
 |---|---|---|
 | Inventory | Map what is inside the SWFs | Done (`reports/inventory/`) |
 | Inputs | Find `assets/waves.json` | Done 3 December 2026: in the second copy, checked (section 2.6) |
 | 0 | Project setup and safety net | Done 3 December 2026: gate passed (results under Phase 0 in section 7, details in `docs/toolchain.md`) |
-| 1 | Extract and decompile | Not started |
+| 1 | Extract and decompile | Gate passed 3 December 2026 (results under Phase 1 in section 7, details in `docs/extraction.md`). The Box2D comparison is done too: Box2DFlash 2.1a with two changed methods (`reports/box2d/`). `extracted/` is committed as the baseline. Phase 1 is complete |
 | 2 | Understand the game, decide the stack | Not started |
 | 3 | Asset pipeline | Not started |
 | 4 | Runtime foundation | Not started |
@@ -73,7 +74,8 @@ That file is a portal widget. **The game is ActionScript 3.**
 | Portal widgets | `swfcontent/*`, `swf/components/*`, `swf/libraries/avatar/*` (15 files) | Flags, highscores box, Facebook proxy, avatar loader and parts, ad player. Not the game |
 
 The folder is called `es`, but the text readable so far (HUD labels, sound names) is English. Menu and
-instruction text is stored as glyph outlines and gets read in Phase 1.
+instruction text is stored as glyph outlines and gets read in Phase 1. Read in Phase 1: all 31 texts are
+English as well (listed in `docs/extraction.md`).
 
 ### 2.2 Code (main SWF: 572 classes, 308 KB of method bytecode)
 
@@ -88,6 +90,12 @@ instruction text is stored as glyph outlines and gets read in Phase 1.
 
 So about 38% of the code is the game. Expect roughly 10,000 lines of AS3 once decompiled (an estimate from the
 bytecode size; Phase 1 gives the real count).
+
+Phase 1 count: the game code is 301 script files with 25,391 lines of decompiled text, of which 14,846 are
+lines of code (not blank, not a lone brace). That is half as much again as the estimate. The whole main SWF is
+58,563 lines, 34,228 of them code; the game is 43% of that (`reports/decompile-health/source-size.md`).
+One correction to the table: `XFormData` is not game code. It is a helper class inside Adobe's
+`fl/motion/ColorMatrix.as`, so the game has 300 classes and `fl` has 19.
 
 Health of the code for decompiling:
 
@@ -372,6 +380,79 @@ Each phase has a gate. Work does not move on until the gate passes or we agree i
 
 **Gate:** reconciliation at 100%, health report read, repeatability check passes.
 
+**Result, 3 December 2026: gate passed, steps 5 and 6 done.**
+
+- **Extraction.** `tools/extract_swfs.py` runs the decompiler 129 times over the 16 SWFs (3 minutes) and wrote
+  8,746 files, 217.6 MB, into `extracted/`: 793 script files as ActionScript and as P-code, 1,068 bitmaps,
+  80 sounds, 8 fonts, 1,151 shapes, 2 morph shapes, 31 texts, 6 buttons, 16 symbol tables, 16 XML dumps, and
+  4,700 frame renders of 258 sprites (95 MB). Every run ended with exit code 0 and an empty error stream.
+- **Reconciliation: 100%.** 453 checks, 448 match, 5 differences covered by written rules, 0 mismatches
+  (`reports/reconcile/`). Three readers agree: the inventory, a second reader written for this
+  (`tools/swfread.py`), and the decompiler's files. Checked item by item: 771 classes (572 in the main SWF)
+  with all 6,228 members by kind and name; the bytecode of all 5,544 method bodies in the XML, byte for byte;
+  every sound, byte for byte against the SWF; the size of every bitmap; every character of every font; every
+  sprite frame. The explained differences: 594 script files for 572 classes (a file is a script, and 23
+  scripts hold a function, constant or namespace); the font `_sans` has no glyphs and so no TTF; one empty
+  `-1.wav` for a stream header without data; the symbol table lists both linkage tags.
+- **Decompile health: nothing failed.** 0 methods failed, 0 timed out, 0 came out unstructured, in 793 script
+  files (`reports/decompile-health/health.md`, read in full). So nothing has to be ported from P-code for
+  that reason. The P-code itself was checked against an independent disassembly of the original bytes,
+  153,453 instructions: 5,445 of 5,544 method bodies are identical. The rest are four deviations of the
+  decompiler, each listed with its places:
+  1. Negative zero is printed as `0`, in one method: `CrazyGunBuilder.getHeadFixture` has
+     `new Point(0.53, -0)` and `new Point(-0.53, -0)`. It has to be ported as `-0`.
+  2. 19 anonymous functions have no P-code in the export, 6 of them in `b2World`. Their ActionScript is
+     there; their P-code was written from the bytes into `anonymous-functions.pcode.txt`.
+  3. Names like `developerServer#1` in 7 files of portal and library code. None in the game code.
+  4. 110 unreachable jumps are shown with another target. No effect on the port.
+
+  Every string constant (1,858) and every pooled number (713) that the bytecode pushes is present in the
+  decompiled source of its script. Not shown by any of this: that each statement was reconstructed
+  correctly. The P-code is the reference when a method looks wrong.
+- **Repeatable.** Three runs, one of them an hour before the other two, gave 8,747 byte-identical files
+  (`reports/extract/repeatability.txt`).
+- **The checks can fail.** `tools/selftest_phase1_checks.py` plants 31 faults in a copy (a deleted bitmap, a
+  cut frame, one flipped bit in a sound, one changed byte of bytecode, a method that failed to decompile,
+  altered P-code, a lost string and so on) and tests in 37 rows that each is reported by the check meant for
+  it. All 37 are (`reports/selftest/selftest.md`).
+- **Trap 20 is answered** (section 9): field initialisers are compiled before `constructsuper`. New on top of
+  that: 51 constructors of derived classes run statements of their own that use `this` before `super(...)`,
+  directly or through an unqualified name, which JavaScript does not allow
+  (`reports/decompile-health/constructor-init-order.md`).
+- **For later phases.** A frame render does not say where the sprite's origin is inside the picture; Phase 3
+  has to take that from the SWF. Decompiled files have CRLF line ends. The `[Embed(...)]` line above 232
+  classes is written by the decompiler and is not in the SWF. More in `docs/extraction.md`.
+- **Different from the plan.** All commands of Appendix A work as written; the script adds two text exports.
+  One documented option crashes this build and one silently ignores some settings (Appendix A).
+  `original/` matched its checksums before and after the work: 36 of 36 files.
+- **Box2D (step 5): Box2DFlash 2.1a with two changed methods** (`reports/box2d/box2d-vs-upstream.md`, made by
+  `tools/box2d_compare.py`). Upstream is `Box2DFlashAS3 2.1a.zip` from the SourceForge project `box2dflash`,
+  downloaded with your OK (582,172 bytes, SHA-256 in `docs/toolchain.md`).
+  - All 92 Box2D classes of the game exist upstream. 16 upstream classes are not in the game; the compiler
+    leaves out what the program does not use.
+  - Against the bytes of the SWF: base classes, interfaces and all members with their types, parameters and
+    default values, 668 fields with their starting constants: no difference. The version string is "2.1alpha"
+    on both sides.
+  - 812 method bodies: 798 are the same as upstream statement by statement, 12 are the same code written
+    differently by the decompiler (each read by eye), and 2 are changed:
+    1. `b2ContactFactory.Create` looks for a pooled contact a second time, under the swapped pair of shape
+       types, with the two fixtures swapped.
+    2. `b2World.SolveTOI` counts the rounds of its loop and leaves it after 2,000 rounds.
+  - Both changes are written in the report as edits to the upstream file. The tool applies them to a copy
+    and gets the game's code, so they are the whole difference. Where they come from is not known: a later
+    upstream revision or the game's developers.
+  - **For 4.6:** the JavaScript physics library has to be checked for these two changes, and they have to
+    be carried over where it lacks them.
+  - Licence: zlib, with the notice in 105 of the 109 source files.
+  - The comparison reported all 11 faults planted in a copy of the upstream source. What it does not see is
+    listed in the report (mainly: where brackets are).
+  - By-product: for 798 method bodies the decompiled ActionScript equals original source statement by
+    statement. That is the first check of the decompiler's ActionScript against known source.
+- **Baseline (step 6).** `extracted/` (8,747 files) is committed on the owner's word, 3 December 2026, on
+  branch `setup/phase-0`, in one commit with the Phase 1 tools, reports and docs ("Phase 1: extract and
+  decompile ..."). `.gitattributes` keeps the files byte-identical; `extracted/SHA256SUMS` lists every file.
+  The decompiler's raw logs (`reports/extract/raw/`) are not in Git.
+
 ### Phase 2: understand the game, then decide
 
 1. **Reference run.** Try the original in Ruffle from a local web server, with the asset SWFs and `waves.json`
@@ -513,7 +594,7 @@ These are the places where a line-for-line translation compiles and still behave
 | 17 | Number formatting, `Math.round` on negatives, `%` on negatives | Nearly identical, not guaranteed | Unit tests on the helpers that format score and height |
 | 18 | Flash key codes; the page does not scroll | Arrows, space and wheel scroll the browser page | Map to the key codes the game's `InputManager` uses; prevent default for game keys |
 | 19 | Decompiler output: `_loc1_` locals, some methods unstructured or missing | Misread logic | P-code sits beside the AS3 for every class; flagged methods are ported from P-code and reviewed twice |
-| 20 | Field initialisers (`var a:int = 10;`) are compiled into the constructor and, as far as I recall, run **before** the `super()` call. To be confirmed in the P-code in Phase 1, where the order is visible in every constructor | In JavaScript they run **after** `super()` returns. If a base constructor calls a method the subclass overrides, that method sees `undefined` fields, and anything it stores in a subclass field is overwritten by the initialiser afterwards | The port map flags every base constructor that calls an overridable method. In those class families the initial values are assigned in a hook that runs first, not in field initialisers. The convention and the compiler setting for class fields are fixed in Phase 2, with a test |
+| 20 | Field initialisers (`var a:int = 10;`) are compiled into the constructor and run **before** the `super()` call. **Confirmed in Phase 1** from the bytecode (`reports/decompile-health/constructor-init-order.md`): in `b2Body` the four `= new ...()` initialisers come before `constructsuper` and the first statement of the constructor after it (checked against the Box2DFlash 2.1a source: `b2Body.as` declares these four fields with `= new ...()`, and `m_flags = 0;` is the first statement of its constructor); a plain constant sits in the field itself and is set earlier still (270 of 1,990 fields). 63 constructors have nothing but such initialisations before the super call, 26 of them in derived classes. **The same was also written by hand:** in 54 more constructors (51 in derived classes, among them many actors, boss states and sprite controllers) the programmer's own statements use `this` before `super(...)`, directly or through an unqualified name, for example `_builder = param3; _cage = param2; super(...)` in `CrazyGun` | In JavaScript field initialisers run **after** `super()` returns. If a base constructor calls a method the subclass overrides, that method sees `undefined` fields, and anything it stores in a subclass field is overwritten by the initialiser afterwards. And `this` cannot be used before `super()` at all, so a statement that sets a field before `super(...)` cannot be carried over as it stands | The port map flags every base constructor that calls an overridable method. In those class families the initial values are assigned in a hook that runs first, not in field initialisers; the hook also takes the statements the original runs before `super(...)`. The report lists the 77 derived classes concerned. The convention and the compiler setting for class fields are fixed in Phase 2, with a test |
 
 ---
 
@@ -562,12 +643,13 @@ compatibility layer is known; that is the honest point to estimate.
 
 ---
 
-## Appendix A: planned decompiler commands
+## Appendix A: decompiler commands
 
-Written from the JPEXS command-line reference. The installed build is 26.6.0: every flag and format name below
-is present in its `-export` help (saved in `.tools/jpexs/`, see `docs/toolchain.md`), but none of these
-commands has been run yet. The first step of Phase 1 is to read that help in full and try each command on
-one small SWF. `OUT` and `FILE.swf` are placeholders, `FFDEC` stands for `.tools\jpexs\26.6.0\ffdec.jar`.
+Written from the JPEXS command-line reference for the installed build, 26.6.0 (help texts saved in
+`.tools/jpexs/`, see `docs/toolchain.md`). **Run in Phase 1 on 3 December 2026: every command below works as
+written**, first on one small asset SWF, then on all 16. `tools/extract_swfs.py` runs them, adds
+`-config parallelSpeedUp=false -onerror abort` to each, and three timeouts to the exports. `OUT` and
+`FILE.swf` are placeholders, `FFDEC` stands for `.tools\jpexs\26.6.0\ffdec.jar`.
 
 ```
 java -jar FFDEC -format "script:as" -export script OUT\as FILE.swf
@@ -577,6 +659,21 @@ java -jar FFDEC -format "shape:svg,text:svg,morphshape:svg,button:svg" -export "
 java -jar FFDEC -format "sprite:png" -export sprite OUT\frames FILE.swf
 java -jar FFDEC -swf2xml FILE.swf OUT\FILE.xml
 ```
+
+Added in Phase 1, for the wording of the texts:
+
+```
+java -jar FFDEC -format "text:formatted" -export text OUT\text\formatted FILE.swf
+java -jar FFDEC -format "text:plain" -export text OUT\text\plain FILE.swf
+```
+
+Found in Phase 1 (details in `docs/extraction.md`):
+
+- `-select all:1` crashes this build with a `NullPointerException`. Frames are selected with explicit ids,
+  `-select 12:1,17:1`.
+- `-config` silently ignores keys that hold a number. Timeouts go through `-timeout`, `-exportFileTimeout`
+  and `-exportTimeout`, and the script reads the settings back with `-listconfigs` before it starts.
+- The P-code export leaves out the bodies of anonymous functions.
 
 JPEXS is started with `APPDATA` pointed at `.tools\jpexs\home`, so its settings stay inside the project.
 

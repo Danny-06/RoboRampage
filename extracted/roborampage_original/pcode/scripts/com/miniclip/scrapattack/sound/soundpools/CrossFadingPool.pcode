@@ -1,0 +1,587 @@
+package com.miniclip.scrapattack.sound.soundpools
+{
+   import com.miniclip.scrapattack.sound.SoundEntity;
+   import com.miniclip.scrapattack.sound.SoundPlaying;
+   import fl.transitions.Tween;
+   import fl.transitions.TweenEvent;
+   import fl.transitions.easing.Regular;
+   import flash.utils.Dictionary;
+   
+   public class CrossFadingPool extends SoundPool
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _crossFadeTime:Number;
+      
+      private var _activeTweens:Dictionary;
+      
+      public function CrossFadingPool(param1:Number = 2)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"Number")
+            optional Integer(2)
+            returns null
+            
+            body
+               maxstack 2
+               localcount 2
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"18"),"_crossFadeTime")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                  constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 0
+                  initproperty QName(PrivateNamespace(null,"18"),"_activeTweens")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function play(param1:String, param2:Number = -1) : void
+      {
+         trait method QName(PackageNamespace(""),"play")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace(""),"String")
+               param QName(PackageNamespace(""),"Number")
+               optional Integer(-1)
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 5
+                  localcount 7
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushbyte 0
+                     setlocal 4
+                     pushnull
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                     setlocal 5
+                     findpropstrict QName(PackageNamespace(""),"getSoundEntity")
+                     getlocal1
+                     callproperty QName(PackageNamespace(""),"getSoundEntity"), 1
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                     setlocal3
+                     getlocal3
+                     pushnull
+                     ifne ofs0025
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_cachedPlayRequests")
+                     getlocal1
+                     pushtrue
+                     setproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"278"),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                     returnvoid
+            ofs0025:
+                     pushbyte 0
+                     setlocal 4
+                     jump ofs004f
+            ofs002d:
+                     label
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                     getlocal 4
+                     getproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"278"),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                     astypelate
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                     dup
+                     setlocal 5
+                     getproperty QName(PackageNamespace(""),"soundEntity")
+                     getproperty QName(PackageNamespace(""),"properties")
+                     getproperty QName(PackageNamespace(""),"name")
+                     getlocal1
+                     ifne ofs004d
+                     returnvoid
+            ofs004d:
+                     inclocal_i 4
+            ofs004f:
+                     getlocal 4
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                     getproperty QName(PackageNamespace(""),"length")
+                     iflt ofs002d
+                     pushbyte 0
+                     setlocal 4
+                     jump ofs008b
+            ofs0063:
+                     label
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                     getlocal 4
+                     getproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"278"),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                     astypelate
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                     setlocal 5
+                     getlocal0
+                     getlocal 5
+                     getlocal 5
+                     getproperty QName(PackageNamespace(""),"volume")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_volume")
+                     multiply
+                     pushbyte 0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"18"),"handleTweenFadeOut")
+                     callpropvoid QName(PrivateNamespace(null,"18"),"addTween"), 4
+                     inclocal_i 4
+            ofs008b:
+                     getlocal 4
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                     getproperty QName(PackageNamespace(""),"length")
+                     iflt ofs0063
+                     findpropstrict QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"playSoundInfo")
+                     getlocal3
+                     getlocal2
+                     callproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"playSoundInfo"), 2
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                     dup
+                     setlocal 6
+                     pushnull
+                     ifne ofs00ab
+                     returnvoid
+            ofs00ab:
+                     getlocal 6
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"volume")
+                     getlocal0
+                     getlocal 6
+                     pushbyte 0
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"properties")
+                     getproperty QName(PackageNamespace(""),"volume")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_volume")
+                     multiply
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"18"),"handleTweenFadeIn")
+                     callpropvoid QName(PrivateNamespace(null,"18"),"addTween"), 4
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function addTween(param1:SoundPlaying, param2:Number, param3:Number, param4:Function) : void
+         {
+            trait method QName(PrivateNamespace(null,"18"),"addTween")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                  param QName(PackageNamespace(""),"Number")
+                  param QName(PackageNamespace(""),"Number")
+                  param QName(PackageNamespace(""),"Function")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 8
+                     localcount 7
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"18"),"_activeTweens")
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"soundEntity")
+                        getproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"278"),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                        coerce QName(PackageNamespace("fl.transitions"),"Tween")
+                        dup
+                        setlocal 5
+                        pushnull
+                        ifeq ofs0023
+                        getlocal 5
+                        callpropvoid QName(PackageNamespace(""),"stop"), 0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"volume")
+                        convert_d
+                        setlocal2
+               ofs0023:
+                        findpropstrict QName(PackageNamespace("fl.transitions"),"Tween")
+                        getlocal1
+                        pushstring "volume"
+                        getlex QName(PackageNamespace("fl.transitions.easing"),"Regular")
+                        getproperty QName(PackageNamespace(""),"easeOut")
+                        getlocal2
+                        getlocal3
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"18"),"_crossFadeTime")
+                        pushtrue
+                        constructprop QName(PackageNamespace("fl.transitions"),"Tween"), 7
+                        coerce QName(PackageNamespace("fl.transitions"),"Tween")
+                        dup
+                        setlocal 6
+                        getlex QName(PackageNamespace("fl.transitions"),"TweenEvent")
+                        getproperty QName(PackageNamespace(""),"MOTION_STOP")
+                        getlocal 4
+                        pushfalse
+                        pushbyte 0
+                        pushtrue
+                        callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"18"),"_activeTweens")
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"soundEntity")
+                        getlocal 6
+                        setproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"278"),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function removeTween(param1:Tween) : void
+            {
+               trait method QName(PrivateNamespace(null,"18"),"removeTween")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("fl.transitions"),"Tween")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 3
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"obj")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                           astypelate
+                           coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                           setlocal2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"18"),"_activeTweens")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"soundEntity")
+                           deleteproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"278"),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                           pop
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function handleTweenFadeIn(param1:TweenEvent) : void
+               {
+                  trait method QName(PrivateNamespace(null,"18"),"handleTweenFadeIn")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("fl.transitions"),"TweenEvent")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 4
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"target")
+                              getlex QName(PackageNamespace("fl.transitions"),"Tween")
+                              astypelate
+                              coerce QName(PackageNamespace("fl.transitions"),"Tween")
+                              setlocal2
+                              getlocal2
+                              getlex QName(PackageNamespace("fl.transitions"),"TweenEvent")
+                              getproperty QName(PackageNamespace(""),"MOTION_STOP")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"18"),"handleTweenFadeIn")
+                              callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"target")
+                              getlex QName(PackageNamespace("fl.transitions"),"Tween")
+                              astypelate
+                              getproperty QName(PackageNamespace(""),"obj")
+                              getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                              astypelate
+                              coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                              setlocal3
+                              getlocal0
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"target")
+                              getlex QName(PackageNamespace("fl.transitions"),"Tween")
+                              astypelate
+                              callpropvoid QName(PrivateNamespace(null,"18"),"removeTween"), 1
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function handleTweenFadeOut(param1:TweenEvent) : void
+                  {
+                     trait method QName(PrivateNamespace(null,"18"),"handleTweenFadeOut")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("fl.transitions"),"TweenEvent")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 4
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"target")
+                                 getlex QName(PackageNamespace("fl.transitions"),"Tween")
+                                 astypelate
+                                 coerce QName(PackageNamespace("fl.transitions"),"Tween")
+                                 setlocal2
+                                 getlocal2
+                                 getlex QName(PackageNamespace("fl.transitions"),"TweenEvent")
+                                 getproperty QName(PackageNamespace(""),"MOTION_STOP")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"18"),"handleTweenFadeOut")
+                                 callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"obj")
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                 astypelate
+                                 coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                 setlocal3
+                                 getlocal0
+                                 getlocal2
+                                 callpropvoid QName(PrivateNamespace(null,"18"),"removeTween"), 1
+                                 findpropstrict QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"removeSoundPlaying")
+                                 getlocal3
+                                 callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"removeSoundPlaying"), 1
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     override public function setVolume(param1:Number) : void
+                     {
+                        trait method QName(PackageNamespace(""),"setVolume")
+                           flag OVERRIDE
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"Number")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 7
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    pushnull
+                                    coerce QName(PackageNamespace(""),"Object")
+                                    setlocal2
+                                    pushnull
+                                    coerce QName(PackageNamespace("fl.transitions"),"Tween")
+                                    setlocal3
+                                    pushnull
+                                    coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                                    setlocal 4
+                                    pushbyte 0
+                                    setlocal 5
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"18"),"_activeTweens")
+                                    coerce_a
+                                    setlocal 6
+                                    jump ofs004e
+                           ofs001e:
+                                    label
+                                    getlocal 6
+                                    getlocal 5
+                                    nextname
+                                    coerce QName(PackageNamespace(""),"Object")
+                                    setlocal2
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"18"),"_activeTweens")
+                                    getlocal2
+                                    getproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"278"),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                    coerce QName(PackageNamespace("fl.transitions"),"Tween")
+                                    setlocal3
+                                    getlocal2
+                                    getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                                    astypelate
+                                    coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                                    setlocal 4
+                                    getlocal3
+                                    getproperty QName(PackageNamespace(""),"obj")
+                                    getlocal3
+                                    getproperty QName(PackageNamespace(""),"prop")
+                                    getlocal3
+                                    getproperty QName(PackageNamespace(""),"finish")
+                                    setproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"278"),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                    getlocal3
+                                    callpropvoid QName(PackageNamespace(""),"stop"), 0
+                           ofs004e:
+                                    hasnext2 6, 5
+                                    iftrue ofs001e
+                                    kill 6
+                                    kill 5
+                                    getlocal0
+                                    getlocal1
+                                    callsupervoid QName(PackageNamespace(""),"setVolume"), 1
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        override public function stopAll() : void
+                        {
+                           trait method QName(PackageNamespace(""),"stopAll")
+                              flag OVERRIDE
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 5
+                                    localcount 3
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnull
+                                       coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                       setlocal2
+                                       pushbyte 0
+                                       setlocal1
+                                       jump ofs0031
+                              ofs000d:
+                                       label
+                                       getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                       getlocal1
+                                       getproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"278"),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:CrossFadingPool"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                       astypelate
+                                       coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                       setlocal2
+                                       getlocal0
+                                       getlocal2
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"volume")
+                                       getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_volume")
+                                       multiply
+                                       pushbyte 0
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"18"),"handleTweenFadeOut")
+                                       callpropvoid QName(PrivateNamespace(null,"18"),"addTween"), 4
+                                       inclocal_i 1
+                              ofs0031:
+                                       getlocal1
+                                       getlex QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       iflt ofs000d
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           override public function stop(param1:String) : void
+                           {
+                              trait method QName(PackageNamespace(""),"stop")
+                                 flag OVERRIDE
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"String")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 2
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          callpropvoid QName(PackageNamespace(""),"stopAll"), 0
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("CrossFadingPool",[PackageNamespace("com.miniclip.scrapattack.sound.soundpools")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                                 pushscope
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                                 newclass 38
+                                 popscope
+                                 popscope
+                                 initproperty QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"CrossFadingPool")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

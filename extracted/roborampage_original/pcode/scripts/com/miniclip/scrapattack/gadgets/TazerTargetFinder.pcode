@@ -1,0 +1,1656 @@
+package com.miniclip.scrapattack.gadgets
+{
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.box2dgame.actors.CharacterActor;
+   import com.miniclip.scrapattack.actors.EnemyRobot;
+   import flash.geom.Point;
+   
+   public class TazerTargetFinder
+   {
+      
+      public static const MAX_RAYS:Number = 5;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"MAX_RAYS")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"MAX_RAYS")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _owner:CharacterActor;
+      
+      private var _rays:Vector.<TazerRay>;
+      
+      private var _targets:Vector.<Actor>;
+      
+      private var _targetHitByRay:Vector.<Boolean>;
+      
+      private var _usedRays:Number = 0;
+      
+      private var _gunReach:Number;
+      
+      private var _tooCloseToMiss:Number;
+      
+      public function TazerTargetFinder(param1:CharacterActor, param2:Number = 30)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"CharacterActor")
+            param QName(PackageNamespace(""),"Number")
+            optional Integer(30)
+            returns null
+            
+            body
+               maxstack 3
+               localcount 3
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  pushshort 250
+                  getlocal2
+                  divide
+                  initproperty QName(PrivateNamespace(null,"249"),"_gunReach")
+                  getlocal0
+                  pushshort 150
+                  getlocal2
+                  divide
+                  initproperty QName(PrivateNamespace(null,"249"),"_tooCloseToMiss")
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"249"),"_owner")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"TazerRay")
+                  applytype 1
+                  getlex QName(PackageNamespace(""),"MAX_RAYS")
+                  construct 1
+                  initproperty QName(PrivateNamespace(null,"249"),"_rays")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function getTargetsList() : void
+      {
+         trait method QName(PrivateNamespace(null,"249"),"getTargetsList")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 4
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                     setlocal3
+                     getlocal0
+                     getlex Multiname("Vector",[PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                     getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                     applytype 1
+                     construct 0
+                     initproperty QName(PrivateNamespace(null,"249"),"_targets")
+                     getlocal0
+                     getlex Multiname("Vector",[PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                     getlex QName(PackageNamespace(""),"Boolean")
+                     applytype 1
+                     construct 0
+                     initproperty QName(PrivateNamespace(null,"249"),"_targetHitByRay")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                     getproperty QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"actors")
+                     getproperty QName(PackageNamespace(""),"length")
+                     convert_u
+                     setlocal1
+                     pushbyte 0
+                     setlocal2
+                     jump ofs0064
+            ofs0036:
+                     label
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                     getproperty QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"actors")
+                     getlocal2
+                     getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                     coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                     setlocal3
+                     getlocal3
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"EnemyRobot")
+                     istypelate
+                     iffalse ofs0062
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                     getlocal3
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"249"),"_targetHitByRay")
+                     pushfalse
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+            ofs0062:
+                     inclocal_i 2
+            ofs0064:
+                     getlocal2
+                     getlocal1
+                     iflt ofs0036
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function stepRays(param1:Point, param2:Point, param3:Number) : void
+         {
+            trait method QName(PackageNamespace(""),"stepRays")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("flash.geom"),"Point")
+                  param QName(PackageNamespace("flash.geom"),"Point")
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 6
+                     localcount 7
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnan
+                        setlocal 4
+                        pushnull
+                        coerce QName(PackageNamespace("flash.geom"),"Point")
+                        setlocal 5
+                        pushbyte 0
+                        convert_u
+                        setlocal 6
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                        pushbyte 1
+                        ifnge ofs023d
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        pushnull
+                        ifne ofs005e
+                        getlex QName(PackageNamespace(""),"Math")
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"x")
+                        callproperty QName(PackageNamespace(""),"atan2"), 2
+                        convert_d
+                        setlocal 4
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getlocal 4
+                        setproperty QName(PackageNamespace(""),"rayRotation")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_gunReach")
+                        setproperty QName(PackageNamespace(""),"rayLength")
+                        jump ofs0124
+               ofs005e:
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                        getproperty QName(PackageNamespace(""),"x")
+                        add
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                        getproperty QName(PackageNamespace(""),"position")
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"x")
+                        add
+                        subtract
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                        getproperty QName(PackageNamespace(""),"y")
+                        add
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                        getproperty QName(PackageNamespace(""),"position")
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"y")
+                        add
+                        subtract
+                        constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                        coerce QName(PackageNamespace("flash.geom"),"Point")
+                        setlocal 5
+                        getlex QName(PackageNamespace(""),"Math")
+                        getlocal 5
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal 5
+                        getproperty QName(PackageNamespace(""),"x")
+                        callproperty QName(PackageNamespace(""),"atan2"), 2
+                        convert_d
+                        setlocal 4
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getlocal 5
+                        getproperty QName(PackageNamespace(""),"length")
+                        setproperty QName(PackageNamespace(""),"rayLength")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getlocal 4
+                        setproperty QName(PackageNamespace(""),"rayRotation")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"world")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getlocal3
+                        callpropvoid QName(PackageNamespace(""),"damageActor"), 2
+               ofs0124:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getlocal1
+                        setproperty QName(PackageNamespace(""),"startTargetOffset")
+                        pushbyte 1
+                        convert_u
+                        setlocal 6
+                        jump ofs0233
+               ofs013a:
+                        label
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                        getproperty QName(PackageNamespace(""),"x")
+                        add
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"startTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                        getproperty QName(PackageNamespace(""),"x")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"startTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                        getproperty QName(PackageNamespace(""),"x")
+                        add
+                        subtract
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                        getproperty QName(PackageNamespace(""),"y")
+                        add
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"startTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"startTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                        getproperty QName(PackageNamespace(""),"y")
+                        add
+                        subtract
+                        constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                        coerce QName(PackageNamespace("flash.geom"),"Point")
+                        setlocal 5
+                        getlex QName(PackageNamespace(""),"Math")
+                        getlocal 5
+                        getproperty QName(PackageNamespace(""),"y")
+                        getlocal 5
+                        getproperty QName(PackageNamespace(""),"x")
+                        callproperty QName(PackageNamespace(""),"atan2"), 2
+                        convert_d
+                        setlocal 4
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getlocal 5
+                        getproperty QName(PackageNamespace(""),"length")
+                        setproperty QName(PackageNamespace(""),"rayLength")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getlocal 4
+                        setproperty QName(PackageNamespace(""),"rayRotation")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"world")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                        getlocal 6
+                        getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"endTargetActor")
+                        getlocal3
+                        callpropvoid QName(PackageNamespace(""),"damageActor"), 2
+                        getlocal 6
+                        increment
+                        convert_u
+                        setlocal 6
+               ofs0233:
+                        getlocal 6
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                        iflt ofs013a
+               ofs023d:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function updateTargets(param1:Point, param2:Point, param3:uint) : void
+            {
+               trait method QName(PackageNamespace(""),"updateTargets")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("flash.geom"),"Point")
+                     param QName(PackageNamespace("flash.geom"),"Point")
+                     param QName(PackageNamespace(""),"uint")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 8
+                        localcount 12
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushnan
+                           setlocal 7
+                           pushnull
+                           coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace(""),"uint")>)
+                           setlocal 8
+                           pushnan
+                           setlocal 9
+                           pushbyte 0
+                           convert_u
+                           setlocal 10
+                           pushnan
+                           setlocal 11
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"249"),"getTargetsList"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_gunReach")
+                           convert_d
+                           setlocal 4
+                           getlocal0
+                           getlocal1
+                           getlocal2
+                           callproperty QName(PrivateNamespace(null,"249"),"getCloserTargetFacingGun"), 2
+                           convert_d
+                           dup
+                           setlocal 5
+                           pushbyte -1
+                           ifeq ofs0218
+                           getlocal0
+                           pushbyte 0
+                           initproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           pushnull
+                           equals
+                           not
+                           dup
+                           iffalse ofs0061
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getproperty QName(PackageNamespace(""),"endTargetActor")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 5
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           equals
+                           not
+                  ofs0061:
+                           iffalse ofs006a
+                           getlocal0
+                           callpropvoid QName(PackageNamespace(""),"resetAllRays"), 0
+                  ofs006a:
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 5
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 5
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                           pushbyte 0
+                           dup
+                           getlocal3
+                           callproperty QName(PrivateNamespace(null,"249"),"connectWithRay"), 7
+                           convert_d
+                           setlocal 7
+                           getlocal 4
+                           getlocal 7
+                           subtract
+                           convert_d
+                           setlocal 4
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targetHitByRay")
+                           getlocal 5
+                           pushtrue
+                           setproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlex Multiname("Vector",[PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                           getlex QName(PackageNamespace(""),"uint")
+                           applytype 1
+                           construct 0
+                           coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace(""),"uint")>)
+                           setlocal 8
+                           getlocal0
+                           getlocal 5
+                           getlocal 4
+                           callproperty QName(PrivateNamespace(null,"249"),"getCloserTarget"), 2
+                           convert_d
+                           setlocal 9
+                           jump ofs011d
+                  ofs00bf:
+                           label
+                           getlocal 8
+                           getlocal 9
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 5
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 9
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 5
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 9
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                           pushdouble 0.2
+                           pushdouble 0.1
+                           getlocal3
+                           callproperty QName(PrivateNamespace(null,"249"),"connectWithRay"), 7
+                           convert_d
+                           setlocal 7
+                           getlocal 4
+                           getlocal 7
+                           subtract
+                           convert_d
+                           setlocal 4
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targetHitByRay")
+                           getlocal 9
+                           pushtrue
+                           setproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getlocal 5
+                           getlocal 4
+                           callproperty QName(PrivateNamespace(null,"249"),"getCloserTarget"), 2
+                           convert_d
+                           setlocal 9
+                  ofs011d:
+                           getlocal 9
+                           pushbyte -1
+                           equals
+                           not
+                           dup
+                           iffalse ofs0131
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                           getlex QName(PackageNamespace(""),"MAX_RAYS")
+                           lessthan
+                  ofs0131:
+                           dup
+                           iffalse ofs013c
+                           pop
+                           getlocal 4
+                           pushbyte 0
+                           greaterthan
+                  ofs013c:
+                           iftrue ofs00bf
+                           pushbyte 0
+                           convert_u
+                           setlocal 10
+                           jump ofs0209
+                  ofs0149:
+                           label
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                           getlex QName(PackageNamespace(""),"MAX_RAYS")
+                           decrement
+                           greaterequals
+                           dup
+                           iftrue ofs015e
+                           pop
+                           getlocal 4
+                           pushbyte 0
+                           lessequals
+                  ofs015e:
+                           iffalse ofs0166
+                           jump ofs0214
+                  ofs0166:
+                           getlocal0
+                           getlocal 8
+                           getlocal 10
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlocal 4
+                           callproperty QName(PrivateNamespace(null,"249"),"getCloserTarget"), 2
+                           convert_d
+                           setlocal 11
+                           jump ofs01e0
+                  ofs017b:
+                           label
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 8
+                           getlocal 10
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 11
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 8
+                           getlocal 10
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                           getlocal 11
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                           pushdouble 0.4
+                           pushdouble 0.1
+                           getlocal3
+                           callproperty QName(PrivateNamespace(null,"249"),"connectWithRay"), 7
+                           convert_d
+                           setlocal 7
+                           getlocal 4
+                           getlocal 7
+                           subtract
+                           convert_d
+                           setlocal 4
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_targetHitByRay")
+                           getlocal 11
+                           pushtrue
+                           setproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getlocal 8
+                           getlocal 10
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getlocal 4
+                           callproperty QName(PrivateNamespace(null,"249"),"getCloserTarget"), 2
+                           convert_d
+                           setlocal 11
+                  ofs01e0:
+                           getlocal 11
+                           pushbyte -1
+                           equals
+                           not
+                           dup
+                           iffalse ofs01f4
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                           getlex QName(PackageNamespace(""),"MAX_RAYS")
+                           lessthan
+                  ofs01f4:
+                           dup
+                           iffalse ofs01ff
+                           pop
+                           getlocal 4
+                           pushbyte 0
+                           greaterthan
+                  ofs01ff:
+                           iftrue ofs017b
+                           getlocal 10
+                           increment
+                           convert_u
+                           setlocal 10
+                  ofs0209:
+                           getlocal 10
+                           getlocal 8
+                           getproperty QName(PackageNamespace(""),"length")
+                           iflt ofs0149
+                  ofs0214:
+                           jump ofs024e
+                  ofs0218:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                           pushbyte 1
+                           equals
+                           dup
+                           iffalse ofs0233
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                           getproperty QName(PackageNamespace(""),"endTargetActor")
+                           pushnull
+                           equals
+                  ofs0233:
+                           iffalse ofs023b
+                           jump ofs0248
+                  ofs023b:
+                           getlocal0
+                           callpropvoid QName(PackageNamespace(""),"resetAllRays"), 0
+                           getlocal0
+                           getlocal1
+                           getlocal2
+                           getlocal3
+                           callpropvoid QName(PrivateNamespace(null,"249"),"fireOneRay"), 3
+                  ofs0248:
+                           getlocal0
+                           pushbyte 1
+                           initproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                  ofs024e:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                           convert_u
+                           setlocal 6
+                           jump ofs0267
+                  ofs0259:
+                           label
+                           getlocal0
+                           getlocal 6
+                           callpropvoid QName(PrivateNamespace(null,"249"),"removeRayActor"), 1
+                           getlocal 6
+                           increment
+                           convert_u
+                           setlocal 6
+                  ofs0267:
+                           getlocal 6
+                           getlex QName(PackageNamespace(""),"MAX_RAYS")
+                           iflt ofs0259
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function removeRayActor(param1:uint) : void
+               {
+                  trait method QName(PrivateNamespace(null,"249"),"removeRayActor")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"uint")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 2
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                              iffalse ofs0042
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                              pushnull
+                              setproperty QName(PackageNamespace(""),"startTargetActor")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                              pushnull
+                              setproperty QName(PackageNamespace(""),"endTargetActor")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                              getproperty QName(PackageNamespace(""),"world")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                              callpropvoid QName(PackageNamespace(""),"removeActor"), 1
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                              getlocal1
+                              pushnull
+                              setproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                     ofs0042:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function resetAllRays() : void
+                  {
+                     trait method QName(PackageNamespace(""),"resetAllRays")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushbyte 0
+                                 convert_u
+                                 setlocal1
+                                 jump ofs0015
+                        ofs000a:
+                                 label
+                                 getlocal0
+                                 getlocal1
+                                 callpropvoid QName(PrivateNamespace(null,"249"),"removeRayActor"), 1
+                                 getlocal1
+                                 increment
+                                 convert_u
+                                 setlocal1
+                        ofs0015:
+                                 getlocal1
+                                 getlex QName(PackageNamespace(""),"MAX_RAYS")
+                                 iflt ofs000a
+                                 getlocal0
+                                 pushbyte 0
+                                 initproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function fireOneRay(param1:Point, param2:Point, param3:uint) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"249"),"fireOneRay")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.geom"),"Point")
+                              param QName(PackageNamespace("flash.geom"),"Point")
+                              param QName(PackageNamespace(""),"uint")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 4
+                                 localcount 5
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    pushbyte 0
+                                    callpropvoid QName(PrivateNamespace(null,"249"),"removeRayActor"), 1
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"TazerRay")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                                    getproperty QName(PackageNamespace(""),"world")
+                                    constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"TazerRay"), 1
+                                    setproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    pushtrue
+                                    setproperty QName(PackageNamespace(""),"showLightningBallAtOrigin")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                                    setproperty QName(PackageNamespace(""),"startTargetActor")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    pushnull
+                                    setproperty QName(PackageNamespace(""),"endTargetActor")
+                                    getlex QName(PackageNamespace(""),"Math")
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    callproperty QName(PackageNamespace(""),"atan2"), 2
+                                    convert_d
+                                    setlocal 4
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    getlocal 4
+                                    setproperty QName(PackageNamespace(""),"rayRotation")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_gunReach")
+                                    setproperty QName(PackageNamespace(""),"rayLength")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    getlocal1
+                                    setproperty QName(PackageNamespace(""),"startTargetOffset")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    pushbyte 0
+                                    setproperty QName(PackageNamespace(""),"animateConnectionDelaySeconds")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    pushbyte 0
+                                    setproperty QName(PackageNamespace(""),"animateConnectionLengthSeconds")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    getlocal3
+                                    setproperty QName(PackageNamespace(""),"gunLevel")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                                    getproperty QName(PackageNamespace(""),"world")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                    callpropvoid QName(PackageNamespace(""),"addActor"), 1
+                                    getlocal0
+                                    pushbyte 1
+                                    initproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function connectWithRay(param1:Actor, param2:Actor, param3:Point, param4:Point, param5:Number, param6:Number = 0.3, param7:uint = 1) : Number
+                        {
+                           trait method QName(PrivateNamespace(null,"249"),"connectWithRay")
+                              dispid 0
+                              method
+                                 name null
+                                 flag HAS_OPTIONAL
+                                 param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                 param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                 param QName(PackageNamespace("flash.geom"),"Point")
+                                 param QName(PackageNamespace("flash.geom"),"Point")
+                                 param QName(PackageNamespace(""),"Number")
+                                 param QName(PackageNamespace(""),"Number")
+                                 param QName(PackageNamespace(""),"uint")
+                                 optional Double(0.3)
+                                 optional Integer(1)
+                                 returns QName(PackageNamespace(""),"Number")
+                                 
+                                 body
+                                    maxstack 5
+                                    localcount 13
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnull
+                                       coerce QName(PackageNamespace("flash.geom"),"Point")
+                                       setlocal 9
+                                       pushnan
+                                       setlocal 10
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                                       convert_u
+                                       setlocal 8
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       pushnull
+                                       equals
+                                       dup
+                                       iftrue ofs0031
+                                       pop
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getproperty QName(PackageNamespace(""),"startTargetActor")
+                                       getlocal1
+                                       equals
+                                       not
+                              ofs0031:
+                                       dup
+                                       iftrue ofs0046
+                                       pop
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getproperty QName(PackageNamespace(""),"endTargetActor")
+                                       getlocal2
+                                       equals
+                                       not
+                              ofs0046:
+                                       iffalse ofs0157
+                                       getlocal0
+                                       getlocal 8
+                                       callpropvoid QName(PrivateNamespace(null,"249"),"removeRayActor"), 1
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"TazerRay")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                                       getproperty QName(PackageNamespace(""),"world")
+                                       constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"TazerRay"), 1
+                                       setproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getlocal1
+                                       setproperty QName(PackageNamespace(""),"startTargetActor")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getlocal2
+                                       setproperty QName(PackageNamespace(""),"endTargetActor")
+                                       findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                       getlocal2
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       getlocal 4
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       add
+                                       getlocal1
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       getlocal3
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       add
+                                       subtract
+                                       getlocal2
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       getlocal 4
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       add
+                                       getlocal1
+                                       getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       getlocal3
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       add
+                                       subtract
+                                       constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                       coerce QName(PackageNamespace("flash.geom"),"Point")
+                                       setlocal 9
+                                       getlex QName(PackageNamespace(""),"Math")
+                                       getlocal 9
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       getlocal 9
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       callproperty QName(PackageNamespace(""),"atan2"), 2
+                                       convert_d
+                                       setlocal 10
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getlocal 10
+                                       setproperty QName(PackageNamespace(""),"rayRotation")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getlocal 9
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       setproperty QName(PackageNamespace(""),"rayLength")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getlocal3
+                                       callproperty QName(PackageNamespace(""),"clone"), 0
+                                       setproperty QName(PackageNamespace(""),"startTargetOffset")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getlocal 7
+                                       setproperty QName(PackageNamespace(""),"gunLevel")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getlocal 5
+                                       setproperty QName(PackageNamespace(""),"animateConnectionDelaySeconds")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getlocal 6
+                                       setproperty QName(PackageNamespace(""),"animateConnectionLengthSeconds")
+                                       getlocal1
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                                       ifne ofs0143
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       pushtrue
+                                       setproperty QName(PackageNamespace(""),"showLightningBallAtOrigin")
+                              ofs0143:
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                                       getproperty QName(PackageNamespace(""),"world")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       callpropvoid QName(PackageNamespace(""),"addActor"), 1
+                              ofs0157:
+                                       getlocal0
+                                       dup
+                                       setlocal 11
+                                       getproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                                       increment
+                                       setlocal 12
+                                       getlocal 11
+                                       getlocal 12
+                                       setproperty QName(PrivateNamespace(null,"249"),"_usedRays")
+                                       kill 12
+                                       kill 11
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                       getlocal 8
+                                       getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                       getproperty QName(PackageNamespace(""),"rayLength")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function getCloserTarget(param1:Number, param2:Number) : Number
+                           {
+                              trait method QName(PrivateNamespace(null,"249"),"getCloserTarget")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"Number")
+                                    param QName(PackageNamespace(""),"Number")
+                                    returns QName(PackageNamespace(""),"Number")
+                                    
+                                    body
+                                       maxstack 5
+                                       localcount 8
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushnull
+                                          coerce QName(PackageNamespace("flash.geom"),"Point")
+                                          setlocal 7
+                                          pushbyte -1
+                                          convert_d
+                                          setlocal3
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"249"),"_gunReach")
+                                          convert_d
+                                          setlocal 4
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                          getlocal1
+                                          getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                          coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                          setlocal 5
+                                          pushbyte 0
+                                          convert_u
+                                          setlocal 6
+                                          jump ofs00d3
+                                 ofs0027:
+                                          label
+                                          getlocal 6
+                                          getlocal1
+                                          equals
+                                          not
+                                          dup
+                                          iffalse ofs003e
+                                          pop
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"249"),"_targetHitByRay")
+                                          getlocal 6
+                                          getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                          pushfalse
+                                          equals
+                                 ofs003e:
+                                          iffalse ofs00cd
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                          getlocal 6
+                                          getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                          getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                          getproperty QName(PackageNamespace(""),"x")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                          getlocal 6
+                                          getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                          getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                                          getproperty QName(PackageNamespace(""),"x")
+                                          add
+                                          getlocal 5
+                                          getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                          getproperty QName(PackageNamespace(""),"x")
+                                          getlocal 5
+                                          getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                                          getproperty QName(PackageNamespace(""),"x")
+                                          add
+                                          subtract
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                          getlocal 6
+                                          getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                          getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                          getproperty QName(PackageNamespace(""),"y")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                          getlocal 6
+                                          getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                          getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                                          getproperty QName(PackageNamespace(""),"y")
+                                          add
+                                          getlocal 5
+                                          getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                          getproperty QName(PackageNamespace(""),"y")
+                                          getlocal 5
+                                          getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                                          getproperty QName(PackageNamespace(""),"y")
+                                          add
+                                          subtract
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          coerce QName(PackageNamespace("flash.geom"),"Point")
+                                          dup
+                                          setlocal 7
+                                          getproperty QName(PackageNamespace(""),"length")
+                                          getlocal2
+                                          ifnle ofs00cd
+                                          getlocal 7
+                                          getproperty QName(PackageNamespace(""),"length")
+                                          getlocal 4
+                                          ifnle ofs00cd
+                                          getlocal 7
+                                          getproperty QName(PackageNamespace(""),"length")
+                                          convert_d
+                                          setlocal 4
+                                          getlocal 6
+                                          convert_d
+                                          setlocal3
+                                 ofs00cd:
+                                          getlocal 6
+                                          increment
+                                          convert_u
+                                          setlocal 6
+                                 ofs00d3:
+                                          getlocal 6
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                          getproperty QName(PackageNamespace(""),"length")
+                                          iflt ofs0027
+                                          getlocal3
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function getCloserTargetFacingGun(param1:Point, param2:Point) : Number
+                              {
+                                 trait method QName(PrivateNamespace(null,"249"),"getCloserTargetFacingGun")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("flash.geom"),"Point")
+                                       param QName(PackageNamespace("flash.geom"),"Point")
+                                       returns QName(PackageNamespace(""),"Number")
+                                       
+                                       body
+                                          maxstack 5
+                                          localcount 10
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             pushnan
+                                             setlocal 6
+                                             pushnull
+                                             coerce QName(PackageNamespace("flash.geom"),"Point")
+                                             setlocal 7
+                                             pushnan
+                                             setlocal 8
+                                             pushnan
+                                             setlocal 9
+                                             pushbyte -1
+                                             convert_d
+                                             setlocal3
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_gunReach")
+                                             convert_d
+                                             setlocal 4
+                                             pushbyte 0
+                                             convert_u
+                                             setlocal 5
+                                             jump ofs0103
+                                    ofs0024:
+                                             label
+                                             getlex QName(PackageNamespace(""),"Math")
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"y")
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"x")
+                                             callproperty QName(PackageNamespace(""),"atan2"), 2
+                                             convert_d
+                                             setlocal 6
+                                             findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                             getlocal 5
+                                             getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                             getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                             getproperty QName(PackageNamespace(""),"x")
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                             getlocal 5
+                                             getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                             getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                                             getproperty QName(PackageNamespace(""),"x")
+                                             add
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                                             getproperty QName(PackageNamespace(""),"position")
+                                             getproperty QName(PackageNamespace(""),"x")
+                                             getlocal1
+                                             getproperty QName(PackageNamespace(""),"x")
+                                             add
+                                             subtract
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                             getlocal 5
+                                             getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                             getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                                             getproperty QName(PackageNamespace(""),"y")
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                             getlocal 5
+                                             getproperty MultinameL([PrivateNamespace(null,"249"),PackageNamespace(""),PrivateNamespace(null,"456"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:TazerTargetFinder"),StaticProtectedNs("Object")])
+                                             getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"centerOffset")
+                                             getproperty QName(PackageNamespace(""),"y")
+                                             add
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_owner")
+                                             getproperty QName(PackageNamespace(""),"position")
+                                             getproperty QName(PackageNamespace(""),"y")
+                                             getlocal1
+                                             getproperty QName(PackageNamespace(""),"y")
+                                             add
+                                             subtract
+                                             constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                             coerce QName(PackageNamespace("flash.geom"),"Point")
+                                             setlocal 7
+                                             getlex QName(PackageNamespace(""),"Math")
+                                             getlocal 7
+                                             getproperty QName(PackageNamespace(""),"y")
+                                             getlocal 7
+                                             getproperty QName(PackageNamespace(""),"x")
+                                             callproperty QName(PackageNamespace(""),"atan2"), 2
+                                             convert_d
+                                             setlocal 8
+                                             getlocal0
+                                             getlocal 6
+                                             getlocal 8
+                                             callproperty QName(PrivateNamespace(null,"249"),"radAngleDifferenceAbs"), 2
+                                             convert_d
+                                             dup
+                                             setlocal 9
+                                             pushdouble 0.3
+                                             lessthan
+                                             dup
+                                             iffalse ofs00d2
+                                             pop
+                                             getlocal 7
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_gunReach")
+                                             lessequals
+                                    ofs00d2:
+                                             dup
+                                             iftrue ofs00e2
+                                             pop
+                                             getlocal 7
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_tooCloseToMiss")
+                                             lessequals
+                                    ofs00e2:
+                                             iffalse ofs00fd
+                                             getlocal 7
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             getlocal 4
+                                             ifnle ofs00fd
+                                             getlocal 7
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             convert_d
+                                             setlocal 4
+                                             getlocal 5
+                                             convert_d
+                                             setlocal3
+                                    ofs00fd:
+                                             getlocal 5
+                                             increment
+                                             convert_u
+                                             setlocal 5
+                                    ofs0103:
+                                             getlocal 5
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"249"),"_targets")
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             iflt ofs0024
+                                             getlocal3
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 private function radAngleDifferenceAbs(param1:Number, param2:Number) : Number
+                                 {
+                                    trait method QName(PrivateNamespace(null,"249"),"radAngleDifferenceAbs")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"Number")
+                                          param QName(PackageNamespace(""),"Number")
+                                          returns QName(PackageNamespace(""),"Number")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 4
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlex QName(PackageNamespace(""),"Math")
+                                                getlocal1
+                                                getlocal2
+                                                subtract
+                                                callproperty QName(PackageNamespace(""),"abs"), 1
+                                                convert_d
+                                                setlocal3
+                                                getlex QName(PackageNamespace(""),"Math")
+                                                pushbyte 2
+                                                getlex QName(PackageNamespace(""),"Math")
+                                                getproperty QName(PackageNamespace(""),"PI")
+                                                multiply
+                                                getlocal3
+                                                subtract
+                                                getlocal3
+                                                callproperty QName(PackageNamespace(""),"min"), 2
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function get gunReach() : Number
+                                    {
+                                       trait getter QName(PackageNamespace(""),"gunReach")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"Number")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 1
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"249"),"_gunReach")
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function set gunReach(param1:Number) : void
+                                       {
+                                          trait setter QName(PackageNamespace(""),"gunReach")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"Number")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 2
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getlocal1
+                                                      initproperty QName(PrivateNamespace(null,"249"),"_gunReach")
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function get rays() : Vector.<TazerRay>
+                                          {
+                                             trait getter QName(PackageNamespace(""),"rays")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"TazerRay")>)
+                                                   
+                                                   body
+                                                      maxstack 1
+                                                      localcount 1
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"249"),"_rays")
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                          }
+                                       }
+                                       
+                                       method
+                                          name null
+                                          returns null
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 1
+                                             initscopedepth 1
+                                             maxscopedepth 3
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                findpropstrict Multiname("TazerTargetFinder",[PackageNamespace("com.miniclip.scrapattack.gadgets")])
+                                                getlex QName(PackageNamespace(""),"Object")
+                                                pushscope
+                                                getlex QName(PackageNamespace(""),"Object")
+                                                newclass 538
+                                                popscope
+                                                initproperty QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"TazerTargetFinder")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                       

@@ -1,0 +1,4128 @@
+{
+ "result": "reconciled",
+ "checks": 453,
+ "mismatches": 0,
+ "explained": 5,
+ "totals": {
+  "scripts": 793,
+  ".as files": 793,
+  ".pcode files": 793,
+  "classes": 771,
+  "class members": 6228,
+  "images": 1068,
+  "sounds": 80,
+  "font tags": 9,
+  "font files": 8,
+  "sprites": 258,
+  "sprite frames": 4700,
+  "shapes": 1151,
+  "morph shapes": 2,
+  "texts": 31,
+  "buttons": 6,
+  "symbol-class pairs": 234,
+  "method bodies": 5544,
+  "files": 8745
+ },
+ "expected_totals": {
+  "classes": 771,
+  "images": 1068,
+  "sounds": 80,
+  "sprites": 258,
+  "sprite frames": 4700,
+  "font tags": 9,
+  "font files": 8,
+  "shapes": 1151,
+  "morph shapes": 2,
+  "texts": 31,
+  "buttons": 6,
+  "symbol-class pairs": 234,
+  "method bodies": 5544,
+  "class members": 6228,
+  ".as files": 793
+ },
+ "rules": {
+  "E1": "Script files and classes are different things. The decompiler writes one file per script of the bytecode. A script holds one public definition, which is a class, an interface, or a package-level function, variable, constant or namespace; a private helper class shares the file of its script. The files expected here are derived from the script table of the original bytecode, and every class of the inventory is found in exactly one of them.",
+  "E2": "A font tag without glyphs has no outlines, so there is no TTF to write. Tested: the font tag in the original SWF has a glyph count of 0, and no file carries its id.",
+  "E3": "The decompiler writes an empty WAV (header only, 0 samples) for a sound-stream header on the main timeline that has no stream data. Tested: the original SWF has a SoundStreamHead tag on the main timeline and not a single SoundStreamBlock, and the file is a 44-byte WAV header with a data length of 0. It is not one of the sounds of the game.",
+  "E4": "The symbol table file lists the pairs of the ExportAssets tag (the older linkage tag) followed by the pairs of the SymbolClass tag. The inventory lists the SymbolClass pairs. Tested: the rows equal ExportAssets + SymbolClass read from the original bytes, in that order, and every ExportAssets pair is also a SymbolClass pair."
+ },
+ "rows": [
+  {
+   "swf": "(all)",
+   "check": "game SWFs in the inventory",
+   "expected": 16,
+   "found": 16,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "SWFs in the extraction manifest",
+   "expected": 16,
+   "found": 16,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "files match the extraction's own SHA256SUMS",
+   "expected": 8746,
+   "found": 8746,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "1c79b4405cdde918...",
+   "found": "1c79b4405cdde918...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 87,
+   "found": 87,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "character ids are unique",
+   "expected": 78,
+   "found": 78,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 78,
+   "found": 78,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 234,
+   "found": 234,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 78,
+   "found": 78,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 78,
+   "found": 78,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 78,
+   "found": 78,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "class members: kind, count and names per class",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 78,
+   "found": 78,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "extra sound file assets/sounds/-1.wav",
+   "expected": "none",
+   "found": "assets/sounds/-1.wav",
+   "status": "explained",
+   "rule": "E3",
+   "note": "empty WAV for a sound-stream header without data"
+  },
+  {
+   "swf": "assets/audio",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "sprites: one folder each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "symbol table rows",
+   "expected": 78,
+   "found": 78,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 87,
+   "found": 87,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 234,
+   "found": 234,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/audio",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "e301894b8a752fb7...",
+   "found": "e301894b8a752fb7...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 136,
+   "found": 136,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 385,
+   "found": 385,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "character ids are unique",
+   "expected": 128,
+   "found": 128,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 4,
+   "found": 4,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 12,
+   "found": 12,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 4,
+   "found": 4,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 4,
+   "found": 4,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 4,
+   "found": 4,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "class members: kind, count and names per class",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 58,
+   "found": 58,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "sprites: one folder each",
+   "expected": 13,
+   "found": 13,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 267,
+   "found": 267,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 57,
+   "found": 57,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "symbol table rows",
+   "expected": 4,
+   "found": 4,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 136,
+   "found": 136,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 385,
+   "found": 385,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 12,
+   "found": 12,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/blimp",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "289cbb081fb27b5b...",
+   "found": "289cbb081fb27b5b...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 205,
+   "found": 205,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 1787,
+   "found": 1787,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "character ids are unique",
+   "expected": 197,
+   "found": 197,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 29,
+   "found": 29,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 91,
+   "found": 91,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 29,
+   "found": 29,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 29,
+   "found": 29,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 29,
+   "found": 29,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "class members: kind, count and names per class",
+   "expected": 20,
+   "found": 20,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 75,
+   "found": 75,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "sprites: one folder each",
+   "expected": 45,
+   "found": 45,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 1133,
+   "found": 1133,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 77,
+   "found": 77,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "symbol table rows",
+   "expected": 29,
+   "found": 29,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 205,
+   "found": 205,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 1787,
+   "found": 1787,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 91,
+   "found": 91,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/boss",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "73017c2e7b60da36...",
+   "found": "73017c2e7b60da36...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 241,
+   "found": 241,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 448,
+   "found": 448,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "character ids are unique",
+   "expected": 233,
+   "found": 233,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 15,
+   "found": 15,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "class members: kind, count and names per class",
+   "expected": 10,
+   "found": 10,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 108,
+   "found": 108,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "sprites: one folder each",
+   "expected": 18,
+   "found": 18,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 304,
+   "found": 304,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 107,
+   "found": 107,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "symbol table rows",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 241,
+   "found": 241,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 448,
+   "found": 448,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 15,
+   "found": 15,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/crazygun",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "007775ea811e5eb0...",
+   "found": "007775ea811e5eb0...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 152,
+   "found": 152,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 287,
+   "found": 287,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "character ids are unique",
+   "expected": 144,
+   "found": 144,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 3,
+   "found": 3,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 9,
+   "found": 9,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 3,
+   "found": 3,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 3,
+   "found": 3,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 3,
+   "found": 3,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "class members: kind, count and names per class",
+   "expected": 3,
+   "found": 3,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 67,
+   "found": 67,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "sprites: one folder each",
+   "expected": 10,
+   "found": 10,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 201,
+   "found": 201,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 67,
+   "found": 67,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "symbol table rows",
+   "expected": 3,
+   "found": 3,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 152,
+   "found": 152,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 287,
+   "found": 287,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 9,
+   "found": 9,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/dronebopper",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "484fb5e47e52740b...",
+   "found": "484fb5e47e52740b...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 184,
+   "found": 184,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 328,
+   "found": 328,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "character ids are unique",
+   "expected": 176,
+   "found": 176,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 16,
+   "found": 16,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 48,
+   "found": 48,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 16,
+   "found": 16,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 16,
+   "found": 16,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 16,
+   "found": 16,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "class members: kind, count and names per class",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 88,
+   "found": 88,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "sprites: one folder each",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 240,
+   "found": 240,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 80,
+   "found": 80,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "symbol table rows",
+   "expected": 16,
+   "found": 16,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 184,
+   "found": 184,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 328,
+   "found": 328,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 48,
+   "found": 48,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/effects",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "507e5a7c5862ddaf...",
+   "found": "507e5a7c5862ddaf...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 222,
+   "found": 222,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 416,
+   "found": 416,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "character ids are unique",
+   "expected": 214,
+   "found": 214,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 15,
+   "found": 15,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "class members: kind, count and names per class",
+   "expected": 7,
+   "found": 7,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 101,
+   "found": 101,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "sprites: one folder each",
+   "expected": 12,
+   "found": 12,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 295,
+   "found": 295,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 101,
+   "found": 101,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "symbol table rows",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 222,
+   "found": 222,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 416,
+   "found": 416,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 15,
+   "found": 15,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/insanesaw",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "4cb87eb290f20d59...",
+   "found": "4cb87eb290f20d59...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 35,
+   "found": 35,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 34,
+   "found": 34,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "character ids are unique",
+   "expected": 21,
+   "found": 21,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "class members: kind, count and names per class",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": "16 characters checked"
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "sprites: one folder each",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 4,
+   "found": 4,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "texts: one formatted text file each",
+   "expected": 4,
+   "found": 4,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "texts: one plain text file each",
+   "expected": 4,
+   "found": 4,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "symbol table rows",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 35,
+   "found": 35,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 34,
+   "found": 34,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/instructions",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "6fe8ad35644b68cb...",
+   "found": "6fe8ad35644b68cb...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 74,
+   "found": 74,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 92,
+   "found": 92,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "character ids are unique",
+   "expected": 66,
+   "found": 66,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 26,
+   "found": 26,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 78,
+   "found": 78,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 26,
+   "found": 26,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 26,
+   "found": 26,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 26,
+   "found": 26,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "class members: kind, count and names per class",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 20,
+   "found": 20,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "sprites: one folder each",
+   "expected": 26,
+   "found": 26,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 26,
+   "found": 26,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 20,
+   "found": 20,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "symbol table rows",
+   "expected": 26,
+   "found": 26,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 74,
+   "found": 74,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 92,
+   "found": 92,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 78,
+   "found": 78,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/junk",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "e615fe1498ae1179...",
+   "found": "e615fe1498ae1179...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 80,
+   "found": 80,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 86,
+   "found": 86,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "character ids are unique",
+   "expected": 72,
+   "found": 72,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 7,
+   "found": 7,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "class members: kind, count and names per class",
+   "expected": 7,
+   "found": 7,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 32,
+   "found": 32,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "sprites: one folder each",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 36,
+   "found": 36,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 32,
+   "found": 32,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "symbol table rows",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 80,
+   "found": 80,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 86,
+   "found": 86,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 7,
+   "found": 7,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "3daa21885e97a7ab...",
+   "found": "3daa21885e97a7ab...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 110,
+   "found": 110,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 256,
+   "found": 256,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "character ids are unique",
+   "expected": 102,
+   "found": 102,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 3,
+   "found": 3,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "class members: kind, count and names per class",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 50,
+   "found": 50,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "sprites: one folder each",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 200,
+   "found": 200,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 51,
+   "found": 51,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "symbol table rows",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 110,
+   "found": 110,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 256,
+   "found": 256,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 3,
+   "found": 3,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/robome_defeated",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "374cda72b9f9de64...",
+   "found": "374cda72b9f9de64...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 203,
+   "found": 203,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 518,
+   "found": 518,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "character ids are unique",
+   "expected": 195,
+   "found": 195,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 25,
+   "found": 25,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "class members: kind, count and names per class",
+   "expected": 4,
+   "found": 4,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 84,
+   "found": 84,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "sprites: one folder each",
+   "expected": 11,
+   "found": 11,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 209,
+   "found": 209,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 100,
+   "found": 100,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "symbol table rows",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 203,
+   "found": 203,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 518,
+   "found": 518,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 25,
+   "found": 25,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/bazooka",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "8d6bace0cfa5ecf6...",
+   "found": "8d6bace0cfa5ecf6...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 261,
+   "found": 261,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 587,
+   "found": 587,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "character ids are unique",
+   "expected": 253,
+   "found": 253,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 19,
+   "found": 19,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "class members: kind, count and names per class",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 117,
+   "found": 117,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "sprites: one folder each",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 367,
+   "found": 367,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 130,
+   "found": 130,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "symbol table rows",
+   "expected": 5,
+   "found": 5,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 261,
+   "found": 261,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 587,
+   "found": 587,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 19,
+   "found": 19,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/flamethrower",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "0a91dfc84acb1fad...",
+   "found": "0a91dfc84acb1fad...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 190,
+   "found": 190,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 235,
+   "found": 235,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "character ids are unique",
+   "expected": 182,
+   "found": 182,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 18,
+   "found": 18,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "class members: kind, count and names per class",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 77,
+   "found": 77,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "sprites: one folder each",
+   "expected": 7,
+   "found": 7,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 85,
+   "found": 85,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 98,
+   "found": 98,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "symbol table rows",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 190,
+   "found": 190,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 235,
+   "found": 235,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 18,
+   "found": 18,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/machinegun",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "b41e93bc909a89b2...",
+   "found": "b41e93bc909a89b2...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 255,
+   "found": 255,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 399,
+   "found": 399,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "character ids are unique",
+   "expected": 247,
+   "found": 247,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 9,
+   "found": 9,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 27,
+   "found": 27,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 9,
+   "found": 9,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 9,
+   "found": 9,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 9,
+   "found": 9,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "class members: kind, count and names per class",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 108,
+   "found": 108,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "sprites: one folder each",
+   "expected": 10,
+   "found": 10,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 173,
+   "found": 173,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 129,
+   "found": 129,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "texts: one formatted text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "texts: one plain text file each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "symbol table rows",
+   "expected": 9,
+   "found": 9,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 255,
+   "found": 255,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 399,
+   "found": 399,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 27,
+   "found": 27,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "assets/weapons/tazer",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "same file in inventory, original/ and extraction manifest",
+   "expected": "f5a374a6e08afa97...",
+   "found": "f5a374a6e08afa97...",
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "tag counts, second reader vs inventory (main timeline)",
+   "expected": 347,
+   "found": 347,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "tag counts, second reader vs inventory (inside sprites)",
+   "expected": 2293,
+   "found": 2293,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "character ids are unique",
+   "expected": 297,
+   "found": 297,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "bytecode blocks read to the last byte",
+   "expected": 1,
+   "found": 1,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "classes in the bytecode, second reader vs inventory",
+   "expected": 572,
+   "found": 572,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "method bodies in the bytecode, second reader vs inventory",
+   "expected": 4937,
+   "found": 4937,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": ".as files = scripts of the bytecode",
+   "expected": 594,
+   "found": 594,
+   "status": "explained",
+   "rule": "E1",
+   "note": "594 scripts hold 572 classes. The scripts' public definitions: 571 x class or interface, 14 x constant or namespace, 9 x variable or function. The 23 that are not classes: Box2D.Common.b2internal (constant or namespace), com.miniclip.MiniclipGameManager (constant or namespace), com.miniclip.blackbox.RXOR (variable or function), com.miniclip.blackbox.SecurityProvider (constant or namespace), com.miniclip.box2dgame.boxgame (constant or namespace), com.miniclip.gamemanager.absoluteURI (variable or function), com.miniclip.gamemanager.config (variable or function), com.miniclip.hack (constant or namespace), com.miniclip.logger (constant or namespace), com.miniclip.loggers.Firebug (constant or namespace), com.miniclip.loggers.Tracer (constant or namespace), com.miniclip.net.config (variable or function), fl.motion.motion_internal (constant or namespace), mx.core.mx_internal (constant or namespace), system.Environment (constant or namespace), system.config (variable or function), system.console (variable or function), system.eden (constant or namespace), system.reflection.config (variable or function), system.serializers.eden.config (variable or function), system.serializers.eden.debug (constant or namespace), system.serializers.eden.info (variable or function), system.serializers.eden.release (constant or namespace)"
+  },
+  {
+   "swf": "roborampage_original",
+   "check": ".pcode files = scripts of the bytecode",
+   "expected": 594,
+   "found": 594,
+   "status": "explained",
+   "rule": "E1",
+   "note": "594 scripts hold 572 classes. The scripts' public definitions: 571 x class or interface, 14 x constant or namespace, 9 x variable or function."
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "classes: inventory vs declarations in the .as files",
+   "expected": 572,
+   "found": 572,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "class members: kind, count and names per class",
+   "expected": 6162,
+   "found": 6162,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "images: one valid PNG per bitmap, same size",
+   "expected": 81,
+   "found": 81,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "sounds: one MP3 per sound, bytes identical to the SWF",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "font 99 \"_sans\" has no glyphs",
+   "expected": "TTF",
+   "found": "no file",
+   "status": "explained",
+   "rule": "E2",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "fonts: one TTF per font with glyphs, every character present",
+   "expected": 7,
+   "found": 7,
+   "status": "match",
+   "rule": "",
+   "note": "408 characters checked"
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "sprites: one folder each",
+   "expected": 75,
+   "found": 75,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "sprite frames: one valid PNG per frame",
+   "expected": 1156,
+   "found": 1156,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "shapes: one well-formed SVG per shape",
+   "expected": 96,
+   "found": 96,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "morph shapes: one well-formed SVG each",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "texts: one well-formed SVG per static or dynamic text",
+   "expected": 27,
+   "found": 27,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "texts: one formatted text file each",
+   "expected": 27,
+   "found": 27,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "texts: one plain text file each",
+   "expected": 27,
+   "found": 27,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "buttons: one folder with the four state SVGs each",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "symbol table rows",
+   "expected": 35,
+   "found": 68,
+   "status": "explained",
+   "rule": "E4",
+   "note": "33 ExportAssets rows + 35 SymbolClass rows"
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "XML: tags on the main timeline, by type",
+   "expected": 347,
+   "found": 347,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "XML: tags inside sprites, by type",
+   "expected": 2293,
+   "found": 2293,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "XML: bytecode of every method body equals the SWF",
+   "expected": 4937,
+   "found": 4937,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "roborampage_original",
+   "check": "files nobody expects",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "files outside the 16 SWF folders",
+   "expected": 0,
+   "found": 0,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: classes",
+   "expected": 771,
+   "found": 771,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: images",
+   "expected": 1068,
+   "found": 1068,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: sounds",
+   "expected": 80,
+   "found": 80,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: sprites",
+   "expected": 258,
+   "found": 258,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: sprite frames",
+   "expected": 4700,
+   "found": 4700,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: font tags",
+   "expected": 9,
+   "found": 9,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: font files",
+   "expected": 8,
+   "found": 8,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: shapes",
+   "expected": 1151,
+   "found": 1151,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: morph shapes",
+   "expected": 2,
+   "found": 2,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: texts",
+   "expected": 31,
+   "found": 31,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: buttons",
+   "expected": 6,
+   "found": 6,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: symbol-class pairs",
+   "expected": 234,
+   "found": 234,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: method bodies",
+   "expected": 5544,
+   "found": 5544,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: class members",
+   "expected": 6228,
+   "found": 6228,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  },
+  {
+   "swf": "(all)",
+   "check": "total: .as files",
+   "expected": 793,
+   "found": 793,
+   "status": "match",
+   "rule": "",
+   "note": ""
+  }
+ ]
+}

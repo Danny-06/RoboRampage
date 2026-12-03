@@ -1,0 +1,756 @@
+package com.miniclip.box2dgame.rendering
+{
+   import flash.geom.Point;
+   import flash.geom.Rectangle;
+   
+   public class RendererCamera
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _width:Number;
+      
+      private var _heigth:Number;
+      
+      private var _zoom:Number = 1;
+      
+      private var _position:Point;
+      
+      private var _targetWindow:Rectangle;
+      
+      private var _renderScale:Number;
+      
+      public var inertia:Number = 1;
+      
+      public function RendererCamera(param1:Number, param2:Number, param3:Number, param4:Number = 1)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            optional Integer(1)
+            returns null
+            
+            body
+               maxstack 6
+               localcount 5
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"71"),"_width")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"71"),"_heigth")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PrivateNamespace(null,"71"),"_zoom")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                  pushbyte 0
+                  dup
+                  constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                  initproperty QName(PrivateNamespace(null,"71"),"_position")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                  pushbyte 0
+                  dup
+                  pushbyte 2
+                  dup
+                  constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                  initproperty QName(PrivateNamespace(null,"71"),"_targetWindow")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function update() : void
+      {
+         trait method QName(PackageNamespace(""),"update")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"71"),"followWindow"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function followWindow() : void
+         {
+            trait method QName(PrivateNamespace(null,"71"),"followWindow")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 3
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"71"),"_targetWindow")
+                        iftrue ofs000b
+                        returnvoid
+               ofs000b:
+                        getlocal0
+                        callproperty QName(PrivateNamespace(null,"71"),"getTargetWindowInPixels"), 0
+                        coerce QName(PackageNamespace("flash.geom"),"Rectangle")
+                        setlocal1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"71"),"aabb")
+                        coerce QName(PackageNamespace("flash.geom"),"Rectangle")
+                        setlocal2
+                        getlocal0
+                        getlocal1
+                        getlocal2
+                        callpropvoid QName(PrivateNamespace(null,"71"),"adjustZoomToWindow"), 2
+                        getlocal0
+                        callproperty QName(PrivateNamespace(null,"71"),"getWindowRectPx"), 0
+                        coerce QName(PackageNamespace("flash.geom"),"Rectangle")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlocal2
+                        callpropvoid QName(PrivateNamespace(null,"71"),"adjustPositionToWindow"), 2
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function adjustZoomToWindow(param1:Rectangle, param2:Rectangle) : void
+            {
+               trait method QName(PrivateNamespace(null,"71"),"adjustZoomToWindow")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("flash.geom"),"Rectangle")
+                     param QName(PackageNamespace("flash.geom"),"Rectangle")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 4
+                        localcount 7
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"width")
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"width")
+                           divide
+                           convert_d
+                           setlocal3
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"height")
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"height")
+                           divide
+                           convert_d
+                           setlocal 4
+                           getlex QName(PackageNamespace(""),"Math")
+                           getlocal3
+                           getlocal 4
+                           callproperty QName(PackageNamespace(""),"min"), 2
+                           convert_d
+                           dup
+                           setlocal 5
+                           pushbyte 1
+                           ifnlt ofs0034
+                           getlocal 5
+                           convert_d
+                           jump ofs0039
+                  ofs0034:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"71"),"_zoom")
+                           convert_d
+                  ofs0039:
+                           convert_d
+                           setlocal 6
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"71"),"_zoom")
+                           getlocal 6
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"71"),"_zoom")
+                           subtract
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"inertia")
+                           divide
+                           add
+                           initproperty QName(PrivateNamespace(null,"71"),"_zoom")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function adjustPositionToWindow(param1:Rectangle, param2:Rectangle) : void
+               {
+                  trait method QName(PrivateNamespace(null,"71"),"adjustPositionToWindow")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("flash.geom"),"Rectangle")
+                        param QName(PackageNamespace("flash.geom"),"Rectangle")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 4
+                           localcount 5
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              pushbyte 0
+                              dup
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              coerce QName(PackageNamespace("flash.geom"),"Point")
+                              setlocal3
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"left")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"left")
+                              ifnlt ofs002b
+                              getlocal3
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"x")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"left")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"left")
+                              subtract
+                              add
+                              setproperty QName(PackageNamespace(""),"x")
+                     ofs002b:
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"right")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"right")
+                              ifngt ofs0049
+                              getlocal3
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"x")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"right")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"right")
+                              subtract
+                              add
+                              setproperty QName(PackageNamespace(""),"x")
+                     ofs0049:
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"top")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"top")
+                              ifnlt ofs0067
+                              getlocal3
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"y")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"top")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"top")
+                              subtract
+                              add
+                              setproperty QName(PackageNamespace(""),"y")
+                     ofs0067:
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"bottom")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"bottom")
+                              ifngt ofs0085
+                              getlocal3
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"y")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"bottom")
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"bottom")
+                              subtract
+                              add
+                              setproperty QName(PackageNamespace(""),"y")
+                     ofs0085:
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              pushbyte 0
+                              dup
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              coerce QName(PackageNamespace("flash.geom"),"Point")
+                              dup
+                              setlocal 4
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"x")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"inertia")
+                              divide
+                              setproperty QName(PackageNamespace(""),"x")
+                              getlocal 4
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"y")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"inertia")
+                              divide
+                              setproperty QName(PackageNamespace(""),"y")
+                              getlocal 4
+                              getproperty QName(PackageNamespace(""),"x")
+                              pushbyte 1
+                              lessthan
+                              dup
+                              iffalse ofs00c2
+                              pop
+                              getlocal 4
+                              getproperty QName(PackageNamespace(""),"x")
+                              pushbyte -1
+                              greaterthan
+                     ofs00c2:
+                              iffalse ofs00cf
+                              getlocal 4
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"x")
+                              setproperty QName(PackageNamespace(""),"x")
+                     ofs00cf:
+                              getlocal 4
+                              getproperty QName(PackageNamespace(""),"y")
+                              pushbyte 1
+                              lessthan
+                              dup
+                              iffalse ofs00e5
+                              pop
+                              getlocal 4
+                              getproperty QName(PackageNamespace(""),"y")
+                              pushbyte -1
+                              greaterthan
+                     ofs00e5:
+                              iffalse ofs00f2
+                              getlocal 4
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"y")
+                              setproperty QName(PackageNamespace(""),"y")
+                     ofs00f2:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"71"),"_position")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"71"),"_position")
+                              getproperty QName(PackageNamespace(""),"x")
+                              getlocal 4
+                              getproperty QName(PackageNamespace(""),"x")
+                              add
+                              setproperty QName(PackageNamespace(""),"x")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"71"),"_position")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"71"),"_position")
+                              getproperty QName(PackageNamespace(""),"y")
+                              getlocal 4
+                              getproperty QName(PackageNamespace(""),"y")
+                              add
+                              setproperty QName(PackageNamespace(""),"y")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function getTargetWindowInPixels() : Rectangle
+                  {
+                     trait method QName(PrivateNamespace(null,"71"),"getTargetWindowInPixels")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace("flash.geom"),"Rectangle")
+                           
+                           body
+                              maxstack 3
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"71"),"_targetWindow")
+                                 callproperty QName(PackageNamespace(""),"clone"), 0
+                                 coerce QName(PackageNamespace("flash.geom"),"Rectangle")
+                                 setlocal1
+                                 getlocal1
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                                 multiply
+                                 setproperty QName(PackageNamespace(""),"x")
+                                 getlocal1
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                                 multiply
+                                 setproperty QName(PackageNamespace(""),"y")
+                                 getlocal1
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"width")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                                 multiply
+                                 setproperty QName(PackageNamespace(""),"width")
+                                 getlocal1
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"height")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                                 multiply
+                                 setproperty QName(PackageNamespace(""),"height")
+                                 getlocal1
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function getWindowRectPx() : Rectangle
+                     {
+                        trait method QName(PrivateNamespace(null,"71"),"getWindowRectPx")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace("flash.geom"),"Rectangle")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"71"),"_targetWindow")
+                                    callproperty QName(PackageNamespace(""),"clone"), 0
+                                    coerce QName(PackageNamespace("flash.geom"),"Rectangle")
+                                    setlocal1
+                                    getlocal1
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                                    multiply
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"zoom")
+                                    multiply
+                                    setproperty QName(PackageNamespace(""),"x")
+                                    getlocal1
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                                    multiply
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"zoom")
+                                    multiply
+                                    setproperty QName(PackageNamespace(""),"y")
+                                    getlocal1
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"width")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                                    multiply
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"zoom")
+                                    multiply
+                                    setproperty QName(PackageNamespace(""),"width")
+                                    getlocal1
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"height")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                                    multiply
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"zoom")
+                                    multiply
+                                    setproperty QName(PackageNamespace(""),"height")
+                                    getlocal1
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function get aabb() : Rectangle
+                        {
+                           trait getter QName(PrivateNamespace(null,"71"),"aabb")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace("flash.geom"),"Rectangle")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 2
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                                       constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 0
+                                       coerce QName(PackageNamespace("flash.geom"),"Rectangle")
+                                       setlocal1
+                                       getlocal1
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"71"),"_position")
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       setproperty QName(PackageNamespace(""),"x")
+                                       getlocal1
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"71"),"_position")
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       setproperty QName(PackageNamespace(""),"y")
+                                       getlocal1
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"71"),"_width")
+                                       setproperty QName(PackageNamespace(""),"width")
+                                       getlocal1
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"71"),"_heigth")
+                                       setproperty QName(PackageNamespace(""),"height")
+                                       getlocal1
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function get position() : Point
+                           {
+                              trait getter QName(PackageNamespace(""),"position")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace("flash.geom"),"Point")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"71"),"_position")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function get zoom() : Number
+                              {
+                                 trait getter QName(PackageNamespace(""),"zoom")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"Number")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"71"),"_zoom")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function get targetWindow() : Rectangle
+                                 {
+                                    trait getter QName(PackageNamespace(""),"targetWindow")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace("flash.geom"),"Rectangle")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"71"),"_targetWindow")
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function get width() : Number
+                                    {
+                                       trait getter QName(PackageNamespace(""),"width")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"Number")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 1
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"71"),"_width")
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function get heigth() : Number
+                                       {
+                                          trait getter QName(PackageNamespace(""),"heigth")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"Number")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 1
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"71"),"_heigth")
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function get renderScale() : Number
+                                          {
+                                             trait getter QName(PackageNamespace(""),"renderScale")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"Number")
+                                                   
+                                                   body
+                                                      maxstack 1
+                                                      localcount 1
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"71"),"_renderScale")
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                          }
+                                       }
+                                       
+                                       method
+                                          name null
+                                          returns null
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 1
+                                             initscopedepth 1
+                                             maxscopedepth 3
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getscopeobject 0
+                                                getlex QName(PackageNamespace(""),"Object")
+                                                pushscope
+                                                getlex QName(PackageNamespace(""),"Object")
+                                                newclass 133
+                                                popscope
+                                                initproperty QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"RendererCamera")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                       

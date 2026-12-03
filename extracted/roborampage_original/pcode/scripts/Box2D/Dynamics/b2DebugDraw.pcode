@@ -1,0 +1,1133 @@
+package Box2D.Dynamics
+{
+   import Box2D.Collision.*;
+   import Box2D.Collision.Shapes.*;
+   import Box2D.Common.*;
+   import Box2D.Common.Math.*;
+   import Box2D.Dynamics.Contacts.*;
+   import flash.display.Sprite;
+   
+   use namespace b2internal;
+   
+   public class b2DebugDraw
+   {
+      
+      public static var e_shapeBit:uint = 1;
+      
+      public static var e_jointBit:uint = 2;
+      
+      public static var e_aabbBit:uint = 4;
+      
+      public static var e_pairBit:uint = 8;
+      
+      public static var e_centerOfMassBit:uint = 16;
+      
+      public static var e_controllerBit:uint = 32;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"e_shapeBit")
+               pushbyte 1
+               setproperty QName(PackageNamespace(""),"e_shapeBit")
+               findproperty QName(PackageNamespace(""),"e_jointBit")
+               pushbyte 2
+               setproperty QName(PackageNamespace(""),"e_jointBit")
+               findproperty QName(PackageNamespace(""),"e_aabbBit")
+               pushbyte 4
+               setproperty QName(PackageNamespace(""),"e_aabbBit")
+               findproperty QName(PackageNamespace(""),"e_pairBit")
+               pushbyte 8
+               setproperty QName(PackageNamespace(""),"e_pairBit")
+               findproperty QName(PackageNamespace(""),"e_centerOfMassBit")
+               pushbyte 16
+               setproperty QName(PackageNamespace(""),"e_centerOfMassBit")
+               findproperty QName(PackageNamespace(""),"e_controllerBit")
+               pushbyte 32
+               setproperty QName(PackageNamespace(""),"e_controllerBit")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var m_drawFlags:uint;
+      
+      b2internal var m_sprite:Sprite;
+      
+      private var m_drawScale:Number = 1;
+      
+      private var m_lineThickness:Number = 1;
+      
+      private var m_alpha:Number = 1;
+      
+      private var m_fillAlpha:Number = 1;
+      
+      private var m_xformScale:Number = 1;
+      
+      public function b2DebugDraw()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(PrivateNamespace(null,"72"),"m_drawFlags")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function SetFlags(param1:uint) : void
+      {
+         trait method QName(PackageNamespace(""),"SetFlags")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"uint")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     initproperty QName(PrivateNamespace(null,"72"),"m_drawFlags")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function GetFlags() : uint
+         {
+            trait method QName(PackageNamespace(""),"GetFlags")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"uint")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"72"),"m_drawFlags")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function AppendFlags(param1:uint) : void
+            {
+               trait method QName(PackageNamespace(""),"AppendFlags")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"uint")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"72"),"m_drawFlags")
+                           getlocal1
+                           bitor
+                           initproperty QName(PrivateNamespace(null,"72"),"m_drawFlags")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function ClearFlags(param1:uint) : void
+               {
+                  trait method QName(PackageNamespace(""),"ClearFlags")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"uint")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 2
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"72"),"m_drawFlags")
+                              getlocal1
+                              bitnot
+                              bitand
+                              initproperty QName(PrivateNamespace(null,"72"),"m_drawFlags")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function SetSprite(param1:Sprite) : void
+                  {
+                     trait method QName(PackageNamespace(""),"SetSprite")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("flash.display"),"Sprite")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getlocal1
+                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function GetSprite() : Sprite
+                     {
+                        trait method QName(PackageNamespace(""),"GetSprite")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace("flash.display"),"Sprite")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function SetDrawScale(param1:Number) : void
+                        {
+                           trait method QName(PackageNamespace(""),"SetDrawScale")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace(""),"Number")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 2
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getlocal1
+                                       initproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function GetDrawScale() : Number
+                           {
+                              trait method QName(PackageNamespace(""),"GetDrawScale")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"Number")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function SetLineThickness(param1:Number) : void
+                              {
+                                 trait method QName(PackageNamespace(""),"SetLineThickness")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace(""),"Number")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 2
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getlocal1
+                                             initproperty QName(PrivateNamespace(null,"72"),"m_lineThickness")
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function GetLineThickness() : Number
+                                 {
+                                    trait method QName(PackageNamespace(""),"GetLineThickness")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"Number")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"72"),"m_lineThickness")
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function SetAlpha(param1:Number) : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"SetAlpha")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"Number")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 2
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getlocal1
+                                                   initproperty QName(PrivateNamespace(null,"72"),"m_alpha")
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function GetAlpha() : Number
+                                       {
+                                          trait method QName(PackageNamespace(""),"GetAlpha")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"Number")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 1
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"72"),"m_alpha")
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function SetFillAlpha(param1:Number) : void
+                                          {
+                                             trait method QName(PackageNamespace(""),"SetFillAlpha")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"Number")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getlocal1
+                                                         initproperty QName(PrivateNamespace(null,"72"),"m_fillAlpha")
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function GetFillAlpha() : Number
+                                             {
+                                                trait method QName(PackageNamespace(""),"GetFillAlpha")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      returns QName(PackageNamespace(""),"Number")
+                                                      
+                                                      body
+                                                         maxstack 1
+                                                         localcount 1
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"72"),"m_fillAlpha")
+                                                            returnvalue
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function SetXFormScale(param1:Number) : void
+                                                {
+                                                   trait method QName(PackageNamespace(""),"SetXFormScale")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace(""),"Number")
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 2
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               getlocal1
+                                                               initproperty QName(PrivateNamespace(null,"72"),"m_xformScale")
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function GetXFormScale() : Number
+                                                   {
+                                                      trait method QName(PackageNamespace(""),"GetXFormScale")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"Number")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 1
+                                                               initscopedepth 4
+                                                               maxscopedepth 5
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"72"),"m_xformScale")
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function DrawPolygon(param1:Array, param2:int, param3:b2Color) : void
+                                                      {
+                                                         trait method QName(PackageNamespace(""),"DrawPolygon")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               param QName(PackageNamespace(""),"Array")
+                                                               param QName(PackageNamespace(""),"int")
+                                                               param QName(PackageNamespace("Box2D.Common"),"b2Color")
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 4
+                                                                  localcount 5
+                                                                  initscopedepth 4
+                                                                  maxscopedepth 5
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                     getproperty QName(PackageNamespace(""),"graphics")
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"72"),"m_lineThickness")
+                                                                     getlocal3
+                                                                     getproperty QName(PackageNamespace(""),"color")
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"72"),"m_alpha")
+                                                                     callpropvoid QName(PackageNamespace(""),"lineStyle"), 3
+                                                                     getlocal0
+                                                                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                     getproperty QName(PackageNamespace(""),"graphics")
+                                                                     getlocal1
+                                                                     pushbyte 0
+                                                                     getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getproperty Multiname("x",[PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                     multiply
+                                                                     getlocal1
+                                                                     pushbyte 0
+                                                                     getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getproperty Multiname("y",[PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                     multiply
+                                                                     callpropvoid QName(PackageNamespace(""),"moveTo"), 2
+                                                                     pushbyte 1
+                                                                     setlocal 4
+                                                                     jump ofs0072
+                                                            ofs0048:
+                                                                     label
+                                                                     getlocal0
+                                                                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                     getproperty QName(PackageNamespace(""),"graphics")
+                                                                     getlocal1
+                                                                     getlocal 4
+                                                                     getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getproperty Multiname("x",[PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                     multiply
+                                                                     getlocal1
+                                                                     getlocal 4
+                                                                     getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getproperty Multiname("y",[PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                     multiply
+                                                                     callpropvoid QName(PackageNamespace(""),"lineTo"), 2
+                                                                     inclocal_i 4
+                                                            ofs0072:
+                                                                     getlocal 4
+                                                                     getlocal2
+                                                                     iflt ofs0048
+                                                                     getlocal0
+                                                                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                     getproperty QName(PackageNamespace(""),"graphics")
+                                                                     getlocal1
+                                                                     pushbyte 0
+                                                                     getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getproperty Multiname("x",[PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                     multiply
+                                                                     getlocal1
+                                                                     pushbyte 0
+                                                                     getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getproperty Multiname("y",[PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                     multiply
+                                                                     callpropvoid QName(PackageNamespace(""),"lineTo"), 2
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function DrawSolidPolygon(param1:Vector.<b2Vec2>, param2:int, param3:b2Color) : void
+                                                         {
+                                                            trait method QName(PackageNamespace(""),"DrawSolidPolygon")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  param TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")>)
+                                                                  param QName(PackageNamespace(""),"int")
+                                                                  param QName(PackageNamespace("Box2D.Common"),"b2Color")
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 4
+                                                                     localcount 5
+                                                                     initscopedepth 4
+                                                                     maxscopedepth 5
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal0
+                                                                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                        getproperty QName(PackageNamespace(""),"graphics")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"72"),"m_lineThickness")
+                                                                        getlocal3
+                                                                        getproperty QName(PackageNamespace(""),"color")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"72"),"m_alpha")
+                                                                        callpropvoid QName(PackageNamespace(""),"lineStyle"), 3
+                                                                        getlocal0
+                                                                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                        getproperty QName(PackageNamespace(""),"graphics")
+                                                                        getlocal1
+                                                                        pushbyte 0
+                                                                        getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                        getproperty QName(PackageNamespace(""),"x")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                        multiply
+                                                                        getlocal1
+                                                                        pushbyte 0
+                                                                        getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                        getproperty QName(PackageNamespace(""),"y")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                        multiply
+                                                                        callpropvoid QName(PackageNamespace(""),"moveTo"), 2
+                                                                        getlocal0
+                                                                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                        getproperty QName(PackageNamespace(""),"graphics")
+                                                                        getlocal3
+                                                                        getproperty QName(PackageNamespace(""),"color")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"72"),"m_fillAlpha")
+                                                                        callpropvoid QName(PackageNamespace(""),"beginFill"), 2
+                                                                        pushbyte 1
+                                                                        setlocal 4
+                                                                        jump ofs0085
+                                                               ofs005b:
+                                                                        label
+                                                                        getlocal0
+                                                                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                        getproperty QName(PackageNamespace(""),"graphics")
+                                                                        getlocal1
+                                                                        getlocal 4
+                                                                        getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                        getproperty QName(PackageNamespace(""),"x")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                        multiply
+                                                                        getlocal1
+                                                                        getlocal 4
+                                                                        getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                        getproperty QName(PackageNamespace(""),"y")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                        multiply
+                                                                        callpropvoid QName(PackageNamespace(""),"lineTo"), 2
+                                                                        inclocal_i 4
+                                                               ofs0085:
+                                                                        getlocal 4
+                                                                        getlocal2
+                                                                        iflt ofs005b
+                                                                        getlocal0
+                                                                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                        getproperty QName(PackageNamespace(""),"graphics")
+                                                                        getlocal1
+                                                                        pushbyte 0
+                                                                        getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                        getproperty QName(PackageNamespace(""),"x")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                        multiply
+                                                                        getlocal1
+                                                                        pushbyte 0
+                                                                        getproperty MultinameL([PrivateNamespace(null,"72"),PackageNamespace(""),Namespace("http://www.box2d.org/ns/b2internal"),PrivateNamespace(null,"321"),PackageNamespace("Box2D.Dynamics"),PackageInternalNs("Box2D.Dynamics"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Dynamics.Contacts"),PackageNamespace("Box2D.Common.Math"),PackageNamespace("Box2D.Common"),ProtectedNamespace("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Box2D.Dynamics:b2DebugDraw"),StaticProtectedNs("Object")])
+                                                                        getproperty QName(PackageNamespace(""),"y")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                        multiply
+                                                                        callpropvoid QName(PackageNamespace(""),"lineTo"), 2
+                                                                        getlocal0
+                                                                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                        getproperty QName(PackageNamespace(""),"graphics")
+                                                                        callpropvoid QName(PackageNamespace(""),"endFill"), 0
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function DrawCircle(param1:b2Vec2, param2:Number, param3:b2Color) : void
+                                                            {
+                                                               trait method QName(PackageNamespace(""),"DrawCircle")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     param QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                                                     param QName(PackageNamespace(""),"Number")
+                                                                     param QName(PackageNamespace("Box2D.Common"),"b2Color")
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 5
+                                                                        localcount 4
+                                                                        initscopedepth 4
+                                                                        maxscopedepth 5
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlocal0
+                                                                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                           getproperty QName(PackageNamespace(""),"graphics")
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"72"),"m_lineThickness")
+                                                                           getlocal3
+                                                                           getproperty QName(PackageNamespace(""),"color")
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"72"),"m_alpha")
+                                                                           callpropvoid QName(PackageNamespace(""),"lineStyle"), 3
+                                                                           getlocal0
+                                                                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                           getproperty QName(PackageNamespace(""),"graphics")
+                                                                           getlocal1
+                                                                           getproperty QName(PackageNamespace(""),"x")
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                           multiply
+                                                                           getlocal1
+                                                                           getproperty QName(PackageNamespace(""),"y")
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                           multiply
+                                                                           getlocal2
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                           multiply
+                                                                           callpropvoid QName(PackageNamespace(""),"drawCircle"), 3
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function DrawSolidCircle(param1:b2Vec2, param2:Number, param3:b2Vec2, param4:b2Color) : void
+                                                               {
+                                                                  trait method QName(PackageNamespace(""),"DrawSolidCircle")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        param QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                                                        param QName(PackageNamespace(""),"Number")
+                                                                        param QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                                                        param QName(PackageNamespace("Box2D.Common"),"b2Color")
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 5
+                                                                           localcount 5
+                                                                           initscopedepth 4
+                                                                           maxscopedepth 5
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlocal0
+                                                                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                              getproperty QName(PackageNamespace(""),"graphics")
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_lineThickness")
+                                                                              getlocal 4
+                                                                              getproperty QName(PackageNamespace(""),"color")
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_alpha")
+                                                                              callpropvoid QName(PackageNamespace(""),"lineStyle"), 3
+                                                                              getlocal0
+                                                                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                              getproperty QName(PackageNamespace(""),"graphics")
+                                                                              pushbyte 0
+                                                                              dup
+                                                                              callpropvoid QName(PackageNamespace(""),"moveTo"), 2
+                                                                              getlocal0
+                                                                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                              getproperty QName(PackageNamespace(""),"graphics")
+                                                                              getlocal 4
+                                                                              getproperty QName(PackageNamespace(""),"color")
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_fillAlpha")
+                                                                              callpropvoid QName(PackageNamespace(""),"beginFill"), 2
+                                                                              getlocal0
+                                                                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                              getproperty QName(PackageNamespace(""),"graphics")
+                                                                              getlocal1
+                                                                              getproperty QName(PackageNamespace(""),"x")
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                              multiply
+                                                                              getlocal1
+                                                                              getproperty QName(PackageNamespace(""),"y")
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                              multiply
+                                                                              getlocal2
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                              multiply
+                                                                              callpropvoid QName(PackageNamespace(""),"drawCircle"), 3
+                                                                              getlocal0
+                                                                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                              getproperty QName(PackageNamespace(""),"graphics")
+                                                                              callpropvoid QName(PackageNamespace(""),"endFill"), 0
+                                                                              getlocal0
+                                                                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                              getproperty QName(PackageNamespace(""),"graphics")
+                                                                              getlocal1
+                                                                              getproperty QName(PackageNamespace(""),"x")
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                              multiply
+                                                                              getlocal1
+                                                                              getproperty QName(PackageNamespace(""),"y")
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                              multiply
+                                                                              callpropvoid QName(PackageNamespace(""),"moveTo"), 2
+                                                                              getlocal0
+                                                                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                              getproperty QName(PackageNamespace(""),"graphics")
+                                                                              getlocal1
+                                                                              getproperty QName(PackageNamespace(""),"x")
+                                                                              getlocal3
+                                                                              getproperty QName(PackageNamespace(""),"x")
+                                                                              getlocal2
+                                                                              multiply
+                                                                              add
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                              multiply
+                                                                              getlocal1
+                                                                              getproperty QName(PackageNamespace(""),"y")
+                                                                              getlocal3
+                                                                              getproperty QName(PackageNamespace(""),"y")
+                                                                              getlocal2
+                                                                              multiply
+                                                                              add
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                              multiply
+                                                                              callpropvoid QName(PackageNamespace(""),"lineTo"), 2
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  public function DrawSegment(param1:b2Vec2, param2:b2Vec2, param3:b2Color) : void
+                                                                  {
+                                                                     trait method QName(PackageNamespace(""),"DrawSegment")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           param QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                                                           param QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                                                           param QName(PackageNamespace("Box2D.Common"),"b2Color")
+                                                                           returns QName(PackageNamespace(""),"void")
+                                                                           
+                                                                           body
+                                                                              maxstack 4
+                                                                              localcount 4
+                                                                              initscopedepth 4
+                                                                              maxscopedepth 5
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 getlocal0
+                                                                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                                 getproperty QName(PackageNamespace(""),"graphics")
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"72"),"m_lineThickness")
+                                                                                 getlocal3
+                                                                                 getproperty QName(PackageNamespace(""),"color")
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"72"),"m_alpha")
+                                                                                 callpropvoid QName(PackageNamespace(""),"lineStyle"), 3
+                                                                                 getlocal0
+                                                                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                                 getproperty QName(PackageNamespace(""),"graphics")
+                                                                                 getlocal1
+                                                                                 getproperty QName(PackageNamespace(""),"x")
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                 multiply
+                                                                                 getlocal1
+                                                                                 getproperty QName(PackageNamespace(""),"y")
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                 multiply
+                                                                                 callpropvoid QName(PackageNamespace(""),"moveTo"), 2
+                                                                                 getlocal0
+                                                                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                                 getproperty QName(PackageNamespace(""),"graphics")
+                                                                                 getlocal2
+                                                                                 getproperty QName(PackageNamespace(""),"x")
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                 multiply
+                                                                                 getlocal2
+                                                                                 getproperty QName(PackageNamespace(""),"y")
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                 multiply
+                                                                                 callpropvoid QName(PackageNamespace(""),"lineTo"), 2
+                                                                                 returnvoid
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     public function DrawTransform(param1:b2Transform) : void
+                                                                     {
+                                                                        trait method QName(PackageNamespace(""),"DrawTransform")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              param QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+                                                                              returns QName(PackageNamespace(""),"void")
+                                                                              
+                                                                              body
+                                                                                 maxstack 5
+                                                                                 localcount 2
+                                                                                 initscopedepth 4
+                                                                                 maxscopedepth 5
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                                    getproperty QName(PackageNamespace(""),"graphics")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_lineThickness")
+                                                                                    pushint 16711680
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_alpha")
+                                                                                    callpropvoid QName(PackageNamespace(""),"lineStyle"), 3
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                                    getproperty QName(PackageNamespace(""),"graphics")
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"position")
+                                                                                    getproperty QName(PackageNamespace(""),"x")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                    multiply
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"position")
+                                                                                    getproperty QName(PackageNamespace(""),"y")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                    multiply
+                                                                                    callpropvoid QName(PackageNamespace(""),"moveTo"), 2
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                                    getproperty QName(PackageNamespace(""),"graphics")
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"position")
+                                                                                    getproperty QName(PackageNamespace(""),"x")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_xformScale")
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"R")
+                                                                                    getproperty QName(PackageNamespace(""),"col1")
+                                                                                    getproperty QName(PackageNamespace(""),"x")
+                                                                                    multiply
+                                                                                    add
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                    multiply
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"position")
+                                                                                    getproperty QName(PackageNamespace(""),"y")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_xformScale")
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"R")
+                                                                                    getproperty QName(PackageNamespace(""),"col1")
+                                                                                    getproperty QName(PackageNamespace(""),"y")
+                                                                                    multiply
+                                                                                    add
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                    multiply
+                                                                                    callpropvoid QName(PackageNamespace(""),"lineTo"), 2
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                                    getproperty QName(PackageNamespace(""),"graphics")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_lineThickness")
+                                                                                    pushint 65280
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_alpha")
+                                                                                    callpropvoid QName(PackageNamespace(""),"lineStyle"), 3
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                                    getproperty QName(PackageNamespace(""),"graphics")
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"position")
+                                                                                    getproperty QName(PackageNamespace(""),"x")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                    multiply
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"position")
+                                                                                    getproperty QName(PackageNamespace(""),"y")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                    multiply
+                                                                                    callpropvoid QName(PackageNamespace(""),"moveTo"), 2
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_sprite")
+                                                                                    getproperty QName(PackageNamespace(""),"graphics")
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"position")
+                                                                                    getproperty QName(PackageNamespace(""),"x")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_xformScale")
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"R")
+                                                                                    getproperty QName(PackageNamespace(""),"col2")
+                                                                                    getproperty QName(PackageNamespace(""),"x")
+                                                                                    multiply
+                                                                                    add
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                    multiply
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"position")
+                                                                                    getproperty QName(PackageNamespace(""),"y")
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_xformScale")
+                                                                                    getlocal1
+                                                                                    getproperty QName(PackageNamespace(""),"R")
+                                                                                    getproperty QName(PackageNamespace(""),"col2")
+                                                                                    getproperty QName(PackageNamespace(""),"y")
+                                                                                    multiply
+                                                                                    add
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"72"),"m_drawScale")
+                                                                                    multiply
+                                                                                    callpropvoid QName(PackageNamespace(""),"lineTo"), 2
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                     }
+                                                                  }
+                                                                  
+                                                                  method
+                                                                     name null
+                                                                     returns null
+                                                                     
+                                                                     body
+                                                                        maxstack 2
+                                                                        localcount 1
+                                                                        initscopedepth 1
+                                                                        maxscopedepth 3
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           findpropstrict Multiname("b2DebugDraw",[PackageNamespace("Box2D.Dynamics")])
+                                                                           getlex QName(PackageNamespace(""),"Object")
+                                                                           pushscope
+                                                                           getlex QName(PackageNamespace(""),"Object")
+                                                                           newclass 139
+                                                                           popscope
+                                                                           initproperty QName(PackageNamespace("Box2D.Dynamics"),"b2DebugDraw")
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                                  

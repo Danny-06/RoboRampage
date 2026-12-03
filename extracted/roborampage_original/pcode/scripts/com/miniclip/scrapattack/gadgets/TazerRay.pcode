@@ -1,0 +1,623 @@
+package com.miniclip.scrapattack.gadgets
+{
+   import Box2D.Dynamics.b2FilterData;
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.box2dgame.actors.BaseActor;
+   import flash.geom.Point;
+   
+   public class TazerRay extends BaseActor
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _animateConnectionDelaySeconds:Number;
+      
+      private var _animateConnectionLengthSeconds:Number;
+      
+      private var _startTargetActor:Actor;
+      
+      private var _startTargetOffset:Point;
+      
+      private var _endTargetActor:Actor;
+      
+      private var _rayLength:Number;
+      
+      private var _rayRotation:Number;
+      
+      private var _gunLevel:uint;
+      
+      private var _showLightningBallAtOrigin:Boolean;
+      
+      public function TazerRay(param1:World, param2:b2FilterData = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+            param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+            optional Null()
+            returns null
+            
+            body
+               maxstack 4
+               localcount 3
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  constructsuper 2
+                  findproperty QName(PackageNamespace(""),"symbolID")
+                  pushstring "LightningAsset"
+                  initproperty QName(PackageNamespace(""),"symbolID")
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(PrivateNamespace(null,"131"),"_animateConnectionDelaySeconds")
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(PrivateNamespace(null,"131"),"_animateConnectionLengthSeconds")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                  pushbyte 0
+                  dup
+                  constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                  initproperty QName(PrivateNamespace(null,"131"),"_startTargetOffset")
+                  getlocal0
+                  pushbyte 1
+                  initproperty QName(PrivateNamespace(null,"131"),"_gunLevel")
+                  getlocal0
+                  pushfalse
+                  initproperty QName(PrivateNamespace(null,"131"),"_showLightningBallAtOrigin")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function step(param1:Number) : void
+      {
+         trait method QName(PackageNamespace(""),"step")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"Number")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 1
+                  localcount 2
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get startTargetActor() : Actor
+         {
+            trait getter QName(PackageNamespace(""),"startTargetActor")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"131"),"_startTargetActor")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function set startTargetActor(param1:Actor) : void
+            {
+               trait setter QName(PackageNamespace(""),"startTargetActor")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getlocal1
+                           initproperty QName(PrivateNamespace(null,"131"),"_startTargetActor")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function get endTargetActor() : Actor
+               {
+                  trait getter QName(PackageNamespace(""),"endTargetActor")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"131"),"_endTargetActor")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function set endTargetActor(param1:Actor) : void
+                  {
+                     trait setter QName(PackageNamespace(""),"endTargetActor")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getlocal1
+                                 initproperty QName(PrivateNamespace(null,"131"),"_endTargetActor")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function get rayLength() : Number
+                     {
+                        trait getter QName(PackageNamespace(""),"rayLength")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"Number")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 6
+                                 maxscopedepth 7
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"131"),"_rayLength")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function set rayLength(param1:Number) : void
+                        {
+                           trait setter QName(PackageNamespace(""),"rayLength")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace(""),"Number")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 2
+                                    initscopedepth 6
+                                    maxscopedepth 7
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getlocal1
+                                       initproperty QName(PrivateNamespace(null,"131"),"_rayLength")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function get rayRotation() : Number
+                           {
+                              trait getter QName(PackageNamespace(""),"rayRotation")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"Number")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 6
+                                       maxscopedepth 7
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"131"),"_rayRotation")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function set rayRotation(param1:Number) : void
+                              {
+                                 trait setter QName(PackageNamespace(""),"rayRotation")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace(""),"Number")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 2
+                                          initscopedepth 6
+                                          maxscopedepth 7
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getlocal1
+                                             initproperty QName(PrivateNamespace(null,"131"),"_rayRotation")
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function get animateConnectionDelaySeconds() : Number
+                                 {
+                                    trait getter QName(PackageNamespace(""),"animateConnectionDelaySeconds")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"Number")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 6
+                                             maxscopedepth 7
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"131"),"_animateConnectionDelaySeconds")
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function set animateConnectionDelaySeconds(param1:Number) : void
+                                    {
+                                       trait setter QName(PackageNamespace(""),"animateConnectionDelaySeconds")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"Number")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 2
+                                                initscopedepth 6
+                                                maxscopedepth 7
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getlocal1
+                                                   initproperty QName(PrivateNamespace(null,"131"),"_animateConnectionDelaySeconds")
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function get animateConnectionLengthSeconds() : Number
+                                       {
+                                          trait getter QName(PackageNamespace(""),"animateConnectionLengthSeconds")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"Number")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 1
+                                                   initscopedepth 6
+                                                   maxscopedepth 7
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"131"),"_animateConnectionLengthSeconds")
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function set animateConnectionLengthSeconds(param1:Number) : void
+                                          {
+                                             trait setter QName(PackageNamespace(""),"animateConnectionLengthSeconds")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"Number")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 6
+                                                      maxscopedepth 7
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getlocal1
+                                                         initproperty QName(PrivateNamespace(null,"131"),"_animateConnectionLengthSeconds")
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function get startTargetOffset() : Point
+                                             {
+                                                trait getter QName(PackageNamespace(""),"startTargetOffset")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      returns QName(PackageNamespace("flash.geom"),"Point")
+                                                      
+                                                      body
+                                                         maxstack 1
+                                                         localcount 1
+                                                         initscopedepth 6
+                                                         maxscopedepth 7
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"131"),"_startTargetOffset")
+                                                            returnvalue
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function set startTargetOffset(param1:Point) : void
+                                                {
+                                                   trait setter QName(PackageNamespace(""),"startTargetOffset")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace("flash.geom"),"Point")
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 2
+                                                            initscopedepth 6
+                                                            maxscopedepth 7
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               getlocal1
+                                                               initproperty QName(PrivateNamespace(null,"131"),"_startTargetOffset")
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function get gunLevel() : uint
+                                                   {
+                                                      trait getter QName(PackageNamespace(""),"gunLevel")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"uint")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 1
+                                                               initscopedepth 6
+                                                               maxscopedepth 7
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"131"),"_gunLevel")
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function set gunLevel(param1:uint) : void
+                                                      {
+                                                         trait setter QName(PackageNamespace(""),"gunLevel")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               param QName(PackageNamespace(""),"uint")
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 2
+                                                                  localcount 2
+                                                                  initscopedepth 6
+                                                                  maxscopedepth 7
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     getlocal1
+                                                                     initproperty QName(PrivateNamespace(null,"131"),"_gunLevel")
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function get showLightningBallAtOrigin() : Boolean
+                                                         {
+                                                            trait getter QName(PackageNamespace(""),"showLightningBallAtOrigin")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace(""),"Boolean")
+                                                                  
+                                                                  body
+                                                                     maxstack 1
+                                                                     localcount 1
+                                                                     initscopedepth 6
+                                                                     maxscopedepth 7
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"131"),"_showLightningBallAtOrigin")
+                                                                        returnvalue
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function set showLightningBallAtOrigin(param1:Boolean) : void
+                                                            {
+                                                               trait setter QName(PackageNamespace(""),"showLightningBallAtOrigin")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     param QName(PackageNamespace(""),"Boolean")
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 2
+                                                                        localcount 2
+                                                                        initscopedepth 6
+                                                                        maxscopedepth 7
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlocal0
+                                                                           getlocal1
+                                                                           initproperty QName(PrivateNamespace(null,"131"),"_showLightningBallAtOrigin")
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                            }
+                                                         }
+                                                         
+                                                         method
+                                                            name null
+                                                            returns null
+                                                            
+                                                            body
+                                                               maxstack 2
+                                                               localcount 1
+                                                               initscopedepth 1
+                                                               maxscopedepth 5
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  findpropstrict Multiname("TazerRay",[PackageNamespace("com.miniclip.scrapattack.gadgets")])
+                                                                  getlex QName(PackageNamespace(""),"Object")
+                                                                  pushscope
+                                                                  getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                  pushscope
+                                                                  getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"BaseActor")
+                                                                  pushscope
+                                                                  getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"BaseActor")
+                                                                  newclass 237
+                                                                  popscope
+                                                                  popscope
+                                                                  popscope
+                                                                  initproperty QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"TazerRay")
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                         

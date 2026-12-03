@@ -1,0 +1,711 @@
+package com.miniclip.scrapattack.rendering.spritecontrollers
+{
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.box2dgame.rendering.Renderer;
+   import com.miniclip.scrapattack.GlobalSettings;
+   import com.miniclip.scrapattack.actors.Robot;
+   import com.miniclip.scrapattack.actors.bosses.BossActor;
+   import com.miniclip.scrapattack.actors.bosses.BossShoulderSaw;
+   import com.miniclip.scrapattack.actors.bosses.states.BossState;
+   import com.miniclip.scrapattack.particles.SmokeEmitter;
+   import com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon.BossBazookaCtrl;
+   import com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon.BossFlameCtrl;
+   import com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon.BossGunCtrl;
+   import com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon.BossWeaponCtrl;
+   import flash.display.DisplayObject;
+   import flash.display.DisplayObjectContainer;
+   import flash.display.MovieClip;
+   import flash.display.Sprite;
+   import flash.geom.Point;
+   
+   public class BossSpCtrl extends RobotSpCtrl
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 7
+            maxscopedepth 8
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _weaponContainer:Sprite;
+      
+      private var _currentPose:String;
+      
+      private var _shoulderSawLeft:MovieClip;
+      
+      private var _shoulderSawRight:MovieClip;
+      
+      private var _weaponCtrl:BossWeaponCtrl;
+      
+      private var _smokeContainer:DisplayObjectContainer;
+      
+      private var _smokeEmitters:Vector.<SmokeEmitter>;
+      
+      private var _smokeEmitterPositions:Vector.<Point>;
+      
+      public function BossSpCtrl(param1:Renderer, param2:DisplayObjectContainer, param3:DisplayObjectContainer, param4:Number, param5:Actor = null, param6:* = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"Renderer")
+            param QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+            param QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+            param null
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 6
+               localcount 7
+               initscopedepth 8
+               maxscopedepth 9
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"136"),PrivateNamespace(null,"359"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"136"),"_smokeEmitters")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"136"),PrivateNamespace(null,"359"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("flash.geom"),"Point")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"136"),"_smokeEmitterPositions")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"136"),"_smokeContainer")
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal 4
+                  getlocal 5
+                  getlocal 6
+                  constructsuper 5
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function update() : void
+      {
+         trait method QName(PackageNamespace(""),"update")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 5
+                  localcount 8
+                  initscopedepth 8
+                  maxscopedepth 9
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushbyte 0
+                     setlocal 4
+                     pushnull
+                     coerce_s
+                     setlocal 5
+                     pushnull
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal 6
+                     pushnull
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                     setlocal 7
+                     getlocal0
+                     callsupervoid QName(PackageNamespace(""),"update"), 0
+                     getlex QName(PackageNamespace(""),"actor")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Robot")
+                     astypelate
+                     callproperty QName(Namespace("com.miniclip.scrapattack.actors:Robot"),"getPose"), 0
+                     coerce_s
+                     setlocal1
+                     getlocal1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_currentPose")
+                     ifeq ofs008e
+                     getlocal0
+                     getlocal1
+                     initproperty QName(PrivateNamespace(null,"136"),"_currentPose")
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"symbolID")
+                     pushstring "."
+                     add
+                     getlocal1
+                     add
+                     coerce_s
+                     setlocal 5
+                     findpropstrict QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"getSymbolInstance")
+                     getlocal 5
+                     callproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"getSymbolInstance"), 1
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     dup
+                     setlocal 6
+                     iffalse ofs008e
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_weaponContainer")
+                     getproperty QName(PackageNamespace(""),"numChildren")
+                     pushbyte 0
+                     ifngt ofs0070
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_weaponContainer")
+                     pushbyte 0
+                     callpropvoid QName(PackageNamespace(""),"removeChildAt"), 1
+            ofs0070:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_weaponContainer")
+                     getlocal 6
+                     callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                     getlocal0
+                     getlocal0
+                     getlocal 6
+                     getlex QName(PackageNamespace(""),"actor")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossActor")
+                     astypelate
+                     getproperty QName(PackageNamespace(""),"currentState")
+                     callproperty QName(PrivateNamespace(null,"136"),"getBossWeaponCtrl"), 2
+                     initproperty QName(PrivateNamespace(null,"136"),"_weaponCtrl")
+            ofs008e:
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"136"),"drawShoulderSaws"), 0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_weaponCtrl")
+                     iffalse ofs00a3
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_weaponCtrl")
+                     callpropvoid QName(PackageNamespace(""),"update"), 0
+            ofs00a3:
+                     findpropstrict QName(PackageNamespace(""),"drawHit")
+                     callpropvoid QName(PackageNamespace(""),"drawHit"), 0
+                     pushbyte 1
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"health")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack"),"GlobalSettings")
+                     getproperty QName(PackageNamespace(""),"bossDefaultHealth")
+                     divide
+                     subtract
+                     convert_d
+                     setlocal2
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal2
+                     pushbyte 4
+                     multiply
+                     callproperty QName(PackageNamespace(""),"round"), 1
+                     convert_i
+                     setlocal3
+                     pushbyte 0
+                     setlocal 4
+                     jump ofs013e
+            ofs00d1:
+                     label
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_smokeEmitters")
+                     getlocal 4
+                     getproperty MultinameL([PrivateNamespace(null,"136"),PrivateNamespace(null,"359"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                     setlocal 7
+                     getlocal 4
+                     getlocal3
+                     ifnlt ofs012f
+                     getlocal 7
+                     pushtrue
+                     callpropvoid QName(PackageNamespace(""),"setActive"), 1
+                     getlocal 7
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_smokeEmitterPositions")
+                     getlocal 4
+                     getproperty MultinameL([PrivateNamespace(null,"136"),PrivateNamespace(null,"359"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                     getproperty QName(PackageNamespace(""),"x")
+                     add
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 7
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_smokeEmitterPositions")
+                     getlocal 4
+                     getproperty MultinameL([PrivateNamespace(null,"136"),PrivateNamespace(null,"359"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                     getproperty QName(PackageNamespace(""),"y")
+                     add
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal 7
+                     getlocal2
+                     getlocal 4
+                     pushdouble 0.05
+                     multiply
+                     subtract
+                     callpropvoid QName(PackageNamespace(""),"setStrength"), 1
+                     jump ofs0136
+            ofs012f:
+                     getlocal 7
+                     pushfalse
+                     callpropvoid QName(PackageNamespace(""),"setActive"), 1
+            ofs0136:
+                     getlocal 7
+                     callpropvoid QName(PackageNamespace(""),"update"), 0
+                     inclocal_i 4
+            ofs013e:
+                     getlocal 4
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"136"),"_smokeEmitters")
+                     getproperty QName(PackageNamespace(""),"length")
+                     iflt ofs00d1
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function getBossWeaponCtrl(param1:Sprite, param2:BossState) : BossWeaponCtrl
+         {
+            trait method QName(PrivateNamespace(null,"136"),"getBossWeaponCtrl")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("flash.display"),"Sprite")
+                  param QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses.states"),"BossState")
+                  returns QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossWeaponCtrl")
+                  
+                  body
+                     maxstack 3
+                     localcount 5
+                     initscopedepth 8
+                     maxscopedepth 9
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossWeaponCtrl")
+                        setlocal3
+                        jump ofs0046
+               ofs000b:
+                        label
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossBazookaCtrl")
+                        getlocal1
+                        getlocal2
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossBazookaCtrl"), 2
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossWeaponCtrl")
+                        setlocal3
+                        jump ofs0098
+               ofs001d:
+                        label
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossFlameCtrl")
+                        getlocal1
+                        getlocal2
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossFlameCtrl"), 2
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossWeaponCtrl")
+                        setlocal3
+                        jump ofs0098
+               ofs002f:
+                        label
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossGunCtrl")
+                        getlocal1
+                        getlocal2
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossGunCtrl"), 2
+                        coerce QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers.bossweapon"),"BossWeaponCtrl")
+                        setlocal3
+               ofs003d:
+                        label
+                        jump ofs0098
+                        jump ofs0046
+               ofs0046:
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"pose")
+                        setlocal 4
+                        pushstring "BazookaAttack"
+                        getlocal 4
+                        ifstrictne ofs005b
+                        pushbyte 0
+                        jump ofs0085
+               ofs005b:
+                        pushstring "FlameAttack"
+                        getlocal 4
+                        ifstrictne ofs006a
+                        pushbyte 1
+                        jump ofs0085
+               ofs006a:
+                        pushstring "GunAttack"
+                        getlocal 4
+                        ifstrictne ofs0079
+                        pushbyte 2
+                        jump ofs0085
+               ofs0079:
+                        jump ofs0083
+                        pushbyte 3
+                        jump ofs0083
+               ofs0083:
+                        pushbyte 3
+               ofs0085:
+                        kill 4
+                        lookupswitch ofs003d, [ofs000b, ofs001d, ofs002f, ofs003d]
+               ofs0098:
+                        getlocal3
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function drawShoulderSaws() : void
+            {
+               trait method QName(PrivateNamespace(null,"136"),"drawShoulderSaws")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 3
+                        initscopedepth 8
+                        maxscopedepth 9
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace(""),"actor")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossActor")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"shoulderSawLeft")
+                           coerce QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossShoulderSaw")
+                           setlocal1
+                           getlex QName(PackageNamespace(""),"actor")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossActor")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"shoulderSawRight")
+                           coerce QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossShoulderSaw")
+                           setlocal2
+                           getlocal1
+                           dup
+                           iffalse ofs0022
+                           pop
+                           getlocal2
+                  ofs0022:
+                           coerce_a
+                           convert_b
+                           dup
+                           iffalse ofs0030
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawLeft")
+                           coerce_a
+                           convert_b
+                  ofs0030:
+                           dup
+                           iffalse ofs003b
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawRight")
+                           convert_b
+                  ofs003b:
+                           iffalse ofs00df
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"turnedOn")
+                           iffalse ofs007f
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawLeft")
+                           callpropvoid QName(PackageNamespace(""),"play"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawLeft")
+                           pushtrue
+                           setproperty QName(PackageNamespace(""),"visible")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawLeft")
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"currentPos")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                           multiply
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawLeft")
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"currentPos")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                           multiply
+                           setproperty QName(PackageNamespace(""),"y")
+                           jump ofs008f
+                  ofs007f:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawLeft")
+                           callpropvoid QName(PackageNamespace(""),"stop"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawLeft")
+                           pushfalse
+                           setproperty QName(PackageNamespace(""),"visible")
+                  ofs008f:
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"turnedOn")
+                           iffalse ofs00cf
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawRight")
+                           callpropvoid QName(PackageNamespace(""),"play"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawRight")
+                           pushtrue
+                           setproperty QName(PackageNamespace(""),"visible")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawRight")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"currentPos")
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                           multiply
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawRight")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"currentPos")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                           multiply
+                           setproperty QName(PackageNamespace(""),"y")
+                           jump ofs00df
+                  ofs00cf:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawRight")
+                           callpropvoid QName(PackageNamespace(""),"stop"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"136"),"_shoulderSawRight")
+                           pushfalse
+                           setproperty QName(PackageNamespace(""),"visible")
+                  ofs00df:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override protected function removeFromRenderer() : void
+               {
+                  trait method QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),"removeFromRenderer")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 2
+                           initscopedepth 8
+                           maxscopedepth 9
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              callsupervoid QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"removeFromRenderer"), 0
+                              pushbyte 0
+                              setlocal1
+                              jump ofs0020
+                     ofs000e:
+                              label
+                              getlex QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"emitterManager")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"136"),"_smokeEmitters")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"136"),PrivateNamespace(null,"359"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                              callpropvoid QName(PackageNamespace(""),"removeEmitter"), 1
+                              inclocal_i 1
+                     ofs0020:
+                              getlocal1
+                              pushbyte 4
+                              iflt ofs000e
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  override protected function setDisplayObject(param1:DisplayObject) : void
+                  {
+                     trait method QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),"setDisplayObject")
+                        flag OVERRIDE
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("flash.display"),"DisplayObject")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 6
+                              localcount 6
+                              initscopedepth 8
+                              maxscopedepth 9
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                                 setlocal 5
+                                 getlocal0
+                                 getlocal1
+                                 callsupervoid QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"setDisplayObject"), 1
+                                 getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                                 getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                 astypelate
+                                 pushstring "body"
+                                 callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                 getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                 astypelate
+                                 coerce QName(PackageNamespace("flash.display"),"Sprite")
+                                 setlocal2
+                                 getlocal0
+                                 getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                                 getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                 astypelate
+                                 pushstring "weapon"
+                                 callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                 getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                 astypelate
+                                 initproperty QName(PrivateNamespace(null,"136"),"_weaponContainer")
+                                 getlocal0
+                                 getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                                 getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                 astypelate
+                                 pushstring "left_saw"
+                                 callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                 getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                                 astypelate
+                                 initproperty QName(PrivateNamespace(null,"136"),"_shoulderSawLeft")
+                                 getlocal0
+                                 getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                                 getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                 astypelate
+                                 pushstring "right_saw"
+                                 callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                 getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                                 astypelate
+                                 initproperty QName(PrivateNamespace(null,"136"),"_shoulderSawRight")
+                                 getlocal0
+                                 pushstring ""
+                                 initproperty QName(PrivateNamespace(null,"136"),"_currentPose")
+                                 findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                 pushshort 137
+                                 pushbyte 41
+                                 constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                 findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                 pushshort -138
+                                 pushbyte 45
+                                 constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                 findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                 pushbyte -50
+                                 pushbyte -40
+                                 constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                 findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                 pushbyte 25
+                                 pushbyte -30
+                                 constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                 newarray 4
+                                 coerce QName(PackageNamespace(""),"Array")
+                                 setlocal3
+                                 pushbyte 0
+                                 setlocal 4
+                                 jump ofs00d6
+                        ofs0099:
+                                 label
+                                 findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                                 getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"_container")
+                                 constructprop QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter"), 1
+                                 coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                                 dup
+                                 setlocal 5
+                                 pushdouble 1.5
+                                 callpropvoid QName(PackageNamespace(""),"setScale"), 1
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"136"),"_smokeEmitters")
+                                 getlocal 5
+                                 callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"136"),"_smokeEmitterPositions")
+                                 getlocal3
+                                 getlocal 4
+                                 getproperty MultinameL([PrivateNamespace(null,"136"),PrivateNamespace(null,"359"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:BossSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                                 getlex QName(PackageNamespace("flash.geom"),"Point")
+                                 astypelate
+                                 callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"emitterManager")
+                                 getlocal 5
+                                 callpropvoid QName(PackageNamespace(""),"addEmitter"), 1
+                                 inclocal_i 4
+                        ofs00d6:
+                                 getlocal 4
+                                 pushbyte 4
+                                 iflt ofs0099
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("BossSpCtrl",[PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"SpriteController")
+                        pushscope
+                        getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                        pushscope
+                        getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"CharacterSpriteCtrl")
+                        pushscope
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"RobotSpCtrl")
+                        pushscope
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"RobotSpCtrl")
+                        newclass 244
+                        popscope
+                        popscope
+                        popscope
+                        popscope
+                        popscope
+                        initproperty QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"BossSpCtrl")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

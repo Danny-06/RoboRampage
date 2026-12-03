@@ -1,0 +1,341 @@
+package com.miniclip.scrapattack.sound
+{
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   import flash.media.SoundChannel;
+   import flash.media.SoundTransform;
+   
+   public class SoundPlaying extends EventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _soundEntity:SoundEntity;
+      
+      private var _soundChannel:SoundChannel = null;
+      
+      private var _isPlaying:Boolean;
+      
+      public function SoundPlaying(param1:SoundEntity, param2:SoundChannel)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+            param QName(PackageNamespace("flash.media"),"SoundChannel")
+            returns null
+            
+            body
+               maxstack 6
+               localcount 3
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"45"),"_soundEntity")
+                  getlocal0
+                  getlocal2
+                  callpropvoid QName(PackageNamespace(""),"setSoundChannel"), 1
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"45"),"_soundChannel")
+                  getlex QName(PackageNamespace("flash.events"),"Event")
+                  getproperty QName(PackageNamespace(""),"SOUND_COMPLETE")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"45"),"handleSoundComplete")
+                  pushfalse
+                  pushbyte 0
+                  pushtrue
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                  getlocal0
+                  pushtrue
+                  initproperty QName(PrivateNamespace(null,"45"),"_isPlaying")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function stop() : void
+      {
+         trait method QName(PackageNamespace(""),"stop")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"45"),"_soundChannel")
+                     callpropvoid QName(PackageNamespace(""),"stop"), 0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"45"),"_soundChannel")
+                     getlex QName(PackageNamespace("flash.events"),"Event")
+                     getproperty QName(PackageNamespace(""),"SOUND_COMPLETE")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"45"),"handleSoundComplete")
+                     callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                     getlocal0
+                     pushfalse
+                     initproperty QName(PrivateNamespace(null,"45"),"_isPlaying")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function handleSoundComplete(param1:Event) : void
+         {
+            trait method QName(PrivateNamespace(null,"45"),"handleSoundComplete")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("flash.events"),"Event")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 2
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        callpropvoid QName(PackageNamespace(""),"stop"), 0
+                        findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                        findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                        getlex QName(PackageNamespace("flash.events"),"Event")
+                        getproperty QName(PackageNamespace(""),"COMPLETE")
+                        constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get isPlaying() : Boolean
+            {
+               trait getter QName(PackageNamespace(""),"isPlaying")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"45"),"_isPlaying")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function set volume(param1:Number) : void
+               {
+                  trait setter QName(PackageNamespace(""),"volume")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"Number")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 3
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"45"),"_soundChannel")
+                              getproperty QName(PackageNamespace(""),"soundTransform")
+                              coerce QName(PackageNamespace("flash.media"),"SoundTransform")
+                              setlocal2
+                              getlocal2
+                              getlocal1
+                              setproperty QName(PackageNamespace(""),"volume")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"45"),"_soundChannel")
+                              getlocal2
+                              setproperty QName(PackageNamespace(""),"soundTransform")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get volume() : Number
+                  {
+                     trait getter QName(PackageNamespace(""),"volume")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"Number")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"45"),"_soundChannel")
+                                 getproperty QName(PackageNamespace(""),"soundTransform")
+                                 getproperty QName(PackageNamespace(""),"volume")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function setSoundChannel(param1:SoundChannel) : void
+                     {
+                        trait method QName(PackageNamespace(""),"setSoundChannel")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.media"),"SoundChannel")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getlocal1
+                                    initproperty QName(PrivateNamespace(null,"45"),"_soundChannel")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function get soundEntity() : SoundEntity
+                        {
+                           trait getter QName(PackageNamespace(""),"soundEntity")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"45"),"_soundEntity")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function getSoundChannel() : SoundChannel
+                           {
+                              trait method QName(PackageNamespace(""),"getSoundChannel")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace("flash.media"),"SoundChannel")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"45"),"_soundChannel")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("SoundPlaying",[PackageNamespace("com.miniclip.scrapattack.sound")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                 pushscope
+                                 getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                 newclass 92
+                                 popscope
+                                 popscope
+                                 initproperty QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

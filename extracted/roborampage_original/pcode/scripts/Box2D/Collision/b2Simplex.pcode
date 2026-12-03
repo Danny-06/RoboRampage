@@ -1,0 +1,1477 @@
+package Box2D.Collision
+{
+   import Box2D.Collision.Shapes.*;
+   import Box2D.Common.*;
+   import Box2D.Common.Math.*;
+   
+   internal class b2Simplex
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var m_v1:b2SimplexVertex;
+      
+      public var m_v2:b2SimplexVertex;
+      
+      public var m_v3:b2SimplexVertex;
+      
+      public var m_vertices:Vector.<b2SimplexVertex>;
+      
+      public var m_count:int;
+      
+      public function b2Simplex()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 3
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex")
+                  constructprop QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex"), 0
+                  initproperty QName(PackageNamespace(""),"m_v1")
+                  getlocal0
+                  findpropstrict QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex")
+                  constructprop QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex"), 0
+                  initproperty QName(PackageNamespace(""),"m_v2")
+                  getlocal0
+                  findpropstrict QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex")
+                  constructprop QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex"), 0
+                  initproperty QName(PackageNamespace(""),"m_v3")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex")
+                  applytype 1
+                  pushbyte 3
+                  construct 1
+                  initproperty QName(PackageNamespace(""),"m_vertices")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"m_vertices")
+                  pushbyte 0
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"m_v1")
+                  setproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"m_vertices")
+                  pushbyte 1
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"m_v2")
+                  setproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"m_vertices")
+                  pushbyte 2
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"m_v3")
+                  setproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function ReadCache(param1:b2SimplexCache, param2:b2DistanceProxy, param3:b2Transform, param4:b2DistanceProxy, param5:b2Transform) : void
+      {
+         trait method QName(PackageNamespace(""),"ReadCache")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("Box2D.Collision"),"b2SimplexCache")
+               param QName(PackageNamespace("Box2D.Collision"),"b2DistanceProxy")
+               param QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+               param QName(PackageNamespace("Box2D.Collision"),"b2DistanceProxy")
+               param QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 4
+                  localcount 13
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                     setlocal 6
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                     setlocal 7
+                     pushnull
+                     coerce QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex")
+                     setlocal 10
+                     pushnan
+                     setlocal 11
+                     pushnan
+                     setlocal 12
+                     getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                     pushbyte 0
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"count")
+                     lessequals
+                     dup
+                     iffalse ofs002f
+                     pop
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"count")
+                     pushbyte 3
+                     lessequals
+            ofs002f:
+                     callpropvoid QName(PackageNamespace(""),"b2Assert"), 1
+                     getlocal0
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"count")
+                     initproperty QName(PackageNamespace(""),"m_count")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"m_vertices")
+                     coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex")>)
+                     setlocal 8
+                     pushbyte 0
+                     setlocal 9
+                     jump ofs00cf
+            ofs004c:
+                     label
+                     getlocal 8
+                     getlocal 9
+                     getproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                     coerce QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex")
+                     dup
+                     setlocal 10
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"indexA")
+                     getlocal 9
+                     getproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                     setproperty QName(PackageNamespace(""),"indexA")
+                     getlocal 10
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"indexB")
+                     getlocal 9
+                     getproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                     setproperty QName(PackageNamespace(""),"indexB")
+                     getlocal2
+                     getlocal 10
+                     getproperty QName(PackageNamespace(""),"indexA")
+                     callproperty QName(PackageNamespace(""),"GetVertex"), 1
+                     coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                     setlocal 6
+                     getlocal 4
+                     getlocal 10
+                     getproperty QName(PackageNamespace(""),"indexB")
+                     callproperty QName(PackageNamespace(""),"GetVertex"), 1
+                     coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                     setlocal 7
+                     getlocal 10
+                     getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                     getlocal3
+                     getlocal 6
+                     callproperty QName(PackageNamespace(""),"MulX"), 2
+                     setproperty QName(PackageNamespace(""),"wA")
+                     getlocal 10
+                     getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                     getlocal 5
+                     getlocal 7
+                     callproperty QName(PackageNamespace(""),"MulX"), 2
+                     setproperty QName(PackageNamespace(""),"wB")
+                     getlocal 10
+                     getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                     getlocal 10
+                     getproperty QName(PackageNamespace(""),"wB")
+                     getlocal 10
+                     getproperty QName(PackageNamespace(""),"wA")
+                     callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                     setproperty QName(PackageNamespace(""),"w")
+                     getlocal 10
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"a")
+                     inclocal_i 9
+            ofs00cf:
+                     getlocal 9
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"m_count")
+                     iflt ofs004c
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"m_count")
+                     pushbyte 1
+                     ifngt ofs011f
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"metric")
+                     convert_d
+                     setlocal 11
+                     getlocal0
+                     callproperty QName(PackageNamespace(""),"GetMetric"), 0
+                     convert_d
+                     dup
+                     setlocal 12
+                     pushdouble 0.5
+                     getlocal 11
+                     multiply
+                     lessthan
+                     dup
+                     iftrue ofs0107
+                     pop
+                     pushbyte 2
+                     getlocal 11
+                     multiply
+                     getlocal 12
+                     lessthan
+            ofs0107:
+                     dup
+                     iftrue ofs0115
+                     pop
+                     getlocal 12
+                     getlex QName(PackageNamespace(""),"Number")
+                     getproperty QName(PackageNamespace(""),"MIN_VALUE")
+                     lessthan
+            ofs0115:
+                     iffalse ofs011f
+                     getlocal0
+                     pushbyte 0
+                     initproperty QName(PackageNamespace(""),"m_count")
+            ofs011f:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"m_count")
+                     pushbyte 0
+                     ifne ofs0194
+                     getlocal 8
+                     pushbyte 0
+                     getproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                     coerce QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex")
+                     dup
+                     setlocal 10
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"indexA")
+                     getlocal 10
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"indexB")
+                     getlocal2
+                     pushbyte 0
+                     callproperty QName(PackageNamespace(""),"GetVertex"), 1
+                     coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                     setlocal 6
+                     getlocal 4
+                     pushbyte 0
+                     callproperty QName(PackageNamespace(""),"GetVertex"), 1
+                     coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                     setlocal 7
+                     getlocal 10
+                     getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                     getlocal3
+                     getlocal 6
+                     callproperty QName(PackageNamespace(""),"MulX"), 2
+                     setproperty QName(PackageNamespace(""),"wA")
+                     getlocal 10
+                     getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                     getlocal 5
+                     getlocal 7
+                     callproperty QName(PackageNamespace(""),"MulX"), 2
+                     setproperty QName(PackageNamespace(""),"wB")
+                     getlocal 10
+                     getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                     getlocal 10
+                     getproperty QName(PackageNamespace(""),"wB")
+                     getlocal 10
+                     getproperty QName(PackageNamespace(""),"wA")
+                     callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                     setproperty QName(PackageNamespace(""),"w")
+                     getlocal0
+                     pushbyte 1
+                     initproperty QName(PackageNamespace(""),"m_count")
+            ofs0194:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function WriteCache(param1:b2SimplexCache) : void
+         {
+            trait method QName(PackageNamespace(""),"WriteCache")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Box2D.Collision"),"b2SimplexCache")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 5
+                     localcount 4
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        getlocal0
+                        callproperty QName(PackageNamespace(""),"GetMetric"), 0
+                        setproperty QName(PackageNamespace(""),"metric")
+                        getlocal1
+                        findpropstrict QName(PackageNamespace(""),"uint")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"m_count")
+                        callproperty QName(PackageNamespace(""),"uint"), 1
+                        setproperty QName(PackageNamespace(""),"count")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"m_vertices")
+                        coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageInternalNs("Box2D.Collision"),"b2SimplexVertex")>)
+                        setlocal2
+                        pushbyte 0
+                        setlocal3
+                        jump ofs0054
+               ofs0027:
+                        label
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"indexA")
+                        getlocal3
+                        findpropstrict QName(PackageNamespace(""),"uint")
+                        getlocal2
+                        getlocal3
+                        getproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"indexA")
+                        callproperty QName(PackageNamespace(""),"uint"), 1
+                        setproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"indexB")
+                        getlocal3
+                        findpropstrict QName(PackageNamespace(""),"uint")
+                        getlocal2
+                        getlocal3
+                        getproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                        getproperty QName(PackageNamespace(""),"indexB")
+                        callproperty QName(PackageNamespace(""),"uint"), 1
+                        setproperty MultinameL([PrivateNamespace(null,"450"),PackageInternalNs("Box2D.Collision"),PackageNamespace(""),PrivateNamespace(null,"451"),PackageNamespace("Box2D.Collision"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Box2D.Collision.Shapes"),PackageNamespace("Box2D.Common"),PackageNamespace("Box2D.Common.Math"),ProtectedNamespace("Box2D.Collision:b2Simplex"),StaticProtectedNs("Box2D.Collision:b2Simplex"),StaticProtectedNs("Object")])
+                        inclocal_i 3
+               ofs0054:
+                        getlocal3
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"m_count")
+                        iflt ofs0027
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function GetSearchDirection() : b2Vec2
+            {
+               trait method QName(PackageNamespace(""),"GetSearchDirection")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                     
+                     body
+                        maxstack 3
+                        localcount 4
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           setlocal1
+                           pushnan
+                           setlocal2
+                           jump ofs0077
+                  ofs000c:
+                           label
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"m_v1")
+                           getproperty QName(PackageNamespace(""),"w")
+                           callproperty QName(PackageNamespace(""),"GetNegative"), 0
+                           returnvalue
+                  ofs0019:
+                           label
+                           getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"m_v2")
+                           getproperty QName(PackageNamespace(""),"w")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"m_v1")
+                           getproperty QName(PackageNamespace(""),"w")
+                           callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                           coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           setlocal1
+                           getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"m_v1")
+                           getproperty QName(PackageNamespace(""),"w")
+                           callproperty QName(PackageNamespace(""),"GetNegative"), 0
+                           callproperty QName(PackageNamespace(""),"CrossVV"), 2
+                           convert_d
+                           setlocal2
+                           getlocal2
+                           pushdouble 0
+                           ifngt ofs0059
+                           getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                           pushbyte 1
+                           getlocal1
+                           callproperty QName(PackageNamespace(""),"CrossFV"), 2
+                           returnvalue
+                  ofs0059:
+                           getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                           getlocal1
+                           pushbyte 1
+                           callproperty QName(PackageNamespace(""),"CrossVF"), 2
+                           returnvalue
+                  ofs0064:
+                           label
+                           getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                           pushfalse
+                           callpropvoid QName(PackageNamespace(""),"b2Assert"), 1
+                           findpropstrict QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           constructprop QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2"), 0
+                           returnvalue
+                           jump ofs0077
+                  ofs0077:
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"m_count")
+                           setlocal3
+                           pushbyte 1
+                           getlocal3
+                           ifstrictne ofs0089
+                           pushbyte 0
+                           jump ofs00a2
+                  ofs0089:
+                           pushbyte 2
+                           getlocal3
+                           ifstrictne ofs0096
+                           pushbyte 1
+                           jump ofs00a2
+                  ofs0096:
+                           jump ofs00a0
+                           pushbyte 2
+                           jump ofs00a0
+                  ofs00a0:
+                           pushbyte 2
+                  ofs00a2:
+                           kill 3
+                           lookupswitch ofs0064, [ofs000c, ofs0019, ofs0064]
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function GetClosestPoint() : b2Vec2
+               {
+                  trait method QName(PackageNamespace(""),"GetClosestPoint")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                        
+                        body
+                           maxstack 5
+                           localcount 2
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              jump ofs0082
+                     ofs0006:
+                              label
+                              getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                              pushfalse
+                              callpropvoid QName(PackageNamespace(""),"b2Assert"), 1
+                              findpropstrict QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                              constructprop QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2"), 0
+                              returnvalue
+                     ofs0015:
+                              label
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_v1")
+                              getproperty QName(PackageNamespace(""),"w")
+                              returnvalue
+                     ofs001e:
+                              label
+                              findpropstrict QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_v1")
+                              getproperty QName(PackageNamespace(""),"a")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_v1")
+                              getproperty QName(PackageNamespace(""),"w")
+                              getproperty QName(PackageNamespace(""),"x")
+                              multiply
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_v2")
+                              getproperty QName(PackageNamespace(""),"a")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_v2")
+                              getproperty QName(PackageNamespace(""),"w")
+                              getproperty QName(PackageNamespace(""),"x")
+                              multiply
+                              add
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_v1")
+                              getproperty QName(PackageNamespace(""),"a")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_v1")
+                              getproperty QName(PackageNamespace(""),"w")
+                              getproperty QName(PackageNamespace(""),"y")
+                              multiply
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_v2")
+                              getproperty QName(PackageNamespace(""),"a")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_v2")
+                              getproperty QName(PackageNamespace(""),"w")
+                              getproperty QName(PackageNamespace(""),"y")
+                              multiply
+                              add
+                              constructprop QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2"), 2
+                              returnvalue
+                     ofs006f:
+                              label
+                              getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                              pushfalse
+                              callpropvoid QName(PackageNamespace(""),"b2Assert"), 1
+                              findpropstrict QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                              constructprop QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2"), 0
+                              returnvalue
+                              jump ofs0082
+                     ofs0082:
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"m_count")
+                              setlocal1
+                              pushbyte 0
+                              getlocal1
+                              ifstrictne ofs0094
+                              pushbyte 0
+                              jump ofs00ba
+                     ofs0094:
+                              pushbyte 1
+                              getlocal1
+                              ifstrictne ofs00a1
+                              pushbyte 1
+                              jump ofs00ba
+                     ofs00a1:
+                              pushbyte 2
+                              getlocal1
+                              ifstrictne ofs00ae
+                              pushbyte 2
+                              jump ofs00ba
+                     ofs00ae:
+                              jump ofs00b8
+                              pushbyte 3
+                              jump ofs00b8
+                     ofs00b8:
+                              pushbyte 3
+                     ofs00ba:
+                              kill 1
+                              lookupswitch ofs006f, [ofs0006, ofs0015, ofs001e, ofs006f]
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function GetWitnessPoints(param1:b2Vec2, param2:b2Vec2) : void
+                  {
+                     trait method QName(PackageNamespace(""),"GetWitnessPoints")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           param QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 5
+                              localcount 4
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 jump ofs0179
+                        ofs0006:
+                                 label
+                                 getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                                 pushfalse
+                                 callpropvoid QName(PackageNamespace(""),"b2Assert"), 1
+                                 jump ofs01d4
+                        ofs0013:
+                                 label
+                                 getlocal1
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 callpropvoid QName(PackageNamespace(""),"SetV"), 1
+                                 getlocal2
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"wB")
+                                 callpropvoid QName(PackageNamespace(""),"SetV"), 1
+                                 jump ofs01d4
+                        ofs0030:
+                                 label
+                                 getlocal1
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 multiply
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 multiply
+                                 add
+                                 setproperty QName(PackageNamespace(""),"x")
+                                 getlocal1
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 multiply
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 multiply
+                                 add
+                                 setproperty QName(PackageNamespace(""),"y")
+                                 getlocal2
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"wB")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 multiply
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"wB")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 multiply
+                                 add
+                                 setproperty QName(PackageNamespace(""),"x")
+                                 getlocal2
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"wB")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 multiply
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"wB")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 multiply
+                                 add
+                                 setproperty QName(PackageNamespace(""),"y")
+                                 jump ofs01d4
+                        ofs00d9:
+                                 label
+                                 getlocal2
+                                 getlocal1
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 multiply
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 multiply
+                                 add
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v3")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v3")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"x")
+                                 multiply
+                                 add
+                                 dup
+                                 setlocal3
+                                 setproperty QName(PackageNamespace(""),"x")
+                                 getlocal3
+                                 kill 3
+                                 setproperty QName(PackageNamespace(""),"x")
+                                 getlocal2
+                                 getlocal1
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v1")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 multiply
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v2")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 multiply
+                                 add
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v3")
+                                 getproperty QName(PackageNamespace(""),"a")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_v3")
+                                 getproperty QName(PackageNamespace(""),"wA")
+                                 getproperty QName(PackageNamespace(""),"y")
+                                 multiply
+                                 add
+                                 dup
+                                 setlocal3
+                                 setproperty QName(PackageNamespace(""),"y")
+                                 getlocal3
+                                 kill 3
+                                 setproperty QName(PackageNamespace(""),"y")
+                                 jump ofs01d4
+                        ofs0168:
+                                 label
+                                 getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                                 pushfalse
+                                 callpropvoid QName(PackageNamespace(""),"b2Assert"), 1
+                                 jump ofs01d4
+                                 jump ofs0179
+                        ofs0179:
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"m_count")
+                                 setlocal3
+                                 pushbyte 0
+                                 getlocal3
+                                 ifstrictne ofs018b
+                                 pushbyte 0
+                                 jump ofs01be
+                        ofs018b:
+                                 pushbyte 1
+                                 getlocal3
+                                 ifstrictne ofs0198
+                                 pushbyte 1
+                                 jump ofs01be
+                        ofs0198:
+                                 pushbyte 2
+                                 getlocal3
+                                 ifstrictne ofs01a5
+                                 pushbyte 2
+                                 jump ofs01be
+                        ofs01a5:
+                                 pushbyte 3
+                                 getlocal3
+                                 ifstrictne ofs01b2
+                                 pushbyte 3
+                                 jump ofs01be
+                        ofs01b2:
+                                 jump ofs01bc
+                                 pushbyte 4
+                                 jump ofs01bc
+                        ofs01bc:
+                                 pushbyte 4
+                        ofs01be:
+                                 kill 3
+                                 lookupswitch ofs0168, [ofs0006, ofs0013, ofs0030, ofs00d9, ofs0168]
+                        ofs01d4:
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function GetMetric() : Number
+                     {
+                        trait method QName(PackageNamespace(""),"GetMetric")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"Number")
+                              
+                              body
+                                 maxstack 5
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    jump ofs0074
+                           ofs0006:
+                                    label
+                                    getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                                    pushfalse
+                                    callpropvoid QName(PackageNamespace(""),"b2Assert"), 1
+                                    pushdouble 0
+                                    returnvalue
+                           ofs0012:
+                                    label
+                                    pushdouble 0
+                                    returnvalue
+                           ofs0016:
+                                    label
+                                    getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"m_v1")
+                                    getproperty QName(PackageNamespace(""),"w")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"m_v2")
+                                    getproperty QName(PackageNamespace(""),"w")
+                                    callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                                    callproperty QName(PackageNamespace(""),"Length"), 0
+                                    returnvalue
+                           ofs0031:
+                                    label
+                                    getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                    getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"m_v2")
+                                    getproperty QName(PackageNamespace(""),"w")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"m_v1")
+                                    getproperty QName(PackageNamespace(""),"w")
+                                    callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                                    getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"m_v3")
+                                    getproperty QName(PackageNamespace(""),"w")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"m_v1")
+                                    getproperty QName(PackageNamespace(""),"w")
+                                    callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                                    callproperty QName(PackageNamespace(""),"CrossVV"), 2
+                                    returnvalue
+                           ofs0064:
+                                    label
+                                    getlex QName(PackageNamespace("Box2D.Common"),"b2Settings")
+                                    pushfalse
+                                    callpropvoid QName(PackageNamespace(""),"b2Assert"), 1
+                                    pushdouble 0
+                                    returnvalue
+                                    jump ofs0074
+                           ofs0074:
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"m_count")
+                                    setlocal1
+                                    pushbyte 0
+                                    getlocal1
+                                    ifstrictne ofs0086
+                                    pushbyte 0
+                                    jump ofs00b9
+                           ofs0086:
+                                    pushbyte 1
+                                    getlocal1
+                                    ifstrictne ofs0093
+                                    pushbyte 1
+                                    jump ofs00b9
+                           ofs0093:
+                                    pushbyte 2
+                                    getlocal1
+                                    ifstrictne ofs00a0
+                                    pushbyte 2
+                                    jump ofs00b9
+                           ofs00a0:
+                                    pushbyte 3
+                                    getlocal1
+                                    ifstrictne ofs00ad
+                                    pushbyte 3
+                                    jump ofs00b9
+                           ofs00ad:
+                                    jump ofs00b7
+                                    pushbyte 4
+                                    jump ofs00b7
+                           ofs00b7:
+                                    pushbyte 4
+                           ofs00b9:
+                                    kill 1
+                                    lookupswitch ofs0064, [ofs0006, ofs0012, ofs0016, ofs0031, ofs0064]
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function Solve2() : void
+                        {
+                           trait method QName(PackageNamespace(""),"Solve2")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 7
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"m_v1")
+                                       getproperty QName(PackageNamespace(""),"w")
+                                       coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                       setlocal1
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"m_v2")
+                                       getproperty QName(PackageNamespace(""),"w")
+                                       coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                       setlocal2
+                                       getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                       getlocal2
+                                       getlocal1
+                                       callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                                       coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                       setlocal3
+                                       getlocal1
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       getlocal3
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       multiply
+                                       getlocal1
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       getlocal3
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       multiply
+                                       add
+                                       negate
+                                       convert_d
+                                       dup
+                                       setlocal 4
+                                       pushdouble 0
+                                       ifnle ofs0050
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"m_v1")
+                                       pushbyte 1
+                                       setproperty QName(PackageNamespace(""),"a")
+                                       getlocal0
+                                       pushbyte 1
+                                       initproperty QName(PackageNamespace(""),"m_count")
+                                       returnvoid
+                              ofs0050:
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       getlocal3
+                                       getproperty QName(PackageNamespace(""),"x")
+                                       multiply
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       getlocal3
+                                       getproperty QName(PackageNamespace(""),"y")
+                                       multiply
+                                       add
+                                       convert_d
+                                       dup
+                                       setlocal 5
+                                       pushdouble 0
+                                       ifnle ofs0089
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"m_v2")
+                                       pushbyte 1
+                                       setproperty QName(PackageNamespace(""),"a")
+                                       getlocal0
+                                       pushbyte 1
+                                       initproperty QName(PackageNamespace(""),"m_count")
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"m_v1")
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"m_v2")
+                                       callpropvoid QName(PackageNamespace(""),"Set"), 1
+                                       returnvoid
+                              ofs0089:
+                                       pushbyte 1
+                                       getlocal 5
+                                       getlocal 4
+                                       add
+                                       divide
+                                       convert_d
+                                       setlocal 6
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"m_v1")
+                                       getlocal 5
+                                       getlocal 6
+                                       multiply
+                                       setproperty QName(PackageNamespace(""),"a")
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"m_v2")
+                                       getlocal 4
+                                       getlocal 6
+                                       multiply
+                                       setproperty QName(PackageNamespace(""),"a")
+                                       getlocal0
+                                       pushbyte 2
+                                       initproperty QName(PackageNamespace(""),"m_count")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function Solve3() : void
+                           {
+                              trait method QName(PackageNamespace(""),"Solve3")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 27
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushnan
+                                          setlocal 24
+                                          pushnan
+                                          setlocal 25
+                                          pushnan
+                                          setlocal 26
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v1")
+                                          getproperty QName(PackageNamespace(""),"w")
+                                          coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                          setlocal1
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v2")
+                                          getproperty QName(PackageNamespace(""),"w")
+                                          coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                          setlocal2
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v3")
+                                          getproperty QName(PackageNamespace(""),"w")
+                                          coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                          setlocal3
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal2
+                                          getlocal1
+                                          callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                                          coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                          setlocal 4
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal1
+                                          getlocal 4
+                                          callproperty QName(PackageNamespace(""),"Dot"), 2
+                                          convert_d
+                                          setlocal 5
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal2
+                                          getlocal 4
+                                          callproperty QName(PackageNamespace(""),"Dot"), 2
+                                          convert_d
+                                          dup
+                                          setlocal 6
+                                          convert_d
+                                          setlocal 7
+                                          getlocal 5
+                                          negate
+                                          convert_d
+                                          setlocal 8
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal3
+                                          getlocal1
+                                          callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                                          coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                          setlocal 9
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal1
+                                          getlocal 9
+                                          callproperty QName(PackageNamespace(""),"Dot"), 2
+                                          convert_d
+                                          setlocal 10
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal3
+                                          getlocal 9
+                                          callproperty QName(PackageNamespace(""),"Dot"), 2
+                                          convert_d
+                                          dup
+                                          setlocal 11
+                                          convert_d
+                                          setlocal 12
+                                          getlocal 10
+                                          negate
+                                          convert_d
+                                          setlocal 13
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal3
+                                          getlocal2
+                                          callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                                          coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                          setlocal 14
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal2
+                                          getlocal 14
+                                          callproperty QName(PackageNamespace(""),"Dot"), 2
+                                          convert_d
+                                          setlocal 15
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal3
+                                          getlocal 14
+                                          callproperty QName(PackageNamespace(""),"Dot"), 2
+                                          convert_d
+                                          dup
+                                          setlocal 16
+                                          convert_d
+                                          setlocal 17
+                                          getlocal 15
+                                          negate
+                                          convert_d
+                                          setlocal 18
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal 4
+                                          getlocal 9
+                                          callproperty QName(PackageNamespace(""),"CrossVV"), 2
+                                          convert_d
+                                          dup
+                                          setlocal 19
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal2
+                                          getlocal3
+                                          callproperty QName(PackageNamespace(""),"CrossVV"), 2
+                                          multiply
+                                          convert_d
+                                          setlocal 20
+                                          getlocal 19
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal3
+                                          getlocal1
+                                          callproperty QName(PackageNamespace(""),"CrossVV"), 2
+                                          multiply
+                                          convert_d
+                                          setlocal 21
+                                          getlocal 19
+                                          getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                          getlocal1
+                                          getlocal2
+                                          callproperty QName(PackageNamespace(""),"CrossVV"), 2
+                                          multiply
+                                          convert_d
+                                          setlocal 22
+                                          getlocal 8
+                                          pushdouble 0
+                                          lessequals
+                                          dup
+                                          iffalse ofs0106
+                                          pop
+                                          getlocal 13
+                                          pushdouble 0
+                                          lessequals
+                                 ofs0106:
+                                          iffalse ofs011a
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v1")
+                                          pushbyte 1
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          pushbyte 1
+                                          initproperty QName(PackageNamespace(""),"m_count")
+                                          returnvoid
+                                 ofs011a:
+                                          getlocal 7
+                                          pushdouble 0
+                                          greaterthan
+                                          dup
+                                          iffalse ofs012a
+                                          pop
+                                          getlocal 8
+                                          pushdouble 0
+                                          greaterthan
+                                 ofs012a:
+                                          dup
+                                          iffalse ofs0135
+                                          pop
+                                          getlocal 22
+                                          pushdouble 0
+                                          lessequals
+                                 ofs0135:
+                                          iffalse ofs0163
+                                          pushbyte 1
+                                          getlocal 7
+                                          getlocal 8
+                                          add
+                                          divide
+                                          convert_d
+                                          setlocal 24
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v1")
+                                          getlocal 7
+                                          getlocal 24
+                                          multiply
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v2")
+                                          getlocal 8
+                                          getlocal 24
+                                          multiply
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          pushbyte 2
+                                          initproperty QName(PackageNamespace(""),"m_count")
+                                          returnvoid
+                                 ofs0163:
+                                          getlocal 12
+                                          pushdouble 0
+                                          greaterthan
+                                          dup
+                                          iffalse ofs0173
+                                          pop
+                                          getlocal 13
+                                          pushdouble 0
+                                          greaterthan
+                                 ofs0173:
+                                          dup
+                                          iffalse ofs017e
+                                          pop
+                                          getlocal 21
+                                          pushdouble 0
+                                          lessequals
+                                 ofs017e:
+                                          iffalse ofs01b8
+                                          pushbyte 1
+                                          getlocal 12
+                                          getlocal 13
+                                          add
+                                          divide
+                                          convert_d
+                                          setlocal 25
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v1")
+                                          getlocal 12
+                                          getlocal 25
+                                          multiply
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v3")
+                                          getlocal 13
+                                          getlocal 25
+                                          multiply
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          pushbyte 2
+                                          initproperty QName(PackageNamespace(""),"m_count")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v2")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v3")
+                                          callpropvoid QName(PackageNamespace(""),"Set"), 1
+                                          returnvoid
+                                 ofs01b8:
+                                          getlocal 7
+                                          pushdouble 0
+                                          lessequals
+                                          dup
+                                          iffalse ofs01c8
+                                          pop
+                                          getlocal 18
+                                          pushdouble 0
+                                          lessequals
+                                 ofs01c8:
+                                          iffalse ofs01e8
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v2")
+                                          pushbyte 1
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          pushbyte 1
+                                          initproperty QName(PackageNamespace(""),"m_count")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v1")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v2")
+                                          callpropvoid QName(PackageNamespace(""),"Set"), 1
+                                          returnvoid
+                                 ofs01e8:
+                                          getlocal 12
+                                          pushdouble 0
+                                          lessequals
+                                          dup
+                                          iffalse ofs01f8
+                                          pop
+                                          getlocal 17
+                                          pushdouble 0
+                                          lessequals
+                                 ofs01f8:
+                                          iffalse ofs0218
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v3")
+                                          pushbyte 1
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          pushbyte 1
+                                          initproperty QName(PackageNamespace(""),"m_count")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v1")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v3")
+                                          callpropvoid QName(PackageNamespace(""),"Set"), 1
+                                          returnvoid
+                                 ofs0218:
+                                          getlocal 17
+                                          pushdouble 0
+                                          greaterthan
+                                          dup
+                                          iffalse ofs0228
+                                          pop
+                                          getlocal 18
+                                          pushdouble 0
+                                          greaterthan
+                                 ofs0228:
+                                          dup
+                                          iffalse ofs0233
+                                          pop
+                                          getlocal 20
+                                          pushdouble 0
+                                          lessequals
+                                 ofs0233:
+                                          iffalse ofs026d
+                                          pushbyte 1
+                                          getlocal 17
+                                          getlocal 18
+                                          add
+                                          divide
+                                          convert_d
+                                          setlocal 26
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v2")
+                                          getlocal 17
+                                          getlocal 26
+                                          multiply
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v3")
+                                          getlocal 18
+                                          getlocal 26
+                                          multiply
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          pushbyte 2
+                                          initproperty QName(PackageNamespace(""),"m_count")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v1")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v3")
+                                          callpropvoid QName(PackageNamespace(""),"Set"), 1
+                                          returnvoid
+                                 ofs026d:
+                                          pushbyte 1
+                                          getlocal 20
+                                          getlocal 21
+                                          add
+                                          getlocal 22
+                                          add
+                                          divide
+                                          convert_d
+                                          setlocal 23
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v1")
+                                          getlocal 20
+                                          getlocal 23
+                                          multiply
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v2")
+                                          getlocal 21
+                                          getlocal 23
+                                          multiply
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"m_v3")
+                                          getlocal 22
+                                          getlocal 23
+                                          multiply
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          pushbyte 3
+                                          initproperty QName(PackageNamespace(""),"m_count")
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 3
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("b2Simplex",[PackageInternalNs("Box2D.Collision")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 newclass 521
+                                 popscope
+                                 initproperty QName(PackageInternalNs("Box2D.Collision"),"b2Simplex")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

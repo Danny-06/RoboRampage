@@ -1,0 +1,396 @@
+package com.miniclip.gameutils.gamemenus
+{
+   import flash.display.SimpleButton;
+   import flash.display.Sprite;
+   import flash.events.Event;
+   import flash.events.KeyboardEvent;
+   import flash.events.MouseEvent;
+   
+   public class BaseScreen extends Sprite implements IScreen
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 8
+            maxscopedepth 9
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      protected var _container:ScreenContainer;
+      
+      protected var _gfx:Sprite;
+      
+      protected var _musicClass:Class;
+      
+      public function BaseScreen(param1:ScreenContainer, param2:Class = null, param3:Class = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.gameutils.gamemenus"),"ScreenContainer")
+            param QName(PackageNamespace(""),"Class")
+            param QName(PackageNamespace(""),"Class")
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 3
+               localcount 4
+               initscopedepth 9
+               maxscopedepth 10
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal1
+                  iftrue ofs000e
+                  pushstring "[Screen]constructor. You must specify a container."
+                  throw
+         ofs000e:
+                  getlocal0
+                  getlocal1
+                  initproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_container")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_musicClass")
+                  getlocal2
+                  iffalse ofs0037
+                  getlocal0
+                  getlocal2
+                  construct 0
+                  getlex QName(PackageNamespace("flash.display"),"Sprite")
+                  astypelate
+                  initproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_gfx")
+                  getlocal0
+                  callpropvoid QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"initGFX"), 0
+                  findpropstrict QName(PackageNamespace(""),"addChild")
+                  getlocal0
+                  getproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_gfx")
+                  callpropvoid QName(PackageNamespace(""),"addChild"), 1
+         ofs0037:
+                  getlocal0
+                  getproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_container")
+                  getproperty QName(PackageNamespace(""),"stage")
+                  iffalse ofs004c
+                  getlocal0
+                  pushnull
+                  callpropvoid QName(PrivateNamespace(null,"2"),"handleContainerAddedToStage"), 1
+                  jump ofs005d
+         ofs004c:
+                  getlocal0
+                  getproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_container")
+                  getlex QName(PackageNamespace("flash.events"),"Event")
+                  getproperty QName(PackageNamespace(""),"ADDED_TO_STAGE")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"2"),"handleContainerAddedToStage")
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         ofs005d:
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function show() : void
+      {
+         trait method QName(PackageNamespace(""),"show")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 6
+                  localcount 1
+                  initscopedepth 9
+                  maxscopedepth 10
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_container")
+                     getproperty QName(PackageNamespace(""),"stage")
+                     getlex QName(PackageNamespace("flash.events"),"KeyboardEvent")
+                     getproperty QName(PackageNamespace(""),"KEY_UP")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"2"),"handleKeyPress")
+                     pushfalse
+                     pushbyte 0
+                     pushtrue
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function hide() : void
+         {
+            trait method QName(PackageNamespace(""),"hide")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 1
+                     initscopedepth 9
+                     maxscopedepth 10
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_container")
+                        getproperty QName(PackageNamespace(""),"stage")
+                        getlex QName(PackageNamespace("flash.events"),"KeyboardEvent")
+                        getproperty QName(PackageNamespace(""),"KEY_UP")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"2"),"handleKeyPress")
+                        callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            protected function init() : void
+            {
+               trait method QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"init")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 9
+                        maxscopedepth 10
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               protected function initGFX() : void
+               {
+                  trait method QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"initGFX")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 2
+                           initscopedepth 9
+                           maxscopedepth 10
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce QName(PackageNamespace("flash.display"),"SimpleButton")
+                              setlocal1
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_gfx")
+                              iffalse ofs0032
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_gfx")
+                              pushstring "btnBack"
+                              callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                              getlex QName(PackageNamespace("flash.display"),"SimpleButton")
+                              astypelate
+                              coerce QName(PackageNamespace("flash.display"),"SimpleButton")
+                              setlocal1
+                              getlocal1
+                              iffalse ofs0032
+                              getlocal1
+                              getlex QName(PackageNamespace("flash.events"),"MouseEvent")
+                              getproperty QName(PackageNamespace(""),"CLICK")
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"handleClickBack")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                     ofs0032:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  protected function handleClickBack(param1:MouseEvent) : void
+                  {
+                     trait method QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"handleClickBack")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("flash.events"),"MouseEvent")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 9
+                              maxscopedepth 10
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"_container")
+                                 pushstring "MainMenu"
+                                 callpropvoid QName(PackageNamespace(""),"goToScreen"), 1
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     protected function onKeyPressed(param1:KeyboardEvent = null) : void
+                     {
+                        trait method QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"onKeyPressed")
+                           dispid 0
+                           method
+                              name null
+                              flag HAS_OPTIONAL
+                              param QName(PackageNamespace("flash.events"),"KeyboardEvent")
+                              optional Null()
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 2
+                                 initscopedepth 9
+                                 maxscopedepth 10
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function handleKeyPress(param1:KeyboardEvent) : void
+                        {
+                           trait method QName(PrivateNamespace(null,"2"),"handleKeyPress")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace("flash.events"),"KeyboardEvent")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 2
+                                    initscopedepth 9
+                                    maxscopedepth 10
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getlocal1
+                                       callpropvoid QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"onKeyPressed"), 1
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function handleContainerAddedToStage(param1:Event) : void
+                           {
+                              trait method QName(PrivateNamespace(null,"2"),"handleContainerAddedToStage")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("flash.events"),"Event")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 3
+                                       localcount 2
+                                       initscopedepth 9
+                                       maxscopedepth 10
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          findpropstrict QName(PackageNamespace(""),"removeEventListener")
+                                          getlex QName(PackageNamespace("flash.events"),"Event")
+                                          getproperty QName(PackageNamespace(""),"ADDED_TO_STAGE")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"2"),"handleContainerAddedToStage")
+                                          callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                          getlocal0
+                                          callpropvoid QName(ProtectedNamespace("com.miniclip.gameutils.gamemenus:BaseScreen"),"init"), 0
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 8
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("BaseScreen",[PackageNamespace("com.miniclip.gameutils.gamemenus")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                 pushscope
+                                 getlex QName(PackageNamespace("flash.display"),"DisplayObject")
+                                 pushscope
+                                 getlex QName(PackageNamespace("flash.display"),"InteractiveObject")
+                                 pushscope
+                                 getlex QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+                                 pushscope
+                                 getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                 pushscope
+                                 getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                 newclass 3
+                                 popscope
+                                 popscope
+                                 popscope
+                                 popscope
+                                 popscope
+                                 popscope
+                                 initproperty QName(PackageNamespace("com.miniclip.gameutils.gamemenus"),"BaseScreen")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

@@ -1,0 +1,880 @@
+package com.miniclip.scrapattack.sound.soundpools
+{
+   import com.miniclip.scrapattack.sound.SoundEntity;
+   import com.miniclip.scrapattack.sound.SoundLoader;
+   import com.miniclip.scrapattack.sound.SoundPlaying;
+   import com.miniclip.scrapattack.sound.SoundProperties;
+   import flash.events.ErrorEvent;
+   import flash.events.Event;
+   import flash.media.SoundChannel;
+   import flash.media.SoundTransform;
+   import flash.utils.Dictionary;
+   
+   public class SoundPool
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      protected var _soundEntities:Dictionary;
+      
+      protected var _playingSounds:Vector.<SoundPlaying>;
+      
+      protected var _cachedPlayRequests:Dictionary;
+      
+      protected var _volume:Number = 1;
+      
+      protected var _isPaused:Boolean = false;
+      
+      private var _unpausedVolume:Number;
+      
+      public function SoundPool()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 3
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                  pushtrue
+                  constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 1
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_soundEntities")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                  applytype 1
+                  construct 0
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                  constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 0
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_cachedPlayRequests")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function loadSound(param1:SoundProperties) : void
+      {
+         trait method QName(PackageNamespace(""),"loadSound")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundProperties")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 6
+                  localcount 3
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundLoader")
+                     getlocal1
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundLoader"), 1
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundLoader")
+                     setlocal2
+                     getlocal2
+                     getlex QName(PackageNamespace("flash.events"),"Event")
+                     getproperty QName(PackageNamespace(""),"COMPLETE")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"17"),"handleSoundLoaded")
+                     pushfalse
+                     pushbyte 0
+                     pushtrue
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                     getlocal2
+                     getlex QName(PackageNamespace("flash.events"),"ErrorEvent")
+                     getproperty QName(PackageNamespace(""),"ERROR")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"17"),"handleSoundLoadError")
+                     pushfalse
+                     pushbyte 0
+                     pushtrue
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                     getlocal2
+                     callpropvoid QName(PackageNamespace(""),"load"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         protected function addSoundEntity(param1:SoundEntity) : void
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"addSoundEntity")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_soundEntities")
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"properties")
+                        getproperty QName(PackageNamespace(""),"name")
+                        getlocal1
+                        setproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function getSoundEntity(param1:String) : SoundEntity
+            {
+               trait method QName(PackageNamespace(""),"getSoundEntity")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"String")
+                     returns QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_soundEntities")
+                           getlocal1
+                           getproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function play(param1:String, param2:Number = -1) : void
+               {
+                  trait method QName(PackageNamespace(""),"play")
+                     dispid 0
+                     method
+                        name null
+                        flag HAS_OPTIONAL
+                        param QName(PackageNamespace(""),"String")
+                        param QName(PackageNamespace(""),"Number")
+                        optional Integer(-1)
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 4
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"getSoundEntity"), 1
+                              coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                              setlocal3
+                              getlocal3
+                              pushnull
+                              ifne ofs001b
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_cachedPlayRequests")
+                              getlocal1
+                              pushtrue
+                              setproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                              returnvoid
+                     ofs001b:
+                              getlocal0
+                              getlocal3
+                              getlocal2
+                              callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"playSoundInfo"), 2
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function stop(param1:String) : void
+                  {
+                     trait method QName(PackageNamespace(""),"stop")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"String")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 5
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                 setlocal 4
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                 callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 0
+                                 coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")>)
+                                 setlocal2
+                                 pushbyte 0
+                                 setlocal3
+                                 jump ofs0041
+                        ofs0019:
+                                 label
+                                 getlocal2
+                                 getlocal3
+                                 getproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                 coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                 dup
+                                 setlocal 4
+                                 getproperty QName(PackageNamespace(""),"soundEntity")
+                                 getproperty QName(PackageNamespace(""),"properties")
+                                 getproperty QName(PackageNamespace(""),"name")
+                                 getlocal1
+                                 ifne ofs003f
+                                 getlocal 4
+                                 callpropvoid QName(PackageNamespace(""),"stop"), 0
+                                 getlocal0
+                                 getlocal 4
+                                 callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"removeSoundPlaying"), 1
+                        ofs003f:
+                                 inclocal_i 3
+                        ofs0041:
+                                 getlocal3
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"length")
+                                 iflt ofs0019
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     protected function playSoundInfo(param1:SoundEntity, param2:Number = -1) : SoundPlaying
+                     {
+                        trait method QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"playSoundInfo")
+                           dispid 0
+                           method
+                              name null
+                              flag HAS_OPTIONAL
+                              param QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                              param QName(PackageNamespace(""),"Number")
+                              optional Integer(-1)
+                              returns QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                              
+                              body
+                                 maxstack 4
+                                 localcount 6
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    findpropstrict QName(PackageNamespace("flash.media"),"SoundTransform")
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"properties")
+                                    getproperty QName(PackageNamespace(""),"volume")
+                                    getlocal0
+                                    getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_volume")
+                                    multiply
+                                    constructprop QName(PackageNamespace("flash.media"),"SoundTransform"), 1
+                                    coerce QName(PackageNamespace("flash.media"),"SoundTransform")
+                                    setlocal3
+                                    getlocal2
+                                    pushbyte -1
+                                    ifne ofs002c
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"properties")
+                                    getproperty QName(PackageNamespace(""),"position")
+                                    convert_d
+                                    jump ofs002e
+                           ofs002c:
+                                    getlocal2
+                                    convert_d
+                           ofs002e:
+                                    convert_d
+                                    setlocal2
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"sound")
+                                    getlocal2
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"properties")
+                                    getproperty QName(PackageNamespace(""),"loop")
+                                    iffalse ofs0046
+                                    pushint 16777215
+                                    jump ofs0048
+                           ofs0046:
+                                    pushbyte 0
+                           ofs0048:
+                                    getlocal3
+                                    callproperty QName(PackageNamespace(""),"play"), 3
+                                    coerce QName(PackageNamespace("flash.media"),"SoundChannel")
+                                    dup
+                                    setlocal 4
+                                    pushnull
+                                    ifne ofs0059
+                                    pushnull
+                                    returnvalue
+                           ofs0059:
+                                    findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                    getlocal1
+                                    getlocal 4
+                                    constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying"), 2
+                                    coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                    setlocal 5
+                                    getlocal0
+                                    getlocal 5
+                                    callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"addSoundPlaying"), 1
+                                    getlocal 5
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function handleSoundLoaded(param1:Event) : void
+                        {
+                           trait method QName(PrivateNamespace(null,"17"),"handleSoundLoaded")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace("flash.events"),"Event")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 4
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal1
+                                       getproperty QName(PackageNamespace(""),"target")
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundLoader")
+                                       astypelate
+                                       coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundLoader")
+                                       setlocal2
+                                       getlocal2
+                                       getlex QName(PackageNamespace("flash.events"),"Event")
+                                       getproperty QName(PackageNamespace(""),"COMPLETE")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"17"),"handleSoundLoaded")
+                                       callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                       getlocal0
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"soundEntity")
+                                       callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"addSoundEntity"), 1
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"properties")
+                                       getproperty QName(PackageNamespace(""),"name")
+                                       coerce_s
+                                       setlocal3
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_cachedPlayRequests")
+                                       getlocal3
+                                       getproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                       pushtrue
+                                       ifne ofs0053
+                                       getlocal0
+                                       getlocal3
+                                       callpropvoid QName(PackageNamespace(""),"play"), 1
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_cachedPlayRequests")
+                                       getlocal3
+                                       pushnull
+                                       setproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_cachedPlayRequests")
+                                       getlocal3
+                                       deleteproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                       pop
+                              ofs0053:
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function handleSoundLoadError(param1:ErrorEvent) : void
+                           {
+                              trait method QName(PrivateNamespace(null,"17"),"handleSoundLoadError")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("flash.events"),"ErrorEvent")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 3
+                                       localcount 4
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"currentTarget")
+                                          getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundLoader")
+                                          astypelate
+                                          coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundLoader")
+                                          setlocal2
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"properties")
+                                          getproperty QName(PackageNamespace(""),"name")
+                                          coerce_s
+                                          setlocal3
+                                          getlocal0
+                                          getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_cachedPlayRequests")
+                                          getlocal3
+                                          getproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                          pushtrue
+                                          ifne ofs0036
+                                          getlocal0
+                                          getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_cachedPlayRequests")
+                                          getlocal3
+                                          pushnull
+                                          setproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                          getlocal0
+                                          getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_cachedPlayRequests")
+                                          getlocal3
+                                          deleteproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                          pop
+                                 ofs0036:
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function handleSoundPlayingComplete(param1:Event) : void
+                              {
+                                 trait method QName(PrivateNamespace(null,"17"),"handleSoundPlayingComplete")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("flash.events"),"Event")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 3
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal1
+                                             getproperty QName(PackageNamespace(""),"target")
+                                             getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                             astypelate
+                                             coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                             setlocal2
+                                             getlocal0
+                                             getlocal2
+                                             callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"removeSoundPlaying"), 1
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function setVolume(param1:Number) : void
+                                 {
+                                    trait method QName(PackageNamespace(""),"setVolume")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"Number")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 4
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                pushnull
+                                                coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                setlocal3
+                                                getlocal0
+                                                getlocal1
+                                                initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_volume")
+                                                pushbyte 0
+                                                setlocal2
+                                                jump ofs0030
+                                       ofs0012:
+                                                label
+                                                getlocal0
+                                                getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                                getlocal2
+                                                getproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                                coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                setlocal3
+                                                getlocal3
+                                                getlocal3
+                                                getproperty QName(PackageNamespace(""),"soundEntity")
+                                                getproperty QName(PackageNamespace(""),"properties")
+                                                getproperty QName(PackageNamespace(""),"volume")
+                                                getlocal1
+                                                multiply
+                                                setproperty QName(PackageNamespace(""),"volume")
+                                                inclocal_i 2
+                                       ofs0030:
+                                                getlocal2
+                                                getlocal0
+                                                getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                                getproperty QName(PackageNamespace(""),"length")
+                                                iflt ofs0012
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function pause(param1:Boolean) : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"pause")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"Boolean")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 2
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_isPaused")
+                                                   getlocal1
+                                                   ifne ofs000c
+                                                   returnvoid
+                                          ofs000c:
+                                                   getlocal0
+                                                   getlocal1
+                                                   initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_isPaused")
+                                                   getlocal1
+                                                   iffalse ofs0029
+                                                   getlocal0
+                                                   getlocal0
+                                                   getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_volume")
+                                                   initproperty QName(PrivateNamespace(null,"17"),"_unpausedVolume")
+                                                   getlocal0
+                                                   pushbyte 0
+                                                   callpropvoid QName(PackageNamespace(""),"setVolume"), 1
+                                                   jump ofs0032
+                                          ofs0029:
+                                                   getlocal0
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"17"),"_unpausedVolume")
+                                                   callpropvoid QName(PackageNamespace(""),"setVolume"), 1
+                                          ofs0032:
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function stopAll() : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"stopAll")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 4
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                      setlocal3
+                                                      getlocal0
+                                                      getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                                      callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 0
+                                                      coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")>)
+                                                      setlocal1
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      jump ofs002e
+                                             ofs0018:
+                                                      label
+                                                      getlocal1
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                                      coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                      setlocal3
+                                                      getlocal3
+                                                      callpropvoid QName(PackageNamespace(""),"stop"), 0
+                                                      getlocal0
+                                                      getlocal3
+                                                      callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"removeSoundPlaying"), 1
+                                                      inclocal_i 2
+                                             ofs002e:
+                                                      getlocal2
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs0018
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          protected function getSoundsPlaying(param1:String) : Vector.<SoundPlaying>
+                                          {
+                                             trait method QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"getSoundsPlaying")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"String")
+                                                   returns TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")>)
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 5
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         pushnull
+                                                         coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                         setlocal 4
+                                                         getlex Multiname("Vector",[PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                                         getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                         applytype 1
+                                                         construct 0
+                                                         coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")>)
+                                                         setlocal2
+                                                         pushbyte 0
+                                                         setlocal3
+                                                         jump ofs0042
+                                                ofs001a:
+                                                         label
+                                                         getlocal0
+                                                         getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                                         getlocal3
+                                                         getproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                                         getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                         astypelate
+                                                         coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                         dup
+                                                         setlocal 4
+                                                         getproperty QName(PackageNamespace(""),"soundEntity")
+                                                         getproperty QName(PackageNamespace(""),"properties")
+                                                         getproperty QName(PackageNamespace(""),"name")
+                                                         getlocal1
+                                                         ifne ofs0040
+                                                         getlocal2
+                                                         getlocal 4
+                                                         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                ofs0040:
+                                                         inclocal_i 3
+                                                ofs0042:
+                                                         getlocal3
+                                                         getlocal0
+                                                         getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                                         getproperty QName(PackageNamespace(""),"length")
+                                                         iflt ofs001a
+                                                         getlocal2
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             protected function addSoundPlaying(param1:SoundPlaying) : void
+                                             {
+                                                trait method QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"addSoundPlaying")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 6
+                                                         localcount 2
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal1
+                                                            getlex QName(PackageNamespace("flash.events"),"Event")
+                                                            getproperty QName(PackageNamespace(""),"COMPLETE")
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"17"),"handleSoundPlayingComplete")
+                                                            pushfalse
+                                                            pushbyte 0
+                                                            pushtrue
+                                                            callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                                            getlocal0
+                                                            getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                                            getlocal1
+                                                            callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                protected function removeSoundPlaying(param1:SoundPlaying) : Boolean
+                                                {
+                                                   trait method QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"removeSoundPlaying")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                         returns QName(PackageNamespace(""),"Boolean")
+                                                         
+                                                         body
+                                                            maxstack 3
+                                                            localcount 4
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               pushnull
+                                                               coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                               setlocal3
+                                                               pushbyte 0
+                                                               setlocal2
+                                                               jump ofs003f
+                                                      ofs000d:
+                                                               label
+                                                               getlocal0
+                                                               getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                                               getlocal2
+                                                               getproperty MultinameL([PrivateNamespace(null,"17"),ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),PrivateNamespace(null,"277"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),PackageInternalNs("com.miniclip.scrapattack.sound.soundpools"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("com.miniclip.scrapattack.sound.soundpools:SoundPool"),StaticProtectedNs("Object")])
+                                                               getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                               astypelate
+                                                               coerce QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundPlaying")
+                                                               setlocal3
+                                                               getlocal3
+                                                               getlocal1
+                                                               ifne ofs003d
+                                                               getlocal1
+                                                               getlex QName(PackageNamespace("flash.events"),"Event")
+                                                               getproperty QName(PackageNamespace(""),"COMPLETE")
+                                                               getlocal0
+                                                               getproperty QName(PrivateNamespace(null,"17"),"handleSoundPlayingComplete")
+                                                               callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                               getlocal0
+                                                               getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                                               getlocal2
+                                                               pushbyte 1
+                                                               callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"splice"), 2
+                                                               pushtrue
+                                                               returnvalue
+                                                      ofs003d:
+                                                               inclocal_i 2
+                                                      ofs003f:
+                                                               getlocal2
+                                                               getlocal0
+                                                               getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.sound.soundpools:SoundPool"),"_playingSounds")
+                                                               getproperty QName(PackageNamespace(""),"length")
+                                                               iflt ofs000d
+                                                               pushfalse
+                                                               returnvalue
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                }
+                                             }
+                                             
+                                             method
+                                                name null
+                                                returns null
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 1
+                                                   initscopedepth 1
+                                                   maxscopedepth 3
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      findpropstrict Multiname("SoundPool",[PackageNamespace("com.miniclip.scrapattack.sound.soundpools")])
+                                                      getlex QName(PackageNamespace(""),"Object")
+                                                      pushscope
+                                                      getlex QName(PackageNamespace(""),"Object")
+                                                      newclass 37
+                                                      popscope
+                                                      initproperty QName(PackageNamespace("com.miniclip.scrapattack.sound.soundpools"),"SoundPool")
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                             

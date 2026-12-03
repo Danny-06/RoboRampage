@@ -1,0 +1,705 @@
+package com.miniclip.scrapattack.hud
+{
+   import com.miniclip.scrapattack.gadgets.UpgradeableGun;
+   import flash.display.MovieClip;
+   import flash.text.AntiAliasType;
+   import flash.text.TextField;
+   
+   public class PowerBar
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _asset:MovieClip;
+      
+      private var _name:String;
+      
+      private var _gun:UpgradeableGun;
+      
+      private var _level:int = -1;
+      
+      private var txt_original_x:Number;
+      
+      private var txt_original_width:Number;
+      
+      public function PowerBar(param1:MovieClip, param2:String, param3:UpgradeableGun)
+      {
+         method
+            name null
+            param QName(PackageNamespace("flash.display"),"MovieClip")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"UpgradeableGun")
+            returns null
+            
+            body
+               maxstack 5
+               localcount 7
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"175"),"_asset")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"175"),"_name")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"175"),"_gun")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"175"),"_asset")
+                  pushnull
+                  ifne ofs0030
+                  findpropstrict QName(PackageNamespace(""),"Error")
+                  pushstring "asset was null: "
+                  getlocal1
+                  add
+                  pushstring ","
+                  add
+                  getlocal3
+                  add
+                  constructprop QName(PackageNamespace(""),"Error"), 1
+                  throw
+         ofs0030:
+                  getlocal0
+                  callproperty QName(PrivateNamespace(null,"175"),"getMain"), 0
+                  coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                  dup
+                  setlocal 4
+                  pushstring "txt_top"
+                  callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                  getlex QName(PackageNamespace("flash.text"),"TextField")
+                  astypelate
+                  coerce QName(PackageNamespace("flash.text"),"TextField")
+                  setlocal 5
+                  getlocal 4
+                  pushstring "txt_bottom"
+                  callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                  getlex QName(PackageNamespace("flash.text"),"TextField")
+                  astypelate
+                  coerce QName(PackageNamespace("flash.text"),"TextField")
+                  setlocal 6
+                  getlocal 5
+                  pushtrue
+                  setproperty QName(PackageNamespace(""),"embedFonts")
+                  getlocal 5
+                  getlex QName(PackageNamespace("flash.text"),"AntiAliasType")
+                  getproperty QName(PackageNamespace(""),"ADVANCED")
+                  setproperty QName(PackageNamespace(""),"antiAliasType")
+                  getlocal 5
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.hud"),"HUD")
+                  pushint 16777215
+                  pushbyte 14
+                  pushbyte -2
+                  callproperty QName(PackageNamespace(""),"createTextFormat"), 3
+                  setproperty QName(PackageNamespace(""),"defaultTextFormat")
+                  getlocal 6
+                  pushtrue
+                  setproperty QName(PackageNamespace(""),"embedFonts")
+                  getlocal 6
+                  getlex QName(PackageNamespace("flash.text"),"AntiAliasType")
+                  getproperty QName(PackageNamespace(""),"ADVANCED")
+                  setproperty QName(PackageNamespace(""),"antiAliasType")
+                  getlocal 6
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.hud"),"HUD")
+                  pushint 16777215
+                  pushbyte 14
+                  pushbyte -2
+                  callproperty QName(PackageNamespace(""),"createTextFormat"), 3
+                  setproperty QName(PackageNamespace(""),"defaultTextFormat")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"175"),"_asset")
+                  pushfalse
+                  setproperty QName(PackageNamespace(""),"visible")
+                  getlocal0
+                  getlocal0
+                  callproperty QName(PrivateNamespace(null,"175"),"getMain"), 0
+                  pushstring "txt_top"
+                  callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                  getproperty QName(PackageNamespace(""),"x")
+                  initproperty QName(PrivateNamespace(null,"175"),"txt_original_x")
+                  getlocal0
+                  getlocal0
+                  callproperty QName(PrivateNamespace(null,"175"),"getMain"), 0
+                  pushstring "txt_top"
+                  callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                  getproperty QName(PackageNamespace(""),"width")
+                  initproperty QName(PrivateNamespace(null,"175"),"txt_original_width")
+                  getlocal0
+                  callpropvoid QName(PrivateNamespace(null,"175"),"updateLevel"), 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function updateLevel() : void
+      {
+         trait method QName(PrivateNamespace(null,"175"),"updateLevel")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 4
+                  localcount 11
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal 7
+                     pushnull
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal 8
+                     pushnull
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal 9
+                     pushnull
+                     coerce QName(PackageNamespace("flash.text"),"TextField")
+                     setlocal 10
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"_gun")
+                     getproperty QName(PackageNamespace(""),"upgradeLevel")
+                     initproperty QName(PrivateNamespace(null,"175"),"_level")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"_asset")
+                     pushbyte 10
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"_level")
+                     decrement
+                     multiply
+                     callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"175"),"getMain"), 0
+                     pushstring "mc_infinity"
+                     callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal1
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"175"),"getMain"), 0
+                     pushstring "txt_top"
+                     callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                     getlex QName(PackageNamespace("flash.text"),"TextField")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.text"),"TextField")
+                     setlocal2
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"175"),"getMain"), 0
+                     pushstring "txt_bottom"
+                     callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                     getlex QName(PackageNamespace("flash.text"),"TextField")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.text"),"TextField")
+                     setlocal3
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"175"),"getMain"), 0
+                     pushstring "mc_bg"
+                     callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     dup
+                     setlocal 4
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"_level")
+                     callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"width")
+                     pushbyte 2
+                     divide
+                     pushbyte 2
+                     add
+                     convert_d
+                     setlocal 5
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"_level")
+                     pushbyte 1
+                     ifne ofs00dd
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"_name")
+                     callpropvoid QName(PrivateNamespace(null,"175"),"setText"), 1
+                     getlocal2
+                     pushstring "center"
+                     setproperty QName(PackageNamespace(""),"autoSize")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"width")
+                     add
+                     pushbyte 6
+                     subtract
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal1
+                     pushtrue
+                     setproperty QName(PackageNamespace(""),"visible")
+                     getlocal2
+                     pushstring "none"
+                     setproperty QName(PackageNamespace(""),"autoSize")
+                     getlocal2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"txt_original_x")
+                     getlocal 5
+                     subtract
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"txt_original_width")
+                     setproperty QName(PackageNamespace(""),"width")
+                     jump ofs011e
+            ofs00dd:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"_level")
+                     pushbyte 0
+                     ifeq ofs011e
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"_name")
+                     pushstring "  "
+                     add
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"_level")
+                     add
+                     callpropvoid QName(PrivateNamespace(null,"175"),"setText"), 1
+                     getlocal2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"txt_original_x")
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"175"),"txt_original_width")
+                     setproperty QName(PackageNamespace(""),"width")
+                     getlocal3
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"x")
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal3
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"width")
+                     setproperty QName(PackageNamespace(""),"width")
+                     getlocal1
+                     pushfalse
+                     setproperty QName(PackageNamespace(""),"visible")
+            ofs011e:
+                     pushbyte 1
+                     setlocal 6
+                     jump ofs017e
+            ofs0126:
+                     label
+                     getlocal0
+                     getlocal 6
+                     callproperty QName(PrivateNamespace(null,"175"),"getLevelBar"), 1
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     dup
+                     setlocal 7
+                     pushnull
+                     ifeq ofs017c
+                     getlocal 7
+                     pushstring "mc_bg"
+                     callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal 8
+                     getlocal 7
+                     pushstring "mc_infinity"
+                     callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal 9
+                     getlocal 7
+                     pushstring "txt_top"
+                     callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                     getlex QName(PackageNamespace("flash.text"),"TextField")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.text"),"TextField")
+                     setlocal 10
+                     getlocal 8
+                     getlocal 6
+                     callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+                     getlocal 9
+                     pushfalse
+                     setproperty QName(PackageNamespace(""),"visible")
+                     getlocal 10
+                     pushfalse
+                     setproperty QName(PackageNamespace(""),"visible")
+            ofs017c:
+                     inclocal_i 6
+            ofs017e:
+                     getlocal 6
+                     pushbyte 4
+                     ifle ofs0126
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function update() : void
+         {
+            trait method QName(PackageNamespace(""),"update")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 5
+                     localcount 3
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                        setlocal1
+                        pushbyte 0
+                        setlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"175"),"_level")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"175"),"_gun")
+                        getproperty QName(PackageNamespace(""),"upgradeLevel")
+                        ifeq ofs0021
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"175"),"updateLevel"), 0
+                        jump ofs0088
+               ofs0021:
+                        pushbyte 1
+                        setlocal2
+                        jump ofs0052
+               ofs0028:
+                        label
+                        getlocal0
+                        getlocal2
+                        callproperty QName(PrivateNamespace(null,"175"),"getLevelBar"), 1
+                        coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                        setlocal1
+                        getlocal1
+                        pushnull
+                        ifeq ofs0050
+                        getlocal0
+                        getlocal1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"175"),"_gun")
+                        getlocal2
+                        callproperty QName(PackageNamespace(""),"getAmmo"), 1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"175"),"_gun")
+                        getlocal2
+                        callproperty QName(PackageNamespace(""),"getMaxAmmo"), 1
+                        callpropvoid QName(PrivateNamespace(null,"175"),"setPercentage"), 3
+               ofs0050:
+                        inclocal_i 2
+               ofs0052:
+                        getlocal2
+                        pushbyte 4
+                        ifle ofs0028
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"175"),"_asset")
+                        pushstring "main"
+                        callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                        getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                        astypelate
+                        coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                        setlocal1
+                        getlocal0
+                        getlocal1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"175"),"_gun")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"175"),"_level")
+                        callproperty QName(PackageNamespace(""),"getAmmo"), 1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"175"),"_gun")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"175"),"_level")
+                        callproperty QName(PackageNamespace(""),"getMaxAmmo"), 1
+                        callpropvoid QName(PrivateNamespace(null,"175"),"setPercentage"), 3
+               ofs0088:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function setPercentage(param1:MovieClip, param2:int, param3:int) : void
+            {
+               trait method QName(PrivateNamespace(null,"175"),"setPercentage")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("flash.display"),"MovieClip")
+                     param QName(PackageNamespace(""),"int")
+                     param QName(PackageNamespace(""),"int")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 6
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushbyte 0
+                           setlocal 4
+                           pushbyte 0
+                           setlocal 5
+                           getlocal2
+                           pushbyte -1
+                           ifne ofs0019
+                           pushbyte 0
+                           setlocal 4
+                           jump ofs0031
+                  ofs0019:
+                           getlex QName(PackageNamespace(""),"Math")
+                           getlocal2
+                           getlocal3
+                           divide
+                           pushbyte 100
+                           multiply
+                           callproperty QName(PackageNamespace(""),"round"), 1
+                           convert_i
+                           setlocal 5
+                           pushbyte 100
+                           getlocal 5
+                           subtract
+                           convert_i
+                           setlocal 4
+                  ofs0031:
+                           getlocal1
+                           getlocal 4
+                           callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function getLevelBar(param1:int) : MovieClip
+               {
+                  trait method QName(PrivateNamespace(null,"175"),"getLevelBar")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"int")
+                        returns QName(PackageNamespace("flash.display"),"MovieClip")
+                        
+                        body
+                           maxstack 3
+                           localcount 3
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"175"),"_asset")
+                              pushstring "level"
+                              getlocal1
+                              add
+                              callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                              getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                              astypelate
+                              coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                              setlocal2
+                              getlocal2
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function getMain() : MovieClip
+                  {
+                     trait method QName(PrivateNamespace(null,"175"),"getMain")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace("flash.display"),"MovieClip")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"175"),"_asset")
+                                 pushstring "main"
+                                 callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                 getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                                 astypelate
+                                 coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                                 setlocal1
+                                 getlocal1
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function setText(param1:String) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"175"),"setText")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"String")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 5
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    callproperty QName(PrivateNamespace(null,"175"),"getMain"), 0
+                                    coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                                    setlocal2
+                                    getlocal2
+                                    pushstring "txt_top"
+                                    callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                    getlex QName(PackageNamespace("flash.text"),"TextField")
+                                    astypelate
+                                    coerce QName(PackageNamespace("flash.text"),"TextField")
+                                    setlocal3
+                                    getlocal2
+                                    pushstring "txt_bottom"
+                                    callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                    getlex QName(PackageNamespace("flash.text"),"TextField")
+                                    astypelate
+                                    coerce QName(PackageNamespace("flash.text"),"TextField")
+                                    setlocal 4
+                                    getlocal3
+                                    getlocal1
+                                    setproperty QName(PackageNamespace(""),"text")
+                                    getlocal 4
+                                    getlocal1
+                                    setproperty QName(PackageNamespace(""),"text")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function get gun() : UpgradeableGun
+                        {
+                           trait getter QName(PackageNamespace(""),"gun")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"UpgradeableGun")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"175"),"_gun")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function get asset() : MovieClip
+                           {
+                              trait getter QName(PackageNamespace(""),"asset")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace("flash.display"),"MovieClip")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"175"),"_asset")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 3
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("PowerBar",[PackageNamespace("com.miniclip.scrapattack.hud")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 newclass 325
+                                 popscope
+                                 initproperty QName(PackageNamespace("com.miniclip.scrapattack.hud"),"PowerBar")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

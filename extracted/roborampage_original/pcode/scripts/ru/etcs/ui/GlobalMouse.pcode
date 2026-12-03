@@ -1,0 +1,723 @@
+package ru.etcs.ui
+{
+   import flash.display.Loader;
+   import flash.events.AsyncErrorEvent;
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   import flash.events.StatusEvent;
+   import flash.net.LocalConnection;
+   import flash.utils.ByteArray;
+   import ru.etcs.events.GlobalMouseEvent;
+   
+   public class GlobalMouse
+   {
+      
+      private static var dispatcher:EventDispatcher;
+      
+      private static var loader:Loader;
+      
+      private static var connection:LocalConnection;
+      
+      private static var bytes:ByteArray;
+      
+      private static var initialized:Boolean = false;
+      
+      private static var connectionName:String;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PrivateNamespace(null,"267"),"initialized")
+               pushfalse
+               setproperty QName(PrivateNamespace(null,"267"),"initialized")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function GlobalMouse()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private static function init() : void
+      {
+         trait method QName(PrivateNamespace(null,"267"),"init")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 6
+                  localcount 4
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     getproperty QName(PrivateNamespace(null,"267"),"initialized")
+                     iffalse ofs000d
+                     returnvoid
+            ofs000d:
+                     pushstring "43575309DC020000789C9590C14EC24014456FA7C50E22220A764363E20EE3CEA50B480071019A901097A669274252A68456E5135CB1ECC68DDFE007F92B38AF039198886116CDBC7BDF3D6FFAE6C83D02A50FE0CC40BB0C755A6CB95C36CC4F06BC7DE114A18F5EE47B612B9252F8C9389290DE4460123DC7A2D7422C923BAA23D9918998DDCCA8F0C32826A94F4DEDE85502973A41C5AD278350CC545406EBA6E154FBC3E9DA5D19FDE865358C6EBFCC879110A176B3EBDACE4C7841D01BC789904AA13777E6FEC8934FEA79FA5F9016C1B187D5E146D34D2D70C64D3765CAA9D1D75A140103EC02469CCC70051273EF394AB8480B1B791DD81B3859CBB5A36996E1DEFFE0EC05A75E5627920DCEED8A2ACFC9CA77B55025A14BD97DCE6A691EB6A914CBE08581B3413AD88554DC463ADC8554DA463A5A946859661D2C1061E2A1F10F502B0C16CBE0E53FE1366C83767C9CCD39513BCE8357B4A66757070E9AAAFC068E7B8A4A"
+                     setlocal1
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"length")
+                     convert_u
+                     setlocal2
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     findpropstrict QName(PackageNamespace("flash.utils"),"ByteArray")
+                     constructprop QName(PackageNamespace("flash.utils"),"ByteArray"), 0
+                     setproperty QName(PrivateNamespace(null,"267"),"bytes")
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     findpropstrict QName(PackageNamespace("flash.events"),"EventDispatcher")
+                     constructprop QName(PackageNamespace("flash.events"),"EventDispatcher"), 0
+                     setproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                     pushbyte 0
+                     convert_u
+                     setlocal3
+                     jump ofs005b
+            ofs0039:
+                     label
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     getproperty QName(PrivateNamespace(null,"267"),"bytes")
+                     findpropstrict QName(PackageNamespace(""),"Number")
+                     pushstring "0x"
+                     getlocal1
+                     getlocal3
+                     pushbyte 2
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                     add
+                     callproperty QName(PackageNamespace(""),"Number"), 1
+                     callpropvoid QName(PackageNamespace(""),"writeByte"), 1
+                     getlocal3
+                     pushbyte 2
+                     add
+                     convert_u
+                     setlocal3
+            ofs005b:
+                     getlocal3
+                     getlocal2
+                     iflt ofs0039
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     findpropstrict QName(PackageNamespace("flash.display"),"Loader")
+                     constructprop QName(PackageNamespace("flash.display"),"Loader"), 0
+                     setproperty QName(PrivateNamespace(null,"267"),"loader")
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     getproperty QName(PrivateNamespace(null,"267"),"loader")
+                     getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                     getlex QName(PackageNamespace("flash.events"),"Event")
+                     getproperty QName(PackageNamespace(""),"COMPLETE")
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     getproperty QName(PrivateNamespace(null,"267"),"completeHandler")
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     getproperty QName(PrivateNamespace(null,"267"),"loader")
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     getproperty QName(PrivateNamespace(null,"267"),"bytes")
+                     callpropvoid QName(PackageNamespace(""),"loadBytes"), 1
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     pushstring "mouseLC_"
+                     findpropstrict QName(PackageNamespace(""),"Date")
+                     constructprop QName(PackageNamespace(""),"Date"), 0
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getTime"), 0
+                     add
+                     setproperty QName(PrivateNamespace(null,"267"),"connectionName")
+                     getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                     pushtrue
+                     setproperty QName(PrivateNamespace(null,"267"),"initialized")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private static function completeHandler(param1:Event) : void
+         {
+            trait method QName(PrivateNamespace(null,"267"),"completeHandler")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace("flash.events"),"Event")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                        findpropstrict QName(PackageNamespace("flash.net"),"LocalConnection")
+                        constructprop QName(PackageNamespace("flash.net"),"LocalConnection"), 0
+                        setproperty QName(PrivateNamespace(null,"267"),"connection")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private static function statusHandler(param1:StatusEvent) : void
+            {
+               trait method QName(PrivateNamespace(null,"267"),"statusHandler")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     param QName(PackageNamespace("flash.events"),"StatusEvent")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 1
+                        localcount 2
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private static function anyncErrorHandler(param1:AsyncErrorEvent) : void
+               {
+                  trait method QName(PrivateNamespace(null,"267"),"anyncErrorHandler")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        param QName(PackageNamespace("flash.events"),"AsyncErrorEvent")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 1
+                           localcount 2
+                           initscopedepth 3
+                           maxscopedepth 4
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public static function mouseUpHandler(param1:String = null) : void
+                  {
+                     trait method QName(PackageNamespace(""),"mouseUpHandler")
+                        flag FINAL
+                        dispid 7
+                        method
+                           name null
+                           flag HAS_OPTIONAL
+                           param QName(PackageNamespace(""),"String")
+                           optional Null()
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 14
+                              localcount 6
+                              initscopedepth 3
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal1
+                                 pushstring ","
+                                 callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                 coerce QName(PackageNamespace(""),"Array")
+                                 setlocal2
+                                 findpropstrict QName(PackageNamespace(""),"Number")
+                                 getlocal2
+                                 pushbyte 0
+                                 getproperty MultinameL([PrivateNamespace(null,"267"),PackageNamespace("ru.etcs.ui"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"430"),PackageInternalNs("ru.etcs.ui"),ProtectedNamespace("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"Number"), 1
+                                 convert_d
+                                 setlocal3
+                                 findpropstrict QName(PackageNamespace(""),"Number")
+                                 getlocal2
+                                 pushbyte 1
+                                 getproperty MultinameL([PrivateNamespace(null,"267"),PackageNamespace("ru.etcs.ui"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"430"),PackageInternalNs("ru.etcs.ui"),ProtectedNamespace("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("Object")])
+                                 callproperty QName(PackageNamespace(""),"Number"), 1
+                                 convert_d
+                                 setlocal 4
+                                 findpropstrict QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                 getlex QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                 getproperty QName(PackageNamespace(""),"MOUSE_UP")
+                                 pushtrue
+                                 pushfalse
+                                 getlocal3
+                                 getlocal 4
+                                 getlocal3
+                                 getlocal 4
+                                 pushnull
+                                 pushfalse
+                                 pushfalse
+                                 pushfalse
+                                 pushfalse
+                                 pushbyte 0
+                                 constructprop QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent"), 13
+                                 coerce QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                 setlocal 5
+                                 getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                 getproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                                 getlocal 5
+                                 callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public static function mouseDownHandler(param1:String = null) : void
+                     {
+                        trait method QName(PackageNamespace(""),"mouseDownHandler")
+                           flag FINAL
+                           dispid 8
+                           method
+                              name null
+                              flag HAS_OPTIONAL
+                              param QName(PackageNamespace(""),"String")
+                              optional Null()
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 14
+                                 localcount 6
+                                 initscopedepth 3
+                                 maxscopedepth 4
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal1
+                                    pushstring ","
+                                    callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                    coerce QName(PackageNamespace(""),"Array")
+                                    setlocal2
+                                    findpropstrict QName(PackageNamespace(""),"Number")
+                                    getlocal2
+                                    pushbyte 0
+                                    getproperty MultinameL([PrivateNamespace(null,"267"),PackageNamespace("ru.etcs.ui"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"430"),PackageInternalNs("ru.etcs.ui"),ProtectedNamespace("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("Object")])
+                                    callproperty QName(PackageNamespace(""),"Number"), 1
+                                    convert_d
+                                    setlocal3
+                                    findpropstrict QName(PackageNamespace(""),"Number")
+                                    getlocal2
+                                    pushbyte 1
+                                    getproperty MultinameL([PrivateNamespace(null,"267"),PackageNamespace("ru.etcs.ui"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"430"),PackageInternalNs("ru.etcs.ui"),ProtectedNamespace("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("Object")])
+                                    callproperty QName(PackageNamespace(""),"Number"), 1
+                                    convert_d
+                                    setlocal 4
+                                    findpropstrict QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                    getlex QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                    getproperty QName(PackageNamespace(""),"MOUSE_DOWN")
+                                    pushtrue
+                                    pushfalse
+                                    getlocal3
+                                    getlocal 4
+                                    getlocal3
+                                    getlocal 4
+                                    pushnull
+                                    pushfalse
+                                    pushfalse
+                                    pushfalse
+                                    pushfalse
+                                    pushbyte 0
+                                    constructprop QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent"), 13
+                                    coerce QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                    setlocal 5
+                                    getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                    getproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                                    getlocal 5
+                                    callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public static function mouseWheelHandler(param1:String = null) : void
+                        {
+                           trait method QName(PackageNamespace(""),"mouseWheelHandler")
+                              flag FINAL
+                              dispid 9
+                              method
+                                 name null
+                                 flag HAS_OPTIONAL
+                                 param QName(PackageNamespace(""),"String")
+                                 optional Null()
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 14
+                                    localcount 7
+                                    initscopedepth 3
+                                    maxscopedepth 4
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal1
+                                       pushstring ","
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                       coerce QName(PackageNamespace(""),"Array")
+                                       setlocal2
+                                       findpropstrict QName(PackageNamespace(""),"Number")
+                                       getlocal2
+                                       pushbyte 0
+                                       getproperty MultinameL([PrivateNamespace(null,"267"),PackageNamespace("ru.etcs.ui"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"430"),PackageInternalNs("ru.etcs.ui"),ProtectedNamespace("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("Object")])
+                                       callproperty QName(PackageNamespace(""),"Number"), 1
+                                       convert_d
+                                       setlocal3
+                                       findpropstrict QName(PackageNamespace(""),"Number")
+                                       getlocal2
+                                       pushbyte 1
+                                       getproperty MultinameL([PrivateNamespace(null,"267"),PackageNamespace("ru.etcs.ui"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"430"),PackageInternalNs("ru.etcs.ui"),ProtectedNamespace("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("Object")])
+                                       callproperty QName(PackageNamespace(""),"Number"), 1
+                                       convert_d
+                                       setlocal 4
+                                       findpropstrict QName(PackageNamespace(""),"Number")
+                                       getlocal2
+                                       pushbyte 2
+                                       getproperty MultinameL([PrivateNamespace(null,"267"),PackageNamespace("ru.etcs.ui"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"430"),PackageInternalNs("ru.etcs.ui"),ProtectedNamespace("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("Object")])
+                                       callproperty QName(PackageNamespace(""),"Number"), 1
+                                       convert_d
+                                       setlocal 5
+                                       findpropstrict QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                       getlex QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                       getproperty QName(PackageNamespace(""),"MOUSE_WHEEL")
+                                       pushtrue
+                                       pushfalse
+                                       getlocal3
+                                       getlocal 4
+                                       getlocal3
+                                       getlocal 4
+                                       pushnull
+                                       pushfalse
+                                       pushfalse
+                                       pushfalse
+                                       pushfalse
+                                       getlocal 5
+                                       constructprop QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent"), 13
+                                       coerce QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                       setlocal 6
+                                       getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                       getproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                                       getlocal 6
+                                       callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public static function mouseMoveHandler(param1:String = null) : void
+                           {
+                              trait method QName(PackageNamespace(""),"mouseMoveHandler")
+                                 flag FINAL
+                                 dispid 10
+                                 method
+                                    name null
+                                    flag HAS_OPTIONAL
+                                    param QName(PackageNamespace(""),"String")
+                                    optional Null()
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 14
+                                       localcount 6
+                                       initscopedepth 3
+                                       maxscopedepth 4
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal1
+                                          pushstring ","
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                          coerce QName(PackageNamespace(""),"Array")
+                                          setlocal2
+                                          findpropstrict QName(PackageNamespace(""),"Number")
+                                          getlocal2
+                                          pushbyte 0
+                                          getproperty MultinameL([PrivateNamespace(null,"267"),PackageNamespace("ru.etcs.ui"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"430"),PackageInternalNs("ru.etcs.ui"),ProtectedNamespace("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("Object")])
+                                          callproperty QName(PackageNamespace(""),"Number"), 1
+                                          convert_d
+                                          setlocal3
+                                          findpropstrict QName(PackageNamespace(""),"Number")
+                                          getlocal2
+                                          pushbyte 1
+                                          getproperty MultinameL([PrivateNamespace(null,"267"),PackageNamespace("ru.etcs.ui"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"430"),PackageInternalNs("ru.etcs.ui"),ProtectedNamespace("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("ru.etcs.ui:GlobalMouse"),StaticProtectedNs("Object")])
+                                          callproperty QName(PackageNamespace(""),"Number"), 1
+                                          convert_d
+                                          setlocal 4
+                                          findpropstrict QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                          getlex QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                          getproperty QName(PackageNamespace(""),"MOUSE_MOVE")
+                                          pushtrue
+                                          pushfalse
+                                          getlocal3
+                                          getlocal 4
+                                          getlocal3
+                                          getlocal 4
+                                          pushnull
+                                          pushfalse
+                                          pushfalse
+                                          pushfalse
+                                          pushfalse
+                                          pushbyte 0
+                                          constructprop QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent"), 13
+                                          coerce QName(PackageNamespace("ru.etcs.events"),"GlobalMouseEvent")
+                                          setlocal 5
+                                          getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                          getproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                                          getlocal 5
+                                          callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public static function addEventListener(param1:String, param2:Function, param3:Boolean = false, param4:int = 0, param5:Boolean = false) : void
+                              {
+                                 trait method QName(PackageNamespace(""),"addEventListener")
+                                    flag FINAL
+                                    dispid 11
+                                    method
+                                       name null
+                                       flag HAS_OPTIONAL
+                                       param QName(PackageNamespace(""),"String")
+                                       param QName(PackageNamespace(""),"Function")
+                                       param QName(PackageNamespace(""),"Boolean")
+                                       param QName(PackageNamespace(""),"int")
+                                       param QName(PackageNamespace(""),"Boolean")
+                                       optional False()
+                                       optional Integer(0)
+                                       optional False()
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 5
+                                          localcount 6
+                                          initscopedepth 3
+                                          maxscopedepth 4
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                             callpropvoid QName(PrivateNamespace(null,"267"),"init"), 0
+                                             getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                             getproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                                             getlocal1
+                                             getlocal2
+                                             getlocal3
+                                             getlocal 4
+                                             callpropvoid QName(PackageNamespace(""),"addEventListener"), 4
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public static function dispatchEvent(param1:Event) : Boolean
+                                 {
+                                    trait method QName(PackageNamespace(""),"dispatchEvent")
+                                       flag FINAL
+                                       dispid 12
+                                       method
+                                          name null
+                                          param QName(PackageNamespace("flash.events"),"Event")
+                                          returns QName(PackageNamespace(""),"Boolean")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 2
+                                             initscopedepth 3
+                                             maxscopedepth 4
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                                callpropvoid QName(PrivateNamespace(null,"267"),"init"), 0
+                                                getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                                getproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                                                getlocal1
+                                                callproperty QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public static function hasEventListener(param1:String) : Boolean
+                                    {
+                                       trait method QName(PackageNamespace(""),"hasEventListener")
+                                          flag FINAL
+                                          dispid 13
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"String")
+                                             returns QName(PackageNamespace(""),"Boolean")
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 2
+                                                initscopedepth 3
+                                                maxscopedepth 4
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                                   callpropvoid QName(PrivateNamespace(null,"267"),"init"), 0
+                                                   getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                                   getproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                                                   getlocal1
+                                                   callproperty QName(PackageNamespace(""),"hasEventListener"), 1
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public static function removeEventListener(param1:String, param2:Function, param3:Boolean = false) : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"removeEventListener")
+                                             flag FINAL
+                                             dispid 14
+                                             method
+                                                name null
+                                                flag HAS_OPTIONAL
+                                                param QName(PackageNamespace(""),"String")
+                                                param QName(PackageNamespace(""),"Function")
+                                                param QName(PackageNamespace(""),"Boolean")
+                                                optional False()
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 4
+                                                   localcount 4
+                                                   initscopedepth 3
+                                                   maxscopedepth 4
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                                      callpropvoid QName(PrivateNamespace(null,"267"),"init"), 0
+                                                      getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                                      getproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                                                      getlocal1
+                                                      getlocal2
+                                                      getlocal3
+                                                      callpropvoid QName(PackageNamespace(""),"removeEventListener"), 3
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public static function willTrigger(param1:String) : Boolean
+                                          {
+                                             trait method QName(PackageNamespace(""),"willTrigger")
+                                                flag FINAL
+                                                dispid 15
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"String")
+                                                   returns QName(PackageNamespace(""),"Boolean")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 3
+                                                      maxscopedepth 4
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                                         callpropvoid QName(PrivateNamespace(null,"267"),"init"), 0
+                                                         getlex QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                                         getproperty QName(PrivateNamespace(null,"267"),"dispatcher")
+                                                         getlocal1
+                                                         callproperty QName(PackageNamespace(""),"willTrigger"), 1
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                          }
+                                       }
+                                       
+                                       method
+                                          name null
+                                          returns null
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 1
+                                             initscopedepth 1
+                                             maxscopedepth 3
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                findpropstrict Multiname("GlobalMouse",[PackageNamespace("ru.etcs.ui")])
+                                                getlex QName(PackageNamespace(""),"Object")
+                                                pushscope
+                                                getlex QName(PackageNamespace(""),"Object")
+                                                newclass 499
+                                                popscope
+                                                initproperty QName(PackageNamespace("ru.etcs.ui"),"GlobalMouse")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                       

@@ -1,0 +1,797 @@
+package com.miniclip.scrapattack.utils
+{
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.scrapattack.GameWrapper;
+   import com.miniclip.scrapattack.actors.EnemyRobot;
+   import com.miniclip.scrapattack.actors.bosses.BossActor;
+   import com.miniclip.terraingame.types.TerrainSurface;
+   import flash.events.TimerEvent;
+   import flash.utils.Timer;
+   
+   public class Statistics
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _game:GameWrapper;
+      
+      private var _obj:Object;
+      
+      private var _tmr:Timer;
+      
+      private var _weaponUsage:Array;
+      
+      private var _startTime:Date;
+      
+      private var _sessionCount:uint;
+      
+      public function Statistics(param1:GameWrapper, param2:uint = 0)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.scrapattack"),"GameWrapper")
+            param QName(PackageNamespace(""),"uint")
+            optional Integer(0)
+            returns null
+            
+            body
+               maxstack 6
+               localcount 3
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"26"),"_game")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"26"),"_sessionCount")
+                  getlocal0
+                  newobject 0
+                  initproperty QName(PrivateNamespace(null,"26"),"_obj")
+                  getlocal0
+                  pushbyte 0
+                  dup
+                  dup
+                  pushbyte 0
+                  newarray 4
+                  initproperty QName(PrivateNamespace(null,"26"),"_weaponUsage")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                  pushshort 1000
+                  pushbyte 0
+                  constructprop QName(PackageNamespace("flash.utils"),"Timer"), 2
+                  initproperty QName(PrivateNamespace(null,"26"),"_tmr")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"26"),"_tmr")
+                  getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                  getproperty QName(PackageNamespace(""),"TIMER")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"26"),"handleTimer")
+                  pushfalse
+                  pushbyte 0
+                  pushtrue
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function start() : void
+      {
+         trait method QName(PackageNamespace(""),"start")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 5
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"Date")
+                     constructprop QName(PackageNamespace(""),"Date"), 0
+                     initproperty QName(PrivateNamespace(null,"26"),"_startTime")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"26"),"_tmr")
+                     callpropvoid QName(PackageNamespace(""),"start"), 0
+                     getlocal0
+                     newobject 0
+                     initproperty QName(PrivateNamespace(null,"26"),"_obj")
+                     getlocal0
+                     pushbyte 0
+                     dup
+                     dup
+                     pushbyte 0
+                     newarray 4
+                     initproperty QName(PrivateNamespace(null,"26"),"_weaponUsage")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function finish() : void
+         {
+            trait method QName(PackageNamespace(""),"finish")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 1
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"26"),"_tmr")
+                        getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                        getproperty QName(PackageNamespace(""),"TIMER")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"26"),"handleTimer")
+                        callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function serialize() : Object
+            {
+               trait method QName(PackageNamespace(""),"serialize")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Object")
+                     
+                     body
+                        maxstack 7
+                        localcount 4
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_sessionCount")
+                           setproperty Multiname("sessionCount",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           findpropstrict QName(PackageNamespace(""),"uint")
+                           getlex QName(PackageNamespace(""),"Math")
+                           pushbyte 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_game")
+                           getproperty QName(PackageNamespace(""),"playerScore")
+                           callproperty QName(PackageNamespace(""),"max"), 2
+                           callproperty QName(PackageNamespace(""),"uint"), 1
+                           setproperty Multiname("playerScore",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_game")
+                           getproperty QName(PackageNamespace(""),"waveCount")
+                           setproperty Multiname("waveCount",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_startTime")
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getTime"), 0
+                           convert_i
+                           setlocal1
+                           findpropstrict QName(PackageNamespace(""),"Date")
+                           constructprop QName(PackageNamespace(""),"Date"), 0
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getTime"), 0
+                           convert_i
+                           setlocal2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           findpropstrict QName(PackageNamespace(""),"uint")
+                           getlex QName(PackageNamespace(""),"Math")
+                           pushbyte 0
+                           getlex QName(PackageNamespace(""),"Math")
+                           getlocal2
+                           getlocal1
+                           subtract
+                           pushshort 1000
+                           divide
+                           callproperty QName(PackageNamespace(""),"round"), 1
+                           callproperty QName(PackageNamespace(""),"max"), 2
+                           callproperty QName(PackageNamespace(""),"uint"), 1
+                           setproperty Multiname("sessionLength",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           findpropstrict QName(PackageNamespace(""),"uint")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_weaponUsage")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"uint"), 1
+                           setproperty Multiname("weaponUse0",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           findpropstrict QName(PackageNamespace(""),"uint")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_weaponUsage")
+                           pushbyte 1
+                           getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"uint"), 1
+                           setproperty Multiname("weaponUse1",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           findpropstrict QName(PackageNamespace(""),"uint")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_weaponUsage")
+                           pushbyte 2
+                           getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"uint"), 1
+                           setproperty Multiname("weaponUse2",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           findpropstrict QName(PackageNamespace(""),"uint")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_weaponUsage")
+                           pushbyte 3
+                           getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"uint"), 1
+                           setproperty Multiname("weaponUse3",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_game")
+                           getproperty QName(PackageNamespace(""),"robome")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"x")
+                           callproperty QName(PrivateNamespace(null,"26"),"normalizeX"), 1
+                           setproperty Multiname("deadRoboMeX",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_game")
+                           getproperty QName(PackageNamespace(""),"robome")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           callproperty QName(PrivateNamespace(null,"26"),"normalizeY"), 1
+                           setproperty Multiname("deadRoboMeY",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_game")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"surface")
+                           getproperty QName(PackageNamespace(""),"highestElevation")
+                           callproperty QName(PrivateNamespace(null,"26"),"normalizeY"), 1
+                           setproperty Multiname("endHeight",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           callproperty QName(PrivateNamespace(null,"26"),"getTerrainData"), 0
+                           setproperty Multiname("terrainData",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_game")
+                           getproperty QName(PackageNamespace(""),"robome")
+                           getproperty QName(PackageNamespace(""),"inventory")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getproperty QName(PackageNamespace(""),"upgradeLevel")
+                           setproperty Multiname("weaponLevel0",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_game")
+                           getproperty QName(PackageNamespace(""),"robome")
+                           getproperty QName(PackageNamespace(""),"inventory")
+                           pushbyte 1
+                           getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getproperty QName(PackageNamespace(""),"upgradeLevel")
+                           setproperty Multiname("weaponLevel1",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_game")
+                           getproperty QName(PackageNamespace(""),"robome")
+                           getproperty QName(PackageNamespace(""),"inventory")
+                           pushbyte 2
+                           getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getproperty QName(PackageNamespace(""),"upgradeLevel")
+                           setproperty Multiname("weaponLevel2",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_game")
+                           getproperty QName(PackageNamespace(""),"robome")
+                           getproperty QName(PackageNamespace(""),"inventory")
+                           pushbyte 3
+                           getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getproperty QName(PackageNamespace(""),"upgradeLevel")
+                           setproperty Multiname("weaponLevel3",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           callproperty QName(PrivateNamespace(null,"26"),"getEnemyInfo"), 0
+                           coerce QName(PackageNamespace(""),"Object")
+                           setlocal3
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           findpropstrict QName(PackageNamespace(""),"uint")
+                           getlocal3
+                           getproperty Multiname("enemyCount",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"uint"), 1
+                           setproperty Multiname("enemyCount",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           findpropstrict QName(PackageNamespace(""),"uint")
+                           getlocal3
+                           getproperty Multiname("bossLevel",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"uint"), 1
+                           setproperty Multiname("bossLevel",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           findpropstrict QName(PackageNamespace(""),"uint")
+                           getlocal3
+                           getproperty Multiname("bossType",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           callproperty QName(PackageNamespace(""),"uint"), 1
+                           setproperty Multiname("bossType",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function normalizeX(param1:Number) : int
+               {
+                  trait method QName(PrivateNamespace(null,"26"),"normalizeX")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"Number")
+                        returns QName(PackageNamespace(""),"int")
+                        
+                        body
+                           maxstack 3
+                           localcount 3
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace(""),"int")
+                              getlocal1
+                              pushbyte 100
+                              multiply
+                              callproperty QName(PackageNamespace(""),"int"), 1
+                              convert_i
+                              setlocal2
+                              getlocal2
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function normalizeY(param1:Number) : int
+                  {
+                     trait method QName(PrivateNamespace(null,"26"),"normalizeY")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"Number")
+                           returns QName(PackageNamespace(""),"int")
+                           
+                           body
+                              maxstack 3
+                              localcount 3
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict QName(PackageNamespace(""),"int")
+                                 pushbyte 20
+                                 getlocal1
+                                 subtract
+                                 pushbyte 100
+                                 multiply
+                                 callproperty QName(PackageNamespace(""),"int"), 1
+                                 convert_i
+                                 setlocal2
+                                 getlocal2
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function getTerrainData() : String
+                     {
+                        trait method QName(PrivateNamespace(null,"26"),"getTerrainData")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"String")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 7
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    pushnan
+                                    setlocal 5
+                                    pushnan
+                                    setlocal 6
+                                    newarray 0
+                                    coerce QName(PackageNamespace(""),"Array")
+                                    setlocal1
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"26"),"_game")
+                                    getproperty QName(PackageNamespace(""),"terrain")
+                                    getproperty QName(PackageNamespace(""),"surface")
+                                    coerce QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface")
+                                    setlocal2
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"surfaceNodes")
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    convert_u
+                                    setlocal3
+                                    pushbyte 0
+                                    setlocal 4
+                                    jump ofs0053
+                           ofs002b:
+                                    label
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"surfaceNodes")
+                                    getlocal 4
+                                    getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                    convert_d
+                                    setlocal 5
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"26"),"_obj")
+                                    getproperty Multiname("endHeight",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                    getlocal0
+                                    getlocal 5
+                                    callproperty QName(PrivateNamespace(null,"26"),"normalizeY"), 1
+                                    subtract
+                                    convert_d
+                                    setlocal 6
+                                    getlocal1
+                                    getlocal 6
+                                    callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                    inclocal_i 4
+                           ofs0053:
+                                    getlocal 4
+                                    getlocal3
+                                    iflt ofs002b
+                                    getlocal1
+                                    pushstring ","
+                                    callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function getEnemyInfo() : Object
+                        {
+                           trait method QName(PrivateNamespace(null,"26"),"getEnemyInfo")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"Object")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 9
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnull
+                                       coerce QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossActor")
+                                       setlocal2
+                                       pushnull
+                                       coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                       setlocal 5
+                                       pushnull
+                                       coerce_s
+                                       setlocal 6
+                                       newobject 0
+                                       coerce QName(PackageNamespace(""),"Object")
+                                       setlocal1
+                                       getlocal1
+                                       findpropstrict QName(PackageNamespace(""),"uint")
+                                       pushbyte 0
+                                       callproperty QName(PackageNamespace(""),"uint"), 1
+                                       setproperty Multiname("enemyCount",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                       getlocal1
+                                       pushbyte 0
+                                       setproperty Multiname("bossLevel",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                       getlocal1
+                                       pushbyte 0
+                                       setproperty Multiname("bossType",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"26"),"_game")
+                                       getproperty QName(PackageNamespace(""),"world")
+                                       getproperty QName(PackageNamespace(""),"actors")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       convert_u
+                                       setlocal3
+                                       pushbyte 0
+                                       setlocal 4
+                                       jump ofs0086
+                              ofs0042:
+                                       label
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"26"),"_game")
+                                       getproperty QName(PackageNamespace(""),"world")
+                                       getproperty QName(PackageNamespace(""),"actors")
+                                       getlocal 4
+                                       getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                       coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                       dup
+                                       setlocal 5
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"EnemyRobot")
+                                       istypelate
+                                       iffalse ofs0073
+                                       getlocal1
+                                       dup
+                                       setlocal 7
+                                       getproperty Multiname("enemyCount",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                       increment
+                                       setlocal 8
+                                       getlocal 7
+                                       getlocal 8
+                                       setproperty Multiname("enemyCount",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                       kill 8
+                                       kill 7
+                              ofs0073:
+                                       getlocal 5
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossActor")
+                                       istypelate
+                                       iffalse ofs0084
+                                       getlocal 5
+                                       getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossActor")
+                                       astypelate
+                                       coerce QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossActor")
+                                       setlocal2
+                              ofs0084:
+                                       inclocal_i 4
+                              ofs0086:
+                                       getlocal 4
+                                       getlocal3
+                                       iflt ofs0042
+                                       getlocal2
+                                       iffalse ofs012e
+                                       getlocal1
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"bossConfig")
+                                       getproperty QName(PackageNamespace(""),"aggressiveness")
+                                       setproperty Multiname("bossLevel",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                       getlocal2
+                                       callproperty QName(PackageNamespace(""),"getPose"), 0
+                                       coerce_s
+                                       dup
+                                       setlocal 6
+                                       pushbyte 0
+                                       pushbyte 3
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                                       pushstring "Saw"
+                                       ifne ofs00bb
+                                       getlocal1
+                                       pushbyte 1
+                                       setproperty Multiname("bossType",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                              ofs00bb:
+                                       getlocal 6
+                                       pushbyte 0
+                                       pushbyte 7
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                                       pushstring "Bazooka"
+                                       ifne ofs00d2
+                                       getlocal1
+                                       pushbyte 2
+                                       setproperty Multiname("bossType",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                              ofs00d2:
+                                       getlocal 6
+                                       pushbyte 0
+                                       pushbyte 3
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                                       pushstring "Gun"
+                                       ifne ofs00e9
+                                       getlocal1
+                                       pushbyte 3
+                                       setproperty Multiname("bossType",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                              ofs00e9:
+                                       getlocal 6
+                                       pushbyte 0
+                                       pushbyte 5
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                                       pushstring "Flame"
+                                       ifne ofs0100
+                                       getlocal1
+                                       pushbyte 4
+                                       setproperty Multiname("bossType",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                              ofs0100:
+                                       getlocal 6
+                                       pushbyte 0
+                                       pushbyte 4
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                                       pushstring "Poop"
+                                       ifne ofs0117
+                                       getlocal1
+                                       pushbyte 5
+                                       setproperty Multiname("bossType",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                              ofs0117:
+                                       getlocal 6
+                                       pushbyte 0
+                                       pushbyte 6
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                                       pushstring "Normal"
+                                       ifne ofs012e
+                                       getlocal1
+                                       pushbyte 5
+                                       setproperty Multiname("bossType",[PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                              ofs012e:
+                                       getlocal1
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function step() : void
+                           {
+                              trait method QName(PrivateNamespace(null,"26"),"step")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 2
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushbyte 0
+                                          setlocal1
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"26"),"_game")
+                                          getproperty QName(PackageNamespace(""),"robome")
+                                          getproperty QName(PackageNamespace(""),"activeInventory")
+                                          getproperty QName(PackageNamespace(""),"length")
+                                          pushbyte 4
+                                          ifnge ofs004c
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"26"),"_game")
+                                          getproperty QName(PackageNamespace(""),"robome")
+                                          getproperty QName(PackageNamespace(""),"inventory")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"26"),"_game")
+                                          getproperty QName(PackageNamespace(""),"robome")
+                                          getproperty QName(PackageNamespace(""),"weapon")
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                                          convert_i
+                                          setlocal1
+                                          getlocal1
+                                          pushbyte 0
+                                          ifnge ofs004c
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"26"),"_weaponUsage")
+                                          getlocal1
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"26"),"_weaponUsage")
+                                          getlocal1
+                                          getproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                          pushbyte 1
+                                          add
+                                          setproperty MultinameL([PrivateNamespace(null,"26"),PackageNamespace(""),PrivateNamespace(null,"284"),PackageNamespace("com.miniclip.scrapattack.utils"),PackageInternalNs("com.miniclip.scrapattack.utils"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("com.miniclip.scrapattack.utils:Statistics"),StaticProtectedNs("Object")])
+                                 ofs004c:
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function handleTimer(param1:TimerEvent) : void
+                              {
+                                 trait method QName(PrivateNamespace(null,"26"),"handleTimer")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("flash.events"),"TimerEvent")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 2
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             callpropvoid QName(PrivateNamespace(null,"26"),"step"), 0
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                              }
+                           }
+                           
+                           method
+                              name null
+                              returns null
+                              
+                              body
+                                 maxstack 2
+                                 localcount 1
+                                 initscopedepth 1
+                                 maxscopedepth 3
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    findpropstrict Multiname("Statistics",[PackageNamespace("com.miniclip.scrapattack.utils")])
+                                    getlex QName(PackageNamespace(""),"Object")
+                                    pushscope
+                                    getlex QName(PackageNamespace(""),"Object")
+                                    newclass 52
+                                    popscope
+                                    initproperty QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Statistics")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                           

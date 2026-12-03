@@ -1,0 +1,210 @@
+package com.miniclip.scrapattack.actors.blimps.states
+{
+   import com.miniclip.box2dgame.actions.Shoot;
+   import com.miniclip.gameutils.statemachine.FiniteStateMachine;
+   import com.miniclip.scrapattack.actions.Aim;
+   import com.miniclip.scrapattack.actions.Shield;
+   import com.miniclip.scrapattack.actors.EnemyRobot;
+   import flash.geom.Point;
+   
+   public class Attack extends BlimpState
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 7
+            maxscopedepth 8
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function Attack(param1:EnemyRobot)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors"),"EnemyRobot")
+            returns null
+            
+            body
+               maxstack 4
+               localcount 2
+               initscopedepth 8
+               maxscopedepth 9
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  pushstring "attacking"
+                  pushbyte 75
+                  constructsuper 3
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function enter(param1:FiniteStateMachine) : void
+      {
+         trait method QName(PackageNamespace(""),"enter")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"FiniteStateMachine")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 2
+                  initscopedepth 8
+                  maxscopedepth 9
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     callsupervoid QName(PackageNamespace(""),"enter"), 1
+                     findproperty QName(PackageNamespace(""),"nextState")
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.blimps.states:BlimpState"),"fsm")
+                     getproperty QName(PackageNamespace(""),"retractingState")
+                     initproperty QName(PackageNamespace(""),"nextState")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.blimps.states:BlimpState"),"_owner")
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Shield")
+                     pushfalse
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Shield"), 1
+                     callpropvoid QName(PackageNamespace(""),"performAction"), 1
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function update(param1:Number) : void
+         {
+            trait method QName(PackageNamespace(""),"update")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 6
+                     localcount 4
+                     initscopedepth 8
+                     maxscopedepth 9
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        callsupervoid QName(PackageNamespace(""),"update"), 1
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.blimps.states:BlimpState"),"_owner")
+                        getproperty QName(PackageNamespace(""),"target")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                        pushbyte 0
+                        pushbyte 2
+                        constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                        callproperty QName(PackageNamespace(""),"subtract"), 1
+                        coerce QName(PackageNamespace("flash.geom"),"Point")
+                        setlocal2
+                        getlex QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:Transition"),"duration")
+                        pushbyte 15
+                        subtract
+                        convert_d
+                        setlocal3
+                        getlex QName(PackageNamespace(""),"elapsed")
+                        getlocal3
+                        ifnlt ofs0053
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.fsm:EnemyRobotState"),"_character")
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Aim")
+                        getlocal2
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Aim"), 1
+                        callpropvoid QName(Namespace("com.miniclip.scrapattack.actors:Robot"),"performAction"), 1
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.fsm:EnemyRobotState"),"_character")
+                        findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Shoot")
+                        getlocal2
+                        constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Shoot"), 1
+                        callpropvoid QName(Namespace("com.miniclip.scrapattack.actors:Robot"),"performAction"), 1
+                        jump ofs0083
+               ofs0053:
+                        getlex QName(PackageNamespace(""),"elapsed")
+                        getlocal3
+                        ifne ofs0083
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.fsm:EnemyRobotState"),"_character")
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Aim")
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.fsm:EnemyRobotState"),"_character")
+                        getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                        pushbyte 10
+                        getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.blimps.states:BlimpState"),"_owner")
+                        getproperty QName(PackageNamespace(""),"orientation")
+                        multiply
+                        pushbyte 2
+                        constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                        callproperty QName(PackageNamespace(""),"add"), 1
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Aim"), 1
+                        callpropvoid QName(Namespace("com.miniclip.scrapattack.actors:Robot"),"performAction"), 1
+               ofs0083:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("Attack",[PackageNamespace("com.miniclip.scrapattack.actors.blimps.states")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"State")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"Transition")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.scrapattack.fsm"),"EnemyRobotState")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps.states"),"BlimpState")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps.states"),"BlimpState")
+               newclass 467
+               popscope
+               popscope
+               popscope
+               popscope
+               popscope
+               initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps.states"),"Attack")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

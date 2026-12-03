@@ -1,0 +1,144 @@
+package com.miniclip.scrapattack.actors.bosses.states
+{
+   import Box2D.Dynamics.b2Fixture;
+   import com.miniclip.gameutils.statemachine.FiniteStateMachine;
+   import com.miniclip.scrapattack.actors.EnemyRobot;
+   import com.miniclip.scrapattack.actors.bosses.BossWeapons;
+   
+   public class SawIdleState extends BossState
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 7
+            maxscopedepth 8
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function SawIdleState(param1:EnemyRobot)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors"),"EnemyRobot")
+            returns null
+            
+            body
+               maxstack 4
+               localcount 2
+               initscopedepth 8
+               maxscopedepth 9
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  pushstring "SawIdle"
+                  pushbyte 3
+                  constructsuper 3
+                  findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navSpeed")
+                  pushbyte 5
+                  pushbyte 3
+                  divide
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navSpeed")
+                  findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navTargetID")
+                  getlex QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_HOVER_TARGET")
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navTargetID")
+                  findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                  pushbyte -15
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function enter(param1:FiniteStateMachine) : void
+      {
+         trait method QName(PackageNamespace(""),"enter")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"FiniteStateMachine")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 8
+                  maxscopedepth 9
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     callsupervoid QName(PackageNamespace(""),"enter"), 1
+                     findproperty QName(PackageNamespace(""),"nextState")
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"fsm")
+                     getproperty QName(PackageNamespace(""),"sawStoppedState")
+                     initproperty QName(PackageNamespace(""),"nextState")
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossWeapons")
+                     getproperty QName(PackageNamespace(""),"SAW")
+                     callproperty QName(PackageNamespace(""),"deployWeapon"), 1
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal2
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 7
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("SawIdleState",[PackageNamespace("com.miniclip.scrapattack.actors.bosses.states")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"State")
+            pushscope
+            getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"Transition")
+            pushscope
+            getlex QName(PackageNamespace("com.miniclip.scrapattack.fsm"),"EnemyRobotState")
+            pushscope
+            getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses.states"),"BossState")
+            pushscope
+            getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses.states"),"BossState")
+            newclass 392
+            popscope
+            popscope
+            popscope
+            popscope
+            popscope
+            initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses.states"),"SawIdleState")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

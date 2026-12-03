@@ -1,0 +1,316 @@
+package com.miniclip.scrapattack.sound
+{
+   import com.miniclip.scrapattack.utils.ClassUtil;
+   import flash.events.ErrorEvent;
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   import flash.events.IOErrorEvent;
+   import flash.media.Sound;
+   
+   public class SoundLoader extends EventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _properties:SoundProperties;
+      
+      private var _sound:Sound;
+      
+      private var _soundEntity:SoundEntity;
+      
+      public function SoundLoader(param1:SoundProperties)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundProperties")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 2
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"44"),"_properties")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function load() : void
+      {
+         trait method QName(PackageNamespace(""),"load")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 4
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     findpropstrict QName(PackageNamespace("flash.media"),"Sound")
+                     constructprop QName(PackageNamespace("flash.media"),"Sound"), 0
+                     initproperty QName(PrivateNamespace(null,"44"),"_sound")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"44"),"_sound")
+                     getlex QName(PackageNamespace("flash.events"),"Event")
+                     getproperty QName(PackageNamespace(""),"COMPLETE")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"44"),"handleSoundLoaded")
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"44"),"_sound")
+                     getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                     getproperty QName(PackageNamespace(""),"IO_ERROR")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"44"),"handleError")
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"44"),"_sound")
+                     getlex QName(PackageNamespace("flash.events"),"ErrorEvent")
+                     getproperty QName(PackageNamespace(""),"ERROR")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"44"),"handleError")
+                     pushtrue
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 3
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"44"),"loadFromLibrary"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function loadFromLibrary() : void
+         {
+            trait method QName(PrivateNamespace(null,"44"),"loadFromLibrary")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 4
+                     localcount 1
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"ClassUtil")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"44"),"_properties")
+                        getproperty QName(PackageNamespace(""),"className")
+                        callproperty QName(PackageNamespace(""),"getInstance"), 1
+                        getlex QName(PackageNamespace("flash.media"),"Sound")
+                        astypelate
+                        initproperty QName(PrivateNamespace(null,"44"),"_sound")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"44"),"_sound")
+                        pushnull
+                        ifeq ofs0043
+                        getlocal0
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"44"),"_sound")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"44"),"_properties")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity"), 2
+                        initproperty QName(PrivateNamespace(null,"44"),"_soundEntity")
+                        findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                        findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                        getlex QName(PackageNamespace("flash.events"),"Event")
+                        getproperty QName(PackageNamespace(""),"COMPLETE")
+                        constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                        returnvoid
+               ofs0043:
+                        findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                        findpropstrict QName(PackageNamespace("flash.events"),"ErrorEvent")
+                        getlex QName(PackageNamespace("flash.events"),"ErrorEvent")
+                        getproperty QName(PackageNamespace(""),"ERROR")
+                        constructprop QName(PackageNamespace("flash.events"),"ErrorEvent"), 1
+                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function handleSoundLoaded(param1:Event) : void
+            {
+               trait method QName(PrivateNamespace(null,"44"),"handleSoundLoaded")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("flash.events"),"Event")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 4
+                        localcount 2
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"44"),"_sound")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"44"),"_properties")
+                           constructprop QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity"), 2
+                           initproperty QName(PrivateNamespace(null,"44"),"_soundEntity")
+                           findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                           findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                           getlex QName(PackageNamespace("flash.events"),"Event")
+                           getproperty QName(PackageNamespace(""),"COMPLETE")
+                           constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                           callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function handleError(param1:Event) : void
+               {
+                  trait method QName(PrivateNamespace(null,"44"),"handleError")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("flash.events"),"Event")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 1
+                           localcount 2
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              callpropvoid QName(PrivateNamespace(null,"44"),"loadFromLibrary"), 0
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get soundEntity() : SoundEntity
+                  {
+                     trait getter QName(PackageNamespace(""),"soundEntity")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundEntity")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"44"),"_soundEntity")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function get properties() : SoundProperties
+                     {
+                        trait getter QName(PackageNamespace(""),"properties")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundProperties")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"44"),"_properties")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("SoundLoader",[PackageNamespace("com.miniclip.scrapattack.sound")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                           pushscope
+                           getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                           newclass 91
+                           popscope
+                           popscope
+                           initproperty QName(PackageNamespace("com.miniclip.scrapattack.sound"),"SoundLoader")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

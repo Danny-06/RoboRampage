@@ -1,0 +1,521 @@
+package com.miniclip.gameutils.waves
+{
+   import flash.events.EventDispatcher;
+   import flash.events.TimerEvent;
+   import flash.utils.Timer;
+   
+   public class WavePlayer extends EventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _waves:Vector.<Wave>;
+      
+      private var _currentWave:Wave;
+      
+      private var _waveIndx:uint = 0;
+      
+      private var _tmr:Timer;
+      
+      private var _step:int;
+      
+      private var _elapsedTime:int;
+      
+      private var _indx:uint = 0;
+      
+      public function WavePlayer(param1:Vector.<Wave>, param2:int = 500, param3:uint = 0)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.gameutils.waves"),"Wave")>)
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"uint")
+            optional Integer(500)
+            optional Integer(0)
+            returns null
+            
+            body
+               maxstack 4
+               localcount 4
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"63"),"_waves")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"63"),"_step")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"63"),"_step")
+                  pushbyte 0
+                  constructprop QName(PackageNamespace("flash.utils"),"Timer"), 2
+                  initproperty QName(PrivateNamespace(null,"63"),"_tmr")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"63"),"_tmr")
+                  getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                  getproperty QName(PackageNamespace(""),"TIMER")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"63"),"handleTimer")
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"63"),"_waveIndx")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function addWave(param1:Wave) : Wave
+      {
+         trait method QName(PackageNamespace(""),"addWave")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.gameutils.waves"),"Wave")
+               returns QName(PackageNamespace("com.miniclip.gameutils.waves"),"Wave")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"63"),"_waves")
+                     getlocal1
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     getlocal1
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function start() : void
+         {
+            trait method QName(PackageNamespace(""),"start")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"63"),"_waveIndx")
+                        callpropvoid QName(PackageNamespace(""),"startWave"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function pause() : void
+            {
+               trait method QName(PackageNamespace(""),"pause")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"63"),"_tmr")
+                           iffalse ofs0012
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"63"),"_tmr")
+                           callpropvoid QName(PackageNamespace(""),"stop"), 0
+                  ofs0012:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function resume() : void
+               {
+                  trait method QName(PackageNamespace(""),"resume")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"63"),"_tmr")
+                              iffalse ofs0012
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"63"),"_tmr")
+                              callpropvoid QName(PackageNamespace(""),"start"), 0
+                     ofs0012:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function startWave(param1:uint) : void
+                  {
+                     trait method QName(PackageNamespace(""),"startWave")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"uint")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 2
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 pushbyte 0
+                                 initproperty QName(PrivateNamespace(null,"63"),"_elapsedTime")
+                                 getlocal0
+                                 getlocal1
+                                 initproperty QName(PrivateNamespace(null,"63"),"_waveIndx")
+                                 getlocal0
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"63"),"_waves")
+                                 getlocal1
+                                 getproperty MultinameL([PrivateNamespace(null,"63"),PackageNamespace(""),PackageNamespace("com.miniclip.gameutils.waves"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"312"),PackageInternalNs("com.miniclip.gameutils.waves"),ProtectedNamespace("com.miniclip.gameutils.waves:WavePlayer"),StaticProtectedNs("com.miniclip.gameutils.waves:WavePlayer"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 initproperty QName(PrivateNamespace(null,"63"),"_currentWave")
+                                 getlocal0
+                                 pushbyte 0
+                                 initproperty QName(PrivateNamespace(null,"63"),"_indx")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"63"),"_tmr")
+                                 callpropvoid QName(PackageNamespace(""),"start"), 0
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function nextWave() : void
+                     {
+                        trait method QName(PackageNamespace(""),"nextWave")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 3
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    dup
+                                    setlocal1
+                                    getproperty QName(PrivateNamespace(null,"63"),"_waveIndx")
+                                    increment
+                                    setlocal2
+                                    getlocal1
+                                    getlocal2
+                                    setproperty QName(PrivateNamespace(null,"63"),"_waveIndx")
+                                    kill 2
+                                    kill 1
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"63"),"_waveIndx")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"63"),"_waves")
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    ifnlt ofs002b
+                                    getlocal0
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"63"),"_waveIndx")
+                                    callpropvoid QName(PackageNamespace(""),"startWave"), 1
+                           ofs002b:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function checkList() : void
+                        {
+                           trait method QName(PrivateNamespace(null,"63"),"checkList")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 4
+                                    localcount 4
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"63"),"_indx")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"63"),"_currentWave")
+                                       getproperty QName(PackageNamespace(""),"items")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       ifnge ofs0015
+                                       returnvoid
+                              ofs0015:
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"63"),"_currentWave")
+                                       getproperty QName(PackageNamespace(""),"items")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"63"),"_indx")
+                                       getproperty MultinameL([PrivateNamespace(null,"63"),PackageNamespace(""),PackageNamespace("com.miniclip.gameutils.waves"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"312"),PackageInternalNs("com.miniclip.gameutils.waves"),ProtectedNamespace("com.miniclip.gameutils.waves:WavePlayer"),StaticProtectedNs("com.miniclip.gameutils.waves:WavePlayer"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       coerce QName(PackageNamespace("com.miniclip.gameutils.waves"),"WaveItem")
+                                       setlocal1
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"63"),"_elapsedTime")
+                                       getlocal1
+                                       getproperty QName(PackageNamespace(""),"time")
+                                       ifnge ofs005d
+                                       findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                       findpropstrict QName(PackageNamespace("com.miniclip.gameutils.waves"),"WavePlayerEvent")
+                                       getlex QName(PackageNamespace("com.miniclip.gameutils.waves"),"WavePlayerEvent")
+                                       getproperty QName(PackageNamespace(""),"SPAWN")
+                                       getlocal1
+                                       constructprop QName(PackageNamespace("com.miniclip.gameutils.waves"),"WavePlayerEvent"), 2
+                                       callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                       getlocal0
+                                       dup
+                                       setlocal2
+                                       getproperty QName(PrivateNamespace(null,"63"),"_indx")
+                                       increment
+                                       setlocal3
+                                       getlocal2
+                                       getlocal3
+                                       setproperty QName(PrivateNamespace(null,"63"),"_indx")
+                                       kill 3
+                                       kill 2
+                                       getlocal0
+                                       callpropvoid QName(PrivateNamespace(null,"63"),"checkList"), 0
+                              ofs005d:
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function handleTimer(param1:TimerEvent) : void
+                           {
+                              trait method QName(PrivateNamespace(null,"63"),"handleTimer")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("flash.events"),"TimerEvent")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 3
+                                       localcount 3
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          callpropvoid QName(PrivateNamespace(null,"63"),"checkList"), 0
+                                          getlocal0
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"63"),"_elapsedTime")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"63"),"_step")
+                                          add
+                                          initproperty QName(PrivateNamespace(null,"63"),"_elapsedTime")
+                                          pushfalse
+                                          setlocal2
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"63"),"_currentWave")
+                                          getproperty QName(PackageNamespace(""),"type")
+                                          getlex QName(PackageNamespace("com.miniclip.gameutils.waves"),"WaveTypes")
+                                          getproperty QName(PackageNamespace(""),"TIMED")
+                                          equals
+                                          dup
+                                          iffalse ofs0036
+                                          pop
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"63"),"_elapsedTime")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"63"),"_currentWave")
+                                          getproperty QName(PackageNamespace(""),"duration")
+                                          greaterthan
+                                 ofs0036:
+                                          dup
+                                          iftrue ofs004a
+                                          pop
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"63"),"_currentWave")
+                                          getproperty QName(PackageNamespace(""),"type")
+                                          getlex QName(PackageNamespace("com.miniclip.gameutils.waves"),"WaveTypes")
+                                          getproperty QName(PackageNamespace(""),"SKIP")
+                                          equals
+                                 ofs004a:
+                                          convert_b
+                                          setlocal2
+                                          getlocal2
+                                          iffalse ofs006a
+                                          getlocal0
+                                          callpropvoid QName(PackageNamespace(""),"pause"), 0
+                                          findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                          findpropstrict QName(PackageNamespace("com.miniclip.gameutils.waves"),"WavePlayerEvent")
+                                          getlex QName(PackageNamespace("com.miniclip.gameutils.waves"),"WavePlayerEvent")
+                                          getproperty QName(PackageNamespace(""),"WAVE_FINISHED")
+                                          constructprop QName(PackageNamespace("com.miniclip.gameutils.waves"),"WavePlayerEvent"), 1
+                                          callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                 ofs006a:
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function get currentWave() : Wave
+                              {
+                                 trait getter QName(PackageNamespace(""),"currentWave")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace("com.miniclip.gameutils.waves"),"Wave")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"63"),"_currentWave")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function get lastWave() : Wave
+                                 {
+                                    trait getter QName(PackageNamespace(""),"lastWave")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace("com.miniclip.gameutils.waves"),"Wave")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 1
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"63"),"_waves")
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"63"),"_waves")
+                                                getproperty QName(PackageNamespace(""),"length")
+                                                decrement
+                                                getproperty MultinameL([PrivateNamespace(null,"63"),PackageNamespace(""),PackageNamespace("com.miniclip.gameutils.waves"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"312"),PackageInternalNs("com.miniclip.gameutils.waves"),ProtectedNamespace("com.miniclip.gameutils.waves:WavePlayer"),StaticProtectedNs("com.miniclip.gameutils.waves:WavePlayer"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                 }
+                              }
+                              
+                              method
+                                 name null
+                                 returns null
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 1
+                                    maxscopedepth 4
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getscopeobject 0
+                                       getlex QName(PackageNamespace(""),"Object")
+                                       pushscope
+                                       getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                       pushscope
+                                       getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                       newclass 123
+                                       popscope
+                                       popscope
+                                       initproperty QName(PackageNamespace("com.miniclip.gameutils.waves"),"WavePlayer")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                              

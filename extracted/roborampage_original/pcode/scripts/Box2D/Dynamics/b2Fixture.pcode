@@ -1,0 +1,1045 @@
+package Box2D.Dynamics
+{
+   import Box2D.Collision.IBroadPhase;
+   import Box2D.Collision.Shapes.b2MassData;
+   import Box2D.Collision.Shapes.b2Shape;
+   import Box2D.Collision.b2AABB;
+   import Box2D.Collision.b2RayCastInput;
+   import Box2D.Collision.b2RayCastOutput;
+   import Box2D.Common.Math.b2Math;
+   import Box2D.Common.Math.b2Transform;
+   import Box2D.Common.Math.b2Vec2;
+   import Box2D.Common.b2internal;
+   import Box2D.Dynamics.Contacts.b2Contact;
+   import Box2D.Dynamics.Contacts.b2ContactEdge;
+   
+   use namespace b2internal;
+   
+   public class b2Fixture
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var m_massData:b2MassData;
+      
+      b2internal var m_aabb:b2AABB;
+      
+      b2internal var m_density:Number;
+      
+      b2internal var m_next:b2Fixture;
+      
+      b2internal var m_body:b2Body;
+      
+      b2internal var m_shape:b2Shape;
+      
+      b2internal var m_friction:Number;
+      
+      b2internal var m_restitution:Number;
+      
+      b2internal var m_proxy:*;
+      
+      b2internal var m_filter:b2FilterData;
+      
+      b2internal var m_isSensor:Boolean;
+      
+      b2internal var m_userData:*;
+      
+      public function b2Fixture()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                  constructprop QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData"), 0
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_filter")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                  constructprop QName(PackageNamespace("Box2D.Collision"),"b2AABB"), 0
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_aabb")
+                  getlocal0
+                  pushnull
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_userData")
+                  getlocal0
+                  pushnull
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                  getlocal0
+                  pushnull
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                  getlocal0
+                  pushnull
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                  getlocal0
+                  pushdouble 0
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_density")
+                  getlocal0
+                  pushdouble 0
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_friction")
+                  getlocal0
+                  pushdouble 0
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_restitution")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function GetType() : int
+      {
+         trait method QName(PackageNamespace(""),"GetType")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"int")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                     callproperty QName(PackageNamespace(""),"GetType"), 0
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function GetShape() : b2Shape
+         {
+            trait method QName(PackageNamespace(""),"GetShape")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("Box2D.Collision.Shapes"),"b2Shape")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function SetSensor(param1:Boolean) : void
+            {
+               trait method QName(PackageNamespace(""),"SetSensor")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"Boolean")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 6
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                           setlocal3
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                           setlocal 4
+                           pushnull
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                           setlocal 5
+                           getlocal0
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_isSensor")
+                           getlocal1
+                           ifne ofs001b
+                           returnvoid
+                  ofs001b:
+                           getlocal0
+                           getlocal1
+                           initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_isSensor")
+                           getlocal0
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                           pushnull
+                           ifne ofs002a
+                           returnvoid
+                  ofs002a:
+                           getlocal0
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                           callproperty QName(PackageNamespace(""),"GetContactList"), 0
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactEdge")
+                           setlocal2
+                           jump ofs0088
+                  ofs003a:
+                           label
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"contact")
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                           setlocal3
+                           getlocal3
+                           callproperty QName(PackageNamespace(""),"GetFixtureA"), 0
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                           setlocal 4
+                           getlocal3
+                           callproperty QName(PackageNamespace(""),"GetFixtureB"), 0
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                           setlocal 5
+                           getlocal 4
+                           getlocal0
+                           equals
+                           dup
+                           iftrue ofs0063
+                           pop
+                           getlocal 5
+                           getlocal0
+                           equals
+                  ofs0063:
+                           iffalse ofs0080
+                           getlocal3
+                           getlocal 4
+                           callproperty QName(PackageNamespace(""),"IsSensor"), 0
+                           convert_b
+                           dup
+                           iftrue ofs007c
+                           pop
+                           getlocal 5
+                           callproperty QName(PackageNamespace(""),"IsSensor"), 0
+                           convert_b
+                  ofs007c:
+                           callpropvoid QName(PackageNamespace(""),"SetSensor"), 1
+                  ofs0080:
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"next")
+                           coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactEdge")
+                           setlocal2
+                  ofs0088:
+                           getlocal2
+                           iftrue ofs003a
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function IsSensor() : Boolean
+               {
+                  trait method QName(PackageNamespace(""),"IsSensor")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Boolean")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_isSensor")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function SetFilterData(param1:b2FilterData) : void
+                  {
+                     trait method QName(PackageNamespace(""),"SetFilterData")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 6
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                                 setlocal3
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                                 setlocal 4
+                                 pushnull
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                                 setlocal 5
+                                 getlocal0
+                                 getlocal1
+                                 callproperty QName(PackageNamespace(""),"Copy"), 0
+                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_filter")
+                                 getlocal0
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                                 iffalse ofs0023
+                                 returnvoid
+                        ofs0023:
+                                 getlocal0
+                                 getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                                 callproperty QName(PackageNamespace(""),"GetContactList"), 0
+                                 coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactEdge")
+                                 setlocal2
+                                 jump ofs006d
+                        ofs0033:
+                                 label
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"contact")
+                                 coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                                 setlocal3
+                                 getlocal3
+                                 callproperty QName(PackageNamespace(""),"GetFixtureA"), 0
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                                 setlocal 4
+                                 getlocal3
+                                 callproperty QName(PackageNamespace(""),"GetFixtureB"), 0
+                                 coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                                 setlocal 5
+                                 getlocal 4
+                                 getlocal0
+                                 equals
+                                 dup
+                                 iftrue ofs005c
+                                 pop
+                                 getlocal 5
+                                 getlocal0
+                                 equals
+                        ofs005c:
+                                 iffalse ofs0065
+                                 getlocal3
+                                 callpropvoid QName(PackageNamespace(""),"FlagForFiltering"), 0
+                        ofs0065:
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"next")
+                                 coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactEdge")
+                                 setlocal2
+                        ofs006d:
+                                 getlocal2
+                                 iftrue ofs0033
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function GetFilterData() : b2FilterData
+                     {
+                        trait method QName(PackageNamespace(""),"GetFilterData")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_filter")
+                                    callproperty QName(PackageNamespace(""),"Copy"), 0
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function GetBody() : b2Body
+                        {
+                           trait method QName(PackageNamespace(""),"GetBody")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function GetNext() : b2Fixture
+                           {
+                              trait method QName(PackageNamespace(""),"GetNext")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function GetUserData() : *
+                              {
+                                 trait method QName(PackageNamespace(""),"GetUserData")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns null
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_userData")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function SetUserData(param1:*) : void
+                                 {
+                                    trait method QName(PackageNamespace(""),"SetUserData")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param null
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 2
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getlocal1
+                                                initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_userData")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function TestPoint(param1:b2Vec2) : Boolean
+                                    {
+                                       trait method QName(PackageNamespace(""),"TestPoint")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                             returns QName(PackageNamespace(""),"Boolean")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 2
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                                                   getlocal0
+                                                   getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                                                   callproperty QName(PackageNamespace(""),"GetTransform"), 0
+                                                   getlocal1
+                                                   callproperty QName(PackageNamespace(""),"TestPoint"), 2
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function RayCast(param1:b2RayCastOutput, param2:b2RayCastInput) : Boolean
+                                       {
+                                          trait method QName(PackageNamespace(""),"RayCast")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace("Box2D.Collision"),"b2RayCastOutput")
+                                                param QName(PackageNamespace("Box2D.Collision"),"b2RayCastInput")
+                                                returns QName(PackageNamespace(""),"Boolean")
+                                                
+                                                body
+                                                   maxstack 4
+                                                   localcount 3
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                                                      getlocal1
+                                                      getlocal2
+                                                      getlocal0
+                                                      getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                                                      callproperty QName(PackageNamespace(""),"GetTransform"), 0
+                                                      callproperty QName(PackageNamespace(""),"RayCast"), 3
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function GetMassData(param1:b2MassData = null) : b2MassData
+                                          {
+                                             trait method QName(PackageNamespace(""),"GetMassData")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   flag HAS_OPTIONAL
+                                                   param QName(PackageNamespace("Box2D.Collision.Shapes"),"b2MassData")
+                                                   optional Null()
+                                                   returns QName(PackageNamespace("Box2D.Collision.Shapes"),"b2MassData")
+                                                   
+                                                   body
+                                                      maxstack 3
+                                                      localcount 2
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal1
+                                                         pushnull
+                                                         ifne ofs0013
+                                                         findpropstrict QName(PackageNamespace("Box2D.Collision.Shapes"),"b2MassData")
+                                                         constructprop QName(PackageNamespace("Box2D.Collision.Shapes"),"b2MassData"), 0
+                                                         coerce QName(PackageNamespace("Box2D.Collision.Shapes"),"b2MassData")
+                                                         setlocal1
+                                                ofs0013:
+                                                         getlocal0
+                                                         getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                                                         getlocal1
+                                                         getlocal0
+                                                         getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_density")
+                                                         callpropvoid QName(PackageNamespace(""),"ComputeMass"), 2
+                                                         getlocal1
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function SetDensity(param1:Number) : void
+                                             {
+                                                trait method QName(PackageNamespace(""),"SetDensity")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace(""),"Number")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 2
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getlocal1
+                                                            initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_density")
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function GetDensity() : Number
+                                                {
+                                                   trait method QName(PackageNamespace(""),"GetDensity")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"Number")
+                                                         
+                                                         body
+                                                            maxstack 1
+                                                            localcount 1
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_density")
+                                                               returnvalue
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function GetFriction() : Number
+                                                   {
+                                                      trait method QName(PackageNamespace(""),"GetFriction")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"Number")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 1
+                                                               initscopedepth 4
+                                                               maxscopedepth 5
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlocal0
+                                                                  getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_friction")
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function SetFriction(param1:Number) : void
+                                                      {
+                                                         trait method QName(PackageNamespace(""),"SetFriction")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               param QName(PackageNamespace(""),"Number")
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 2
+                                                                  localcount 2
+                                                                  initscopedepth 4
+                                                                  maxscopedepth 5
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     getlocal1
+                                                                     initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_friction")
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function GetRestitution() : Number
+                                                         {
+                                                            trait method QName(PackageNamespace(""),"GetRestitution")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace(""),"Number")
+                                                                  
+                                                                  body
+                                                                     maxstack 1
+                                                                     localcount 1
+                                                                     initscopedepth 4
+                                                                     maxscopedepth 5
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal0
+                                                                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_restitution")
+                                                                        returnvalue
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function SetRestitution(param1:Number) : void
+                                                            {
+                                                               trait method QName(PackageNamespace(""),"SetRestitution")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     param QName(PackageNamespace(""),"Number")
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 2
+                                                                        localcount 2
+                                                                        initscopedepth 4
+                                                                        maxscopedepth 5
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlocal0
+                                                                           getlocal1
+                                                                           initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_restitution")
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function GetAABB() : b2AABB
+                                                               {
+                                                                  trait method QName(PackageNamespace(""),"GetAABB")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        returns QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                                                                        
+                                                                        body
+                                                                           maxstack 1
+                                                                           localcount 1
+                                                                           initscopedepth 4
+                                                                           maxscopedepth 5
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlocal0
+                                                                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_aabb")
+                                                                              returnvalue
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  b2internal function Create(param1:b2Body, param2:b2Transform, param3:b2FixtureDef) : void
+                                                                  {
+                                                                     trait method QName(Namespace("http://www.box2d.org/ns/b2internal"),"Create")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           param QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                                                                           param QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+                                                                           param QName(PackageNamespace("Box2D.Dynamics"),"b2FixtureDef")
+                                                                           returns QName(PackageNamespace(""),"void")
+                                                                           
+                                                                           body
+                                                                              maxstack 2
+                                                                              localcount 4
+                                                                              initscopedepth 4
+                                                                              maxscopedepth 5
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 getlocal0
+                                                                                 getlocal3
+                                                                                 getproperty QName(PackageNamespace(""),"userData")
+                                                                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_userData")
+                                                                                 getlocal0
+                                                                                 getlocal3
+                                                                                 getproperty QName(PackageNamespace(""),"friction")
+                                                                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_friction")
+                                                                                 getlocal0
+                                                                                 getlocal3
+                                                                                 getproperty QName(PackageNamespace(""),"restitution")
+                                                                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_restitution")
+                                                                                 getlocal0
+                                                                                 getlocal1
+                                                                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                                                                                 getlocal0
+                                                                                 pushnull
+                                                                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                                                                                 getlocal0
+                                                                                 getlocal3
+                                                                                 getproperty QName(PackageNamespace(""),"filter")
+                                                                                 callproperty QName(PackageNamespace(""),"Copy"), 0
+                                                                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_filter")
+                                                                                 getlocal0
+                                                                                 getlocal3
+                                                                                 getproperty QName(PackageNamespace(""),"isSensor")
+                                                                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_isSensor")
+                                                                                 getlocal0
+                                                                                 getlocal3
+                                                                                 getproperty QName(PackageNamespace(""),"shape")
+                                                                                 callproperty QName(PackageNamespace(""),"Copy"), 0
+                                                                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                                                                                 getlocal0
+                                                                                 getlocal3
+                                                                                 getproperty QName(PackageNamespace(""),"density")
+                                                                                 initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_density")
+                                                                                 returnvoid
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     b2internal function Destroy() : void
+                                                                     {
+                                                                        trait method QName(Namespace("http://www.box2d.org/ns/b2internal"),"Destroy")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              returns QName(PackageNamespace(""),"void")
+                                                                              
+                                                                              body
+                                                                                 maxstack 2
+                                                                                 localcount 1
+                                                                                 initscopedepth 4
+                                                                                 maxscopedepth 5
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlocal0
+                                                                                    pushnull
+                                                                                    initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        b2internal function CreateProxy(param1:IBroadPhase, param2:b2Transform) : void
+                                                                        {
+                                                                           trait method QName(Namespace("http://www.box2d.org/ns/b2internal"),"CreateProxy")
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 param QName(PackageNamespace("Box2D.Collision"),"IBroadPhase")
+                                                                                 param QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+                                                                                 returns QName(PackageNamespace(""),"void")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 4
+                                                                                    localcount 3
+                                                                                    initscopedepth 4
+                                                                                    maxscopedepth 5
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       getlocal0
+                                                                                       getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                                                                                       getlocal0
+                                                                                       getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_aabb")
+                                                                                       getlocal2
+                                                                                       callpropvoid QName(PackageNamespace(""),"ComputeAABB"), 2
+                                                                                       getlocal0
+                                                                                       getlocal1
+                                                                                       getlocal0
+                                                                                       getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_aabb")
+                                                                                       getlocal0
+                                                                                       callproperty QName(Namespace("Box2D.Collision:IBroadPhase"),"CreateProxy"), 2
+                                                                                       initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_proxy")
+                                                                                       returnvoid
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                           
+                                                                           b2internal function DestroyProxy(param1:IBroadPhase) : void
+                                                                           {
+                                                                              trait method QName(Namespace("http://www.box2d.org/ns/b2internal"),"DestroyProxy")
+                                                                                 dispid 0
+                                                                                 method
+                                                                                    name null
+                                                                                    param QName(PackageNamespace("Box2D.Collision"),"IBroadPhase")
+                                                                                    returns QName(PackageNamespace(""),"void")
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 2
+                                                                                       localcount 2
+                                                                                       initscopedepth 4
+                                                                                       maxscopedepth 5
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          getlocal0
+                                                                                          getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_proxy")
+                                                                                          pushnull
+                                                                                          ifne ofs000c
+                                                                                          returnvoid
+                                                                                 ofs000c:
+                                                                                          getlocal1
+                                                                                          getlocal0
+                                                                                          getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_proxy")
+                                                                                          callpropvoid QName(Namespace("Box2D.Collision:IBroadPhase"),"DestroyProxy"), 1
+                                                                                          getlocal0
+                                                                                          pushnull
+                                                                                          initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_proxy")
+                                                                                          returnvoid
+                                                                                       end ; code
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                              }
+                                                                              
+                                                                              b2internal function Synchronize(param1:IBroadPhase, param2:b2Transform, param3:b2Transform) : void
+                                                                              {
+                                                                                 trait method QName(Namespace("http://www.box2d.org/ns/b2internal"),"Synchronize")
+                                                                                    dispid 0
+                                                                                    method
+                                                                                       name null
+                                                                                       param QName(PackageNamespace("Box2D.Collision"),"IBroadPhase")
+                                                                                       param QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+                                                                                       param QName(PackageNamespace("Box2D.Common.Math"),"b2Transform")
+                                                                                       returns QName(PackageNamespace(""),"void")
+                                                                                       
+                                                                                       body
+                                                                                          maxstack 4
+                                                                                          localcount 7
+                                                                                          initscopedepth 4
+                                                                                          maxscopedepth 5
+                                                                                          
+                                                                                          code
+                                                                                             getlocal0
+                                                                                             pushscope
+                                                                                             getlocal0
+                                                                                             getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_proxy")
+                                                                                             iftrue ofs000b
+                                                                                             returnvoid
+                                                                                    ofs000b:
+                                                                                             findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                                                                                             constructprop QName(PackageNamespace("Box2D.Collision"),"b2AABB"), 0
+                                                                                             coerce QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                                                                                             setlocal 4
+                                                                                             findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                                                                                             constructprop QName(PackageNamespace("Box2D.Collision"),"b2AABB"), 0
+                                                                                             coerce QName(PackageNamespace("Box2D.Collision"),"b2AABB")
+                                                                                             setlocal 5
+                                                                                             getlocal0
+                                                                                             getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                                                                                             getlocal 4
+                                                                                             getlocal2
+                                                                                             callpropvoid QName(PackageNamespace(""),"ComputeAABB"), 2
+                                                                                             getlocal0
+                                                                                             getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_shape")
+                                                                                             getlocal 5
+                                                                                             getlocal3
+                                                                                             callpropvoid QName(PackageNamespace(""),"ComputeAABB"), 2
+                                                                                             getlocal0
+                                                                                             getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_aabb")
+                                                                                             getlocal 4
+                                                                                             getlocal 5
+                                                                                             callpropvoid QName(PackageNamespace(""),"Combine"), 2
+                                                                                             getlex QName(PackageNamespace("Box2D.Common.Math"),"b2Math")
+                                                                                             getlocal3
+                                                                                             getproperty QName(PackageNamespace(""),"position")
+                                                                                             getlocal2
+                                                                                             getproperty QName(PackageNamespace(""),"position")
+                                                                                             callproperty QName(PackageNamespace(""),"SubtractVV"), 2
+                                                                                             coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                                                                                             setlocal 6
+                                                                                             getlocal1
+                                                                                             getlocal0
+                                                                                             getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_proxy")
+                                                                                             getlocal0
+                                                                                             getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_aabb")
+                                                                                             getlocal 6
+                                                                                             callpropvoid QName(Namespace("Box2D.Collision:IBroadPhase"),"MoveProxy"), 3
+                                                                                             returnvoid
+                                                                                          end ; code
+                                                                                       end ; body
+                                                                                    end ; method
+                                                                                 }
+                                                                              }
+                                                                           }
+                                                                           
+                                                                           method
+                                                                              name null
+                                                                              returns null
+                                                                              
+                                                                              body
+                                                                                 maxstack 2
+                                                                                 localcount 1
+                                                                                 initscopedepth 1
+                                                                                 maxscopedepth 3
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    findpropstrict Multiname("b2Fixture",[PackageNamespace("Box2D.Dynamics")])
+                                                                                    getlex QName(PackageNamespace(""),"Object")
+                                                                                    pushscope
+                                                                                    getlex QName(PackageNamespace(""),"Object")
+                                                                                    newclass 195
+                                                                                    popscope
+                                                                                    initproperty QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                           

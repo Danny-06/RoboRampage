@@ -26,8 +26,20 @@ that GitHub publishes for the release file, and unpacked into its own new folder
 | Ruffle for the browser (self-hosted) | `@ruffle-rs/ruffle 0.9.0-nightly.2026.12.2` | `.tools/ruffle/nightly-2026-12-02/web/` | `ruffle-nightly-2026_12_02-web-selfhosted.zip`, 10,629,417, `7b340193f0974a63cfc85663f34c4763fd484dfc9fd38f866258130e253c0aba` |
 | ffmpeg, ffprobe | `9.1-essentials_build-www.gyan.dev` | `.tools/ffmpeg/9.1/bin/` | `ffmpeg-9.1-essentials_build.7z`, 36,671,021, `835b9a733445ba7a56a37a26cf7bde84e2f3ce7da2a8ec984276bb2abb1b922c` |
 
+One more archive is not a tool but reference source, downloaded on 3 December 2026 for Phase 1 after being
+approved: the published source of the physics library that is compiled into the game.
+
+| What | Version | Unpacked to | Archive, bytes, SHA-256 |
+|---|---|---|---|
+| Box2DFlash source | 2.1a (README: "v2.1 alpha, release 28 Mar 2010") | `.tools/box2dflash/2.1a/` | `Box2DFlashAS3_2.1a.zip` (on the server: `Box2DFlashAS3 2.1a.zip`), 582,172, `0c1e64f64117b31dd1618fb10c060e27616039ead4364b378cfe74b95f5ae1de` |
+
+SourceForge shows no checksum for this file, so the SHA-256 above is the one measured after the download, not
+one that was checked against a published value. The archive is only read (`tools/box2d_compare.py`); nothing
+in it is run. It was unpacked with a script that refuses unsafe file names, not with `tar`.
+
 Sources:
 
+- `https://sourceforge.net/projects/box2dflash/files/box2dflash/Box2DFlashAS3_2.1a/` (the Box2DFlash source)
 - `https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.6.0/ffdec_26.6.0.zip`
 - `https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-02/` (both Ruffle files)
 - `https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.7z`
@@ -40,7 +52,9 @@ Notes:
   saved next to it: `.tools/jpexs/ffdec-26.6.0-help.txt` (command list) and `...-help-export.txt`,
   `...-help-swf2xml.txt`, `...-help-dumpSWF.txt`, `...-help-dumpAS3.txt`. Detailed help is
   `-help -<command>`. Every flag and format name planned in PLAN.md Appendix A is present in this build's
-  `-export` help.
+  `-export` help. Since Phase 1 the commands have been run (`tools/extract_swfs.py`). JPEXS also unpacks
+  helper libraries into Java's temp folder; the script points that at `.tools\jpexs\tmp`, so they stay in
+  the project too. How the extraction is run and what the decompiler gets wrong: `docs/extraction.md`.
 - **Ruffle desktop**: only the portable `ruffle.exe` is used. The `setup.msi` in the same folder is never run
   (it would install system-wide). Whether Ruffle plays this game correctly is a Phase 2 question; so far it
   has only been asked for its version.
@@ -136,6 +150,7 @@ debug log to npm's own folder; that is npm's normal behaviour.
 
 1. `.tools/` is not in Git. Download the four archives above, check their SHA-256, unpack each into the
    folder named in the table (`tar -xf <archive> -C <folder>`; for ffmpeg add `--strip-components 1`).
+   The Box2DFlash archive is needed only to repeat the Box2D comparison of Phase 1.
 2. In `game/`: `npm ci --ignore-scripts`, then `npm run browsers`.
    With the project's cache present, `npm ci --offline --ignore-scripts --cache ..\.tools\npm-cache` needs no
    network (tested).
@@ -147,9 +162,11 @@ debug log to npm's own folder; that is npm's normal behaviour.
 |---|---|
 | `.tools/ffmpeg` | 329 MB |
 | `.tools/ms-playwright` | 291 MB |
-| `.tools/downloads` | 88 MB |
+| `.tools/downloads` | 89 MB |
+| `.tools/box2dflash` | 3 MB |
 | `.tools/ruffle` | 66 MB |
 | `.tools/npm-cache` | 30 MB |
 | `.tools/jpexs` | 27 MB |
 | `game/node_modules` | 112 MB |
 | `original/` | 14 MB |
+| `extracted/` (Phase 1, 8,747 files) | 209 MB (218.7 million bytes) |

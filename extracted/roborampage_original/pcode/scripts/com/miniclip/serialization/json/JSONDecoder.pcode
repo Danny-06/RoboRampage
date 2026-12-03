@@ -1,0 +1,616 @@
+package com.miniclip.serialization.json
+{
+   public class JSONDecoder
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var strict:Boolean;
+      
+      private var value:*;
+      
+      private var tokenizer:JSONTokenizer;
+      
+      private var token:JSONToken;
+      
+      public function JSONDecoder(param1:String, param2:Boolean)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            returns null
+            
+            body
+               maxstack 4
+               localcount 3
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"118"),"strict")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenizer")
+                  getlocal1
+                  getlocal2
+                  constructprop QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenizer"), 2
+                  initproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                  getlocal0
+                  callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                  getlocal0
+                  getlocal0
+                  callproperty QName(PrivateNamespace(null,"118"),"parseValue"), 0
+                  initproperty QName(PrivateNamespace(null,"118"),"value")
+                  getlocal2
+                  convert_b
+                  dup
+                  iffalse ofs0035
+                  pop
+                  getlocal0
+                  callproperty QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                  pushnull
+                  equals
+                  not
+         ofs0035:
+                  iffalse ofs0044
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                  pushstring "Unexpected characters left in input stream"
+                  callpropvoid QName(PackageNamespace(""),"parseError"), 1
+         ofs0044:
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function getValue() : *
+      {
+         trait method QName(PackageNamespace(""),"getValue")
+            dispid 0
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"118"),"value")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function nextToken() : JSONToken
+         {
+            trait method QName(PrivateNamespace(null,"118"),"nextToken")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("com.miniclip.serialization.json"),"JSONToken")
+                  
+                  body
+                     maxstack 3
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                        callproperty QName(PackageNamespace(""),"getNextToken"), 0
+                        dup
+                        setlocal1
+                        initproperty QName(PrivateNamespace(null,"118"),"token")
+                        getlocal1
+                        kill 1
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function parseArray() : Array
+            {
+               trait method QName(PrivateNamespace(null,"118"),"parseArray")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Array")
+                     
+                     body
+                        maxstack 3
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(PackageNamespace(""),"Array")
+                           constructprop QName(PackageNamespace(""),"Array"), 0
+                           coerce QName(PackageNamespace(""),"Array")
+                           setlocal1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"token")
+                           getproperty QName(PackageNamespace(""),"type")
+                           getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                           getproperty QName(PackageNamespace(""),"RIGHT_BRACKET")
+                           ifne ofs0022
+                           getlocal1
+                           returnvalue
+                  ofs0022:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"strict")
+                           not
+                           dup
+                           iffalse ofs003b
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"token")
+                           getproperty QName(PackageNamespace(""),"type")
+                           getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                           getproperty QName(PackageNamespace(""),"COMMA")
+                           equals
+                  ofs003b:
+                           iffalse ofs006a
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"token")
+                           getproperty QName(PackageNamespace(""),"type")
+                           getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                           getproperty QName(PackageNamespace(""),"RIGHT_BRACKET")
+                           ifne ofs0057
+                           getlocal1
+                           returnvalue
+                  ofs0057:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                           pushstring "Leading commas are not supported.  Expecting \']\' but found "
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"token")
+                           getproperty QName(PackageNamespace(""),"value")
+                           add
+                           callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                  ofs006a:
+                           jump ofs00d9
+                  ofs006e:
+                           label
+                           getlocal1
+                           getlocal0
+                           callproperty QName(PrivateNamespace(null,"118"),"parseValue"), 0
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"token")
+                           getproperty QName(PackageNamespace(""),"type")
+                           getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                           getproperty QName(PackageNamespace(""),"RIGHT_BRACKET")
+                           ifne ofs0091
+                           getlocal1
+                           returnvalue
+                  ofs0091:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"token")
+                           getproperty QName(PackageNamespace(""),"type")
+                           getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                           getproperty QName(PackageNamespace(""),"COMMA")
+                           ifne ofs00c6
+                           getlocal0
+                           callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"strict")
+                           iftrue ofs00c2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"token")
+                           getproperty QName(PackageNamespace(""),"type")
+                           getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                           getproperty QName(PackageNamespace(""),"RIGHT_BRACKET")
+                           ifne ofs00c2
+                           getlocal1
+                           returnvalue
+                  ofs00c2:
+                           jump ofs00d9
+                  ofs00c6:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                           pushstring "Expecting ] or , but found "
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"118"),"token")
+                           getproperty QName(PackageNamespace(""),"value")
+                           add
+                           callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                  ofs00d9:
+                           jump ofs006e
+                           pushnull
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function parseObject() : Object
+               {
+                  trait method QName(PrivateNamespace(null,"118"),"parseObject")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Object")
+                        
+                        body
+                           maxstack 3
+                           localcount 3
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce_s
+                              setlocal2
+                              findpropstrict QName(PackageNamespace(""),"Object")
+                              constructprop QName(PackageNamespace(""),"Object"), 0
+                              coerce QName(PackageNamespace(""),"Object")
+                              setlocal1
+                              getlocal0
+                              callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"type")
+                              getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                              getproperty QName(PackageNamespace(""),"RIGHT_BRACE")
+                              ifne ofs0025
+                              getlocal1
+                              returnvalue
+                     ofs0025:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"strict")
+                              not
+                              dup
+                              iffalse ofs003e
+                              pop
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"type")
+                              getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                              getproperty QName(PackageNamespace(""),"COMMA")
+                              equals
+                     ofs003e:
+                              iffalse ofs006d
+                              getlocal0
+                              callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"type")
+                              getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                              getproperty QName(PackageNamespace(""),"RIGHT_BRACE")
+                              ifne ofs005a
+                              getlocal1
+                              returnvalue
+                     ofs005a:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                              pushstring "Leading commas are not supported.  Expecting \'}\' but found "
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"value")
+                              add
+                              callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                     ofs006d:
+                              jump ofs0144
+                     ofs0071:
+                              label
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"type")
+                              getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                              getproperty QName(PackageNamespace(""),"STRING")
+                              ifne ofs0131
+                              findpropstrict QName(PackageNamespace(""),"String")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"value")
+                              callproperty QName(PackageNamespace(""),"String"), 1
+                              coerce_s
+                              setlocal2
+                              getlocal0
+                              callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"type")
+                              getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                              getproperty QName(PackageNamespace(""),"COLON")
+                              ifne ofs011a
+                              getlocal0
+                              callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                              getlocal1
+                              getlocal2
+                              getlocal0
+                              callproperty QName(PrivateNamespace(null,"118"),"parseValue"), 0
+                              setproperty MultinameL([PrivateNamespace(null,"118"),PackageNamespace("com.miniclip.serialization.json"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"345"),PackageInternalNs("com.miniclip.serialization.json"),ProtectedNamespace("com.miniclip.serialization.json:JSONDecoder"),StaticProtectedNs("com.miniclip.serialization.json:JSONDecoder"),StaticProtectedNs("Object")])
+                              getlocal0
+                              callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"type")
+                              getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                              getproperty QName(PackageNamespace(""),"RIGHT_BRACE")
+                              ifne ofs00ce
+                              getlocal1
+                              returnvalue
+                     ofs00ce:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"type")
+                              getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                              getproperty QName(PackageNamespace(""),"COMMA")
+                              ifne ofs0103
+                              getlocal0
+                              callpropvoid QName(PrivateNamespace(null,"118"),"nextToken"), 0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"strict")
+                              iftrue ofs00ff
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"type")
+                              getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                              getproperty QName(PackageNamespace(""),"RIGHT_BRACE")
+                              ifne ofs00ff
+                              getlocal1
+                              returnvalue
+                     ofs00ff:
+                              jump ofs0116
+                     ofs0103:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                              pushstring "Expecting } or , but found "
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"value")
+                              add
+                              callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                     ofs0116:
+                              jump ofs012d
+                     ofs011a:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                              pushstring "Expecting : but found "
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"value")
+                              add
+                              callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                     ofs012d:
+                              jump ofs0144
+                     ofs0131:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                              pushstring "Expecting string but found "
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"118"),"token")
+                              getproperty QName(PackageNamespace(""),"value")
+                              add
+                              callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                     ofs0144:
+                              jump ofs0071
+                              pushnull
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function parseValue() : Object
+                  {
+                     trait method QName(PrivateNamespace(null,"118"),"parseValue")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"Object")
+                           
+                           body
+                              maxstack 3
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"token")
+                                 pushnull
+                                 ifne ofs0016
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                                 pushstring "Unexpected end of input"
+                                 callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                        ofs0016:
+                                 jump ofs006d
+                        ofs001a:
+                                 label
+                                 getlocal0
+                                 callproperty QName(PrivateNamespace(null,"118"),"parseObject"), 0
+                                 returnvalue
+                        ofs0021:
+                                 label
+                                 getlocal0
+                                 callproperty QName(PrivateNamespace(null,"118"),"parseArray"), 0
+                                 returnvalue
+                        ofs0028:
+                                 label
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"token")
+                                 getproperty QName(PackageNamespace(""),"value")
+                                 returnvalue
+                        ofs0031:
+                                 label
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"strict")
+                                 iftrue ofs0042
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"token")
+                                 getproperty QName(PackageNamespace(""),"value")
+                                 returnvalue
+                        ofs0042:
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                                 pushstring "Unexpected "
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"token")
+                                 getproperty QName(PackageNamespace(""),"value")
+                                 add
+                                 callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                        ofs0055:
+                                 label
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"tokenizer")
+                                 pushstring "Unexpected "
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"token")
+                                 getproperty QName(PackageNamespace(""),"value")
+                                 add
+                                 callpropvoid QName(PackageNamespace(""),"parseError"), 1
+                                 jump ofs012b
+                        ofs006d:
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"118"),"token")
+                                 getproperty QName(PackageNamespace(""),"type")
+                                 setlocal1
+                                 getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                                 getproperty QName(PackageNamespace(""),"LEFT_BRACE")
+                                 getlocal1
+                                 ifstrictne ofs0086
+                                 pushbyte 0
+                                 jump ofs0109
+                        ofs0086:
+                                 getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                                 getproperty QName(PackageNamespace(""),"LEFT_BRACKET")
+                                 getlocal1
+                                 ifstrictne ofs0097
+                                 pushbyte 1
+                                 jump ofs0109
+                        ofs0097:
+                                 getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                                 getproperty QName(PackageNamespace(""),"STRING")
+                                 getlocal1
+                                 ifstrictne ofs00a8
+                                 pushbyte 2
+                                 jump ofs0109
+                        ofs00a8:
+                                 getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                                 getproperty QName(PackageNamespace(""),"NUMBER")
+                                 getlocal1
+                                 ifstrictne ofs00b9
+                                 pushbyte 3
+                                 jump ofs0109
+                        ofs00b9:
+                                 getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                                 getproperty QName(PackageNamespace(""),"TRUE")
+                                 getlocal1
+                                 ifstrictne ofs00ca
+                                 pushbyte 4
+                                 jump ofs0109
+                        ofs00ca:
+                                 getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                                 getproperty QName(PackageNamespace(""),"FALSE")
+                                 getlocal1
+                                 ifstrictne ofs00db
+                                 pushbyte 5
+                                 jump ofs0109
+                        ofs00db:
+                                 getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                                 getproperty QName(PackageNamespace(""),"NULL")
+                                 getlocal1
+                                 ifstrictne ofs00ec
+                                 pushbyte 6
+                                 jump ofs0109
+                        ofs00ec:
+                                 getlex QName(PackageNamespace("com.miniclip.serialization.json"),"JSONTokenType")
+                                 getproperty QName(PackageNamespace(""),"NAN")
+                                 getlocal1
+                                 ifstrictne ofs00fd
+                                 pushbyte 7
+                                 jump ofs0109
+                        ofs00fd:
+                                 jump ofs0107
+                                 pushbyte 8
+                                 jump ofs0107
+                        ofs0107:
+                                 pushbyte 8
+                        ofs0109:
+                                 kill 1
+                                 lookupswitch ofs0055, [ofs001a, ofs0021, ofs0028, ofs0028, ofs0028, ofs0028, ofs0028, ofs0031, ofs0055]
+                        ofs012b:
+                                 pushnull
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 3
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("JSONDecoder",[PackageNamespace("com.miniclip.serialization.json")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace(""),"Object")
+                        newclass 215
+                        popscope
+                        initproperty QName(PackageNamespace("com.miniclip.serialization.json"),"JSONDecoder")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

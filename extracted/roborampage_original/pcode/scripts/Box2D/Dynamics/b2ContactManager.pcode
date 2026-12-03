@@ -1,0 +1,744 @@
+package Box2D.Dynamics
+{
+   import Box2D.Collision.IBroadPhase;
+   import Box2D.Collision.b2ContactPoint;
+   import Box2D.Collision.b2DynamicTreeBroadPhase;
+   import Box2D.Common.b2internal;
+   import Box2D.Dynamics.Contacts.b2Contact;
+   import Box2D.Dynamics.Contacts.b2ContactEdge;
+   import Box2D.Dynamics.Contacts.b2ContactFactory;
+   
+   use namespace b2internal;
+   
+   public class b2ContactManager
+   {
+      
+      private static const s_evalCP:b2ContactPoint;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PrivateNamespace(null,"261"),"s_evalCP")
+               findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2ContactPoint")
+               constructprop QName(PackageNamespace("Box2D.Collision"),"b2ContactPoint"), 0
+               initproperty QName(PrivateNamespace(null,"261"),"s_evalCP")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      b2internal var m_world:b2World;
+      
+      b2internal var m_broadPhase:IBroadPhase;
+      
+      b2internal var m_contactList:b2Contact;
+      
+      b2internal var m_contactCount:int;
+      
+      b2internal var m_contactFilter:b2ContactFilter;
+      
+      b2internal var m_contactListener:b2ContactListener;
+      
+      b2internal var m_contactFactory:b2ContactFactory;
+      
+      b2internal var m_allocator:*;
+      
+      public function b2ContactManager()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 3
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  pushnull
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactCount")
+                  getlocal0
+                  getlex QName(PackageNamespace("Box2D.Dynamics"),"b2ContactFilter")
+                  getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"b2_defaultFilter")
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactFilter")
+                  getlocal0
+                  getlex QName(PackageNamespace("Box2D.Dynamics"),"b2ContactListener")
+                  getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"b2_defaultListener")
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactListener")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactFactory")
+                  getlocal0
+                  getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_allocator")
+                  constructprop QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactFactory"), 1
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactFactory")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeBroadPhase")
+                  constructprop QName(PackageNamespace("Box2D.Collision"),"b2DynamicTreeBroadPhase"), 0
+                  initproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_broadPhase")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function AddPair(param1:*, param2:*) : void
+      {
+         trait method QName(PackageNamespace(""),"AddPair")
+            dispid 0
+            method
+               name null
+               param null
+               param null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 13
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 9
+                     pushnull
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 10
+                     getlocal1
+                     getlex QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     astypelate
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal3
+                     getlocal2
+                     getlex QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     astypelate
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 4
+                     getlocal3
+                     callproperty QName(PackageNamespace(""),"GetBody"), 0
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     setlocal 5
+                     getlocal 4
+                     callproperty QName(PackageNamespace(""),"GetBody"), 0
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     setlocal 6
+                     getlocal 5
+                     getlocal 6
+                     ifne ofs0037
+                     returnvoid
+            ofs0037:
+                     getlocal 6
+                     callproperty QName(PackageNamespace(""),"GetContactList"), 0
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactEdge")
+                     setlocal 7
+                     jump ofs009e
+            ofs0046:
+                     label
+                     getlocal 7
+                     getproperty QName(PackageNamespace(""),"other")
+                     getlocal 5
+                     ifne ofs0094
+                     getlocal 7
+                     getproperty QName(PackageNamespace(""),"contact")
+                     callproperty QName(PackageNamespace(""),"GetFixtureA"), 0
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 9
+                     getlocal 7
+                     getproperty QName(PackageNamespace(""),"contact")
+                     callproperty QName(PackageNamespace(""),"GetFixtureB"), 0
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 10
+                     getlocal 9
+                     getlocal3
+                     equals
+                     dup
+                     iffalse ofs007b
+                     pop
+                     getlocal 10
+                     getlocal 4
+                     equals
+            ofs007b:
+                     iffalse ofs0080
+                     returnvoid
+            ofs0080:
+                     getlocal 9
+                     getlocal 4
+                     equals
+                     dup
+                     iffalse ofs008f
+                     pop
+                     getlocal 10
+                     getlocal3
+                     equals
+            ofs008f:
+                     iffalse ofs0094
+                     returnvoid
+            ofs0094:
+                     getlocal 7
+                     getproperty QName(PackageNamespace(""),"next")
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2ContactEdge")
+                     setlocal 7
+            ofs009e:
+                     getlocal 7
+                     iftrue ofs0046
+                     getlocal 6
+                     getlocal 5
+                     callproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"ShouldCollide"), 1
+                     pushfalse
+                     ifne ofs00b2
+                     returnvoid
+            ofs00b2:
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactFilter")
+                     getlocal3
+                     getlocal 4
+                     callproperty QName(PackageNamespace(""),"ShouldCollide"), 2
+                     pushfalse
+                     ifne ofs00c3
+                     returnvoid
+            ofs00c3:
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactFactory")
+                     getlocal3
+                     getlocal 4
+                     callproperty QName(PackageNamespace(""),"Create"), 2
+                     coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                     dup
+                     setlocal 8
+                     callproperty QName(PackageNamespace(""),"GetFixtureA"), 0
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal3
+                     getlocal 8
+                     callproperty QName(PackageNamespace(""),"GetFixtureB"), 0
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal 4
+                     getlocal3
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     setlocal 5
+                     getlocal 4
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_body")
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                     setlocal 6
+                     getlocal 8
+                     pushnull
+                     setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_prev")
+                     getlocal 8
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     pushnull
+                     ifeq ofs0120
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     getlocal 8
+                     setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_prev")
+            ofs0120:
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                     getlocal 8
+                     setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                     getlocal 8
+                     setproperty QName(PackageNamespace(""),"contact")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                     getlocal 6
+                     setproperty QName(PackageNamespace(""),"other")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"prev")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                     getlocal 5
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     setproperty QName(PackageNamespace(""),"next")
+                     getlocal 5
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     pushnull
+                     ifeq ofs016a
+                     getlocal 5
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                     setproperty QName(PackageNamespace(""),"prev")
+            ofs016a:
+                     getlocal 5
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                     setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                     getlocal 8
+                     setproperty QName(PackageNamespace(""),"contact")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                     getlocal 5
+                     setproperty QName(PackageNamespace(""),"other")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"prev")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                     getlocal 6
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     setproperty QName(PackageNamespace(""),"next")
+                     getlocal 6
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     pushnull
+                     ifeq ofs01b5
+                     getlocal 6
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                     setproperty QName(PackageNamespace(""),"prev")
+            ofs01b5:
+                     getlocal 6
+                     getlocal 8
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                     setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                     getlocal0
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                     dup
+                     setlocal 11
+                     getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactCount")
+                     increment_i
+                     setlocal 12
+                     getlocal 11
+                     getlocal 12
+                     setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactCount")
+                     kill 12
+                     kill 11
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function FindNewContacts() : void
+         {
+            trait method QName(PackageNamespace(""),"FindNewContacts")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_broadPhase")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"AddPair")
+                        callpropvoid QName(Namespace("Box2D.Collision:IBroadPhase"),"UpdatePairs"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function Destroy(param1:b2Contact) : void
+            {
+               trait method QName(PackageNamespace(""),"Destroy")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 8
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal1
+                           callproperty QName(PackageNamespace(""),"GetFixtureA"), 0
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                           setlocal2
+                           getlocal1
+                           callproperty QName(PackageNamespace(""),"GetFixtureB"), 0
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                           setlocal3
+                           getlocal2
+                           callproperty QName(PackageNamespace(""),"GetBody"), 0
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           setlocal 4
+                           getlocal3
+                           callproperty QName(PackageNamespace(""),"GetBody"), 0
+                           coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                           setlocal 5
+                           getlocal1
+                           callproperty QName(PackageNamespace(""),"IsTouching"), 0
+                           iffalse ofs0036
+                           getlocal0
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactListener")
+                           getlocal1
+                           callpropvoid QName(PackageNamespace(""),"EndContact"), 1
+                  ofs0036:
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_prev")
+                           iffalse ofs0049
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_prev")
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                  ofs0049:
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                           iffalse ofs005c
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_prev")
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_prev")
+                  ofs005c:
+                           getlocal1
+                           getlocal0
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                           ifne ofs0073
+                           getlocal0
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_next")
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                  ofs0073:
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                           getproperty QName(PackageNamespace(""),"prev")
+                           iffalse ofs008f
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                           getproperty QName(PackageNamespace(""),"prev")
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                           getproperty QName(PackageNamespace(""),"next")
+                           setproperty QName(PackageNamespace(""),"next")
+                  ofs008f:
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                           getproperty QName(PackageNamespace(""),"next")
+                           iffalse ofs00ab
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                           getproperty QName(PackageNamespace(""),"next")
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                           getproperty QName(PackageNamespace(""),"prev")
+                           setproperty QName(PackageNamespace(""),"prev")
+                  ofs00ab:
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                           getlocal 4
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                           ifne ofs00c4
+                           getlocal 4
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeA")
+                           getproperty QName(PackageNamespace(""),"next")
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                  ofs00c4:
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                           getproperty QName(PackageNamespace(""),"prev")
+                           iffalse ofs00e0
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                           getproperty QName(PackageNamespace(""),"prev")
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                           getproperty QName(PackageNamespace(""),"next")
+                           setproperty QName(PackageNamespace(""),"next")
+                  ofs00e0:
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                           getproperty QName(PackageNamespace(""),"next")
+                           iffalse ofs00fc
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                           getproperty QName(PackageNamespace(""),"next")
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                           getproperty QName(PackageNamespace(""),"prev")
+                           setproperty QName(PackageNamespace(""),"prev")
+                  ofs00fc:
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                           getlocal 5
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                           ifne ofs0115
+                           getlocal 5
+                           getlocal1
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_nodeB")
+                           getproperty QName(PackageNamespace(""),"next")
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                  ofs0115:
+                           getlocal0
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactFactory")
+                           getlocal1
+                           callpropvoid QName(PackageNamespace(""),"Destroy"), 1
+                           getlocal0
+                           dup
+                           setlocal 6
+                           getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactCount")
+                           decrement_i
+                           setlocal 7
+                           getlocal 6
+                           getlocal 7
+                           setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactCount")
+                           kill 7
+                           kill 6
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function Collide() : void
+               {
+                  trait method QName(PackageNamespace(""),"Collide")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 10
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                              setlocal2
+                              pushnull
+                              coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                              setlocal3
+                              pushnull
+                              coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                              setlocal 4
+                              pushnull
+                              coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                              setlocal 5
+                              pushundefined
+                              coerce_a
+                              setlocal 6
+                              pushundefined
+                              coerce_a
+                              setlocal 7
+                              pushfalse
+                              setlocal 8
+                              pushnull
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              setlocal 9
+                              getlocal0
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_world")
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactList")
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              setlocal1
+                              jump ofs013c
+                     ofs0034:
+                              label
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"GetFixtureA"), 0
+                              coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                              setlocal2
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"GetFixtureB"), 0
+                              coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                              setlocal3
+                              getlocal2
+                              callproperty QName(PackageNamespace(""),"GetBody"), 0
+                              coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                              setlocal 4
+                              getlocal3
+                              callproperty QName(PackageNamespace(""),"GetBody"), 0
+                              coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                              setlocal 5
+                              getlocal 4
+                              callproperty QName(PackageNamespace(""),"IsAwake"), 0
+                              pushfalse
+                              equals
+                              dup
+                              iffalse ofs006d
+                              pop
+                              getlocal 5
+                              callproperty QName(PackageNamespace(""),"IsAwake"), 0
+                              pushfalse
+                              equals
+                     ofs006d:
+                              iffalse ofs007e
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"GetNext"), 0
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              setlocal1
+                              jump ofs013c
+                     ofs007e:
+                              getlocal1
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_flags")
+                              getlex QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"e_filterFlag")
+                              bitand
+                              iffalse ofs00ed
+                              getlocal 5
+                              getlocal 4
+                              callproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"ShouldCollide"), 1
+                              pushfalse
+                              ifne ofs00b4
+                              getlocal1
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              dup
+                              setlocal 9
+                              callproperty QName(PackageNamespace(""),"GetNext"), 0
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              setlocal1
+                              getlocal0
+                              getlocal 9
+                              callpropvoid QName(PackageNamespace(""),"Destroy"), 1
+                              jump ofs013c
+                     ofs00b4:
+                              getlocal0
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactFilter")
+                              getlocal2
+                              getlocal3
+                              callproperty QName(PackageNamespace(""),"ShouldCollide"), 2
+                              pushfalse
+                              ifne ofs00dd
+                              getlocal1
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              dup
+                              setlocal 9
+                              callproperty QName(PackageNamespace(""),"GetNext"), 0
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              setlocal1
+                              getlocal0
+                              getlocal 9
+                              callpropvoid QName(PackageNamespace(""),"Destroy"), 1
+                              jump ofs013c
+                     ofs00dd:
+                              getlocal1
+                              getlocal1
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_flags")
+                              getlex QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"e_filterFlag")
+                              bitnot
+                              bitand
+                              setproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_flags")
+                     ofs00ed:
+                              getlocal2
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_proxy")
+                              coerce_a
+                              setlocal 6
+                              getlocal3
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_proxy")
+                              coerce_a
+                              setlocal 7
+                              getlocal0
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_broadPhase")
+                              getlocal 6
+                              getlocal 7
+                              callproperty QName(Namespace("Box2D.Collision:IBroadPhase"),"TestOverlap"), 2
+                              convert_b
+                              dup
+                              setlocal 8
+                              pushfalse
+                              ifne ofs012a
+                              getlocal1
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              dup
+                              setlocal 9
+                              callproperty QName(PackageNamespace(""),"GetNext"), 0
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              setlocal1
+                              getlocal0
+                              getlocal 9
+                              callpropvoid QName(PackageNamespace(""),"Destroy"), 1
+                              jump ofs013c
+                     ofs012a:
+                              getlocal1
+                              getlocal0
+                              getproperty QName(Namespace("http://www.box2d.org/ns/b2internal"),"m_contactListener")
+                              callpropvoid QName(Namespace("http://www.box2d.org/ns/b2internal"),"Update"), 1
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"GetNext"), 0
+                              coerce QName(PackageNamespace("Box2D.Dynamics.Contacts"),"b2Contact")
+                              setlocal1
+                     ofs013c:
+                              getlocal1
+                              iftrue ofs0034
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 3
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("b2ContactManager",[PackageNamespace("Box2D.Dynamics")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace(""),"Object")
+                     newclass 296
+                     popscope
+                     initproperty QName(PackageNamespace("Box2D.Dynamics"),"b2ContactManager")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

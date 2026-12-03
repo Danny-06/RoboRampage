@@ -1,0 +1,1176 @@
+package com.miniclip.scrapattack.actors.blimps
+{
+   import Box2D.Dynamics.b2Body;
+   import Box2D.Dynamics.b2FilterData;
+   import Box2D.Dynamics.b2Fixture;
+   import com.miniclip.box2dgame.actions.Action;
+   import com.miniclip.box2dgame.actions.Fly;
+   import com.miniclip.box2dgame.actions.Shoot;
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.box2dgame.types.ContactNotification;
+   import com.miniclip.box2dgame.utils.BodyUtils;
+   import com.miniclip.scrapattack.actions.Aim;
+   import com.miniclip.scrapattack.actions.Shield;
+   import com.miniclip.scrapattack.actors.BaseRobot;
+   import com.miniclip.scrapattack.actors.CageActor;
+   import com.miniclip.scrapattack.actors.EnemyRobot;
+   import com.miniclip.scrapattack.actors.Explosion;
+   import com.miniclip.scrapattack.configs.FlyingConfig;
+   import com.miniclip.scrapattack.fsm.EnemyRobotState;
+   import com.miniclip.scrapattack.gadgets.Gun;
+   import com.miniclip.scrapattack.utils.CategoryBits;
+   import com.miniclip.terraingame.actors.TerrainActor;
+   import flash.geom.Point;
+   import flash.geom.Rectangle;
+   
+   public class Blimp extends BaseRobot implements EnemyRobot
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 7
+            maxscopedepth 8
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _targetWeaponAngle:Number = 1.5707963267948966;
+      
+      private var _weapon:Gun;
+      
+      private var _target:Actor;
+      
+      private var _fsm:BlimpStateMachine;
+      
+      private var _navigator:BlimpNavigator;
+      
+      private var _thrusterAngle:Number = 0;
+      
+      private var _bodyUtils:BodyUtils;
+      
+      private var _shield:b2Fixture;
+      
+      private var _actionZone:Rectangle;
+      
+      private var _builder:BlimpBuilder;
+      
+      private var _flyingConfig:FlyingConfig;
+      
+      private var _bonus:Actor;
+      
+      private var _blimpConfig:BlimpConfig;
+      
+      public function Blimp(param1:TerrainActor, param2:Rectangle, param3:BlimpBuilder, param4:BlimpConfig, param5:FlyingConfig, param6:BlimpStateMachine, param7:Actor)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.terraingame.actors"),"TerrainActor")
+            param QName(PackageNamespace("flash.geom"),"Rectangle")
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"BlimpBuilder")
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"BlimpConfig")
+            param QName(PackageNamespace("com.miniclip.scrapattack.configs"),"FlyingConfig")
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"BlimpStateMachine")
+            param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+            returns null
+            
+            body
+               maxstack 4
+               localcount 9
+               initscopedepth 8
+               maxscopedepth 9
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"139"),"_builder")
+                  getlocal0
+                  getlocal 5
+                  initproperty QName(PrivateNamespace(null,"139"),"_flyingConfig")
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PrivateNamespace(null,"139"),"_blimpConfig")
+                  findpropstrict QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                  constructprop QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData"), 0
+                  coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                  dup
+                  setlocal 8
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                  getproperty QName(PackageNamespace(""),"ENEMY")
+                  setproperty QName(PackageNamespace(""),"categoryBits")
+                  getlocal 8
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                  getproperty QName(PackageNamespace(""),"ALL")
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                  getproperty QName(PackageNamespace(""),"ENEMY")
+                  subtract
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                  getproperty QName(PackageNamespace(""),"ENEMY_AMMO")
+                  subtract
+                  setproperty QName(PackageNamespace(""),"maskBits")
+                  getlocal0
+                  getlocal1
+                  getproperty QName(PackageNamespace(""),"world")
+                  getlocal 8
+                  constructsuper 2
+                  getlocal0
+                  pushstring "Blimp"
+                  initproperty QName(PackageNamespace(""),"symbolID")
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PackageNamespace(""),"terrain")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"139"),"_actionZone")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"BlimpNavigator")
+                  getlocal0
+                  constructprop QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"BlimpNavigator"), 1
+                  initproperty QName(PrivateNamespace(null,"139"),"_navigator")
+                  findproperty QName(PackageNamespace(""),"orientation")
+                  pushbyte 1
+                  initproperty QName(PackageNamespace(""),"orientation")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.utils"),"BodyUtils")
+                  constructprop QName(PackageNamespace("com.miniclip.box2dgame.utils"),"BodyUtils"), 0
+                  initproperty QName(PrivateNamespace(null,"139"),"_bodyUtils")
+                  getlocal0
+                  getlocal 6
+                  initproperty QName(PrivateNamespace(null,"139"),"_fsm")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"139"),"_fsm")
+                  getlocal0
+                  callpropvoid QName(PackageNamespace(""),"setOwner"), 1
+                  getlocal0
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"139"),"_builder")
+                  getlocal0
+                  callproperty QName(PackageNamespace(""),"getWeapon"), 1
+                  initproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                  getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_gadgets")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                  callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                  findproperty QName(PackageNamespace(""),"centerOffset")
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                  pushbyte 0
+                  pushdouble 0.3
+                  constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                  initproperty QName(PackageNamespace(""),"centerOffset")
+                  getlocal0
+                  getlocal 7
+                  initproperty QName(PrivateNamespace(null,"139"),"_bonus")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function takeDamage(param1:Number) : Number
+      {
+         trait method QName(PackageNamespace(""),"takeDamage")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"Number")
+               returns QName(PackageNamespace(""),"Number")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 8
+                  maxscopedepth 9
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"139"),"_fsm")
+                     getproperty QName(PackageNamespace(""),"currentState")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.fsm"),"EnemyRobotState")
+                     astypelate
+                     getlocal1
+                     callproperty QName(PackageNamespace(""),"takeDamage"), 1
+                     convert_d
+                     setlocal2
+                     getlocal2
+                     pushbyte 0
+                     ifngt ofs0022
+                     findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors:BaseRobot"),"_hit")
+                     pushtrue
+                     initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors:BaseRobot"),"_hit")
+            ofs0022:
+                     getlocal0
+                     getlocal2
+                     callsuper QName(PackageNamespace(""),"takeDamage"), 1
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function step(param1:Number) : void
+         {
+            trait method QName(PackageNamespace(""),"step")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 2
+                     initscopedepth 8
+                     maxscopedepth 9
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"139"),"_fsm")
+                        callpropvoid QName(PackageNamespace(""),"update"), 0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"139"),"_navigator")
+                        callpropvoid QName(PackageNamespace(""),"update"), 0
+                        getlocal0
+                        getlocal1
+                        callsupervoid QName(PackageNamespace(""),"step"), 1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"139"),"_bodyUtils")
+                        getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"139"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.actors.blimps"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"361"),PackageInternalNs("com.miniclip.scrapattack.actors.blimps"),ProtectedNamespace("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors:BaseRobot"),StaticProtectedNs("com.miniclip.box2dgame.actors:CharacterActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal1
+                        callpropvoid QName(PackageNamespace(""),"compensateGravity"), 2
+                        getlocal0
+                        callpropvoid QName(PrivateNamespace(null,"139"),"_aim"), 0
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override public function performAction(param1:Action) : void
+            {
+               trait method QName(PackageNamespace(""),"performAction")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 4
+                        localcount 3
+                        initscopedepth 8
+                        maxscopedepth 9
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           jump ofs0065
+                  ofs0006:
+                           label
+                           getlocal0
+                           getlocal1
+                           getlex QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Fly")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"targetLocation")
+                           getlocal1
+                           getlex QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Fly")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"speed")
+                           callpropvoid QName(PrivateNamespace(null,"139"),"flyTo"), 2
+                           jump ofs00ce
+                  ofs0020:
+                           label
+                           getlocal0
+                           getlocal1
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Aim")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"target")
+                           callpropvoid QName(PrivateNamespace(null,"139"),"aim"), 1
+                           jump ofs00ce
+                  ofs0032:
+                           label
+                           getlocal0
+                           getlocal1
+                           getlex QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Shoot")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"target")
+                           callpropvoid QName(PrivateNamespace(null,"139"),"shoot"), 1
+                           jump ofs00ce
+                  ofs0044:
+                           label
+                           getlocal0
+                           getlocal1
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Shield")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"shieldOn")
+                           callpropvoid QName(PrivateNamespace(null,"139"),"setShield"), 1
+                           jump ofs00ce
+                  ofs0056:
+                           label
+                           getlocal0
+                           getlocal1
+                           callsupervoid QName(PackageNamespace(""),"performAction"), 1
+                           jump ofs00ce
+                           jump ofs0065
+                  ofs0065:
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"id")
+                           setlocal2
+                           getlex QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                           getproperty QName(PackageNamespace(""),"FLY")
+                           getlocal2
+                           ifstrictne ofs007a
+                           pushbyte 0
+                           jump ofs00b8
+                  ofs007a:
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Aim")
+                           getproperty QName(PackageNamespace(""),"AIM")
+                           getlocal2
+                           ifstrictne ofs008b
+                           pushbyte 1
+                           jump ofs00b8
+                  ofs008b:
+                           getlex QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Action")
+                           getproperty QName(PackageNamespace(""),"SHOOT")
+                           getlocal2
+                           ifstrictne ofs009b
+                           pushbyte 2
+                           jump ofs00b8
+                  ofs009b:
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.actions"),"Shield")
+                           getproperty QName(PackageNamespace(""),"SHIELD")
+                           getlocal2
+                           ifstrictne ofs00ac
+                           pushbyte 3
+                           jump ofs00b8
+                  ofs00ac:
+                           jump ofs00b6
+                           pushbyte 4
+                           jump ofs00b6
+                  ofs00b6:
+                           pushbyte 4
+                  ofs00b8:
+                           kill 2
+                           lookupswitch ofs0056, [ofs0006, ofs0020, ofs0032, ofs0044, ofs0056]
+                  ofs00ce:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override public function getPose() : String
+               {
+                  trait method QName(PackageNamespace(""),"getPose")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"String")
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 8
+                           maxscopedepth 9
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"139"),"_fsm")
+                              getproperty QName(PackageNamespace(""),"currentState")
+                              getlex QName(PackageNamespace("com.miniclip.scrapattack.fsm"),"EnemyRobotState")
+                              astypelate
+                              getproperty QName(PackageNamespace(""),"pose")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function fly(param1:Point) : void
+                  {
+                     trait method QName(PackageNamespace(""),"fly")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("flash.geom"),"Point")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 2
+                              initscopedepth 8
+                              maxscopedepth 9
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict QName(PackageNamespace(""),"applyImpulse")
+                                 getlocal1
+                                 getlex QName(PackageNamespace(""),"position")
+                                 callpropvoid QName(PackageNamespace(""),"applyImpulse"), 2
+                                 getlocal0
+                                 callpropvoid QName(PrivateNamespace(null,"139"),"stabilize"), 0
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function flyTo(param1:Point, param2:Number) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"139"),"flyTo")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.geom"),"Point")
+                              param QName(PackageNamespace(""),"Number")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 3
+                                 initscopedepth 8
+                                 maxscopedepth 9
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"139"),"_navigator")
+                                    getlocal2
+                                    setproperty QName(PackageNamespace(""),"speed")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"139"),"_navigator")
+                                    getlocal1
+                                    setproperty QName(PackageNamespace(""),"targetLocation")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function stabilize() : void
+                        {
+                           trait method QName(PrivateNamespace(null,"139"),"stabilize")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 2
+                                    initscopedepth 8
+                                    maxscopedepth 9
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                                       pushbyte 0
+                                       getproperty MultinameL([PrivateNamespace(null,"139"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.actors.blimps"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"361"),PackageInternalNs("com.miniclip.scrapattack.actors.blimps"),ProtectedNamespace("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors:BaseRobot"),StaticProtectedNs("com.miniclip.box2dgame.actors:CharacterActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       callproperty QName(PackageNamespace(""),"GetAngle"), 0
+                                       convert_d
+                                       setlocal1
+                                       getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                                       pushbyte 0
+                                       getproperty MultinameL([PrivateNamespace(null,"139"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.actors.blimps"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"361"),PackageInternalNs("com.miniclip.scrapattack.actors.blimps"),ProtectedNamespace("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors:BaseRobot"),StaticProtectedNs("com.miniclip.box2dgame.actors:CharacterActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                       getlocal1
+                                       negate
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"139"),"_flyingConfig")
+                                       getproperty QName(PackageNamespace(""),"stabilizationTorque")
+                                       multiply
+                                       callpropvoid QName(PackageNamespace(""),"ApplyTorque"), 1
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function shoot(param1:Point) : void
+                           {
+                              trait method QName(PrivateNamespace(null,"139"),"shoot")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("flash.geom"),"Point")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 3
+                                       localcount 2
+                                       initscopedepth 8
+                                       maxscopedepth 9
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getlocal1
+                                          callpropvoid QName(PrivateNamespace(null,"139"),"aim"), 1
+                                          getlex QName(PackageNamespace(""),"Math")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                                          getproperty QName(PackageNamespace(""),"angle")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"139"),"_targetWeaponAngle")
+                                          subtract
+                                          callproperty QName(PackageNamespace(""),"abs"), 1
+                                          pushdouble 0.1
+                                          lessthan
+                                          dup
+                                          iffalse ofs0029
+                                          pop
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                                          convert_b
+                                 ofs0029:
+                                          iffalse ofs0036
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                                          getlocal1
+                                          callpropvoid QName(PackageNamespace(""),"activate"), 1
+                                 ofs0036:
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function aim(param1:Point) : void
+                              {
+                                 trait method QName(PrivateNamespace(null,"139"),"aim")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("flash.geom"),"Point")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 4
+                                          localcount 3
+                                          initscopedepth 8
+                                          maxscopedepth 9
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal1
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                                             getproperty QName(PackageNamespace(""),"position")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"position")
+                                             callproperty QName(PackageNamespace(""),"add"), 1
+                                             callproperty QName(PackageNamespace(""),"subtract"), 1
+                                             coerce QName(PackageNamespace("flash.geom"),"Point")
+                                             setlocal2
+                                             getlocal0
+                                             getlex QName(PackageNamespace(""),"Math")
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"y")
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"x")
+                                             callproperty QName(PackageNamespace(""),"atan2"), 2
+                                             initproperty QName(PrivateNamespace(null,"139"),"_targetWeaponAngle")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"139"),"_targetWeaponAngle")
+                                             getlex QName(PackageNamespace(""),"Math")
+                                             getproperty QName(PackageNamespace(""),"PI")
+                                             pushbyte 2
+                                             multiply
+                                             modulo
+                                             initproperty QName(PrivateNamespace(null,"139"),"_targetWeaponAngle")
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 override protected function onAddedToWorld() : void
+                                 {
+                                    trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors.blimps:Blimp"),"onAddedToWorld")
+                                       flag OVERRIDE
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 1
+                                             initscopedepth 8
+                                             maxscopedepth 9
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"139"),"_fsm")
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"139"),"_fsm")
+                                                getproperty QName(PackageNamespace(""),"travellingState")
+                                                callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                                                getlocal0
+                                                callsupervoid QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"onAddedToWorld"), 0
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    override protected function createBodies(param1:b2FilterData) : void
+                                    {
+                                       trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors.blimps:Blimp"),"createBodies")
+                                          flag OVERRIDE
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 3
+                                                initscopedepth 8
+                                                maxscopedepth 9
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"139"),"_builder")
+                                                   getlocal1
+                                                   callproperty QName(PackageNamespace(""),"getBody"), 1
+                                                   coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Body")
+                                                   setlocal2
+                                                   getlocal0
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"139"),"_builder")
+                                                   getlocal2
+                                                   callproperty QName(PackageNamespace(""),"getShieldFromBody"), 1
+                                                   initproperty QName(PrivateNamespace(null,"139"),"_shield")
+                                                   findpropstrict QName(PackageNamespace(""),"addBody")
+                                                   getlocal2
+                                                   callpropvoid QName(PackageNamespace(""),"addBody"), 1
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       private function setShield(param1:Boolean) : void
+                                       {
+                                          trait method QName(PrivateNamespace(null,"139"),"setShield")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"Boolean")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 3
+                                                   initscopedepth 8
+                                                   maxscopedepth 9
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"139"),"_shield")
+                                                      iftrue ofs000b
+                                                      returnvoid
+                                             ofs000b:
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"139"),"_shield")
+                                                      callproperty QName(PackageNamespace(""),"GetFilterData"), 0
+                                                      coerce QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+                                                      setlocal2
+                                                      getlocal1
+                                                      iffalse ofs0029
+                                                      getlocal2
+                                                      getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                                                      getproperty QName(PackageNamespace(""),"ENEMY")
+                                                      setproperty QName(PackageNamespace(""),"categoryBits")
+                                                      jump ofs0033
+                                             ofs0029:
+                                                      getlocal2
+                                                      getlex QName(PackageNamespace("com.miniclip.scrapattack.utils"),"CategoryBits")
+                                                      getproperty QName(PackageNamespace(""),"ENEMY_AMMO")
+                                                      setproperty QName(PackageNamespace(""),"categoryBits")
+                                             ofs0033:
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"139"),"_shield")
+                                                      getlocal2
+                                                      callpropvoid QName(PackageNamespace(""),"SetFilterData"), 1
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          private function _aim() : void
+                                          {
+                                             trait method QName(PrivateNamespace(null,"139"),"_aim")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 4
+                                                      localcount 2
+                                                      initscopedepth 8
+                                                      maxscopedepth 9
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"139"),"_targetWeaponAngle")
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                                                         getproperty QName(PackageNamespace(""),"angle")
+                                                         subtract
+                                                         convert_d
+                                                         setlocal1
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                                                         getproperty QName(PackageNamespace(""),"angle")
+                                                         getlocal1
+                                                         pushbyte 10
+                                                         divide
+                                                         add
+                                                         setproperty QName(PackageNamespace(""),"angle")
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             override protected function onCollision(param1:ContactNotification) : void
+                                             {
+                                                trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors.blimps:Blimp"),"onCollision")
+                                                   flag OVERRIDE
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 2
+                                                         initscopedepth 8
+                                                         maxscopedepth 9
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal1
+                                                            getproperty QName(PackageNamespace(""),"actorB")
+                                                            getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"CageActor")
+                                                            istypelate
+                                                            iffalse ofs002a
+                                                            findproperty QName(PackageNamespace(""),"orientation")
+                                                            getlex QName(PackageNamespace(""),"orientation")
+                                                            negate
+                                                            initproperty QName(PackageNamespace(""),"orientation")
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"139"),"_fsm")
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"139"),"_fsm")
+                                                            getproperty QName(PackageNamespace(""),"travellingState")
+                                                            callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                                                            jump ofs0041
+                                                   ofs002a:
+                                                            getlocal1
+                                                            getproperty QName(PackageNamespace(""),"fixtureA")
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"139"),"_shield")
+                                                            equals
+                                                            iffalse ofs003b
+                                                            jump ofs0041
+                                                   ofs003b:
+                                                            getlocal0
+                                                            getlocal1
+                                                            callsupervoid QName(ProtectedNamespace("com.miniclip.scrapattack.actors:BaseRobot"),"onCollision"), 1
+                                                   ofs0041:
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                override protected function onExplosion() : void
+                                                {
+                                                   trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors.blimps:Blimp"),"onExplosion")
+                                                      flag OVERRIDE
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 6
+                                                            localcount 6
+                                                            initscopedepth 8
+                                                            maxscopedepth 9
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                                                               getproperty QName(PackageNamespace(""),"length")
+                                                               pushbyte 1
+                                                               ifnlt ofs000f
+                                                               returnvoid
+                                                      ofs000f:
+                                                               getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                                                               pushbyte 0
+                                                               getproperty MultinameL([PrivateNamespace(null,"139"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.actors.blimps"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"361"),PackageInternalNs("com.miniclip.scrapattack.actors.blimps"),ProtectedNamespace("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors:BaseRobot"),StaticProtectedNs("com.miniclip.box2dgame.actors:CharacterActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                               callproperty QName(PackageNamespace(""),"GetAngle"), 0
+                                                               pushbyte 1
+                                                               multiply
+                                                               convert_d
+                                                               setlocal1
+                                                               getlocal0
+                                                               getproperty QName(PrivateNamespace(null,"139"),"_builder")
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(PackageNamespace(""),"getDebris"), 2
+                                                               coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")>)
+                                                               setlocal2
+                                                               getlocal2
+                                                               getproperty QName(PackageNamespace(""),"length")
+                                                               convert_u
+                                                               setlocal3
+                                                               pushbyte 0
+                                                               setlocal 4
+                                                               jump ofs004c
+                                                      ofs003c:
+                                                               label
+                                                               getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                                                               getlocal2
+                                                               getlocal 4
+                                                               getproperty MultinameL([PrivateNamespace(null,"139"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.actors.blimps"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"361"),PackageInternalNs("com.miniclip.scrapattack.actors.blimps"),ProtectedNamespace("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors.blimps:Blimp"),StaticProtectedNs("com.miniclip.scrapattack.actors:BaseRobot"),StaticProtectedNs("com.miniclip.box2dgame.actors:CharacterActor"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                               callpropvoid QName(PackageNamespace(""),"addActor"), 1
+                                                               inclocal_i 4
+                                                      ofs004c:
+                                                               getlocal 4
+                                                               getlocal3
+                                                               iflt ofs003c
+                                                               findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Explosion")
+                                                               getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                                                               getlocal0
+                                                               getproperty QName(PackageNamespace(""),"position")
+                                                               callproperty QName(PackageNamespace(""),"clone"), 0
+                                                               pushbyte 2
+                                                               pushbyte 1
+                                                               pushnull
+                                                               constructprop QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Explosion"), 5
+                                                               coerce QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Explosion")
+                                                               dup
+                                                               setlocal 5
+                                                               getlocal0
+                                                               getproperty QName(PackageNamespace(""),"linearVelocity")
+                                                               callproperty QName(PackageNamespace(""),"clone"), 0
+                                                               callpropvoid QName(PackageNamespace(""),"setLinearVelocity"), 1
+                                                               getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                                                               getlocal 5
+                                                               callpropvoid QName(PackageNamespace(""),"addActor"), 1
+                                                               getlocal0
+                                                               getproperty QName(PrivateNamespace(null,"139"),"_bonus")
+                                                               iffalse ofs00a7
+                                                               getlocal0
+                                                               getproperty QName(PrivateNamespace(null,"139"),"_bonus")
+                                                               getlex QName(PackageNamespace(""),"position")
+                                                               callproperty QName(PackageNamespace(""),"clone"), 0
+                                                               callpropvoid QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"setPosition"), 1
+                                                               getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                                                               getlocal0
+                                                               getproperty QName(PrivateNamespace(null,"139"),"_bonus")
+                                                               callpropvoid QName(PackageNamespace(""),"addActor"), 1
+                                                      ofs00a7:
+                                                               getlocal0
+                                                               callsupervoid QName(ProtectedNamespace("com.miniclip.scrapattack.actors:BaseRobot"),"onExplosion"), 0
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function get target() : Actor
+                                                   {
+                                                      trait getter QName(PackageNamespace(""),"target")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 1
+                                                               initscopedepth 8
+                                                               maxscopedepth 9
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"139"),"_target")
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function set target(param1:Actor) : void
+                                                      {
+                                                         trait setter QName(PackageNamespace(""),"target")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 2
+                                                                  localcount 2
+                                                                  initscopedepth 8
+                                                                  maxscopedepth 9
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     getlocal1
+                                                                     initproperty QName(PrivateNamespace(null,"139"),"_target")
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function get weaponAngle() : Number
+                                                         {
+                                                            trait getter QName(PackageNamespace(""),"weaponAngle")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace(""),"Number")
+                                                                  
+                                                                  body
+                                                                     maxstack 1
+                                                                     localcount 1
+                                                                     initscopedepth 8
+                                                                     maxscopedepth 9
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"139"),"_weapon")
+                                                                        getproperty QName(PackageNamespace(""),"angle")
+                                                                        returnvalue
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function get navigator() : BlimpNavigator
+                                                            {
+                                                               trait getter QName(PackageNamespace(""),"navigator")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     returns QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"BlimpNavigator")
+                                                                     
+                                                                     body
+                                                                        maxstack 1
+                                                                        localcount 1
+                                                                        initscopedepth 8
+                                                                        maxscopedepth 9
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"139"),"_navigator")
+                                                                           returnvalue
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function get actionZone() : Rectangle
+                                                               {
+                                                                  trait getter QName(PackageNamespace(""),"actionZone")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        returns QName(PackageNamespace("flash.geom"),"Rectangle")
+                                                                        
+                                                                        body
+                                                                           maxstack 1
+                                                                           localcount 1
+                                                                           initscopedepth 8
+                                                                           maxscopedepth 9
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"139"),"_actionZone")
+                                                                              returnvalue
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  public function set health(param1:Number) : void
+                                                                  {
+                                                                     trait setter QName(PackageNamespace(""),"health")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           param QName(PackageNamespace(""),"Number")
+                                                                           returns QName(PackageNamespace(""),"void")
+                                                                           
+                                                                           body
+                                                                              maxstack 2
+                                                                              localcount 2
+                                                                              initscopedepth 8
+                                                                              maxscopedepth 9
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 findproperty QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_health")
+                                                                                 getlocal1
+                                                                                 initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_health")
+                                                                                 returnvoid
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     public function get blimpConfig() : BlimpConfig
+                                                                     {
+                                                                        trait getter QName(PackageNamespace(""),"blimpConfig")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              returns QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"BlimpConfig")
+                                                                              
+                                                                              body
+                                                                                 maxstack 1
+                                                                                 localcount 1
+                                                                                 initscopedepth 8
+                                                                                 maxscopedepth 9
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"139"),"_blimpConfig")
+                                                                                    returnvalue
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        override public function setPosition(param1:Point) : void
+                                                                        {
+                                                                           trait method QName(PackageNamespace(""),"setPosition")
+                                                                              flag OVERRIDE
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 param QName(PackageNamespace("flash.geom"),"Point")
+                                                                                 returns QName(PackageNamespace(""),"void")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 2
+                                                                                    localcount 2
+                                                                                    initscopedepth 8
+                                                                                    maxscopedepth 9
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       getlocal0
+                                                                                       getlocal1
+                                                                                       callsupervoid QName(PackageNamespace(""),"setPosition"), 1
+                                                                                       returnvoid
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                        }
+                                                                     }
+                                                                     
+                                                                     method
+                                                                        name null
+                                                                        returns null
+                                                                        
+                                                                        body
+                                                                           maxstack 2
+                                                                           localcount 1
+                                                                           initscopedepth 1
+                                                                           maxscopedepth 7
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              findpropstrict Multiname("Blimp",[PackageNamespace("com.miniclip.scrapattack.actors.blimps")])
+                                                                              getlex QName(PackageNamespace(""),"Object")
+                                                                              pushscope
+                                                                              getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                              pushscope
+                                                                              getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"BaseActor")
+                                                                              pushscope
+                                                                              getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"CharacterActor")
+                                                                              pushscope
+                                                                              getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"BaseRobot")
+                                                                              pushscope
+                                                                              getlex QName(PackageNamespace("com.miniclip.scrapattack.actors"),"BaseRobot")
+                                                                              newclass 248
+                                                                              popscope
+                                                                              popscope
+                                                                              popscope
+                                                                              popscope
+                                                                              popscope
+                                                                              initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.blimps"),"Blimp")
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                     

@@ -1,0 +1,957 @@
+package com.miniclip.gamemanager
+{
+   import com.miniclip.blackbox.BlackBox;
+   import com.miniclip.events.BlackBoxEvent;
+   import com.miniclip.events.YoMeEditorEvent;
+   import com.miniclip.logger;
+   import core.uri;
+   import flash.display.Loader;
+   import flash.display.Stage;
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   import flash.events.IOErrorEvent;
+   import flash.geom.Point;
+   import flash.net.URLRequest;
+   import flash.net.URLVariables;
+   import flash.system.ApplicationDomain;
+   import flash.system.LoaderContext;
+   import flash.system.SecurityDomain;
+   import system.Strings;
+   
+   public class YoMeEditorScreen extends EventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _blackbox:BlackBox;
+      
+      private var _loader:Loader;
+      
+      private var _context:LoaderContext;
+      
+      private var _loaded:Boolean;
+      
+      private var _ready:Boolean;
+      
+      private var _showBackground:Boolean;
+      
+      private var _showCloseButton:Boolean;
+      
+      private var _position:Point;
+      
+      private var _stage:Stage;
+      
+      private var _UI:*;
+      
+      public function YoMeEditorScreen(param1:BlackBox, param2:Boolean = true, param3:Boolean = false, param4:Point = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace("flash.geom"),"Point")
+            optional True()
+            optional False()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 3
+               localcount 5
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  findproperty QName(PrivateNamespace(null,"81"),"_blackbox")
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"81"),"_blackbox")
+                  findproperty QName(PrivateNamespace(null,"81"),"_showBackground")
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"81"),"_showBackground")
+                  findproperty QName(PrivateNamespace(null,"81"),"_showCloseButton")
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"81"),"_showCloseButton")
+                  findproperty QName(PrivateNamespace(null,"81"),"_position")
+                  getlocal 4
+                  initproperty QName(PrivateNamespace(null,"81"),"_position")
+                  findproperty QName(PrivateNamespace(null,"81"),"_loader")
+                  findpropstrict QName(PackageNamespace("flash.display"),"Loader")
+                  constructprop QName(PackageNamespace("flash.display"),"Loader"), 0
+                  initproperty QName(PrivateNamespace(null,"81"),"_loader")
+                  findproperty QName(PrivateNamespace(null,"81"),"_loaded")
+                  pushfalse
+                  initproperty QName(PrivateNamespace(null,"81"),"_loaded")
+                  findproperty QName(PrivateNamespace(null,"81"),"_ready")
+                  pushfalse
+                  initproperty QName(PrivateNamespace(null,"81"),"_ready")
+                  getlex QName(PrivateNamespace(null,"81"),"_blackbox")
+                  getproperty QName(PackageNamespace(""),"ready")
+                  iffalse ofs0052
+                  findpropstrict QName(PrivateNamespace(null,"81"),"onReady")
+                  callpropvoid QName(PrivateNamespace(null,"81"),"onReady"), 0
+                  jump ofs0061
+         ofs0052:
+                  getlex QName(PrivateNamespace(null,"81"),"_blackbox")
+                  getlex QName(PackageNamespace("com.miniclip.events"),"BlackBoxEvent")
+                  getproperty QName(PackageNamespace(""),"READY")
+                  getlex QName(PrivateNamespace(null,"81"),"onReady")
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         ofs0061:
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function _hookEvents() : void
+      {
+         trait method QName(PrivateNamespace(null,"81"),"_hookEvents")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PrivateNamespace(null,"81"),"_loader")
+                     getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                     getlex QName(PackageNamespace("flash.events"),"Event")
+                     getproperty QName(PackageNamespace(""),"COMPLETE")
+                     getlex QName(PrivateNamespace(null,"81"),"onComplete")
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                     getlex QName(PrivateNamespace(null,"81"),"_loader")
+                     getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                     getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                     getproperty QName(PackageNamespace(""),"IO_ERROR")
+                     getlex QName(PrivateNamespace(null,"81"),"onIOError")
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         private function _unhookEvents() : void
+         {
+            trait method QName(PrivateNamespace(null,"81"),"_unhookEvents")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 1
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PrivateNamespace(null,"81"),"_loader")
+                        iffalse ofs0057
+                        getlex QName(PrivateNamespace(null,"81"),"_loader")
+                        getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                        getproperty QName(PackageNamespace(""),"sharedEvents")
+                        getlex QName(PackageNamespace("flash.events"),"Event")
+                        getproperty QName(PackageNamespace(""),"CHANGE")
+                        getlex QName(PrivateNamespace(null,"81"),"onYoMeEditorChange")
+                        callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                        getlex QName(PrivateNamespace(null,"81"),"_loader")
+                        getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                        getproperty QName(PackageNamespace(""),"sharedEvents")
+                        getlex QName(PackageNamespace("flash.events"),"Event")
+                        getproperty QName(PackageNamespace(""),"CLOSE")
+                        getlex QName(PrivateNamespace(null,"81"),"onYoMeEditorClose")
+                        callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                        getlex QName(PrivateNamespace(null,"81"),"_loader")
+                        getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                        getlex QName(PackageNamespace("flash.events"),"Event")
+                        getproperty QName(PackageNamespace(""),"COMPLETE")
+                        getlex QName(PrivateNamespace(null,"81"),"onComplete")
+                        callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                        getlex QName(PrivateNamespace(null,"81"),"_loader")
+                        getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                        getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                        getproperty QName(PackageNamespace(""),"IO_ERROR")
+                        getlex QName(PrivateNamespace(null,"81"),"onIOError")
+                        callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+               ofs0057:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function _factory() : void
+            {
+               trait method QName(PrivateNamespace(null,"81"),"_factory")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findproperty QName(PrivateNamespace(null,"81"),"_stage")
+                           getlex QName(PrivateNamespace(null,"81"),"_blackbox")
+                           getproperty QName(PackageNamespace(""),"stage")
+                           initproperty QName(PrivateNamespace(null,"81"),"_stage")
+                           findpropstrict QName(PrivateNamespace(null,"81"),"_load")
+                           callpropvoid QName(PrivateNamespace(null,"81"),"_load"), 0
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function _alignCenter() : void
+               {
+                  trait method QName(PrivateNamespace(null,"81"),"_alignCenter")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 4
+                           localcount 1
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findproperty QName(PackageNamespace(""),"x")
+                              getlex QName(PackageNamespace(""),"Math")
+                              getlex QName(PrivateNamespace(null,"81"),"_stage")
+                              getproperty QName(PackageNamespace(""),"stageWidth")
+                              getlex QName(PackageNamespace(""),"width")
+                              subtract
+                              pushbyte 2
+                              divide
+                              callproperty QName(PackageNamespace(""),"floor"), 1
+                              initproperty QName(PackageNamespace(""),"x")
+                              findproperty QName(PackageNamespace(""),"y")
+                              getlex QName(PackageNamespace(""),"Math")
+                              getlex QName(PrivateNamespace(null,"81"),"_stage")
+                              getproperty QName(PackageNamespace(""),"stageHeight")
+                              getlex QName(PackageNamespace(""),"height")
+                              subtract
+                              pushbyte 2
+                              divide
+                              callproperty QName(PackageNamespace(""),"floor"), 1
+                              initproperty QName(PackageNamespace(""),"y")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function _load() : void
+                  {
+                     trait method QName(PrivateNamespace(null,"81"),"_load")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 6
+                              localcount 5
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 coerce_s
+                                 setlocal 4
+                                 findpropstrict QName(PackageNamespace("flash.net"),"URLVariables")
+                                 constructprop QName(PackageNamespace("flash.net"),"URLVariables"), 0
+                                 coerce QName(PackageNamespace("flash.net"),"URLVariables")
+                                 setlocal1
+                                 getlex QName(PrivateNamespace(null,"81"),"_showBackground")
+                                 iffalse ofs0022
+                                 getlocal1
+                                 pushstring "bg"
+                                 pushbyte 1
+                                 setproperty MultinameL([PrivateNamespace(null,"81"),PackageNamespace(""),PrivateNamespace(null,"326"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 jump ofs002b
+                        ofs0022:
+                                 getlocal1
+                                 pushstring "bg"
+                                 pushbyte 0
+                                 setproperty MultinameL([PrivateNamespace(null,"81"),PackageNamespace(""),PrivateNamespace(null,"326"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        ofs002b:
+                                 getlex QName(PrivateNamespace(null,"81"),"_showCloseButton")
+                                 iffalse ofs003f
+                                 getlocal1
+                                 pushstring "close_btn"
+                                 pushbyte 1
+                                 setproperty MultinameL([PrivateNamespace(null,"81"),PackageNamespace(""),PrivateNamespace(null,"326"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 jump ofs0048
+                        ofs003f:
+                                 getlocal1
+                                 pushstring "close_btn"
+                                 pushbyte 0
+                                 setproperty MultinameL([PrivateNamespace(null,"81"),PackageNamespace(""),PrivateNamespace(null,"326"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        ofs0048:
+                                 findpropstrict QName(PrivateNamespace(null,"81"),"_hookEvents")
+                                 callpropvoid QName(PrivateNamespace(null,"81"),"_hookEvents"), 0
+                                 findpropstrict QName(PackageNamespace("core"),"uri")
+                                 getlex QName(PrivateNamespace(null,"81"),"_blackbox")
+                                 getproperty QName(PackageNamespace(""),"moduleURL")
+                                 constructprop QName(PackageNamespace("core"),"uri"), 1
+                                 coerce QName(PackageNamespace("core"),"uri")
+                                 setlocal2
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"host")
+                                 getlex QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+                                 getproperty QName(PackageNamespace(""),"developerServer")
+                                 equals
+                                 dup
+                                 iftrue ofs0082
+                                 pop
+                                 getlex QName(PackageNamespace("system"),"Strings")
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"host")
+                                 pushstring "."
+                                 getlex QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+                                 getproperty QName(PackageNamespace(""),"developerServer")
+                                 add
+                                 callproperty QName(PackageNamespace(""),"endsWith"), 2
+                                 convert_b
+                        ofs0082:
+                                 iffalse ofs00b6
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"host")
+                                 pushstring "."
+                                 getlex QName(PackageNamespace("com.miniclip.blackbox"),"BlackBox")
+                                 getproperty QName(PackageNamespace(""),"developerServer")
+                                 add
+                                 callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                 pushstring ""
+                                 callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                                 coerce_s
+                                 setlocal 4
+                                 getlocal1
+                                 pushstring "devname"
+                                 getlocal 4
+                                 setproperty MultinameL([PrivateNamespace(null,"81"),PackageNamespace(""),PrivateNamespace(null,"326"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                 getlex QName(PackageNamespace("com.miniclip"),"logger")
+                                 pushstring "devname: "
+                                 getlocal 4
+                                 add
+                                 callpropvoid QName(Namespace("com.miniclip.loggers:Loggable"),"log"), 1
+                        ofs00b6:
+                                 getlocal2
+                                 pushstring ""
+                                 setproperty QName(PackageNamespace(""),"query")
+                                 getlocal2
+                                 pushstring ""
+                                 setproperty QName(PackageNamespace(""),"fragment")
+                                 findpropstrict QName(PackageNamespace("flash.net"),"URLRequest")
+                                 getlocal2
+                                 callproperty QName(PackageNamespace(""),"toString"), 0
+                                 constructprop QName(PackageNamespace("flash.net"),"URLRequest"), 1
+                                 coerce QName(PackageNamespace("flash.net"),"URLRequest")
+                                 setlocal3
+                                 getlocal3
+                                 getlocal1
+                                 setproperty QName(PackageNamespace(""),"data")
+                                 getlex QName(PrivateNamespace(null,"81"),"_loader")
+                                 getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                                 getproperty QName(PackageNamespace(""),"sharedEvents")
+                                 getlex QName(PackageNamespace("flash.events"),"Event")
+                                 getproperty QName(PackageNamespace(""),"CHANGE")
+                                 getlex QName(PrivateNamespace(null,"81"),"onYoMeEditorChange")
+                                 pushfalse
+                                 pushbyte 0
+                                 pushtrue
+                                 callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                 getlex QName(PrivateNamespace(null,"81"),"_loader")
+                                 getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                                 getproperty QName(PackageNamespace(""),"sharedEvents")
+                                 getlex QName(PackageNamespace("flash.events"),"Event")
+                                 getproperty QName(PackageNamespace(""),"CLOSE")
+                                 getlex QName(PrivateNamespace(null,"81"),"onYoMeEditorClose")
+                                 pushfalse
+                                 pushbyte 0
+                                 pushtrue
+                                 callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                 getlex QName(PrivateNamespace(null,"81"),"_loader")
+                                 getlocal3
+                                 getlex QName(PrivateNamespace(null,"81"),"_context")
+                                 callpropvoid QName(PackageNamespace(""),"load"), 2
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function _unload() : void
+                     {
+                        trait method QName(PrivateNamespace(null,"81"),"_unload")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 1
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    findpropstrict QName(PrivateNamespace(null,"81"),"_unhookEvents")
+                                    callpropvoid QName(PrivateNamespace(null,"81"),"_unhookEvents"), 0
+                                    findproperty QName(PrivateNamespace(null,"81"),"_ready")
+                                    pushfalse
+                                    initproperty QName(PrivateNamespace(null,"81"),"_ready")
+                                    findproperty QName(PrivateNamespace(null,"81"),"_loaded")
+                                    pushfalse
+                                    initproperty QName(PrivateNamespace(null,"81"),"_loaded")
+                                    getlex QName(PrivateNamespace(null,"81"),"_stage")
+                                    getlex QName(PrivateNamespace(null,"81"),"_loader")
+                                    callpropvoid QName(PackageNamespace(""),"removeChild"), 1
+                                    getlex QName(PrivateNamespace(null,"81"),"_loader")
+                                    callpropvoid QName(PackageNamespace(""),"unload"), 0
+                                    findproperty QName(PrivateNamespace(null,"81"),"_loader")
+                                    pushnull
+                                    initproperty QName(PrivateNamespace(null,"81"),"_loader")
+                                    getlex QName(PrivateNamespace(null,"81"),"_blackbox")
+                                    pushnull
+                                    setproperty QName(PackageNamespace(""),"localinfo")
+                                    findproperty QName(PrivateNamespace(null,"81"),"_UI")
+                                    pushnull
+                                    initproperty QName(PrivateNamespace(null,"81"),"_UI")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function onYoMeEditorChange(param1:Event) : void
+                        {
+                           trait method QName(PrivateNamespace(null,"81"),"onYoMeEditorChange")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace("flash.events"),"Event")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 2
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                       findpropstrict QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent")
+                                       getlex QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent")
+                                       getproperty QName(PackageNamespace(""),"CHANGE")
+                                       constructprop QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent"), 1
+                                       callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function onYoMeEditorClose(param1:Event) : void
+                           {
+                              trait method QName(PrivateNamespace(null,"81"),"onYoMeEditorClose")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("flash.events"),"Event")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 3
+                                       localcount 2
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                          findpropstrict QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent")
+                                          getlex QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent")
+                                          getproperty QName(PackageNamespace(""),"CLOSE")
+                                          constructprop QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent"), 1
+                                          callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function onReady(param1:BlackBoxEvent = null) : void
+                              {
+                                 trait method QName(PrivateNamespace(null,"81"),"onReady")
+                                    dispid 0
+                                    method
+                                       name null
+                                       flag HAS_OPTIONAL
+                                       param QName(PackageNamespace("com.miniclip.events"),"BlackBoxEvent")
+                                       optional Null()
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 5
+                                          localcount 4
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             pushundefined
+                                             coerce_a
+                                             setlocal2
+                                             pushnull
+                                             coerce QName(PackageNamespace("flash.system"),"ApplicationDomain")
+                                             setlocal3
+                                             getlex QName(PrivateNamespace(null,"81"),"_blackbox")
+                                             getlex QName(PackageNamespace("com.miniclip.events"),"BlackBoxEvent")
+                                             getproperty QName(PackageNamespace(""),"READY")
+                                             getlex QName(PrivateNamespace(null,"81"),"onReady")
+                                             callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                             getlex QName(PrivateNamespace(null,"81"),"_blackbox")
+                                             callproperty QName(PackageNamespace(""),"isLocal"), 0
+                                             iffalse ofs002a
+                                             pushnull
+                                             coerce_a
+                                             setlocal2
+                                             jump ofs0032
+                                    ofs002a:
+                                             getlex QName(PackageNamespace("flash.system"),"SecurityDomain")
+                                             getproperty QName(PackageNamespace(""),"currentDomain")
+                                             coerce_a
+                                             setlocal2
+                                    ofs0032:
+                                             findpropstrict QName(PackageNamespace("flash.system"),"ApplicationDomain")
+                                             pushnull
+                                             constructprop QName(PackageNamespace("flash.system"),"ApplicationDomain"), 1
+                                             coerce QName(PackageNamespace("flash.system"),"ApplicationDomain")
+                                             setlocal3
+                                             findproperty QName(PrivateNamespace(null,"81"),"_context")
+                                             findpropstrict QName(PackageNamespace("flash.system"),"LoaderContext")
+                                             pushfalse
+                                             getlocal3
+                                             getlocal2
+                                             constructprop QName(PackageNamespace("flash.system"),"LoaderContext"), 3
+                                             initproperty QName(PrivateNamespace(null,"81"),"_context")
+                                             findpropstrict QName(PrivateNamespace(null,"81"),"_factory")
+                                             callpropvoid QName(PrivateNamespace(null,"81"),"_factory"), 0
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 private function onComplete(param1:Event) : void
+                                 {
+                                    trait method QName(PrivateNamespace(null,"81"),"onComplete")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace("flash.events"),"Event")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 2
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                findpropstrict QName(PrivateNamespace(null,"81"),"_unhookEvents")
+                                                callpropvoid QName(PrivateNamespace(null,"81"),"_unhookEvents"), 0
+                                                findproperty QName(PrivateNamespace(null,"81"),"_loaded")
+                                                pushtrue
+                                                initproperty QName(PrivateNamespace(null,"81"),"_loaded")
+                                                findproperty QName(PrivateNamespace(null,"81"),"_ready")
+                                                pushtrue
+                                                initproperty QName(PrivateNamespace(null,"81"),"_ready")
+                                                findproperty QName(PrivateNamespace(null,"81"),"_UI")
+                                                getlex QName(PrivateNamespace(null,"81"),"_loader")
+                                                initproperty QName(PrivateNamespace(null,"81"),"_UI")
+                                                getlex QName(PrivateNamespace(null,"81"),"_stage")
+                                                getlex QName(PrivateNamespace(null,"81"),"_UI")
+                                                callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                                                getlex QName(PrivateNamespace(null,"81"),"_position")
+                                                iffalse ofs0049
+                                                getlocal0
+                                                getlex QName(PrivateNamespace(null,"81"),"_position")
+                                                getproperty QName(PackageNamespace(""),"x")
+                                                setproperty QName(PackageNamespace(""),"x")
+                                                getlocal0
+                                                getlex QName(PrivateNamespace(null,"81"),"_position")
+                                                getproperty QName(PackageNamespace(""),"y")
+                                                setproperty QName(PackageNamespace(""),"y")
+                                                jump ofs0050
+                                       ofs0049:
+                                                findpropstrict QName(PrivateNamespace(null,"81"),"_alignCenter")
+                                                callpropvoid QName(PrivateNamespace(null,"81"),"_alignCenter"), 0
+                                       ofs0050:
+                                                findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                findpropstrict QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent")
+                                                getlex QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent")
+                                                getproperty QName(PackageNamespace(""),"READY")
+                                                constructprop QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent"), 1
+                                                callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    private function onIOError(param1:IOErrorEvent) : void
+                                    {
+                                       trait method QName(PrivateNamespace(null,"81"),"onIOError")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 2
+                                                initscopedepth 5
+                                                maxscopedepth 6
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   findpropstrict QName(PrivateNamespace(null,"81"),"_unhookEvents")
+                                                   callpropvoid QName(PrivateNamespace(null,"81"),"_unhookEvents"), 0
+                                                   getlex QName(PackageNamespace("com.miniclip"),"logger")
+                                                   pushstring "YoMeEditorScreen load fail: "
+                                                   getlocal1
+                                                   getproperty QName(PackageNamespace(""),"text")
+                                                   add
+                                                   callpropvoid QName(Namespace("com.miniclip.loggers:Loggable"),"error"), 1
+                                                   findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                   findpropstrict QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent")
+                                                   getlex QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent")
+                                                   getproperty QName(PackageNamespace(""),"ERROR")
+                                                   constructprop QName(PackageNamespace("com.miniclip.events"),"YoMeEditorEvent"), 1
+                                                   callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function get x() : Number
+                                       {
+                                          trait getter QName(PackageNamespace(""),"x")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"Number")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 1
+                                                   initscopedepth 5
+                                                   maxscopedepth 6
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlex QName(PackageNamespace(""),"ready")
+                                                      iftrue ofs000c
+                                                      pushbyte 0
+                                                      returnvalue
+                                             ofs000c:
+                                                      getlex QName(PrivateNamespace(null,"81"),"_UI")
+                                                      getproperty Multiname("x",[PrivateNamespace(null,"81"),PackageNamespace(""),PrivateNamespace(null,"326"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function set x(param1:Number) : void
+                                          {
+                                             trait setter QName(PackageNamespace(""),"x")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"Number")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 5
+                                                      maxscopedepth 6
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlex QName(PackageNamespace(""),"ready")
+                                                         iftrue ofs000a
+                                                         returnvoid
+                                                ofs000a:
+                                                         getlex QName(PrivateNamespace(null,"81"),"_UI")
+                                                         getlocal1
+                                                         setproperty Multiname("x",[PrivateNamespace(null,"81"),PackageNamespace(""),PrivateNamespace(null,"326"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function get y() : Number
+                                             {
+                                                trait getter QName(PackageNamespace(""),"y")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      returns QName(PackageNamespace(""),"Number")
+                                                      
+                                                      body
+                                                         maxstack 1
+                                                         localcount 1
+                                                         initscopedepth 5
+                                                         maxscopedepth 6
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlex QName(PackageNamespace(""),"ready")
+                                                            iftrue ofs000c
+                                                            pushbyte 0
+                                                            returnvalue
+                                                   ofs000c:
+                                                            getlex QName(PrivateNamespace(null,"81"),"_UI")
+                                                            getproperty Multiname("y",[PrivateNamespace(null,"81"),PackageNamespace(""),PrivateNamespace(null,"326"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                            returnvalue
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function set y(param1:Number) : void
+                                                {
+                                                   trait setter QName(PackageNamespace(""),"y")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace(""),"Number")
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 2
+                                                            initscopedepth 5
+                                                            maxscopedepth 6
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlex QName(PackageNamespace(""),"ready")
+                                                               iftrue ofs000a
+                                                               returnvoid
+                                                      ofs000a:
+                                                               getlex QName(PrivateNamespace(null,"81"),"_UI")
+                                                               getlocal1
+                                                               setproperty Multiname("y",[PrivateNamespace(null,"81"),PackageNamespace(""),PrivateNamespace(null,"326"),PackageNamespace("com.miniclip.gamemanager"),PackageInternalNs("com.miniclip.gamemanager"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("com.miniclip.gamemanager:YoMeEditorScreen"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function get width() : Number
+                                                   {
+                                                      trait getter QName(PackageNamespace(""),"width")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"Number")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 1
+                                                               initscopedepth 5
+                                                               maxscopedepth 6
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  pushshort 590
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function get height() : Number
+                                                      {
+                                                         trait getter QName(PackageNamespace(""),"height")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"Number")
+                                                               
+                                                               body
+                                                                  maxstack 1
+                                                                  localcount 1
+                                                                  initscopedepth 5
+                                                                  maxscopedepth 6
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     pushshort 400
+                                                                     returnvalue
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function get ready() : Boolean
+                                                         {
+                                                            trait getter QName(PackageNamespace(""),"ready")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace(""),"Boolean")
+                                                                  
+                                                                  body
+                                                                     maxstack 1
+                                                                     localcount 1
+                                                                     initscopedepth 5
+                                                                     maxscopedepth 6
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlex QName(PrivateNamespace(null,"81"),"_ready")
+                                                                        returnvalue
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function close() : void
+                                                            {
+                                                               trait method QName(PackageNamespace(""),"close")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 2
+                                                                        localcount 1
+                                                                        initscopedepth 5
+                                                                        maxscopedepth 6
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           findpropstrict QName(PrivateNamespace(null,"81"),"_unhookEvents")
+                                                                           callpropvoid QName(PrivateNamespace(null,"81"),"_unhookEvents"), 0
+                                                                           getlex QName(PrivateNamespace(null,"81"),"_loaded")
+                                                                           not
+                                                                           dup
+                                                                           iftrue ofs0017
+                                                                           pop
+                                                                           getlex QName(PrivateNamespace(null,"81"),"_ready")
+                                                                           not
+                                                                  ofs0017:
+                                                                           iffalse ofs001c
+                                                                           returnvoid
+                                                                  ofs001c:
+                                                                           findpropstrict QName(PrivateNamespace(null,"81"),"_unload")
+                                                                           callpropvoid QName(PrivateNamespace(null,"81"),"_unload"), 0
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                            }
+                                                         }
+                                                         
+                                                         method
+                                                            name null
+                                                            returns null
+                                                            
+                                                            body
+                                                               maxstack 2
+                                                               localcount 1
+                                                               initscopedepth 1
+                                                               maxscopedepth 4
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  findpropstrict Multiname("YoMeEditorScreen",[PackageNamespace("com.miniclip.gamemanager")])
+                                                                  getlex QName(PackageNamespace(""),"Object")
+                                                                  pushscope
+                                                                  getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                  pushscope
+                                                                  getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                  newclass 154
+                                                                  popscope
+                                                                  popscope
+                                                                  initproperty QName(PackageNamespace("com.miniclip.gamemanager"),"YoMeEditorScreen")
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                         

@@ -1,0 +1,1391 @@
+package com.miniclip.terraingame.types
+{
+   import flash.geom.Point;
+   
+   public class TerrainSurface
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _surfaceNodes:Vector.<Number>;
+      
+      private var _bottomMargin:Number;
+      
+      private var _gridH:Number;
+      
+      private var _gridV:Number;
+      
+      private var _width:Number;
+      
+      private var _highestElevationPoint:Point;
+      
+      private var _lowestElevationPoint:Point;
+      
+      public function TerrainSurface(param1:Number = 10, param2:Number = 0.5, param3:Number = 0.5)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            optional Integer(10)
+            optional Double(0.5)
+            optional Double(0.5)
+            returns null
+            
+            body
+               maxstack 3
+               localcount 4
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"52"),"_width")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"52"),"_gridV")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace(""),"Number")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                  getlocal0
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"52"),"_gridV")
+                  initproperty QName(PrivateNamespace(null,"52"),"_bottomMargin")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function clone() : TerrainSurface
+      {
+         trait method QName(PackageNamespace(""),"clone")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface")
+               
+               body
+                  maxstack 4
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"52"),"_width")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"52"),"_gridV")
+                     constructprop QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface"), 3
+                     coerce QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface")
+                     setlocal1
+                     getlocal1
+                     getlocal0
+                     callpropvoid QName(PackageNamespace(""),"cloneNodes"), 1
+                     getlocal1
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function push(param1:Number) : Number
+         {
+            trait method QName(PackageNamespace(""),"push")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"Number")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        callproperty QName(PackageNamespace(""),"snapToVerticalGrid"), 1
+                        convert_d
+                        setlocal1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                        getlocal1
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        getlocal1
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function unshift(param1:Number) : Number
+            {
+               trait method QName(PackageNamespace(""),"unshift")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"Number")
+                     returns QName(PackageNamespace(""),"Number")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getlocal1
+                           callproperty QName(PackageNamespace(""),"snapToVerticalGrid"), 1
+                           convert_d
+                           setlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                           getlocal1
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"unshift"), 1
+                           getlocal1
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function addNode(param1:Number, param2:Number, param3:Boolean = false) : void
+               {
+                  trait method QName(PackageNamespace(""),"addNode")
+                     dispid 0
+                     method
+                        name null
+                        flag HAS_OPTIONAL
+                        param QName(PackageNamespace(""),"Number")
+                        param QName(PackageNamespace(""),"Number")
+                        param QName(PackageNamespace(""),"Boolean")
+                        optional False()
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 7
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushbyte 0
+                              setlocal 5
+                              pushbyte 0
+                              setlocal 6
+                              getlocal0
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"snapToHorizontalGrid"), 1
+                              convert_d
+                              setlocal1
+                              getlocal0
+                              getlocal2
+                              callproperty QName(PackageNamespace(""),"snapToVerticalGrid"), 1
+                              convert_d
+                              setlocal2
+                              getlocal0
+                              getlocal1
+                              callproperty QName(PrivateNamespace(null,"52"),"getIndexFor"), 1
+                              convert_i
+                              dup
+                              setlocal 4
+                              pushbyte 0
+                              ifnlt ofs002b
+                              returnvoid
+                     ofs002b:
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                              getproperty QName(PackageNamespace(""),"length")
+                              decrement
+                              ifngt ofs0067
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                              getproperty QName(PackageNamespace(""),"length")
+                              decrement
+                              subtract
+                              convert_i
+                              setlocal 5
+                              pushbyte 0
+                              setlocal 6
+                              jump ofs005b
+                     ofs004f:
+                              label
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                              getlocal2
+                              callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                              inclocal_i 6
+                     ofs005b:
+                              getlocal 6
+                              getlocal 5
+                              iflt ofs004f
+                              jump ofs0071
+                     ofs0067:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                              getlocal 4
+                              getlocal2
+                              setproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                     ofs0071:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function extendLeft(param1:int) : void
+                  {
+                     trait method QName(PackageNamespace(""),"extendLeft")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"int")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 4
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                 pushbyte 0
+                                 getproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                 convert_d
+                                 setlocal2
+                                 pushbyte 0
+                                 setlocal3
+                                 jump ofs001d
+                        ofs0014:
+                                 label
+                                 getlocal0
+                                 getlocal2
+                                 callpropvoid QName(PackageNamespace(""),"unshift"), 1
+                                 inclocal_i 3
+                        ofs001d:
+                                 getlocal3
+                                 getlocal1
+                                 iflt ofs0014
+                                 getlocal0
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"52"),"_width")
+                                 getlocal1
+                                 add
+                                 initproperty QName(PrivateNamespace(null,"52"),"_width")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function extendRight(param1:int) : void
+                     {
+                        trait method QName(PackageNamespace(""),"extendRight")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"int")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 4
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    decrement
+                                    getproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                    convert_d
+                                    setlocal2
+                                    pushbyte 0
+                                    setlocal3
+                                    jump ofs0023
+                           ofs001a:
+                                    label
+                                    getlocal0
+                                    getlocal2
+                                    callpropvoid QName(PackageNamespace(""),"push"), 1
+                                    inclocal_i 3
+                           ofs0023:
+                                    getlocal3
+                                    getlocal1
+                                    iflt ofs001a
+                                    getlocal0
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"52"),"_width")
+                                    getlocal1
+                                    add
+                                    initproperty QName(PrivateNamespace(null,"52"),"_width")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function bulldoze(param1:Number, param2:int = 1) : void
+                        {
+                           trait method QName(PackageNamespace(""),"bulldoze")
+                              dispid 0
+                              method
+                                 name null
+                                 flag HAS_OPTIONAL
+                                 param QName(PackageNamespace(""),"Number")
+                                 param QName(PackageNamespace(""),"int")
+                                 optional Integer(1)
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 8
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getlocal1
+                                       callproperty QName(PackageNamespace(""),"getElevationAt"), 1
+                                       convert_d
+                                       setlocal3
+                                       getlocal0
+                                       getlocal1
+                                       callproperty QName(PrivateNamespace(null,"52"),"getIndexFor"), 1
+                                       convert_d
+                                       setlocal 4
+                                       getlocal2
+                                       pushbyte 1
+                                       ifne ofs0021
+                                       getlocal 4
+                                       convert_i
+                                       jump ofs0023
+                              ofs0021:
+                                       pushbyte 0
+                              ofs0023:
+                                       convert_i
+                                       setlocal 5
+                                       getlocal2
+                                       pushbyte 1
+                                       ifne ofs0039
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       convert_i
+                                       jump ofs003c
+                              ofs0039:
+                                       getlocal 4
+                                       convert_i
+                              ofs003c:
+                                       convert_i
+                                       setlocal 6
+                                       getlocal 5
+                                       convert_i
+                                       setlocal 7
+                                       jump ofs0055
+                              ofs0048:
+                                       label
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                       getlocal 7
+                                       getlocal3
+                                       setproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                       inclocal_i 7
+                              ofs0055:
+                                       getlocal 7
+                                       getlocal 6
+                                       iflt ofs0048
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function getSlopeAt(param1:Number) : Point
+                           {
+                              trait method QName(PackageNamespace(""),"getSlopeAt")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"Number")
+                                    returns QName(PackageNamespace("flash.geom"),"Point")
+                                    
+                                    body
+                                       maxstack 5
+                                       localcount 6
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushdouble 0.1
+                                          convert_d
+                                          setlocal2
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          getlocal1
+                                          getlocal2
+                                          subtract
+                                          getlocal0
+                                          getlocal1
+                                          getlocal2
+                                          subtract
+                                          callproperty QName(PackageNamespace(""),"getElevationAt"), 1
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          coerce QName(PackageNamespace("flash.geom"),"Point")
+                                          setlocal3
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                          getlocal1
+                                          getlocal2
+                                          add
+                                          getlocal0
+                                          getlocal1
+                                          getlocal2
+                                          add
+                                          callproperty QName(PackageNamespace(""),"getElevationAt"), 1
+                                          constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                          coerce QName(PackageNamespace("flash.geom"),"Point")
+                                          dup
+                                          setlocal 4
+                                          getlocal3
+                                          callproperty QName(PackageNamespace(""),"subtract"), 1
+                                          coerce QName(PackageNamespace("flash.geom"),"Point")
+                                          dup
+                                          setlocal 5
+                                          pushbyte 1
+                                          callpropvoid QName(PackageNamespace(""),"normalize"), 1
+                                          getlocal 5
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function getElevationAt(param1:Number) : Number
+                              {
+                                 trait method QName(PackageNamespace(""),"getElevationAt")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace(""),"Number")
+                                       returns QName(PackageNamespace(""),"Number")
+                                       
+                                       body
+                                          maxstack 3
+                                          localcount 11
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             pushbyte 0
+                                             setlocal3
+                                             pushnan
+                                             setlocal 4
+                                             pushnan
+                                             setlocal 5
+                                             pushbyte 0
+                                             setlocal 6
+                                             pushbyte 0
+                                             setlocal 7
+                                             pushnan
+                                             setlocal 8
+                                             pushnan
+                                             setlocal 9
+                                             pushnan
+                                             setlocal 10
+                                             getlocal1
+                                             pushbyte 0
+                                             ifnlt ofs0027
+                                             pushbyte 0
+                                             convert_d
+                                             setlocal1
+                                    ofs0027:
+                                             getlocal1
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             decrement
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                             multiply
+                                             ifngt ofs0048
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             decrement
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                             multiply
+                                             convert_d
+                                             setlocal1
+                                    ofs0048:
+                                             pushbyte 0
+                                             convert_d
+                                             setlocal2
+                                             getlocal1
+                                             getlocal0
+                                             getlocal1
+                                             callproperty QName(PackageNamespace(""),"snapToHorizontalGrid"), 1
+                                             ifne ofs006d
+                                             getlocal0
+                                             getlocal1
+                                             callproperty QName(PrivateNamespace(null,"52"),"getIndexFor"), 1
+                                             convert_i
+                                             setlocal3
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                             getlocal3
+                                             getproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                             convert_d
+                                             setlocal2
+                                             jump ofs00dd
+                                    ofs006d:
+                                             getlex QName(PackageNamespace(""),"Math")
+                                             getlocal1
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                             divide
+                                             callproperty QName(PackageNamespace(""),"floor"), 1
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                             multiply
+                                             convert_d
+                                             setlocal 4
+                                             getlex QName(PackageNamespace(""),"Math")
+                                             getlocal1
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                             divide
+                                             callproperty QName(PackageNamespace(""),"ceil"), 1
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                             multiply
+                                             convert_d
+                                             setlocal 5
+                                             getlocal0
+                                             getlocal 4
+                                             callproperty QName(PrivateNamespace(null,"52"),"getIndexFor"), 1
+                                             convert_i
+                                             setlocal 6
+                                             getlocal0
+                                             getlocal 5
+                                             callproperty QName(PrivateNamespace(null,"52"),"getIndexFor"), 1
+                                             convert_i
+                                             setlocal 7
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                             getlocal 6
+                                             getproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                             convert_d
+                                             setlocal 8
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                             getlocal 7
+                                             getproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                             convert_d
+                                             setlocal 9
+                                             getlocal1
+                                             getlocal 4
+                                             subtract
+                                             getlocal 5
+                                             getlocal 4
+                                             subtract
+                                             divide
+                                             convert_d
+                                             setlocal 10
+                                             getlocal 8
+                                             getlocal 9
+                                             getlocal 8
+                                             subtract
+                                             getlocal 10
+                                             multiply
+                                             add
+                                             convert_d
+                                             setlocal2
+                                    ofs00dd:
+                                             getlocal2
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function getNodesBetween(param1:Number, param2:Number) : Vector.<Point>
+                                 {
+                                    trait method QName(PackageNamespace(""),"getNodesBetween")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"Number")
+                                          param QName(PackageNamespace(""),"Number")
+                                          returns TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("flash.geom"),"Point")>)
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 4
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlex Multiname("Vector",[PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                                getlex QName(PackageNamespace("flash.geom"),"Point")
+                                                applytype 1
+                                                construct 0
+                                                coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("flash.geom"),"Point")>)
+                                                setlocal3
+                                                getlocal3
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function snapToHorizontalGrid(param1:Number) : Number
+                                    {
+                                       trait method QName(PackageNamespace(""),"snapToHorizontalGrid")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"Number")
+                                             returns QName(PackageNamespace(""),"Number")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 2
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlex QName(PackageNamespace(""),"Math")
+                                                   getlocal1
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                                   divide
+                                                   callproperty QName(PackageNamespace(""),"round"), 1
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                                   multiply
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function snapToVerticalGrid(param1:Number) : Number
+                                       {
+                                          trait method QName(PackageNamespace(""),"snapToVerticalGrid")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"Number")
+                                                returns QName(PackageNamespace(""),"Number")
+                                                
+                                                body
+                                                   maxstack 3
+                                                   localcount 2
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlex QName(PackageNamespace(""),"Math")
+                                                      getlocal1
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"52"),"_gridV")
+                                                      divide
+                                                      callproperty QName(PackageNamespace(""),"round"), 1
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"52"),"_gridV")
+                                                      multiply
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function cloneNodes(param1:TerrainSurface) : void
+                                          {
+                                             trait method QName(PackageNamespace(""),"cloneNodes")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 3
+                                                      localcount 4
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getlex Multiname("Vector",[PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                                         getlex QName(PackageNamespace(""),"Number")
+                                                         applytype 1
+                                                         construct 0
+                                                         initproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                         getlocal1
+                                                         getproperty QName(PackageNamespace(""),"surfaceNodes")
+                                                         getproperty QName(PackageNamespace(""),"length")
+                                                         convert_u
+                                                         setlocal2
+                                                         pushbyte 0
+                                                         setlocal3
+                                                         jump ofs0032
+                                                ofs001f:
+                                                         label
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                         getlocal1
+                                                         getproperty QName(PackageNamespace(""),"surfaceNodes")
+                                                         getlocal3
+                                                         getproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                                         callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                         inclocal_i 3
+                                                ofs0032:
+                                                         getlocal3
+                                                         getlocal2
+                                                         iflt ofs001f
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             private function getIndexFor(param1:Number) : int
+                                             {
+                                                trait method QName(PrivateNamespace(null,"52"),"getIndexFor")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace(""),"Number")
+                                                      returns QName(PackageNamespace(""),"int")
+                                                      
+                                                      body
+                                                         maxstack 3
+                                                         localcount 3
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlex QName(PackageNamespace(""),"Math")
+                                                            getlocal1
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                                            divide
+                                                            callproperty QName(PackageNamespace(""),"round"), 1
+                                                            convert_i
+                                                            setlocal2
+                                                            getlocal2
+                                                            returnvalue
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                private function sortNodesRule(param1:Point, param2:Point) : int
+                                                {
+                                                   trait method QName(PrivateNamespace(null,"52"),"sortNodesRule")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace("flash.geom"),"Point")
+                                                         param QName(PackageNamespace("flash.geom"),"Point")
+                                                         returns QName(PackageNamespace(""),"int")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 3
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal1
+                                                               getproperty QName(PackageNamespace(""),"x")
+                                                               getlocal2
+                                                               getproperty QName(PackageNamespace(""),"x")
+                                                               ifnlt ofs0011
+                                                               pushbyte 1
+                                                               returnvalue
+                                                      ofs0011:
+                                                               pushbyte -1
+                                                               returnvalue
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   private function get _lowestElevation() : Number
+                                                   {
+                                                      trait getter QName(PrivateNamespace(null,"52"),"_lowestElevation")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"Number")
+                                                            
+                                                            body
+                                                               maxstack 4
+                                                               localcount 5
+                                                               initscopedepth 4
+                                                               maxscopedepth 5
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  pushnan
+                                                                  setlocal 4
+                                                                  pushint -1000000
+                                                                  convert_d
+                                                                  setlocal1
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                                  getproperty QName(PackageNamespace(""),"length")
+                                                                  convert_u
+                                                                  setlocal2
+                                                                  pushbyte 0
+                                                                  setlocal3
+                                                                  jump ofs0042
+                                                         ofs0019:
+                                                                  label
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                                  getlocal3
+                                                                  getproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                                                  convert_d
+                                                                  dup
+                                                                  setlocal 4
+                                                                  getlocal1
+                                                                  ifngt ofs0040
+                                                                  getlocal 4
+                                                                  convert_d
+                                                                  setlocal1
+                                                                  getlocal0
+                                                                  findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                                  getlocal3
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                                                  multiply
+                                                                  getlocal 4
+                                                                  constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                                  initproperty QName(PrivateNamespace(null,"52"),"_lowestElevationPoint")
+                                                         ofs0040:
+                                                                  inclocal_i 3
+                                                         ofs0042:
+                                                                  getlocal3
+                                                                  getlocal2
+                                                                  iflt ofs0019
+                                                                  getlocal1
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      private function get _highestElevation() : Number
+                                                      {
+                                                         trait getter QName(PrivateNamespace(null,"52"),"_highestElevation")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"Number")
+                                                               
+                                                               body
+                                                                  maxstack 4
+                                                                  localcount 6
+                                                                  initscopedepth 4
+                                                                  maxscopedepth 5
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     pushnan
+                                                                     setlocal 5
+                                                                     pushbyte -1
+                                                                     setlocal1
+                                                                     pushint 1000000
+                                                                     convert_d
+                                                                     setlocal2
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                                     getproperty QName(PackageNamespace(""),"length")
+                                                                     convert_u
+                                                                     setlocal3
+                                                                     pushbyte 0
+                                                                     setlocal 4
+                                                                     jump ofs0048
+                                                            ofs001d:
+                                                                     label
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                                     getlocal 4
+                                                                     getproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                                                     convert_d
+                                                                     dup
+                                                                     setlocal 5
+                                                                     getlocal2
+                                                                     ifnlt ofs0046
+                                                                     getlocal 5
+                                                                     convert_d
+                                                                     setlocal2
+                                                                     getlocal0
+                                                                     findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                                     getlocal 4
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                                                     multiply
+                                                                     getlocal 5
+                                                                     constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                                     initproperty QName(PrivateNamespace(null,"52"),"_highestElevationPoint")
+                                                            ofs0046:
+                                                                     inclocal_i 4
+                                                            ofs0048:
+                                                                     getlocal 4
+                                                                     getlocal3
+                                                                     iflt ofs001d
+                                                                     getlocal2
+                                                                     returnvalue
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function get surfaceNodes() : Vector.<Number>
+                                                         {
+                                                            trait getter QName(PackageNamespace(""),"surfaceNodes")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace(""),"Number")>)
+                                                                  
+                                                                  body
+                                                                     maxstack 1
+                                                                     localcount 1
+                                                                     initscopedepth 4
+                                                                     maxscopedepth 5
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                                        returnvalue
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function getPolygonNodes(param1:Number = -1) : Vector.<Point>
+                                                            {
+                                                               trait method QName(PackageNamespace(""),"getPolygonNodes")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     flag HAS_OPTIONAL
+                                                                     param QName(PackageNamespace(""),"Number")
+                                                                     optional Integer(-1)
+                                                                     returns TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("flash.geom"),"Point")>)
+                                                                     
+                                                                     body
+                                                                        maxstack 5
+                                                                        localcount 11
+                                                                        initscopedepth 4
+                                                                        maxscopedepth 5
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlocal1
+                                                                           not
+                                                                           pushbyte -1
+                                                                           ifne ofs0010
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"52"),"_bottomMargin")
+                                                                           convert_d
+                                                                           setlocal1
+                                                                  ofs0010:
+                                                                           getlex Multiname("Vector",[PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                                                                           getlex QName(PackageNamespace("flash.geom"),"Point")
+                                                                           applytype 1
+                                                                           construct 0
+                                                                           coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("flash.geom"),"Point")>)
+                                                                           setlocal2
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                                           getproperty QName(PackageNamespace(""),"length")
+                                                                           convert_u
+                                                                           setlocal3
+                                                                           pushbyte 0
+                                                                           setlocal 4
+                                                                           jump ofs004a
+                                                                  ofs002d:
+                                                                           label
+                                                                           getlocal2
+                                                                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                                           getlocal 4
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                                                           multiply
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                                           getlocal 4
+                                                                           getproperty MultinameL([PrivateNamespace(null,"52"),PrivateNamespace(null,"303"),PackageNamespace(""),PackageNamespace("com.miniclip.terraingame.types"),PackageInternalNs("com.miniclip.terraingame.types"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("com.miniclip.terraingame.types:TerrainSurface"),StaticProtectedNs("Object")])
+                                                                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                                           inclocal_i 4
+                                                                  ofs004a:
+                                                                           getlocal 4
+                                                                           getlocal3
+                                                                           iflt ofs002d
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"52"),"_lowestElevation")
+                                                                           getlocal1
+                                                                           add
+                                                                           convert_d
+                                                                           setlocal 5
+                                                                           pushbyte 0
+                                                                           convert_d
+                                                                           setlocal 6
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                                           getproperty QName(PackageNamespace(""),"length")
+                                                                           decrement
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                                                           multiply
+                                                                           convert_d
+                                                                           setlocal 7
+                                                                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                                           getlocal 6
+                                                                           getlocal 5
+                                                                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                                           coerce QName(PackageNamespace("flash.geom"),"Point")
+                                                                           setlocal 8
+                                                                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                                           getlocal 6
+                                                                           getlocal 7
+                                                                           add
+                                                                           pushbyte 2
+                                                                           divide
+                                                                           getlocal 5
+                                                                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                                           coerce QName(PackageNamespace("flash.geom"),"Point")
+                                                                           setlocal 9
+                                                                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                                           getlocal 7
+                                                                           getlocal 5
+                                                                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                                           coerce QName(PackageNamespace("flash.geom"),"Point")
+                                                                           setlocal 10
+                                                                           getlocal2
+                                                                           getlocal 8
+                                                                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"unshift"), 1
+                                                                           getlocal2
+                                                                           getlocal 10
+                                                                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                                           getlocal2
+                                                                           returnvalue
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function get gridH() : Number
+                                                               {
+                                                                  trait getter QName(PackageNamespace(""),"gridH")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        returns QName(PackageNamespace(""),"Number")
+                                                                        
+                                                                        body
+                                                                           maxstack 1
+                                                                           localcount 1
+                                                                           initscopedepth 4
+                                                                           maxscopedepth 5
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"52"),"_gridH")
+                                                                              returnvalue
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  public function get gridV() : Number
+                                                                  {
+                                                                     trait getter QName(PackageNamespace(""),"gridV")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           returns QName(PackageNamespace(""),"Number")
+                                                                           
+                                                                           body
+                                                                              maxstack 1
+                                                                              localcount 1
+                                                                              initscopedepth 4
+                                                                              maxscopedepth 5
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"52"),"_gridV")
+                                                                                 returnvalue
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     public function get lowestElevation() : Number
+                                                                     {
+                                                                        trait getter QName(PackageNamespace(""),"lowestElevation")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              returns QName(PackageNamespace(""),"Number")
+                                                                              
+                                                                              body
+                                                                                 maxstack 1
+                                                                                 localcount 1
+                                                                                 initscopedepth 4
+                                                                                 maxscopedepth 5
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"52"),"_lowestElevation")
+                                                                                    returnvalue
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        public function get highestElevation() : Number
+                                                                        {
+                                                                           trait getter QName(PackageNamespace(""),"highestElevation")
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 returns QName(PackageNamespace(""),"Number")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 1
+                                                                                    localcount 1
+                                                                                    initscopedepth 4
+                                                                                    maxscopedepth 5
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       getlocal0
+                                                                                       getproperty QName(PrivateNamespace(null,"52"),"_highestElevation")
+                                                                                       returnvalue
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                           
+                                                                           public function get highestElevationPoint() : Point
+                                                                           {
+                                                                              trait getter QName(PackageNamespace(""),"highestElevationPoint")
+                                                                                 dispid 0
+                                                                                 method
+                                                                                    name null
+                                                                                    returns QName(PackageNamespace("flash.geom"),"Point")
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 1
+                                                                                       localcount 1
+                                                                                       initscopedepth 4
+                                                                                       maxscopedepth 5
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          getlocal0
+                                                                                          getproperty QName(PrivateNamespace(null,"52"),"_highestElevationPoint")
+                                                                                          returnvalue
+                                                                                       end ; code
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                              }
+                                                                              
+                                                                              public function get width() : Number
+                                                                              {
+                                                                                 trait getter QName(PackageNamespace(""),"width")
+                                                                                    dispid 0
+                                                                                    method
+                                                                                       name null
+                                                                                       returns QName(PackageNamespace(""),"Number")
+                                                                                       
+                                                                                       body
+                                                                                          maxstack 1
+                                                                                          localcount 1
+                                                                                          initscopedepth 4
+                                                                                          maxscopedepth 5
+                                                                                          
+                                                                                          code
+                                                                                             getlocal0
+                                                                                             pushscope
+                                                                                             getlocal0
+                                                                                             getproperty QName(PrivateNamespace(null,"52"),"_width")
+                                                                                             returnvalue
+                                                                                          end ; code
+                                                                                       end ; body
+                                                                                    end ; method
+                                                                                 }
+                                                                                 
+                                                                                 public function get lowestElevationPoint() : Point
+                                                                                 {
+                                                                                    trait getter QName(PackageNamespace(""),"lowestElevationPoint")
+                                                                                       dispid 0
+                                                                                       method
+                                                                                          name null
+                                                                                          returns QName(PackageNamespace("flash.geom"),"Point")
+                                                                                          
+                                                                                          body
+                                                                                             maxstack 1
+                                                                                             localcount 1
+                                                                                             initscopedepth 4
+                                                                                             maxscopedepth 5
+                                                                                             
+                                                                                             code
+                                                                                                getlocal0
+                                                                                                pushscope
+                                                                                                getlocal0
+                                                                                                getproperty QName(PrivateNamespace(null,"52"),"_lowestElevationPoint")
+                                                                                                returnvalue
+                                                                                             end ; code
+                                                                                          end ; body
+                                                                                       end ; method
+                                                                                    }
+                                                                                    
+                                                                                    public function toString() : String
+                                                                                    {
+                                                                                       trait method QName(PackageNamespace(""),"toString")
+                                                                                          dispid 0
+                                                                                          method
+                                                                                             name null
+                                                                                             returns QName(PackageNamespace(""),"String")
+                                                                                             
+                                                                                             body
+                                                                                                maxstack 2
+                                                                                                localcount 1
+                                                                                                initscopedepth 4
+                                                                                                maxscopedepth 5
+                                                                                                
+                                                                                                code
+                                                                                                   getlocal0
+                                                                                                   pushscope
+                                                                                                   getlocal0
+                                                                                                   getproperty QName(PrivateNamespace(null,"52"),"_surfaceNodes")
+                                                                                                   pushstring ","
+                                                                                                   callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                                                                                                   returnvalue
+                                                                                                end ; code
+                                                                                             end ; body
+                                                                                          end ; method
+                                                                                       }
+                                                                                    }
+                                                                                 }
+                                                                                 
+                                                                                 method
+                                                                                    name null
+                                                                                    returns null
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 2
+                                                                                       localcount 1
+                                                                                       initscopedepth 1
+                                                                                       maxscopedepth 3
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          getscopeobject 0
+                                                                                          getlex QName(PackageNamespace(""),"Object")
+                                                                                          pushscope
+                                                                                          getlex QName(PackageNamespace(""),"Object")
+                                                                                          newclass 102
+                                                                                          popscope
+                                                                                          initproperty QName(PackageNamespace("com.miniclip.terraingame.types"),"TerrainSurface")
+                                                                                          returnvoid
+                                                                                       end ; code
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                                 

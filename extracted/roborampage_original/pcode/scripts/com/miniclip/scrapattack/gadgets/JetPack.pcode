@@ -1,0 +1,431 @@
+package com.miniclip.scrapattack.gadgets
+{
+   import com.miniclip.box2dgame.gadgets.Gadget;
+   import com.miniclip.scrapattack.actors.LandRobot;
+   import com.miniclip.scrapattack.sound.ScrapAttackAudio;
+   import flash.geom.Point;
+   
+   public class JetPack implements Gadget
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _owner:LandRobot;
+      
+      private var _fuelConsumption:Number;
+      
+      private var _fuelRegeneration:Number;
+      
+      private var _fuelMax:Number;
+      
+      private var _fuel:Number;
+      
+      private var _impulse:Number;
+      
+      private var _activated:Boolean = false;
+      
+      public function JetPack(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"Number")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 6
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"153"),"_impulse")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"153"),"_fuel")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"153"),"_fuelMax")
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PrivateNamespace(null,"153"),"_fuelConsumption")
+                  getlocal0
+                  getlocal 5
+                  initproperty QName(PrivateNamespace(null,"153"),"_fuelRegeneration")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function attachTo(param1:LandRobot) : void
+      {
+         trait method QName(PackageNamespace(""),"attachTo")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.scrapattack.actors"),"LandRobot")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     initproperty QName(PrivateNamespace(null,"153"),"_owner")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function step(param1:Number) : void
+         {
+            trait method QName(PackageNamespace(""),"step")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 4
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                        iftrue ofs000b
+                        returnvoid
+               ofs000b:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_activated")
+                        iffalse ofs008f
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_fuel")
+                        pushbyte 0
+                        ifngt ofs007b
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                        pushbyte 0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_impulse")
+                        negate
+                        constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                        getproperty QName(PackageNamespace(""),"position")
+                        callpropvoid QName(PackageNamespace(""),"applyImpulse"), 2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                        getproperty QName(PackageNamespace(""),"linearVelocity")
+                        getproperty QName(PackageNamespace(""),"y")
+                        pushbyte -5
+                        ifnlt ofs0061
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                        getproperty QName(PackageNamespace(""),"linearVelocity")
+                        getproperty QName(PackageNamespace(""),"x")
+                        pushbyte -5
+                        constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                        callpropvoid QName(PackageNamespace(""),"setLinearVelocity"), 1
+               ofs0061:
+                        getlocal0
+                        getlex QName(PackageNamespace(""),"Math")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_fuel")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_fuelConsumption")
+                        subtract
+                        pushbyte 0
+                        callproperty QName(PackageNamespace(""),"max"), 2
+                        initproperty QName(PrivateNamespace(null,"153"),"_fuel")
+                        jump ofs008b
+               ofs007b:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                        getproperty QName(PackageNamespace(""),"world")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                        getproperty QName(PackageNamespace(""),"JET_PACK_01")
+                        callpropvoid QName(PackageNamespace(""),"requestSoundEffectStop"), 1
+               ofs008b:
+                        jump ofs00ba
+               ofs008f:
+                        getlocal0
+                        getlex QName(PackageNamespace(""),"Math")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_fuel")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_fuelRegeneration")
+                        add
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_fuelMax")
+                        callproperty QName(PackageNamespace(""),"min"), 2
+                        initproperty QName(PrivateNamespace(null,"153"),"_fuel")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                        getproperty QName(PackageNamespace(""),"onGround")
+                        iffalse ofs00ba
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"153"),"_fuelMax")
+                        initproperty QName(PrivateNamespace(null,"153"),"_fuel")
+               ofs00ba:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function activate(param1:Boolean = false) : void
+            {
+               trait method QName(PackageNamespace(""),"activate")
+                  dispid 0
+                  method
+                     name null
+                     flag HAS_OPTIONAL
+                     param QName(PackageNamespace(""),"Boolean")
+                     optional False()
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"153"),"_activated")
+                           ifeq ofs0034
+                           getlocal1
+                           iffalse ofs0024
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                           getproperty QName(PackageNamespace(""),"world")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                           getproperty QName(PackageNamespace(""),"JET_PACK_01")
+                           callpropvoid QName(PackageNamespace(""),"requestSoundEffect"), 1
+                           jump ofs0034
+                  ofs0024:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"153"),"_owner")
+                           getproperty QName(PackageNamespace(""),"world")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                           getproperty QName(PackageNamespace(""),"JET_PACK_01")
+                           callpropvoid QName(PackageNamespace(""),"requestSoundEffectStop"), 1
+                  ofs0034:
+                           getlocal0
+                           getlocal1
+                           initproperty QName(PrivateNamespace(null,"153"),"_activated")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function topUp() : void
+               {
+                  trait method QName(PackageNamespace(""),"topUp")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"153"),"_fuelMax")
+                              initproperty QName(PrivateNamespace(null,"153"),"_fuel")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get activated() : Boolean
+                  {
+                     trait getter QName(PackageNamespace(""),"activated")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"Boolean")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"153"),"_activated")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function get burning() : Boolean
+                     {
+                        trait getter QName(PackageNamespace(""),"burning")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"Boolean")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"153"),"_activated")
+                                    convert_b
+                                    dup
+                                    iffalse ofs0014
+                                    pop
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"153"),"_fuel")
+                                    pushbyte 0
+                                    greaterthan
+                           ofs0014:
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function get fuelMax() : Number
+                        {
+                           trait getter QName(PackageNamespace(""),"fuelMax")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"Number")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"153"),"_fuelMax")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function get fuel() : Number
+                           {
+                              trait getter QName(PackageNamespace(""),"fuel")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"Number")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"153"),"_fuel")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 3
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("JetPack",[PackageNamespace("com.miniclip.scrapattack.gadgets")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 newclass 270
+                                 popscope
+                                 initproperty QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"JetPack")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

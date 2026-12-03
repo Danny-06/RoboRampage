@@ -1,0 +1,684 @@
+package com.miniclip.scrapattack.screens
+{
+   import com.miniclip.gameutils.gamemenus.IGameScreen;
+   import com.miniclip.gameutils.gamemenus.ScreenContainer;
+   import com.miniclip.gameutils.waves.WaveLoader;
+   import com.miniclip.scrapattack.GameWrapper;
+   import com.miniclip.scrapattack.sound.ScrapAttackAudio;
+   import com.miniclip.scrapattack.utils.PersistencyManager;
+   import com.miniclip.scrapattack.utils.Statistics;
+   import com.miniclip.scrapattack.utils.YoMeLoader;
+   import flash.display.Sprite;
+   import flash.events.Event;
+   import flash.events.ProgressEvent;
+   import flash.events.TimerEvent;
+   import flash.system.ApplicationDomain;
+   import flash.text.TextField;
+   import flash.utils.Timer;
+   
+   public class ScrapAttackGameScreen extends Sprite implements IGameScreen
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 8
+            maxscopedepth 9
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _container:ScreenContainer;
+      
+      private var _playerScore:int = 0;
+      
+      private var _soundTrace:TextField;
+      
+      private var _waveLoader:WaveLoader;
+      
+      private var _waveLoaded:Boolean;
+      
+      private var _gameWrapper:GameWrapper;
+      
+      private var _yomeLoader:YoMeLoader;
+      
+      private var _soundManager:ScrapAttackAudio;
+      
+      private var _waitTimer:Timer;
+      
+      private var _progressBar:AssetsProgressBar;
+      
+      private var _stats:Statistics;
+      
+      private var _persistencyManager:PersistencyManager;
+      
+      public function ScrapAttackGameScreen(param1:ScreenContainer, param2:ScrapAttackAudio, param3:YoMeLoader, param4:String)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.gameutils.gamemenus"),"ScreenContainer")
+            param QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+            param QName(PackageNamespace("com.miniclip.scrapattack.utils"),"YoMeLoader")
+            param QName(PackageNamespace(""),"String")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 5
+               initscopedepth 9
+               maxscopedepth 10
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.utils"),"PersistencyManager")
+                  constructprop QName(PackageNamespace("com.miniclip.scrapattack.utils"),"PersistencyManager"), 0
+                  initproperty QName(PrivateNamespace(null,"11"),"_persistencyManager")
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"11"),"_container")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"11"),"_yomeLoader")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"11"),"_soundManager")
+                  getlocal0
+                  getlocal 4
+                  callpropvoid QName(PrivateNamespace(null,"11"),"initWaveLoader"), 1
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function startLevel(param1:int) : void
+      {
+         trait method QName(PackageNamespace(""),"startLevel")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"int")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 9
+                  maxscopedepth 10
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     pushbyte 0
+                     ifne ofs000f
+                     getlocal0
+                     pushbyte 0
+                     initproperty QName(PrivateNamespace(null,"11"),"_playerScore")
+            ofs000f:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get currentLevel() : int
+         {
+            trait getter QName(PackageNamespace(""),"currentLevel")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"int")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 9
+                     maxscopedepth 10
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushbyte 0
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get totalScore() : Number
+            {
+               trait getter QName(PackageNamespace(""),"totalScore")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Number")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 9
+                        maxscopedepth 10
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"11"),"_playerScore")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function show() : void
+               {
+                  trait method QName(PackageNamespace(""),"show")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 9
+                           maxscopedepth 10
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"11"),"_progressBar")
+                              callpropvoid QName(PackageNamespace(""),"show"), 0
+                              getlocal0
+                              callpropvoid QName(PrivateNamespace(null,"11"),"waitForWaveLoader"), 0
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function hide() : void
+                  {
+                     trait method QName(PackageNamespace(""),"hide")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 9
+                              maxscopedepth 10
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 callpropvoid QName(PrivateNamespace(null,"11"),"destroyGame"), 0
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function initGame() : void
+                     {
+                        trait method QName(PrivateNamespace(null,"11"),"initGame")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 6
+                                 localcount 1
+                                 initscopedepth 9
+                                 maxscopedepth 10
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                    iffalse ofs0022
+                                    getlocal0
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                    callproperty QName(PackageNamespace(""),"contains"), 1
+                                    iffalse ofs0022
+                                    findpropstrict QName(PackageNamespace(""),"removeChild")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                    callpropvoid QName(PackageNamespace(""),"removeChild"), 1
+                           ofs0022:
+                                    getlocal0
+                                    findpropstrict QName(PackageNamespace("com.miniclip.scrapattack"),"GameWrapper")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_waveLoader")
+                                    getproperty QName(PackageNamespace(""),"waves")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_yomeLoader")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_soundManager")
+                                    constructprop QName(PackageNamespace("com.miniclip.scrapattack"),"GameWrapper"), 3
+                                    initproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                    getlex QName(PackageNamespace("flash.events"),"Event")
+                                    getproperty QName(PackageNamespace(""),"COMPLETE")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"handleGameWrapperComplete")
+                                    pushfalse
+                                    pushbyte 0
+                                    pushtrue
+                                    callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                    getlex QName(PackageNamespace("flash.events"),"Event")
+                                    getproperty QName(PackageNamespace(""),"INIT")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"handleGameWrapperInit")
+                                    pushfalse
+                                    pushbyte 0
+                                    pushtrue
+                                    callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                                    findpropstrict QName(PackageNamespace(""),"addChild")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                    callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                                    getlex QName(PackageNamespace(""),"Main")
+                                    pushstring "GameStart"
+                                    callpropvoid QName(PackageNamespace(""),"trackData"), 1
+                                    getlocal0
+                                    findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Statistics")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_persistencyManager")
+                                    callproperty QName(PackageNamespace(""),"getPlayCount"), 0
+                                    constructprop QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Statistics"), 2
+                                    initproperty QName(PrivateNamespace(null,"11"),"_stats")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"11"),"_stats")
+                                    callpropvoid QName(PackageNamespace(""),"start"), 0
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private function destroyGame() : void
+                        {
+                           trait method QName(PrivateNamespace(null,"11"),"destroyGame")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 9
+                                    maxscopedepth 10
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                       callpropvoid QName(PackageNamespace(""),"destroy"), 0
+                                       getlocal0
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                       callpropvoid QName(PackageNamespace(""),"removeChild"), 1
+                                       getlocal0
+                                       pushnull
+                                       initproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function waitForWaveLoader() : void
+                           {
+                              trait method QName(PrivateNamespace(null,"11"),"waitForWaveLoader")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 1
+                                       initscopedepth 9
+                                       maxscopedepth 10
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                                          pushbyte 100
+                                          pushbyte 0
+                                          constructprop QName(PackageNamespace("flash.utils"),"Timer"), 2
+                                          initproperty QName(PrivateNamespace(null,"11"),"_waitTimer")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"11"),"_waitTimer")
+                                          getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                          getproperty QName(PackageNamespace(""),"TIMER")
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"11"),"handleWaitTimer")
+                                          callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"11"),"_waitTimer")
+                                          callpropvoid QName(PackageNamespace(""),"start"), 0
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private function handleWaitTimer(param1:TimerEvent) : void
+                              {
+                                 trait method QName(PrivateNamespace(null,"11"),"handleWaitTimer")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("flash.events"),"TimerEvent")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 3
+                                          localcount 2
+                                          initscopedepth 9
+                                          maxscopedepth 10
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"11"),"_waveLoaded")
+                                             iffalse ofs0020
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"11"),"_waitTimer")
+                                             getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                             getproperty QName(PackageNamespace(""),"TIMER")
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"11"),"handleWaitTimer")
+                                             callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                             getlocal0
+                                             callpropvoid QName(PrivateNamespace(null,"11"),"initGame"), 0
+                                    ofs0020:
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 private function handleGameWrapperInit(param1:Event) : void
+                                 {
+                                    trait method QName(PrivateNamespace(null,"11"),"handleGameWrapperInit")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace("flash.events"),"Event")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 2
+                                             initscopedepth 9
+                                             maxscopedepth 10
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"11"),"_progressBar")
+                                                iffalse ofs0024
+                                                findpropstrict QName(PackageNamespace(""),"contains")
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"11"),"_progressBar")
+                                                callproperty QName(PackageNamespace(""),"contains"), 1
+                                                iffalse ofs0024
+                                                findpropstrict QName(PackageNamespace(""),"removeChild")
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"11"),"_progressBar")
+                                                callpropvoid QName(PackageNamespace(""),"removeChild"), 1
+                                       ofs0024:
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    private function handleGameWrapperComplete(param1:Event) : void
+                                    {
+                                       trait method QName(PrivateNamespace(null,"11"),"handleGameWrapperComplete")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace("flash.events"),"Event")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 2
+                                                initscopedepth 9
+                                                maxscopedepth 10
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                                   getlex QName(PackageNamespace("flash.events"),"Event")
+                                                   getproperty QName(PackageNamespace(""),"COMPLETE")
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"11"),"handleGameWrapperComplete")
+                                                   callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                   getlocal0
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"11"),"_gameWrapper")
+                                                   getproperty QName(PackageNamespace(""),"playerScore")
+                                                   initproperty QName(PrivateNamespace(null,"11"),"_playerScore")
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"11"),"_stats")
+                                                   callpropvoid QName(PackageNamespace(""),"finish"), 0
+                                                   getlex QName(PackageNamespace(""),"Main")
+                                                   pushstring "GameOver"
+                                                   callpropvoid QName(PackageNamespace(""),"trackData"), 1
+                                                   getlex QName(PackageNamespace(""),"Main")
+                                                   pushstring "GameData"
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"11"),"_stats")
+                                                   callproperty QName(PackageNamespace(""),"serialize"), 0
+                                                   callpropvoid QName(PackageNamespace(""),"trackData"), 2
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"11"),"_container")
+                                                   callpropvoid QName(PackageNamespace(""),"saveHighscore"), 0
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"11"),"_persistencyManager")
+                                                   callpropvoid QName(PackageNamespace(""),"incrementPlayCount"), 0
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       private function initWaveLoader(param1:String) : void
+                                       {
+                                          trait method QName(PrivateNamespace(null,"11"),"initWaveLoader")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"String")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 3
+                                                   localcount 2
+                                                   initscopedepth 9
+                                                   maxscopedepth 10
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      findpropstrict QName(PackageNamespace("com.miniclip.gameutils.waves"),"WaveLoader")
+                                                      getlex QName(PackageNamespace("flash.system"),"ApplicationDomain")
+                                                      getproperty QName(PackageNamespace(""),"currentDomain")
+                                                      constructprop QName(PackageNamespace("com.miniclip.gameutils.waves"),"WaveLoader"), 1
+                                                      initproperty QName(PrivateNamespace(null,"11"),"_waveLoader")
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"11"),"_waveLoader")
+                                                      getlex QName(PackageNamespace("flash.events"),"Event")
+                                                      getproperty QName(PackageNamespace(""),"COMPLETE")
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"11"),"handleWaveLoaderComplete")
+                                                      callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"11"),"_waveLoader")
+                                                      getlex QName(PackageNamespace("flash.events"),"ProgressEvent")
+                                                      getproperty QName(PackageNamespace(""),"PROGRESS")
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"11"),"handleWaveLoaderProgress")
+                                                      callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"11"),"_waveLoader")
+                                                      getlocal1
+                                                      callpropvoid QName(PackageNamespace(""),"load"), 1
+                                                      getlocal0
+                                                      findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.screens"),"AssetsProgressBar")
+                                                      constructprop QName(PackageNamespace("com.miniclip.scrapattack.screens"),"AssetsProgressBar"), 0
+                                                      initproperty QName(PrivateNamespace(null,"11"),"_progressBar")
+                                                      findpropstrict QName(PackageNamespace(""),"addChild")
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"11"),"_progressBar")
+                                                      callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          private function handleWaveLoaderComplete(param1:Event) : void
+                                          {
+                                             trait method QName(PrivateNamespace(null,"11"),"handleWaveLoaderComplete")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace("flash.events"),"Event")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 9
+                                                      maxscopedepth 10
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         pushtrue
+                                                         initproperty QName(PrivateNamespace(null,"11"),"_waveLoaded")
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             private function handleWaveLoaderProgress(param1:Event) : void
+                                             {
+                                                trait method QName(PrivateNamespace(null,"11"),"handleWaveLoaderProgress")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace("flash.events"),"Event")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 2
+                                                         initscopedepth 9
+                                                         maxscopedepth 10
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"11"),"_progressBar")
+                                                            iffalse ofs0019
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"11"),"_progressBar")
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"11"),"_waveLoader")
+                                                            getproperty QName(PackageNamespace(""),"percentageLoaded")
+                                                            callpropvoid QName(PackageNamespace(""),"update"), 1
+                                                   ofs0019:
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                             }
+                                          }
+                                          
+                                          method
+                                             name null
+                                             returns null
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 1
+                                                initscopedepth 1
+                                                maxscopedepth 8
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   findpropstrict Multiname("ScrapAttackGameScreen",[PackageNamespace("com.miniclip.scrapattack.screens")])
+                                                   getlex QName(PackageNamespace(""),"Object")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("flash.display"),"DisplayObject")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("flash.display"),"InteractiveObject")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                                   newclass 21
+                                                   popscope
+                                                   popscope
+                                                   popscope
+                                                   popscope
+                                                   popscope
+                                                   popscope
+                                                   initproperty QName(PackageNamespace("com.miniclip.scrapattack.screens"),"ScrapAttackGameScreen")
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                          

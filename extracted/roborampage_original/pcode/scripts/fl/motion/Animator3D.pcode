@@ -1,0 +1,985 @@
+package fl.motion
+{
+   import flash.display.DisplayObject;
+   import flash.display.MovieClip;
+   import flash.geom.Matrix;
+   import flash.geom.Matrix3D;
+   import flash.geom.Point;
+   import flash.geom.Vector3D;
+   
+   public class Animator3D extends AnimatorBase
+   {
+      
+      private static var IDENTITY_MATRIX:Matrix;
+      
+      protected static const EPSILON:Number = 1e-8;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PrivateNamespace(null,"99"),"IDENTITY_MATRIX")
+               findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+               constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+               setproperty QName(PrivateNamespace(null,"99"),"IDENTITY_MATRIX")
+               findproperty QName(StaticProtectedNs("fl.motion:Animator3D"),"EPSILON")
+               pushdouble 1e-8
+               initproperty QName(StaticProtectedNs("fl.motion:Animator3D"),"EPSILON")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _initialPosition:Vector3D;
+      
+      private var _initialMatrixOfTarget:Matrix3D;
+      
+      public function Animator3D(param1:XML = null, param2:DisplayObject = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"XML")
+            param QName(PackageNamespace("flash.display"),"DisplayObject")
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 4
+               localcount 3
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  constructsuper 2
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                  pushbyte 0
+                  dup
+                  constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                  initproperty QName(PackageNamespace(""),"transformationPoint")
+                  getlocal0
+                  pushnull
+                  initproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                  getlocal0
+                  pushnull
+                  initproperty QName(PrivateNamespace(null,"99"),"_initialMatrixOfTarget")
+                  getlocal0
+                  pushtrue
+                  initproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_isAnimator3D")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      protected static function getSign(param1:Number) : int
+      {
+         trait method QName(StaticProtectedNs("fl.motion:Animator3D"),"getSign")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace(""),"Number")
+               returns QName(PackageNamespace(""),"int")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     getlex QName(StaticProtectedNs("fl.motion:Animator3D"),"EPSILON")
+                     negate
+                     ifnlt ofs0011
+                     pushbyte -1
+                     jump ofs0021
+            ofs0011:
+                     getlocal1
+                     getlex QName(StaticProtectedNs("fl.motion:Animator3D"),"EPSILON")
+                     ifngt ofs001f
+                     pushbyte 1
+                     jump ofs0021
+            ofs001f:
+                     pushbyte 0
+            ofs0021:
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         protected static function convertMatrixToMatrix3D(param1:Matrix) : Matrix3D
+         {
+            trait method QName(StaticProtectedNs("fl.motion:Animator3D"),"convertMatrixToMatrix3D")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace("flash.geom"),"Matrix")
+                  returns QName(PackageNamespace("flash.geom"),"Matrix3D")
+                  
+                  body
+                     maxstack 3
+                     localcount 3
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex Multiname("Vector",[PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                        getlex QName(PackageNamespace(""),"Number")
+                        applytype 1
+                        pushbyte 16
+                        construct 1
+                        coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace(""),"Number")>)
+                        setlocal2
+                        getlocal2
+                        pushbyte 0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"a")
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 1
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"b")
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 2
+                        pushbyte 0
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 3
+                        pushbyte 0
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 4
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"c")
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 5
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"d")
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 6
+                        pushbyte 0
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 7
+                        pushbyte 0
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 8
+                        pushbyte 0
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 9
+                        pushbyte 0
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 10
+                        pushbyte 1
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 11
+                        pushbyte 0
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 12
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"tx")
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 13
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"ty")
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 14
+                        pushbyte 0
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal2
+                        pushbyte 15
+                        pushbyte 1
+                        setproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Matrix3D")
+                        getlocal2
+                        constructprop QName(PackageNamespace("flash.geom"),"Matrix3D"), 1
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            protected static function matrices3DEqual(param1:Matrix3D, param2:Matrix3D) : Boolean
+            {
+               trait method QName(StaticProtectedNs("fl.motion:Animator3D"),"matrices3DEqual")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     param QName(PackageNamespace("flash.geom"),"Matrix3D")
+                     param QName(PackageNamespace("flash.geom"),"Matrix3D")
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 3
+                        localcount 6
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"rawData")
+                           coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace(""),"Number")>)
+                           setlocal3
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"rawData")
+                           coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace(""),"Number")>)
+                           setlocal 4
+                           getlocal3
+                           pushnull
+                           equals
+                           dup
+                           iftrue ofs0022
+                           pop
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 16
+                           equals
+                           not
+                  ofs0022:
+                           dup
+                           iftrue ofs002c
+                           pop
+                           getlocal 4
+                           pushnull
+                           equals
+                  ofs002c:
+                           dup
+                           iftrue ofs003b
+                           pop
+                           getlocal 4
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 16
+                           equals
+                           not
+                  ofs003b:
+                           iffalse ofs0041
+                           pushfalse
+                           returnvalue
+                  ofs0041:
+                           pushbyte 0
+                           setlocal 5
+                           jump ofs005f
+                  ofs0049:
+                           label
+                           getlocal3
+                           getlocal 5
+                           getproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                           getlocal 4
+                           getlocal 5
+                           getproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                           ifeq ofs005d
+                           pushfalse
+                           returnvalue
+                  ofs005d:
+                           inclocal_i 5
+                  ofs005f:
+                           getlocal 5
+                           pushbyte 16
+                           iflt ofs0049
+                           pushtrue
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override public function set initialPosition(param1:Array) : void
+               {
+                  trait setter QName(PackageNamespace(""),"initialPosition")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"Array")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 2
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"length")
+                              pushbyte 3
+                              ifne ofs003e
+                              getlocal0
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Vector3D")
+                              constructprop QName(PackageNamespace("flash.geom"),"Vector3D"), 0
+                              setproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                              getlocal1
+                              pushbyte 0
+                              getproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              setproperty QName(PackageNamespace(""),"x")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                              getlocal1
+                              pushbyte 1
+                              getproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              setproperty QName(PackageNamespace(""),"y")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                              getlocal1
+                              pushbyte 2
+                              getproperty MultinameL([PrivateNamespace(null,"99"),StaticProtectedNs("fl.motion:Animator3D"),PackageNamespace(""),PrivateNamespace(null,"339"),PackageNamespace("fl.motion"),PackageInternalNs("fl.motion"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("fl.motion:Animator3D"),StaticProtectedNs("fl.motion:AnimatorBase"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                              setproperty QName(PackageNamespace(""),"z")
+                     ofs003e:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  override protected function setTargetState() : void
+                  {
+                     trait method QName(ProtectedNamespace("fl.motion:Animator3D"),"setTargetState")
+                        flag OVERRIDE
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 1
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlex QName(PackageNamespace(""),"motionArray")
+                                 not
+                                 dup
+                                 iffalse ofs0019
+                                 pop
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_target")
+                                 getproperty QName(PackageNamespace(""),"transform")
+                                 getproperty QName(PackageNamespace(""),"matrix")
+                                 pushnull
+                                 equals
+                                 not
+                        ofs0019:
+                                 iffalse ofs0032
+                                 getlocal0
+                                 findpropstrict QName(StaticProtectedNs("fl.motion:Animator3D"),"convertMatrixToMatrix3D")
+                                 getlocal0
+                                 getproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_target")
+                                 getproperty QName(PackageNamespace(""),"transform")
+                                 getproperty QName(PackageNamespace(""),"matrix")
+                                 callproperty QName(StaticProtectedNs("fl.motion:Animator3D"),"convertMatrixToMatrix3D"), 1
+                                 setproperty QName(PrivateNamespace(null,"99"),"_initialMatrixOfTarget")
+                        ofs0032:
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     override protected function setTime3D(param1:int, param2:MotionBase) : Boolean
+                     {
+                        trait method QName(ProtectedNamespace("fl.motion:Animator3D"),"setTime3D")
+                           flag OVERRIDE
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"int")
+                              param QName(PackageNamespace("fl.motion"),"MotionBase")
+                              returns QName(PackageNamespace(""),"Boolean")
+                              
+                              body
+                                 maxstack 5
+                                 localcount 14
+                                 initscopedepth 6
+                                 maxscopedepth 7
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    setlocal 4
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    setlocal 5
+                                    pushnan
+                                    setlocal 6
+                                    pushnan
+                                    setlocal 7
+                                    pushnan
+                                    setlocal 8
+                                    pushnan
+                                    setlocal 9
+                                    pushnan
+                                    setlocal 10
+                                    pushnan
+                                    setlocal 11
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.geom"),"Matrix")
+                                    setlocal 12
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    setlocal 13
+                                    getlocal2
+                                    getlocal1
+                                    callproperty QName(PackageNamespace(""),"getMatrix3D"), 1
+                                    getlex QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    astypelate
+                                    coerce QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    setlocal3
+                                    getlex QName(PackageNamespace(""),"motionArray")
+                                    convert_b
+                                    dup
+                                    iffalse ofs0049
+                                    pop
+                                    getlocal2
+                                    getlex QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMotionUsed")
+                                    equals
+                                    not
+                           ofs0049:
+                                    iffalse ofs00a5
+                                    getlocal0
+                                    getlocal2
+                                    getlex QName(PackageNamespace("fl.motion"),"motion_internal")
+                                    coerce QName(PackageNamespace(""),"Namespace")
+                                    getproperty RTQName("transformationPoint")
+                                    iffalse ofs006c
+                                    getlocal2
+                                    getlex QName(PackageNamespace("fl.motion"),"motion_internal")
+                                    coerce QName(PackageNamespace(""),"Namespace")
+                                    getproperty RTQName("transformationPoint")
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                                    jump ofs0076
+                           ofs006c:
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                    pushbyte 0
+                                    dup
+                                    constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                    coerce QName(PackageNamespace("flash.geom"),"Point")
+                           ofs0076:
+                                    setproperty QName(PackageNamespace(""),"transformationPoint")
+                                    getlocal2
+                                    getlex QName(PackageNamespace("fl.motion"),"motion_internal")
+                                    coerce QName(PackageNamespace(""),"Namespace")
+                                    getproperty RTQName("initialPosition")
+                                    iffalse ofs0099
+                                    getlocal0
+                                    getlocal2
+                                    getlex QName(PackageNamespace("fl.motion"),"motion_internal")
+                                    coerce QName(PackageNamespace(""),"Namespace")
+                                    getproperty RTQName("initialPosition")
+                                    setproperty QName(PackageNamespace(""),"initialPosition")
+                                    jump ofs009e
+                           ofs0099:
+                                    getlocal0
+                                    pushnull
+                                    setproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                           ofs009e:
+                                    findproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMotionUsed")
+                                    getlocal2
+                                    initproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMotionUsed")
+                           ofs00a5:
+                                    getlocal3
+                                    iffalse ofs010a
+                                    getlex QName(PackageNamespace(""),"motionArray")
+                                    not
+                                    dup
+                                    iftrue ofs00b8
+                                    pop
+                                    getlex QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMatrix3DApplied")
+                                    not
+                           ofs00b8:
+                                    dup
+                                    iftrue ofs00d1
+                                    pop
+                                    findpropstrict QName(StaticProtectedNs("fl.motion:Animator3D"),"matrices3DEqual")
+                                    getlocal3
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    getlex QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMatrix3DApplied")
+                                    callproperty QName(PackageNamespace("flash.geom"),"Matrix3D"), 1
+                                    callproperty QName(StaticProtectedNs("fl.motion:Animator3D"),"matrices3DEqual"), 2
+                                    not
+                           ofs00d1:
+                                    iffalse ofs0104
+                                    getlocal3
+                                    callproperty QName(PackageNamespace(""),"clone"), 0
+                                    coerce QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    setlocal 4
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"99"),"_initialMatrixOfTarget")
+                                    iffalse ofs00f1
+                                    getlocal 4
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"99"),"_initialMatrixOfTarget")
+                                    callpropvoid QName(PackageNamespace(""),"append"), 1
+                           ofs00f1:
+                                    getlocal0
+                                    getproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_target")
+                                    getproperty QName(PackageNamespace(""),"transform")
+                                    getlocal 4
+                                    setproperty QName(PackageNamespace(""),"matrix3D")
+                                    findproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMatrix3DApplied")
+                                    getlocal3
+                                    initproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMatrix3DApplied")
+                           ofs0104:
+                                    pushtrue
+                                    returnvalue
+                                    jump ofs010a
+                           ofs010a:
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"is3D")
+                                    iffalse ofs02da
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    constructprop QName(PackageNamespace("flash.geom"),"Matrix3D"), 0
+                                    coerce QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    setlocal 5
+                                    getlocal2
+                                    getlocal1
+                                    getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                    getproperty QName(PackageNamespace(""),"ROTATION_X")
+                                    callproperty QName(PackageNamespace(""),"getValue"), 2
+                                    getlex QName(PackageNamespace(""),"Math")
+                                    getproperty QName(PackageNamespace(""),"PI")
+                                    multiply
+                                    pushshort 180
+                                    divide
+                                    convert_d
+                                    setlocal 6
+                                    getlocal2
+                                    getlocal1
+                                    getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                    getproperty QName(PackageNamespace(""),"ROTATION_Y")
+                                    callproperty QName(PackageNamespace(""),"getValue"), 2
+                                    getlex QName(PackageNamespace(""),"Math")
+                                    getproperty QName(PackageNamespace(""),"PI")
+                                    multiply
+                                    pushshort 180
+                                    divide
+                                    convert_d
+                                    setlocal 7
+                                    getlocal2
+                                    getlocal1
+                                    getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                    getproperty QName(PackageNamespace(""),"ROTATION_CONCAT")
+                                    callproperty QName(PackageNamespace(""),"getValue"), 2
+                                    getlex QName(PackageNamespace(""),"Math")
+                                    getproperty QName(PackageNamespace(""),"PI")
+                                    multiply
+                                    pushshort 180
+                                    divide
+                                    convert_d
+                                    setlocal 8
+                                    getlocal 5
+                                    getlex QName(PackageNamespace("fl.motion"),"MatrixTransformer3D")
+                                    getlocal 8
+                                    getlex QName(PackageNamespace("fl.motion"),"MatrixTransformer3D")
+                                    getproperty QName(PackageNamespace(""),"AXIS_Z")
+                                    callproperty QName(PackageNamespace(""),"rotateAboutAxis"), 2
+                                    callpropvoid QName(PackageNamespace(""),"prepend"), 1
+                                    getlocal 5
+                                    getlex QName(PackageNamespace("fl.motion"),"MatrixTransformer3D")
+                                    getlocal 7
+                                    getlex QName(PackageNamespace("fl.motion"),"MatrixTransformer3D")
+                                    getproperty QName(PackageNamespace(""),"AXIS_Y")
+                                    callproperty QName(PackageNamespace(""),"rotateAboutAxis"), 2
+                                    callpropvoid QName(PackageNamespace(""),"prepend"), 1
+                                    getlocal 5
+                                    getlex QName(PackageNamespace("fl.motion"),"MatrixTransformer3D")
+                                    getlocal 6
+                                    getlex QName(PackageNamespace("fl.motion"),"MatrixTransformer3D")
+                                    getproperty QName(PackageNamespace(""),"AXIS_X")
+                                    callproperty QName(PackageNamespace(""),"rotateAboutAxis"), 2
+                                    callpropvoid QName(PackageNamespace(""),"prepend"), 1
+                                    getlocal2
+                                    getlocal1
+                                    getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                    getproperty QName(PackageNamespace(""),"X")
+                                    callproperty QName(PackageNamespace(""),"getValue"), 2
+                                    convert_d
+                                    setlocal 9
+                                    getlocal2
+                                    getlocal1
+                                    getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                    getproperty QName(PackageNamespace(""),"Y")
+                                    callproperty QName(PackageNamespace(""),"getValue"), 2
+                                    convert_d
+                                    setlocal 10
+                                    getlocal2
+                                    getlocal1
+                                    getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                    getproperty QName(PackageNamespace(""),"Z")
+                                    callproperty QName(PackageNamespace(""),"getValue"), 2
+                                    convert_d
+                                    setlocal 11
+                                    findpropstrict QName(StaticProtectedNs("fl.motion:Animator3D"),"getSign")
+                                    getlocal 9
+                                    callproperty QName(StaticProtectedNs("fl.motion:Animator3D"),"getSign"), 1
+                                    pushbyte 0
+                                    equals
+                                    not
+                                    dup
+                                    iftrue ofs01f8
+                                    pop
+                                    findpropstrict QName(StaticProtectedNs("fl.motion:Animator3D"),"getSign")
+                                    getlocal 10
+                                    callproperty QName(StaticProtectedNs("fl.motion:Animator3D"),"getSign"), 1
+                                    pushbyte 0
+                                    equals
+                                    not
+                           ofs01f8:
+                                    dup
+                                    iftrue ofs020b
+                                    pop
+                                    findpropstrict QName(StaticProtectedNs("fl.motion:Animator3D"),"getSign")
+                                    getlocal 11
+                                    callproperty QName(StaticProtectedNs("fl.motion:Animator3D"),"getSign"), 1
+                                    pushbyte 0
+                                    equals
+                                    not
+                           ofs020b:
+                                    iffalse ofs021b
+                                    getlocal 5
+                                    getlocal 9
+                                    getlocal 10
+                                    getlocal 11
+                                    callpropvoid QName(PackageNamespace(""),"appendTranslation"), 3
+                           ofs021b:
+                                    getlocal 5
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"transformationPoint")
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    negate
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"transformationPoint")
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    negate
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"transformationPointZ")
+                                    negate
+                                    callpropvoid QName(PackageNamespace(""),"prependTranslation"), 3
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                                    iffalse ofs0259
+                                    getlocal 5
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"99"),"_initialPosition")
+                                    getproperty QName(PackageNamespace(""),"z")
+                                    callpropvoid QName(PackageNamespace(""),"appendTranslation"), 3
+                           ofs0259:
+                                    getlocal0
+                                    getlocal2
+                                    getlocal1
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"transformationPoint")
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"transformationPoint")
+                                    getproperty QName(PackageNamespace(""),"y")
+                                    callproperty QName(PrivateNamespace(null,"99"),"getScaleSkewMatrix"), 4
+                                    coerce QName(PackageNamespace("flash.geom"),"Matrix")
+                                    setlocal 12
+                                    findpropstrict QName(StaticProtectedNs("fl.motion:Animator3D"),"convertMatrixToMatrix3D")
+                                    getlocal 12
+                                    callproperty QName(StaticProtectedNs("fl.motion:Animator3D"),"convertMatrixToMatrix3D"), 1
+                                    coerce QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    setlocal 13
+                                    getlocal 5
+                                    getlocal 13
+                                    callpropvoid QName(PackageNamespace(""),"prepend"), 1
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"99"),"_initialMatrixOfTarget")
+                                    iffalse ofs029a
+                                    getlocal 5
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"99"),"_initialMatrixOfTarget")
+                                    callpropvoid QName(PackageNamespace(""),"append"), 1
+                           ofs029a:
+                                    getlex QName(PackageNamespace(""),"motionArray")
+                                    not
+                                    dup
+                                    iftrue ofs02a8
+                                    pop
+                                    getlex QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMatrix3DApplied")
+                                    not
+                           ofs02a8:
+                                    dup
+                                    iftrue ofs02c2
+                                    pop
+                                    findpropstrict QName(StaticProtectedNs("fl.motion:Animator3D"),"matrices3DEqual")
+                                    getlocal 5
+                                    findpropstrict QName(PackageNamespace("flash.geom"),"Matrix3D")
+                                    getlex QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMatrix3DApplied")
+                                    callproperty QName(PackageNamespace("flash.geom"),"Matrix3D"), 1
+                                    callproperty QName(StaticProtectedNs("fl.motion:Animator3D"),"matrices3DEqual"), 2
+                                    not
+                           ofs02c2:
+                                    iffalse ofs02da
+                                    getlocal0
+                                    getproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_target")
+                                    getproperty QName(PackageNamespace(""),"transform")
+                                    getlocal 5
+                                    setproperty QName(PackageNamespace(""),"matrix3D")
+                                    findproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMatrix3DApplied")
+                                    getlocal 5
+                                    initproperty QName(ProtectedNamespace("fl.motion:AnimatorBase"),"_lastMatrix3DApplied")
+                           ofs02da:
+                                    pushfalse
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        override protected function removeChildTarget(param1:MovieClip, param2:DisplayObject, param3:String) : void
+                        {
+                           trait method QName(ProtectedNamespace("fl.motion:Animator3D"),"removeChildTarget")
+                              flag OVERRIDE
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace("flash.display"),"MovieClip")
+                                 param QName(PackageNamespace("flash.display"),"DisplayObject")
+                                 param QName(PackageNamespace(""),"String")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 4
+                                    localcount 4
+                                    initscopedepth 6
+                                    maxscopedepth 7
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getlocal1
+                                       getlocal2
+                                       getlocal3
+                                       callsupervoid QName(ProtectedNamespace("fl.motion:AnimatorBase"),"removeChildTarget"), 3
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"transform")
+                                       getproperty QName(PackageNamespace(""),"matrix3D")
+                                       pushnull
+                                       ifeq ofs0020
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"transform")
+                                       getlex QName(PrivateNamespace(null,"99"),"IDENTITY_MATRIX")
+                                       setproperty QName(PackageNamespace(""),"matrix")
+                              ofs0020:
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           private function getScaleSkewMatrix(param1:MotionBase, param2:int, param3:Number, param4:Number) : Matrix
+                           {
+                              trait method QName(PrivateNamespace(null,"99"),"getScaleSkewMatrix")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("fl.motion"),"MotionBase")
+                                    param QName(PackageNamespace(""),"int")
+                                    param QName(PackageNamespace(""),"Number")
+                                    param QName(PackageNamespace(""),"Number")
+                                    returns QName(PackageNamespace("flash.geom"),"Matrix")
+                                    
+                                    body
+                                       maxstack 5
+                                       localcount 12
+                                       initscopedepth 6
+                                       maxscopedepth 7
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal1
+                                          getlocal2
+                                          getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                          getproperty QName(PackageNamespace(""),"SCALE_X")
+                                          callproperty QName(PackageNamespace(""),"getValue"), 2
+                                          convert_d
+                                          setlocal 5
+                                          getlocal1
+                                          getlocal2
+                                          getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                          getproperty QName(PackageNamespace(""),"SCALE_Y")
+                                          callproperty QName(PackageNamespace(""),"getValue"), 2
+                                          convert_d
+                                          setlocal 6
+                                          getlocal1
+                                          getlocal2
+                                          getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                          getproperty QName(PackageNamespace(""),"SKEW_X")
+                                          callproperty QName(PackageNamespace(""),"getValue"), 2
+                                          convert_d
+                                          setlocal 7
+                                          getlocal1
+                                          getlocal2
+                                          getlex QName(PackageNamespace("fl.motion"),"Tweenables")
+                                          getproperty QName(PackageNamespace(""),"SKEW_Y")
+                                          callproperty QName(PackageNamespace(""),"getValue"), 2
+                                          convert_d
+                                          setlocal 8
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                                          constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                                          coerce QName(PackageNamespace("flash.geom"),"Matrix")
+                                          dup
+                                          setlocal 9
+                                          getlocal3
+                                          negate
+                                          getlocal 4
+                                          negate
+                                          callpropvoid QName(PackageNamespace(""),"translate"), 2
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                                          constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                                          coerce QName(PackageNamespace("flash.geom"),"Matrix")
+                                          dup
+                                          setlocal 10
+                                          getlocal 5
+                                          getlocal 6
+                                          callpropvoid QName(PackageNamespace(""),"scale"), 2
+                                          getlocal 9
+                                          getlocal 10
+                                          callpropvoid QName(PackageNamespace(""),"concat"), 1
+                                          findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                                          constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                                          coerce QName(PackageNamespace("flash.geom"),"Matrix")
+                                          dup
+                                          setlocal 11
+                                          getlex QName(PackageNamespace(""),"Math")
+                                          getlocal 8
+                                          getlex QName(PackageNamespace(""),"Math")
+                                          getproperty QName(PackageNamespace(""),"PI")
+                                          pushshort 180
+                                          divide
+                                          multiply
+                                          callproperty QName(PackageNamespace(""),"cos"), 1
+                                          setproperty QName(PackageNamespace(""),"a")
+                                          getlocal 11
+                                          getlex QName(PackageNamespace(""),"Math")
+                                          getlocal 8
+                                          getlex QName(PackageNamespace(""),"Math")
+                                          getproperty QName(PackageNamespace(""),"PI")
+                                          pushshort 180
+                                          divide
+                                          multiply
+                                          callproperty QName(PackageNamespace(""),"sin"), 1
+                                          setproperty QName(PackageNamespace(""),"b")
+                                          getlocal 11
+                                          getlex QName(PackageNamespace(""),"Math")
+                                          getlocal 7
+                                          getlex QName(PackageNamespace(""),"Math")
+                                          getproperty QName(PackageNamespace(""),"PI")
+                                          pushshort 180
+                                          divide
+                                          multiply
+                                          callproperty QName(PackageNamespace(""),"sin"), 1
+                                          negate
+                                          setproperty QName(PackageNamespace(""),"c")
+                                          getlocal 11
+                                          getlex QName(PackageNamespace(""),"Math")
+                                          getlocal 7
+                                          getlex QName(PackageNamespace(""),"Math")
+                                          getproperty QName(PackageNamespace(""),"PI")
+                                          pushshort 180
+                                          divide
+                                          multiply
+                                          callproperty QName(PackageNamespace(""),"cos"), 1
+                                          setproperty QName(PackageNamespace(""),"d")
+                                          getlocal 9
+                                          getlocal 11
+                                          callpropvoid QName(PackageNamespace(""),"concat"), 1
+                                          getlocal 9
+                                          getlocal3
+                                          getlocal 4
+                                          callpropvoid QName(PackageNamespace(""),"translate"), 2
+                                          getlocal 9
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                           }
+                        }
+                        
+                        method
+                           name null
+                           returns null
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 1
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict Multiname("Animator3D",[PackageNamespace("fl.motion")])
+                                 getlex QName(PackageNamespace(""),"Object")
+                                 pushscope
+                                 getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                 pushscope
+                                 getlex QName(PackageNamespace("fl.motion"),"AnimatorBase")
+                                 pushscope
+                                 getlex QName(PackageNamespace("fl.motion"),"AnimatorBase")
+                                 newclass 186
+                                 popscope
+                                 popscope
+                                 popscope
+                                 initproperty QName(PackageNamespace("fl.motion"),"Animator3D")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                        

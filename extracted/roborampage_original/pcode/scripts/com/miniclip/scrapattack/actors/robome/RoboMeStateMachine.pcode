@@ -1,0 +1,272 @@
+package com.miniclip.scrapattack.actors.robome
+{
+   import com.miniclip.gameutils.statemachine.FiniteStateMachine;
+   import com.miniclip.scrapattack.actors.robome.states.Ducking;
+   import com.miniclip.scrapattack.actors.robome.states.Jumping;
+   import com.miniclip.scrapattack.actors.robome.states.Running;
+   import com.miniclip.scrapattack.actors.robome.states.Standing;
+   import com.miniclip.scrapattack.fsm.RobotState;
+   import com.miniclip.scrapattack.sound.ScrapAttackAudio;
+   
+   public class RoboMeStateMachine extends FiniteStateMachine
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _owner:RoboMe;
+      
+      private var _jumpingState:RobotState;
+      
+      private var _runningState:RobotState;
+      
+      private var _duckingState:RobotState;
+      
+      private var _standingState:RobotState;
+      
+      private var _landedOnce:Boolean = false;
+      
+      public function RoboMeStateMachine()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function setOwner(param1:RoboMe) : void
+      {
+         trait method QName(PackageNamespace(""),"setOwner")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 2
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     initproperty QName(PrivateNamespace(null,"155"),"_owner")
+                     getlocal0
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Jumping")
+                     getlocal1
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Jumping"), 1
+                     initproperty QName(PrivateNamespace(null,"155"),"_jumpingState")
+                     getlocal0
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Running")
+                     getlocal1
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Running"), 1
+                     initproperty QName(PrivateNamespace(null,"155"),"_runningState")
+                     getlocal0
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Ducking")
+                     getlocal1
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Ducking"), 1
+                     initproperty QName(PrivateNamespace(null,"155"),"_duckingState")
+                     getlocal0
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Standing")
+                     getlocal1
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Standing"), 1
+                     initproperty QName(PrivateNamespace(null,"155"),"_standingState")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function changeToRunning() : void
+         {
+            trait method QName(PackageNamespace(""),"changeToRunning")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"155"),"_landedOnce")
+                        iftrue ofs001f
+                        getlocal0
+                        pushtrue
+                        initproperty QName(PrivateNamespace(null,"155"),"_landedOnce")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"155"),"_owner")
+                        getproperty QName(PackageNamespace(""),"world")
+                        getlex QName(PackageNamespace("com.miniclip.scrapattack.sound"),"ScrapAttackAudio")
+                        getproperty QName(PackageNamespace(""),"EXPLOSION_MEDIUM")
+                        callpropvoid QName(PackageNamespace(""),"requestSoundEffect"), 1
+               ofs001f:
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"155"),"_runningState")
+                        callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function changeToJumping() : void
+            {
+               trait method QName(PackageNamespace(""),"changeToJumping")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"155"),"_jumpingState")
+                           callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function changeToStanding() : void
+               {
+                  trait method QName(PackageNamespace(""),"changeToStanding")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"155"),"_standingState")
+                              callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function changeToDucking() : void
+                  {
+                     trait method QName(PackageNamespace(""),"changeToDucking")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlex QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:FiniteStateMachine"),"_currentState")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"155"),"_duckingState")
+                                 ifeq ofs0016
+                                 getlocal0
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"155"),"_duckingState")
+                                 callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                        ofs0016:
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("RoboMeStateMachine",[PackageNamespace("com.miniclip.scrapattack.actors.robome")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                        pushscope
+                        getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"FiniteStateMachine")
+                        pushscope
+                        getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"FiniteStateMachine")
+                        newclass 272
+                        popscope
+                        popscope
+                        popscope
+                        initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMeStateMachine")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

@@ -1,0 +1,302 @@
+package com.miniclip.scrapattack.gadgets
+{
+   import Box2D.Common.Math.b2Vec2;
+   import Box2D.Dynamics.b2FilterData;
+   import Box2D.Dynamics.b2Fixture;
+   import com.miniclip.box2dgame.World;
+   import com.miniclip.box2dgame.actors.Projectile;
+   import com.miniclip.box2dgame.types.ContactNotification;
+   import com.miniclip.box2dgame.types.Material;
+   import com.miniclip.scrapattack.actors.Explosion;
+   import flash.geom.Point;
+   
+   public class FlamethrowerBullet extends Projectile
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _explosion:Explosion;
+      
+      private var _lastCollisionRadiusUpdate:Number;
+      
+      public function FlamethrowerBullet(param1:World, param2:Point = null, param3:Point = null, param4:Boolean = true, param5:Boolean = false, param6:Material = null, param7:b2FilterData = null, param8:Explosion = null, param9:uint = 1)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.box2dgame"),"World")
+            param QName(PackageNamespace("flash.geom"),"Point")
+            param QName(PackageNamespace("flash.geom"),"Point")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace("com.miniclip.box2dgame.types"),"Material")
+            param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors"),"Explosion")
+            param QName(PackageNamespace(""),"uint")
+            optional Null()
+            optional Null()
+            optional True()
+            optional False()
+            optional Null()
+            optional Null()
+            optional Null()
+            optional Integer(1)
+            returns null
+            
+            body
+               maxstack 11
+               localcount 10
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  getlocal 4
+                  getlocal 5
+                  getlocal 6
+                  getlocal 7
+                  pushdouble 0.3
+                  getlocal 9
+                  pushbyte 20
+                  divide
+                  add
+                  constructsuper 8
+                  findproperty QName(PackageNamespace(""),"damagePoints")
+                  pushbyte 0
+                  initproperty QName(PackageNamespace(""),"damagePoints")
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(PrivateNamespace(null,"129"),"_lastCollisionRadiusUpdate")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override protected function createBodies(param1:b2FilterData) : void
+      {
+         trait method QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),"createBodies")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("Box2D.Dynamics"),"b2FilterData")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 7
+                  maxscopedepth 8
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     callsupervoid QName(ProtectedNamespace("com.miniclip.box2dgame.actors:Projectile"),"createBodies"), 1
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                     pushbyte 0
+                     getproperty MultinameL([PrivateNamespace(null,"129"),PackageNamespace(""),PrivateNamespace(null,"354"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),StaticProtectedNs("com.miniclip.box2dgame.actors:Projectile"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                     callproperty QName(PackageNamespace(""),"GetFixtureList"), 0
+                     coerce QName(PackageNamespace("Box2D.Dynamics"),"b2Fixture")
+                     setlocal2
+                     getlocal2
+                     pushtrue
+                     callpropvoid QName(PackageNamespace(""),"SetSensor"), 1
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function step(param1:Number) : void
+         {
+            trait method QName(PackageNamespace(""),"step")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 5
+                     initscopedepth 7
+                     maxscopedepth 8
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnan
+                        setlocal2
+                        pushnan
+                        setlocal3
+                        pushnull
+                        coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                        setlocal 4
+                        getlocal0
+                        getlocal1
+                        callsupervoid QName(PackageNamespace(""),"step"), 1
+                        getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"129"),PackageNamespace(""),PrivateNamespace(null,"354"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),StaticProtectedNs("com.miniclip.box2dgame.actors:Projectile"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        iffalse ofs0057
+                        pushbyte 20
+                        convert_d
+                        setlocal2
+                        pushdouble 3.8
+                        convert_d
+                        setlocal3
+                        getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"129"),PackageNamespace(""),PrivateNamespace(null,"354"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),StaticProtectedNs("com.miniclip.box2dgame.actors:Projectile"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        callproperty QName(PackageNamespace(""),"GetLinearVelocity"), 0
+                        coerce QName(PackageNamespace("Box2D.Common.Math"),"b2Vec2")
+                        dup
+                        setlocal 4
+                        callproperty QName(PackageNamespace(""),"Length"), 0
+                        getlocal3
+                        ifngt ofs0057
+                        getlocal 4
+                        pushdouble 0.93
+                        callpropvoid QName(PackageNamespace(""),"Multiply"), 1
+                        getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_bodies")
+                        pushbyte 0
+                        getproperty MultinameL([PrivateNamespace(null,"129"),PackageNamespace(""),PrivateNamespace(null,"354"),PackageNamespace("com.miniclip.scrapattack.gadgets"),PackageInternalNs("com.miniclip.scrapattack.gadgets"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),StaticProtectedNs("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),StaticProtectedNs("com.miniclip.box2dgame.actors:Projectile"),StaticProtectedNs("com.miniclip.box2dgame.actors:BaseActor"),StaticProtectedNs("flash.events:EventDispatcher"),StaticProtectedNs("Object")])
+                        getlocal 4
+                        callpropvoid QName(PackageNamespace(""),"SetLinearVelocity"), 1
+               ofs0057:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override public function clone() : Projectile
+            {
+               trait method QName(PackageNamespace(""),"clone")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                     
+                     body
+                        maxstack 8
+                        localcount 2
+                        initscopedepth 7
+                        maxscopedepth 8
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"FlamethrowerBullet")
+                           getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:BaseActor"),"_world")
+                           getlex QName(PackageNamespace(""),"position")
+                           getlex QName(PackageNamespace(""),"linearVelocity")
+                           getlex QName(PackageNamespace(""),"compensateGravity")
+                           getlex QName(PackageNamespace(""),"ricochet")
+                           getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:Projectile"),"_material")
+                           getlex QName(ProtectedNamespace("com.miniclip.box2dgame.actors:Projectile"),"_filterData")
+                           constructprop QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"FlamethrowerBullet"), 7
+                           coerce QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                           setlocal1
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"damagePoints")
+                           setproperty QName(PackageNamespace(""),"damagePoints")
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"symbolID")
+                           setproperty QName(PackageNamespace(""),"symbolID")
+                           getlocal1
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override protected function onCollision(param1:ContactNotification) : void
+               {
+                  trait method QName(ProtectedNamespace("com.miniclip.scrapattack.gadgets:FlamethrowerBullet"),"onCollision")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("com.miniclip.box2dgame.types"),"ContactNotification")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 1
+                           localcount 2
+                           initscopedepth 7
+                           maxscopedepth 8
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("FlamethrowerBullet",[PackageNamespace("com.miniclip.scrapattack.gadgets")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                     pushscope
+                     getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"BaseActor")
+                     pushscope
+                     getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                     pushscope
+                     getlex QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Projectile")
+                     newclass 234
+                     popscope
+                     popscope
+                     popscope
+                     popscope
+                     initproperty QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"FlamethrowerBullet")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

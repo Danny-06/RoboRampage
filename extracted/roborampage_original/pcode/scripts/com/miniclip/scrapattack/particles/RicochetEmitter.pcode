@@ -1,0 +1,216 @@
+package com.miniclip.scrapattack.particles
+{
+   import com.miniclip.scrapattack.particles.core.Emitter;
+   import com.miniclip.scrapattack.particles.core.IParticle;
+   import com.miniclip.scrapattack.particles.core.ParticleModel;
+   import flash.display.DisplayObjectContainer;
+   import flash.geom.Rectangle;
+   
+   public class RicochetEmitter extends Emitter
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function RicochetEmitter(param1:DisplayObjectContainer)
+      {
+         method
+            name null
+            param QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+            returns null
+            
+            body
+               maxstack 6
+               localcount 2
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  constructsuper 1
+                  findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.particles.core:Emitter"),"_interval")
+                  getlex QName(PackageNamespace(""),"INTERVAL_ONCE")
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.particles.core:Emitter"),"_interval")
+                  findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.particles.core:Emitter"),"_particlesPerPulse")
+                  pushbyte 2
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.particles.core:Emitter"),"_particlesPerPulse")
+                  findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.particles.core:Emitter"),"_spawnArea")
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                  pushbyte -1
+                  pushbyte -1
+                  pushbyte 2
+                  dup
+                  constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                  initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.particles.core:Emitter"),"_spawnArea")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override protected function createModel() : ParticleModel
+      {
+         trait method QName(ProtectedNamespace("com.miniclip.scrapattack.particles:RicochetEmitter"),"createModel")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"ParticleModel")
+               
+               body
+                  maxstack 4
+                  localcount 2
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"ParticleModel")
+                     constructprop QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"ParticleModel"), 0
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"ParticleModel")
+                     setlocal1
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"position")
+                     getlex QName(PackageNamespace(""),"x")
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"position")
+                     getlex QName(PackageNamespace(""),"y")
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"velocity")
+                     getlex QName(PackageNamespace(""),"Math")
+                     callproperty QName(PackageNamespace(""),"random"), 0
+                     pushbyte 2
+                     multiply
+                     decrement
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"velocity")
+                     getlex QName(PackageNamespace(""),"Math")
+                     callproperty QName(PackageNamespace(""),"random"), 0
+                     pushbyte 6
+                     multiply
+                     getlex QName(ProtectedNamespace("com.miniclip.scrapattack.particles.core:Emitter"),"_strength")
+                     multiply
+                     negate
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"gravity")
+                     pushdouble 0.5
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal1
+                     pushdouble 0.5
+                     getlex QName(PackageNamespace(""),"Math")
+                     callproperty QName(PackageNamespace(""),"random"), 0
+                     pushdouble 0.5
+                     multiply
+                     add
+                     setproperty QName(PackageNamespace(""),"scale")
+                     getlocal1
+                     getlex QName(PackageNamespace(""),"Math")
+                     callproperty QName(PackageNamespace(""),"random"), 0
+                     pushshort 360
+                     multiply
+                     setproperty QName(PackageNamespace(""),"rotation")
+                     getlocal1
+                     pushdouble 0.5
+                     getlex QName(PackageNamespace(""),"Math")
+                     callproperty QName(PackageNamespace(""),"random"), 0
+                     pushdouble 0.5
+                     multiply
+                     add
+                     setproperty QName(PackageNamespace(""),"alpha")
+                     getlocal1
+                     pushbyte 10
+                     getlex QName(PackageNamespace(""),"Math")
+                     callproperty QName(PackageNamespace(""),"random"), 0
+                     pushbyte 10
+                     multiply
+                     add
+                     setproperty QName(PackageNamespace(""),"startLife")
+                     getlocal1
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override protected function createView() : IParticle
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.scrapattack.particles:RicochetEmitter"),"createView")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"IParticle")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.particles"),"Ricochet")
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.particles"),"Ricochet"), 0
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("RicochetEmitter",[PackageNamespace("com.miniclip.scrapattack.particles")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"Emitter")
+               pushscope
+               getlex QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"Emitter")
+               newclass 444
+               popscope
+               popscope
+               popscope
+               initproperty QName(PackageNamespace("com.miniclip.scrapattack.particles"),"RicochetEmitter")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

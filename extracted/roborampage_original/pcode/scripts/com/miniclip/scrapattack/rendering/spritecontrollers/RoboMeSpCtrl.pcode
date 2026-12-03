@@ -1,0 +1,1359 @@
+package com.miniclip.scrapattack.rendering.spritecontrollers
+{
+   import assets.DefaultYome;
+   import com.miniclip.box2dgame.actors.Actor;
+   import com.miniclip.box2dgame.rendering.Renderer;
+   import com.miniclip.scrapattack.GlobalSettings;
+   import com.miniclip.scrapattack.actors.robome.RoboMe;
+   import com.miniclip.scrapattack.actors.robome.states.Ducking;
+   import com.miniclip.scrapattack.actors.robome.states.Jumping;
+   import com.miniclip.scrapattack.gadgets.Bazooka;
+   import com.miniclip.scrapattack.gadgets.MachineGun;
+   import com.miniclip.scrapattack.particles.ShellEjectEmitter;
+   import com.miniclip.scrapattack.particles.SmokeEmitter;
+   import flash.display.Bitmap;
+   import flash.display.BitmapData;
+   import flash.display.DisplayObject;
+   import flash.display.DisplayObjectContainer;
+   import flash.display.MovieClip;
+   import flash.display.Sprite;
+   import flash.geom.ColorTransform;
+   import flash.geom.Matrix;
+   import flash.geom.Point;
+   
+   public class RoboMeSpCtrl extends RobotSpCtrl
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 7
+            maxscopedepth 8
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _weaponContainer:Sprite;
+      
+      private var _weaponNozzleContainer:Sprite;
+      
+      private var _legsContainer:Sprite;
+      
+      private var _jetStream:MovieClip;
+      
+      private var _legsStandCentral:MovieClip;
+      
+      private var _legsWalkCycle:MovieClip;
+      
+      private var _legsHanging:MovieClip;
+      
+      private var _legsJumping:MovieClip;
+      
+      private var _currentWeaponClassName:String = "";
+      
+      private var _playheadDir:int = 0;
+      
+      private var _standingTmr:int = 0;
+      
+      private var _vOffset:Array;
+      
+      private var _standingTimeOut:int = 30;
+      
+      private var _weaponTrMatrix:Matrix;
+      
+      private var _legsDucking:MovieClip;
+      
+      private var _upperBodySprite:Sprite;
+      
+      private var _lowerBodySprite:Sprite;
+      
+      private var _smokeEmitters:Vector.<SmokeEmitter>;
+      
+      private var _smokeEmitterPositions:Vector.<Point>;
+      
+      private var _shellEmitter:ShellEjectEmitter;
+      
+      private var _legsLayer:DisplayObjectContainer;
+      
+      private var _playerAvatar:Bitmap;
+      
+      public function RoboMeSpCtrl(param1:Renderer, param2:DisplayObjectContainer, param3:DisplayObjectContainer, param4:Number, param5:Actor = null, param6:* = null, param7:BitmapData = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"Renderer")
+            param QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+            param QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace("com.miniclip.box2dgame.actors"),"Actor")
+            param null
+            param QName(PackageNamespace("flash.display"),"BitmapData")
+            optional Null()
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 25
+               localcount 8
+               initscopedepth 8
+               maxscopedepth 9
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  pushbyte 0
+                  pushdouble 0.25
+                  pushdouble 0.5
+                  pushdouble 0.25
+                  pushdouble -0.75
+                  pushdouble -2.25
+                  pushdouble -2.75
+                  pushdouble -2.5
+                  pushdouble -1.25
+                  pushdouble 0.25
+                  pushdouble 1.75
+                  pushbyte 3
+                  pushdouble 3.75
+                  pushbyte 3
+                  pushdouble 1.75
+                  pushbyte 0
+                  pushdouble -1.5
+                  pushdouble -2.75
+                  pushbyte -3
+                  pushdouble -2.5
+                  pushdouble -1.5
+                  pushdouble -0.75
+                  pushdouble -0.5
+                  pushdouble -0.25
+                  newarray 24
+                  initproperty QName(PrivateNamespace(null,"126"),"_vOffset")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"126"),PrivateNamespace(null,"351"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"126"),"_smokeEmitters")
+                  getlocal0
+                  getlex Multiname("Vector",[PrivateNamespace(null,"126"),PrivateNamespace(null,"351"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                  getlex QName(PackageNamespace("flash.geom"),"Point")
+                  applytype 1
+                  construct 0
+                  initproperty QName(PrivateNamespace(null,"126"),"_smokeEmitterPositions")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"126"),"_legsLayer")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                  constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                  initproperty QName(PrivateNamespace(null,"126"),"_weaponTrMatrix")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"126"),"_weaponTrMatrix")
+                  pushbyte -128
+                  pushshort -202
+                  callpropvoid QName(PackageNamespace(""),"translate"), 2
+                  getlocal 7
+                  iffalse ofs0090
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.display"),"Bitmap")
+                  getlocal 7
+                  constructprop QName(PackageNamespace("flash.display"),"Bitmap"), 1
+                  initproperty QName(PrivateNamespace(null,"126"),"_playerAvatar")
+         ofs0090:
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal 4
+                  getlocal 5
+                  getlocal 6
+                  constructsuper 5
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function update() : void
+      {
+         trait method QName(PackageNamespace(""),"update")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 5
+                  localcount 20
+                  initscopedepth 8
+                  maxscopedepth 9
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnan
+                     setlocal2
+                     pushnull
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal3
+                     pushnull
+                     coerce_s
+                     setlocal 4
+                     pushbyte 0
+                     setlocal 5
+                     pushnull
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal 6
+                     pushnan
+                     setlocal 7
+                     pushnan
+                     setlocal 8
+                     pushbyte 0
+                     setlocal 9
+                     pushbyte 0
+                     setlocal 10
+                     pushbyte 0
+                     setlocal 11
+                     pushbyte 0
+                     setlocal 12
+                     pushnull
+                     coerce QName(PackageNamespace("flash.display"),"Sprite")
+                     setlocal 13
+                     pushnull
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal 14
+                     pushnull
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                     setlocal 15
+                     pushnull
+                     coerce QName(PackageNamespace("flash.geom"),"Point")
+                     setlocal 16
+                     pushnan
+                     setlocal 17
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_upperBodySprite")
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                     multiply
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_upperBodySprite")
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                     multiply
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_upperBodySprite")
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"angle")
+                     pushshort 180
+                     multiply
+                     getlex QName(PackageNamespace(""),"Math")
+                     getproperty QName(PackageNamespace(""),"PI")
+                     divide
+                     setproperty QName(PackageNamespace(""),"rotation")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                     multiply
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                     multiply
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"angle")
+                     pushshort 180
+                     multiply
+                     getlex QName(PackageNamespace(""),"Math")
+                     getproperty QName(PackageNamespace(""),"PI")
+                     divide
+                     setproperty QName(PackageNamespace(""),"rotation")
+                     getlex QName(PackageNamespace(""),"actor")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+                     astypelate
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+                     setlocal1
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_gfxInited")
+                     iffalse ofs05a9
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"angle")
+                     negate
+                     pushshort 180
+                     multiply
+                     getlex QName(PackageNamespace(""),"Math")
+                     getproperty QName(PackageNamespace(""),"PI")
+                     divide
+                     convert_d
+                     setlocal2
+                     getlocal2
+                     pushbyte 0
+                     ifnlt ofs00f6
+                     pushshort 360
+                     getlocal2
+                     add
+                     convert_d
+                     setlocal2
+            ofs00f6:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsWalkCycle")
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal3
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"motorSpeed")
+                     callproperty QName(PackageNamespace(""),"abs"), 1
+                     pushdouble 0.3
+                     ifnlt ofs0180
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_playheadDir")
+                     pushbyte 0
+                     ifeq ofs011e
+                     getlocal0
+                     pushbyte 0
+                     initproperty QName(PrivateNamespace(null,"126"),"_playheadDir")
+            ofs011e:
+                     getlocal0
+                     dup
+                     setlocal 18
+                     getproperty QName(PrivateNamespace(null,"126"),"_standingTmr")
+                     increment_i
+                     setlocal 19
+                     getlocal 18
+                     getlocal 19
+                     setproperty QName(PrivateNamespace(null,"126"),"_standingTmr")
+                     kill 19
+                     kill 18
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_standingTmr")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_standingTimeOut")
+                     ifngt ofs017c
+                     getlocal0
+                     pushbyte 0
+                     initproperty QName(PrivateNamespace(null,"126"),"_playheadDir")
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"currentFrame")
+                     pushbyte 1
+                     equals
+                     not
+                     dup
+                     iffalse ofs015d
+                     pop
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"currentFrame")
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"totalFrames")
+                     equals
+                     not
+            ofs015d:
+                     iffalse ofs017c
+                     getlocal0
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"currentFrame")
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"totalFrames")
+                     pushbyte 2
+                     divide
+                     ifngt ofs0177
+                     pushbyte 1
+                     jump ofs0179
+            ofs0177:
+                     pushbyte -1
+            ofs0179:
+                     initproperty QName(PrivateNamespace(null,"126"),"_playheadDir")
+            ofs017c:
+                     jump ofs019c
+            ofs0180:
+                     getlocal0
+                     pushbyte 0
+                     initproperty QName(PrivateNamespace(null,"126"),"_standingTmr")
+                     getlocal0
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"motorSpeed")
+                     pushbyte 0
+                     ifngt ofs0197
+                     pushbyte -1
+                     jump ofs0199
+            ofs0197:
+                     pushbyte 1
+            ofs0199:
+                     initproperty QName(PrivateNamespace(null,"126"),"_playheadDir")
+            ofs019c:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_jetStream")
+                     pushfalse
+                     setproperty QName(PackageNamespace(""),"visible")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"jetpack")
+                     getproperty QName(PackageNamespace(""),"burning")
+                     iffalse ofs01c2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_jetStream")
+                     pushtrue
+                     setproperty QName(PackageNamespace(""),"visible")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsHanging")
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal3
+                     jump ofs01d5
+            ofs01c2:
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"currentState")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Jumping")
+                     istypelate
+                     iffalse ofs01d5
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsHanging")
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal3
+            ofs01d5:
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"currentState")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome.states"),"Ducking")
+                     istypelate
+                     iffalse ofs01e8
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsDucking")
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     setlocal3
+            ofs01e8:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsContainer")
+                     pushbyte 0
+                     callproperty QName(PackageNamespace(""),"getChildAt"), 1
+                     getlocal3
+                     ifeq ofs0215
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsContainer")
+                     pushbyte 0
+                     callpropvoid QName(PackageNamespace(""),"removeChildAt"), 1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsContainer")
+                     getlocal3
+                     callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                     getlocal3
+                     pushbyte 1
+                     callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+                     jump ofs0265
+            ofs0215:
+                     getlocal3
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsWalkCycle")
+                     ifne ofs0265
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"currentFrame")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_playheadDir")
+                     add
+                     convert_i
+                     dup
+                     setlocal 12
+                     pushbyte 0
+                     ifne ofs0238
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"totalFrames")
+                     convert_i
+                     setlocal 12
+            ofs0238:
+                     getlocal 12
+                     pushbyte 0
+                     ifnlt ofs024a
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"totalFrames")
+                     getlocal 12
+                     add
+                     convert_i
+                     setlocal 12
+            ofs024a:
+                     getlocal 12
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"totalFrames")
+                     ifngt ofs025e
+                     getlocal 12
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"totalFrames")
+                     subtract
+                     convert_i
+                     setlocal 12
+            ofs025e:
+                     getlocal3
+                     getlocal 12
+                     callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+            ofs0265:
+                     getlocal0
+                     callproperty QName(PrivateNamespace(null,"126"),"getWeaponClassName"), 0
+                     coerce_s
+                     setlocal 4
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_currentWeaponClassName")
+                     getlocal 4
+                     ifeq ofs0342
+                     getlocal0
+                     getlocal 4
+                     initproperty QName(PrivateNamespace(null,"126"),"_currentWeaponClassName")
+                     findpropstrict QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"getSymbolInstance")
+                     getlocal 4
+                     callproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"getSymbolInstance"), 1
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.display"),"Sprite")
+                     dup
+                     setlocal 13
+                     pushstring "yome"
+                     callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     dup
+                     setlocal 14
+                     iffalse ofs02dd
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_playerAvatar")
+                     iftrue ofs02bc
+                     getlocal0
+                     findpropstrict QName(PackageNamespace("flash.display"),"Bitmap")
+                     findpropstrict QName(PackageNamespace("assets"),"DefaultYome")
+                     pushbyte 30
+                     dup
+                     constructprop QName(PackageNamespace("assets"),"DefaultYome"), 2
+                     constructprop QName(PackageNamespace("flash.display"),"Bitmap"), 1
+                     initproperty QName(PrivateNamespace(null,"126"),"_playerAvatar")
+            ofs02bc:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_playerAvatar")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_playerAvatar")
+                     pushbyte -15
+                     dup
+                     setlocal 18
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal 18
+                     kill 18
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 14
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_playerAvatar")
+                     callpropvoid QName(PackageNamespace(""),"addChild"), 1
+            ofs02dd:
+                     getlocal 13
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     istypelate
+                     iffalse ofs02ef
+                     getlocal 13
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     astypelate
+                     callpropvoid QName(PackageNamespace(""),"stop"), 0
+            ofs02ef:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponContainer")
+                     getproperty QName(PackageNamespace(""),"numChildren")
+                     pushbyte 0
+                     ifngt ofs0306
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponContainer")
+                     pushbyte 0
+                     callpropvoid QName(PackageNamespace(""),"removeChildAt"), 1
+            ofs0306:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponContainer")
+                     getlocal 13
+                     callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponNozzleContainer")
+                     getproperty QName(PackageNamespace(""),"numChildren")
+                     pushbyte 0
+                     ifngt ofs0327
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponNozzleContainer")
+                     pushbyte 0
+                     callpropvoid QName(PackageNamespace(""),"removeChildAt"), 1
+            ofs0327:
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"nozzle")
+                     pushnull
+                     ifeq ofs0342
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponNozzleContainer")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"nozzle")
+                     callpropvoid QName(PackageNamespace(""),"addChild"), 1
+            ofs0342:
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal2
+                     pushbyte 5
+                     divide
+                     callproperty QName(PackageNamespace(""),"floor"), 1
+                     convert_i
+                     setlocal 5
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponContainer")
+                     pushbyte 0
+                     callproperty QName(PackageNamespace(""),"getChildAt"), 1
+                     getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                     astypelate
+                     coerce QName(PackageNamespace("flash.display"),"MovieClip")
+                     dup
+                     setlocal 6
+                     getlocal 5
+                     pushbyte 1
+                     add
+                     callpropvoid QName(PackageNamespace(""),"gotoAndStop"), 1
+                     pushbyte 0
+                     convert_d
+                     setlocal 7
+                     getlocal3
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsWalkCycle")
+                     ifne ofs038a
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_vOffset")
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"currentFrame")
+                     decrement
+                     getproperty MultinameL([PrivateNamespace(null,"126"),PrivateNamespace(null,"351"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                     convert_d
+                     jump ofs038d
+            ofs038a:
+                     pushbyte 0
+                     convert_d
+            ofs038d:
+                     convert_d
+                     setlocal 7
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponContainer")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponTrMatrix")
+                     getproperty QName(PackageNamespace(""),"ty")
+                     getlocal 7
+                     add
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal3
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_legsHanging")
+                     ifne ofs03c5
+                     getlocal3
+                     getlex QName(PackageNamespace(""),"actor")
+                     getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"linearVelocity")
+                     getproperty QName(PackageNamespace(""),"x")
+                     pushbyte 3
+                     multiply
+                     setproperty QName(PackageNamespace(""),"rotation")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_jetStream")
+                     getlocal3
+                     getproperty QName(PackageNamespace(""),"rotation")
+                     setproperty QName(PackageNamespace(""),"rotation")
+            ofs03c5:
+                     findpropstrict QName(PackageNamespace(""),"drawHit")
+                     callpropvoid QName(PackageNamespace(""),"drawHit"), 0
+                     pushbyte 1
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"health")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack"),"GlobalSettings")
+                     getproperty QName(PackageNamespace(""),"roboMeDefaultHealth")
+                     divide
+                     subtract
+                     convert_d
+                     setlocal 8
+                     pushbyte 0
+                     setlocal 9
+                     getlocal 8
+                     pushdouble 0.5
+                     ifnge ofs03fb
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal 8
+                     pushdouble 0.5
+                     subtract
+                     pushbyte 8
+                     multiply
+                     callproperty QName(PackageNamespace(""),"round"), 1
+                     convert_i
+                     setlocal 9
+            ofs03fb:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_smokeEmitters")
+                     getproperty QName(PackageNamespace(""),"length")
+                     convert_i
+                     setlocal 10
+                     pushbyte 0
+                     setlocal 11
+                     jump ofs047c
+            ofs040d:
+                     label
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_smokeEmitters")
+                     getlocal 11
+                     getproperty MultinameL([PrivateNamespace(null,"126"),PrivateNamespace(null,"351"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                     coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                     setlocal 15
+                     getlocal 11
+                     getlocal 9
+                     ifnlt ofs0473
+                     getlocal 15
+                     pushtrue
+                     callpropvoid QName(PackageNamespace(""),"setActive"), 1
+                     getlocal 15
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_smokeEmitterPositions")
+                     getlocal 11
+                     getproperty MultinameL([PrivateNamespace(null,"126"),PrivateNamespace(null,"351"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                     getproperty QName(PackageNamespace(""),"x")
+                     add
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 15
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_smokeEmitterPositions")
+                     getlocal 11
+                     getproperty MultinameL([PrivateNamespace(null,"126"),PrivateNamespace(null,"351"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                     getproperty QName(PackageNamespace(""),"y")
+                     add
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal 15
+                     getlocal 8
+                     pushdouble 0.5
+                     subtract
+                     pushbyte 2
+                     multiply
+                     getlocal 11
+                     pushdouble 0.05
+                     multiply
+                     subtract
+                     callpropvoid QName(PackageNamespace(""),"setStrength"), 1
+                     jump ofs047a
+            ofs0473:
+                     getlocal 15
+                     pushfalse
+                     callpropvoid QName(PackageNamespace(""),"setActive"), 1
+            ofs047a:
+                     inclocal_i 11
+            ofs047c:
+                     getlocal 11
+                     getlocal 10
+                     iflt ofs040d
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"nozzle")
+                     pushnull
+                     ifeq ofs0535
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"position")
+                     callproperty QName(PackageNamespace(""),"clone"), 0
+                     coerce QName(PackageNamespace("flash.geom"),"Point")
+                     setlocal 16
+                     pushdouble -0.05
+                     getlex QName(PackageNamespace(""),"Math")
+                     callproperty QName(PackageNamespace(""),"random"), 0
+                     pushdouble 0.1
+                     multiply
+                     add
+                     convert_d
+                     setlocal 17
+                     getlocal 16
+                     getlocal 16
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"angle")
+                     getlocal 17
+                     add
+                     callproperty QName(PackageNamespace(""),"cos"), 1
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"length")
+                     multiply
+                     add
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 16
+                     getlocal 16
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"angle")
+                     getlocal 17
+                     add
+                     callproperty QName(PackageNamespace(""),"sin"), 1
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"length")
+                     multiply
+                     add
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal 16
+                     getlocal 16
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                     multiply
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal 16
+                     getlocal 16
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_scale")
+                     multiply
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponNozzleContainer")
+                     getlocal 16
+                     getproperty QName(PackageNamespace(""),"x")
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponNozzleContainer")
+                     getlocal 16
+                     getproperty QName(PackageNamespace(""),"y")
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_weaponNozzleContainer")
+                     getlocal2
+                     negate
+                     setproperty QName(PackageNamespace(""),"rotation")
+            ofs0535:
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"Bazooka")
+                     istypelate
+                     iffalse ofs0545
+                     jump ofs05a9
+            ofs0545:
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getlex QName(PackageNamespace("com.miniclip.scrapattack.gadgets"),"MachineGun")
+                     istypelate
+                     iffalse ofs05a9
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"weapon")
+                     getproperty QName(PackageNamespace(""),"inUse")
+                     iffalse ofs05a0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_shellEmitter")
+                     findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                     pushbyte -2
+                     pushbyte 0
+                     constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                     callpropvoid QName(PackageNamespace(""),"setVelocity"), 1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_shellEmitter")
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal 16
+                     getproperty QName(PackageNamespace(""),"x")
+                     add
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_shellEmitter")
+                     getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"dspObj")
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal 16
+                     getproperty QName(PackageNamespace(""),"y")
+                     add
+                     setproperty QName(PackageNamespace(""),"y")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_shellEmitter")
+                     pushtrue
+                     callpropvoid QName(PackageNamespace(""),"setActive"), 1
+                     jump ofs05a9
+            ofs05a0:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"126"),"_shellEmitter")
+                     pushfalse
+                     callpropvoid QName(PackageNamespace(""),"setActive"), 1
+            ofs05a9:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override protected function initTinter() : void
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),"initTinter")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 11
+                     localcount 3
+                     initscopedepth 8
+                     maxscopedepth 9
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushdouble 0.6
+                        convert_d
+                        setlocal1
+                        getlex Multiname("Vector",[PrivateNamespace(null,"126"),PrivateNamespace(null,"351"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object"),PackageNamespace("__AS3__.vec")])
+                        getlex QName(PackageNamespace("flash.display"),"DisplayObject")
+                        applytype 1
+                        construct 0
+                        coerce TypeName(QName(PackageNamespace("__AS3__.vec"),"Vector")<QName(PackageNamespace("flash.display"),"DisplayObject")>)
+                        setlocal2
+                        getlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"126"),"_upperBodySprite")
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        getlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        findproperty QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"_tinter")
+                        findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"Tinter")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"ColorTransform")
+                        pushbyte 1
+                        getlocal1
+                        subtract
+                        pushbyte 1
+                        getlocal1
+                        subtract
+                        pushbyte 1
+                        getlocal1
+                        subtract
+                        pushbyte 1
+                        pushshort 255
+                        getlocal1
+                        multiply
+                        pushbyte 0
+                        dup
+                        dup
+                        constructprop QName(PackageNamespace("flash.geom"),"ColorTransform"), 8
+                        pushbyte 10
+                        getlocal2
+                        constructprop QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"Tinter"), 3
+                        initproperty QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"_tinter")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function getWeaponClassName() : String
+            {
+               trait method QName(PrivateNamespace(null,"126"),"getWeaponClassName")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 8
+                        maxscopedepth 9
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace(""),"actor")
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+                           astypelate
+                           coerce QName(PackageNamespace("com.miniclip.scrapattack.actors.robome"),"RoboMe")
+                           setlocal1
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"weapon")
+                           getproperty QName(PackageNamespace(""),"symbolID")
+                           pushstring "_"
+                           add
+                           pushbyte 1
+                           add
+                           pushstring "_A"
+                           add
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override protected function addToRenderer() : void
+               {
+                  trait method QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),"addToRenderer")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 6
+                           localcount 4
+                           initscopedepth 8
+                           maxscopedepth 9
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                              setlocal3
+                              getlocal0
+                              findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.particles"),"ShellEjectEmitter")
+                              getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"_container")
+                              constructprop QName(PackageNamespace("com.miniclip.scrapattack.particles"),"ShellEjectEmitter"), 1
+                              initproperty QName(PrivateNamespace(null,"126"),"_shellEmitter")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"126"),"_shellEmitter")
+                              pushfalse
+                              callpropvoid QName(PackageNamespace(""),"setActive"), 1
+                              getlex QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"emitterManager")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"126"),"_shellEmitter")
+                              callpropvoid QName(PackageNamespace(""),"addEmitter"), 1
+                              getlocal0
+                              callsupervoid QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"addToRenderer"), 0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"126"),"_legsLayer")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                              callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              pushbyte -19
+                              pushbyte -50
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              pushbyte -12
+                              pushbyte -44
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              pushbyte 12
+                              pushbyte -30
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                              pushbyte 19
+                              pushbyte -20
+                              constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                              newarray 4
+                              coerce QName(PackageNamespace(""),"Array")
+                              setlocal1
+                              pushbyte 0
+                              setlocal2
+                              jump ofs00b2
+                     ofs006a:
+                              label
+                              findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                              getlocal2
+                              pushbyte 2
+                              modulo
+                              pushbyte 0
+                              ifne ofs0082
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"126"),"_legsLayer")
+                              coerce QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+                              jump ofs0087
+                     ofs0082:
+                              getlex QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"_container")
+                              coerce QName(PackageNamespace("flash.display"),"DisplayObjectContainer")
+                     ofs0087:
+                              constructprop QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter"), 1
+                              coerce QName(PackageNamespace("com.miniclip.scrapattack.particles"),"SmokeEmitter")
+                              setlocal3
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"126"),"_smokeEmitters")
+                              getlocal3
+                              callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"126"),"_smokeEmitterPositions")
+                              getlocal1
+                              getlocal2
+                              getproperty MultinameL([PrivateNamespace(null,"126"),PrivateNamespace(null,"351"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                              getlex QName(PackageNamespace("flash.geom"),"Point")
+                              astypelate
+                              callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                              getlex QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"emitterManager")
+                              getlocal3
+                              callpropvoid QName(PackageNamespace(""),"addEmitter"), 1
+                              inclocal_i 2
+                     ofs00b2:
+                              getlocal2
+                              pushbyte 4
+                              iflt ofs006a
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  override protected function removeFromRenderer() : void
+                  {
+                     trait method QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),"removeFromRenderer")
+                        flag OVERRIDE
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 2
+                              initscopedepth 8
+                              maxscopedepth 9
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 callsupervoid QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:SpriteController"),"removeFromRenderer"), 0
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"126"),"_legsLayer")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                                 callproperty QName(PackageNamespace(""),"contains"), 1
+                                 iffalse ofs0023
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"126"),"_legsLayer")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                                 callpropvoid QName(PackageNamespace(""),"removeChild"), 1
+                        ofs0023:
+                                 pushbyte 0
+                                 setlocal1
+                                 jump ofs003c
+                        ofs002a:
+                                 label
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"emitterManager")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"126"),"_smokeEmitters")
+                                 getlocal1
+                                 getproperty MultinameL([PrivateNamespace(null,"126"),PrivateNamespace(null,"351"),PackageNamespace(""),PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),PackageInternalNs("com.miniclip.scrapattack.rendering.spritecontrollers"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),StaticProtectedNs("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:CharacterSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),StaticProtectedNs("com.miniclip.box2dgame.rendering:SpriteController"),StaticProtectedNs("Object")])
+                                 callpropvoid QName(PackageNamespace(""),"removeEmitter"), 1
+                                 inclocal_i 1
+                        ofs003c:
+                                 getlocal1
+                                 pushbyte 4
+                                 iflt ofs002a
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"emitterManager")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"126"),"_shellEmitter")
+                                 callpropvoid QName(PackageNamespace(""),"removeEmitter"), 1
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     override protected function setDisplayObject(param1:DisplayObject) : void
+                     {
+                        trait method QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RoboMeSpCtrl"),"setDisplayObject")
+                           flag OVERRIDE
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.display"),"DisplayObject")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 4
+                                 initscopedepth 8
+                                 maxscopedepth 9
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal1
+                                    getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                    istypelate
+                                    iftrue ofs000b
+                                    returnvoid
+                           ofs000b:
+                                    getlocal1
+                                    getlex QName(PackageNamespace("flash.display"),"Sprite")
+                                    astypelate
+                                    coerce QName(PackageNamespace("flash.display"),"Sprite")
+                                    setlocal2
+                                    getlocal0
+                                    getlocal2
+                                    pushstring "legs_stand_central"
+                                    callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                    getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                                    astypelate
+                                    initproperty QName(PrivateNamespace(null,"126"),"_legsStandCentral")
+                                    getlocal0
+                                    getlocal2
+                                    pushstring "legs_walk_cycle"
+                                    callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                    getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                                    astypelate
+                                    initproperty QName(PrivateNamespace(null,"126"),"_legsWalkCycle")
+                                    getlocal0
+                                    getlocal2
+                                    pushstring "legs_ducking"
+                                    callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                    getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                                    astypelate
+                                    initproperty QName(PrivateNamespace(null,"126"),"_legsDucking")
+                                    getlocal0
+                                    getlocal2
+                                    pushstring "legs_hang_central"
+                                    callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                    getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                                    astypelate
+                                    initproperty QName(PrivateNamespace(null,"126"),"_legsHanging")
+                                    getlocal0
+                                    getlocal2
+                                    pushstring "legs_jump_central"
+                                    callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                    getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                                    astypelate
+                                    initproperty QName(PrivateNamespace(null,"126"),"_legsJumping")
+                                    getlocal0
+                                    getlocal2
+                                    pushstring "jet_stream"
+                                    callproperty QName(PackageNamespace(""),"getChildByName"), 1
+                                    getlex QName(PackageNamespace("flash.display"),"MovieClip")
+                                    astypelate
+                                    initproperty QName(PrivateNamespace(null,"126"),"_jetStream")
+                                    findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+                                    constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+                                    coerce QName(PackageNamespace("flash.display"),"Sprite")
+                                    setlocal3
+                                    getlocal0
+                                    getlocal3
+                                    initproperty QName(PrivateNamespace(null,"126"),"_upperBodySprite")
+                                    getlocal0
+                                    findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+                                    constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+                                    initproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                                    getlocal0
+                                    getlocal3
+                                    callsupervoid QName(ProtectedNamespace("com.miniclip.scrapattack.rendering.spritecontrollers:RobotSpCtrl"),"setDisplayObject"), 1
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_jetStream")
+                                    iftrue ofs0091
+                                    returnvoid
+                           ofs0091:
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_jetStream")
+                                    pushfalse
+                                    setproperty QName(PackageNamespace(""),"visible")
+                                    getlocal0
+                                    findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+                                    constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+                                    initproperty QName(PrivateNamespace(null,"126"),"_weaponNozzleContainer")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_weaponNozzleContainer")
+                                    getproperty QName(PackageNamespace(""),"transform")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_weaponTrMatrix")
+                                    setproperty QName(PackageNamespace(""),"matrix")
+                                    getlocal0
+                                    findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+                                    constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+                                    initproperty QName(PrivateNamespace(null,"126"),"_weaponContainer")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_weaponContainer")
+                                    getproperty QName(PackageNamespace(""),"transform")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_weaponTrMatrix")
+                                    setproperty QName(PackageNamespace(""),"matrix")
+                                    getlocal0
+                                    findpropstrict QName(PackageNamespace("flash.display"),"Sprite")
+                                    constructprop QName(PackageNamespace("flash.display"),"Sprite"), 0
+                                    initproperty QName(PrivateNamespace(null,"126"),"_legsContainer")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_legsContainer")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_legsWalkCycle")
+                                    callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_jetStream")
+                                    callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_lowerBodySprite")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_legsContainer")
+                                    callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_upperBodySprite")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_weaponContainer")
+                                    callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_upperBodySprite")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"126"),"_weaponNozzleContainer")
+                                    callpropvoid QName(PackageNamespace(""),"addChild"), 1
+                                    findproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_gfxInited")
+                                    pushtrue
+                                    initproperty QName(ProtectedNamespace("com.miniclip.box2dgame.rendering:ActorSpriteCtrl"),"_gfxInited")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("RoboMeSpCtrl",[PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"SpriteController")
+                           pushscope
+                           getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"ActorSpriteCtrl")
+                           pushscope
+                           getlex QName(PackageNamespace("com.miniclip.box2dgame.rendering"),"CharacterSpriteCtrl")
+                           pushscope
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"RobotSpCtrl")
+                           pushscope
+                           getlex QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"RobotSpCtrl")
+                           newclass 231
+                           popscope
+                           popscope
+                           popscope
+                           popscope
+                           popscope
+                           initproperty QName(PackageNamespace("com.miniclip.scrapattack.rendering.spritecontrollers"),"RoboMeSpCtrl")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

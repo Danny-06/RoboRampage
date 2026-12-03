@@ -1,0 +1,766 @@
+package com.miniclip.scrapattack.actors.bosses.states
+{
+   import com.miniclip.scrapattack.actors.EnemyRobot;
+   import com.miniclip.scrapattack.actors.bosses.BossActor;
+   import com.miniclip.scrapattack.actors.bosses.BossStateMachine;
+   import com.miniclip.scrapattack.fsm.EnemyRobotState;
+   import flash.geom.Point;
+   
+   public class BossState extends EnemyRobotState
+   {
+      
+      protected static const NAV_CENTER:String = "center";
+      
+      protected static const NAV_LEFT:String = "left";
+      
+      protected static const NAV_RIGHT:String = "right";
+      
+      protected static const NAV_HOVER_TARGET:String = "hover_target";
+      
+      protected static const NAV_CHARGE_TARGET:String = "charge_target";
+      
+      protected static const NAV_CHARGE_TARGET_MODERATE:String = "charge_target_moderate";
+      
+      protected static const NAV_ABOVE_TARGET:String = "above_target";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_CENTER")
+               pushstring "center"
+               initproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_CENTER")
+               findproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_LEFT")
+               pushstring "left"
+               initproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_LEFT")
+               findproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_RIGHT")
+               pushstring "right"
+               initproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_RIGHT")
+               findproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_HOVER_TARGET")
+               pushstring "hover_target"
+               initproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_HOVER_TARGET")
+               findproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_CHARGE_TARGET")
+               pushstring "charge_target"
+               initproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_CHARGE_TARGET")
+               findproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_CHARGE_TARGET_MODERATE")
+               pushstring "charge_target_moderate"
+               initproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_CHARGE_TARGET_MODERATE")
+               findproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_ABOVE_TARGET")
+               pushstring "above_target"
+               initproperty QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_ABOVE_TARGET")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      protected var _navTargetID:String = "center";
+      
+      protected var _navElevation:Number = -12;
+      
+      protected var _navSpeed:Number = 1;
+      
+      public function BossState(param1:EnemyRobot, param2:String = "", param3:Number = -1)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors"),"EnemyRobot")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Number")
+            optional Utf8("")
+            optional Integer(-1)
+            returns null
+            
+            body
+               maxstack 4
+               localcount 4
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  constructsuper 3
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function update(param1:Number) : void
+      {
+         trait method QName(PackageNamespace(""),"update")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"Number")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 7
+                  maxscopedepth 8
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     callsupervoid QName(PackageNamespace(""),"update"), 1
+                     getlocal0
+                     getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                     getproperty QName(PackageNamespace(""),"target")
+                     iffalse ofs0019
+                     getlocal0
+                     getlocal1
+                     callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"navigate"), 1
+            ofs0019:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         protected function navigate(param1:Number) : void
+         {
+            trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"navigate")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Number")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 4
+                     localcount 2
+                     initscopedepth 7
+                     maxscopedepth 8
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal0
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navTargetID")
+                        callproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"getNavigationTarget"), 1
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navSpeed")
+                        getlocal1
+                        callpropvoid QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"fly"), 3
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            protected function getNavigationTarget(param1:String) : Point
+            {
+               trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"getNavigationTarget")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"String")
+                     returns QName(PackageNamespace("flash.geom"),"Point")
+                     
+                     body
+                        maxstack 4
+                        localcount 6
+                        initscopedepth 7
+                        maxscopedepth 8
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushnan
+                           setlocal3
+                           pushnan
+                           setlocal 4
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                           constructprop QName(PackageNamespace("flash.geom"),"Point"), 0
+                           coerce QName(PackageNamespace("flash.geom"),"Point")
+                           setlocal2
+                           jump ofs02f0
+                  ofs0013:
+                           label
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"x")
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           convert_d
+                           setlocal3
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"surface")
+                           getproperty QName(PackageNamespace(""),"highestElevation")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           add
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           convert_d
+                           setlocal 4
+                           getlocal2
+                           getlex QName(PackageNamespace(""),"Math")
+                           getlocal3
+                           getlocal 4
+                           callproperty QName(PackageNamespace(""),"max"), 2
+                           setproperty QName(PackageNamespace(""),"y")
+                           jump ofs0387
+                  ofs006e:
+                           label
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"x")
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"surface")
+                           getproperty QName(PackageNamespace(""),"highestElevation")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           add
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           ifngt ofs00d0
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           setproperty QName(PackageNamespace(""),"y")
+                  ofs00d0:
+                           jump ofs0387
+                  ofs00d4:
+                           label
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"cage")
+                           getproperty QName(PackageNamespace(""),"rectangle")
+                           getproperty QName(PackageNamespace(""),"left")
+                           pushdouble 0.5
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"cage")
+                           getproperty QName(PackageNamespace(""),"rectangle")
+                           getproperty QName(PackageNamespace(""),"width")
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"surface")
+                           getproperty QName(PackageNamespace(""),"highestElevation")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           add
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           ifngt ofs014a
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           pushbyte 10
+                           subtract
+                           setproperty QName(PackageNamespace(""),"y")
+                  ofs014a:
+                           jump ofs0387
+                  ofs014e:
+                           label
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"cage")
+                           getproperty QName(PackageNamespace(""),"rectangle")
+                           getproperty QName(PackageNamespace(""),"left")
+                           pushdouble 0.5
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"cage")
+                           getproperty QName(PackageNamespace(""),"rectangle")
+                           getproperty QName(PackageNamespace(""),"width")
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           convert_d
+                           setlocal3
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"surface")
+                           getproperty QName(PackageNamespace(""),"highestElevation")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           add
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           convert_d
+                           setlocal 4
+                           getlocal2
+                           getlex QName(PackageNamespace(""),"Math")
+                           getlocal3
+                           getlocal 4
+                           callproperty QName(PackageNamespace(""),"max"), 2
+                           setproperty QName(PackageNamespace(""),"y")
+                           jump ofs0387
+                  ofs01ba:
+                           label
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"cage")
+                           getproperty QName(PackageNamespace(""),"rectangle")
+                           getproperty QName(PackageNamespace(""),"left")
+                           pushbyte 2
+                           subtract
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           convert_d
+                           setlocal3
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"surface")
+                           getproperty QName(PackageNamespace(""),"highestElevation")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           add
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           convert_d
+                           setlocal 4
+                           getlocal2
+                           getlex QName(PackageNamespace(""),"Math")
+                           getlocal3
+                           getlocal 4
+                           callproperty QName(PackageNamespace(""),"max"), 2
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal2
+                           getlocal3
+                           setproperty QName(PackageNamespace(""),"y")
+                           jump ofs0387
+                  ofs021d:
+                           label
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"cage")
+                           getproperty QName(PackageNamespace(""),"rectangle")
+                           getproperty QName(PackageNamespace(""),"right")
+                           pushbyte 2
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           convert_d
+                           setlocal3
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"surface")
+                           getproperty QName(PackageNamespace(""),"highestElevation")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"terrain")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           add
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           convert_d
+                           setlocal 4
+                           getlocal2
+                           getlex QName(PackageNamespace(""),"Math")
+                           getlocal3
+                           getlocal 4
+                           callproperty QName(PackageNamespace(""),"max"), 2
+                           setproperty QName(PackageNamespace(""),"y")
+                           getlocal2
+                           getlocal3
+                           setproperty QName(PackageNamespace(""),"y")
+                           jump ofs0387
+                  ofs0280:
+                           label
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"cage")
+                           getproperty QName(PackageNamespace(""),"rectangle")
+                           getproperty QName(PackageNamespace(""),"left")
+                           pushdouble 0.5
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"cage")
+                           getproperty QName(PackageNamespace(""),"rectangle")
+                           getproperty QName(PackageNamespace(""),"width")
+                           multiply
+                           add
+                           setproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           ifnlt ofs02d8
+                           getlocal2
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"target")
+                           getproperty QName(Namespace("com.miniclip.box2dgame.actors:Actor"),"position")
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navElevation")
+                           add
+                           setproperty QName(PackageNamespace(""),"y")
+                           jump ofs02e7
+                  ofs02d8:
+                           getlocal2
+                           getlocal0
+                           getlex QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_HOVER_TARGET")
+                           callproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"getNavigationTarget"), 1
+                           getproperty QName(PackageNamespace(""),"y")
+                           setproperty QName(PackageNamespace(""),"y")
+                  ofs02e7:
+                           jump ofs0387
+                  ofs02eb:
+                           label
+                           jump ofs0387
+                  ofs02f0:
+                           getlocal1
+                           setlocal 5
+                           getlex QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_HOVER_TARGET")
+                           getlocal 5
+                           ifstrictne ofs0302
+                           pushbyte 0
+                           jump ofs0368
+                  ofs0302:
+                           getlex QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_CHARGE_TARGET")
+                           getlocal 5
+                           ifstrictne ofs0311
+                           pushbyte 1
+                           jump ofs0368
+                  ofs0311:
+                           getlex QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_CHARGE_TARGET_MODERATE")
+                           getlocal 5
+                           ifstrictne ofs0320
+                           pushbyte 2
+                           jump ofs0368
+                  ofs0320:
+                           getlex QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_CENTER")
+                           getlocal 5
+                           ifstrictne ofs032f
+                           pushbyte 3
+                           jump ofs0368
+                  ofs032f:
+                           getlex QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_LEFT")
+                           getlocal 5
+                           ifstrictne ofs033e
+                           pushbyte 4
+                           jump ofs0368
+                  ofs033e:
+                           getlex QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_RIGHT")
+                           getlocal 5
+                           ifstrictne ofs034d
+                           pushbyte 5
+                           jump ofs0368
+                  ofs034d:
+                           getlex QName(StaticProtectedNs("com.miniclip.scrapattack.actors.bosses.states:BossState"),"NAV_ABOVE_TARGET")
+                           getlocal 5
+                           ifstrictne ofs035c
+                           pushbyte 6
+                           jump ofs0368
+                  ofs035c:
+                           jump ofs0366
+                           pushbyte 7
+                           jump ofs0366
+                  ofs0366:
+                           pushbyte 7
+                  ofs0368:
+                           kill 5
+                           lookupswitch ofs02eb, [ofs0013, ofs006e, ofs00d4, ofs014e, ofs01ba, ofs021d, ofs0280, ofs02eb]
+                  ofs0387:
+                           getlocal2
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               protected function fly(param1:Point, param2:Number, param3:Number) : void
+               {
+                  trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"fly")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("flash.geom"),"Point")
+                        param QName(PackageNamespace(""),"Number")
+                        param QName(PackageNamespace(""),"Number")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 5
+                           initscopedepth 7
+                           maxscopedepth 8
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal1
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                              getproperty QName(PackageNamespace(""),"position")
+                              callproperty QName(PackageNamespace(""),"subtract"), 1
+                              coerce QName(PackageNamespace("flash.geom"),"Point")
+                              setlocal 4
+                              getlex QName(PackageNamespace(""),"Math")
+                              getlocal 4
+                              getproperty QName(PackageNamespace(""),"x")
+                              callproperty QName(PackageNamespace(""),"abs"), 1
+                              pushdouble 0.2
+                              ifnlt ofs002b
+                              getlocal 4
+                              pushbyte 0
+                              setproperty QName(PackageNamespace(""),"x")
+                     ofs002b:
+                              getlex QName(PackageNamespace(""),"Math")
+                              getlocal 4
+                              getproperty QName(PackageNamespace(""),"y")
+                              callproperty QName(PackageNamespace(""),"abs"), 1
+                              pushdouble 0.2
+                              ifnlt ofs0044
+                              getlocal 4
+                              pushbyte 0
+                              setproperty QName(PackageNamespace(""),"y")
+                     ofs0044:
+                              getlocal 4
+                              getlocal2
+                              callpropvoid QName(PackageNamespace(""),"normalize"), 1
+                              getlocal0
+                              getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                              getlocal 4
+                              callpropvoid QName(PackageNamespace(""),"setLinearVelocity"), 1
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  protected function get _owner() : BossActor
+                  {
+                     trait getter QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_owner")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossActor")
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 7
+                              maxscopedepth 8
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlex QName(ProtectedNamespace("com.miniclip.scrapattack.fsm:EnemyRobotState"),"_character")
+                                 getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossActor")
+                                 astypelate
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     protected function get fsm() : BossStateMachine
+                     {
+                        trait getter QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"fsm")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossStateMachine")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 1
+                                 initscopedepth 7
+                                 maxscopedepth 8
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlex QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:State"),"_fsm")
+                                    getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses"),"BossStateMachine")
+                                    astypelate
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function get navTargetID() : String
+                        {
+                           trait getter QName(PackageNamespace(""),"navTargetID")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"String")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 7
+                                    maxscopedepth 8
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(ProtectedNamespace("com.miniclip.scrapattack.actors.bosses.states:BossState"),"_navTargetID")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                        }
+                     }
+                     
+                     method
+                        name null
+                        returns null
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 1
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict Multiname("BossState",[PackageNamespace("com.miniclip.scrapattack.actors.bosses.states")])
+                              getlex QName(PackageNamespace(""),"Object")
+                              pushscope
+                              getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"State")
+                              pushscope
+                              getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"Transition")
+                              pushscope
+                              getlex QName(PackageNamespace("com.miniclip.scrapattack.fsm"),"EnemyRobotState")
+                              pushscope
+                              getlex QName(PackageNamespace("com.miniclip.scrapattack.fsm"),"EnemyRobotState")
+                              newclass 214
+                              popscope
+                              popscope
+                              popscope
+                              popscope
+                              initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.bosses.states"),"BossState")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                     

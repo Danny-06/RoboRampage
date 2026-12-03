@@ -1,0 +1,257 @@
+package com.miniclip.scrapattack.actors.crazygun.states
+{
+   import com.miniclip.box2dgame.actions.Walk;
+   import com.miniclip.gameutils.statemachine.FiniteStateMachine;
+   import com.miniclip.scrapattack.actors.EnemyRobot;
+   
+   public class Following extends CrazyGunState
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 7
+            maxscopedepth 8
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function Following(param1:EnemyRobot)
+      {
+         method
+            name null
+            param QName(PackageNamespace("com.miniclip.scrapattack.actors"),"EnemyRobot")
+            returns null
+            
+            body
+               maxstack 3
+               localcount 2
+               initscopedepth 8
+               maxscopedepth 9
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  pushstring "walking"
+                  constructsuper 2
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function calculate() : void
+      {
+         trait method QName(PrivateNamespace(null,"228"),"calculate")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 8
+                  maxscopedepth 9
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function enter(param1:FiniteStateMachine) : void
+         {
+            trait method QName(PackageNamespace(""),"enter")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"FiniteStateMachine")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 8
+                     maxscopedepth 9
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        callsupervoid QName(PackageNamespace(""),"enter"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override protected function applyTargetRules() : void
+            {
+               trait method QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:Following"),"applyTargetRules")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 1
+                        initscopedepth 8
+                        maxscopedepth 9
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_distanceToTarget")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"crazyGunConfig")
+                           getproperty QName(PackageNamespace(""),"retreatDistance")
+                           lessthan
+                           dup
+                           iffalse ofs001d
+                           pop
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_owner")
+                           callproperty QName(PackageNamespace(""),"canRetreat"), 0
+                           convert_b
+                  ofs001d:
+                           iffalse ofs005b
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_distanceToTarget")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"crazyGunConfig")
+                           getproperty QName(PackageNamespace(""),"criticalDistance")
+                           ifnlt ofs0042
+                           getlex QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:State"),"_fsm")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"fsm")
+                           getproperty QName(PackageNamespace(""),"attackingState")
+                           callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                           jump ofs0057
+                  ofs0042:
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.fsm:EnemyRobotState"),"_character")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Walk")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"orientation")
+                           negate
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Walk"), 1
+                           callpropvoid QName(Namespace("com.miniclip.scrapattack.actors:Robot"),"performAction"), 1
+                  ofs0057:
+                           jump ofs00f2
+                  ofs005b:
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_distanceToTarget")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"crazyGunConfig")
+                           getproperty QName(PackageNamespace(""),"shootingDistance")
+                           ifnlt ofs007c
+                           getlex QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:State"),"_fsm")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"fsm")
+                           getproperty QName(PackageNamespace(""),"cockingState")
+                           callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                           jump ofs00f2
+                  ofs007c:
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_orientedToTarget")
+                           iftrue ofs00a1
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"fsm")
+                           getproperty QName(PackageNamespace(""),"turningState")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"orientation")
+                           negate
+                           setproperty QName(PackageNamespace(""),"orientation")
+                           getlex QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:State"),"_fsm")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"fsm")
+                           getproperty QName(PackageNamespace(""),"turningState")
+                           callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                           returnvoid
+                  ofs00a1:
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_distanceToTarget")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"crazyGunConfig")
+                           getproperty QName(PackageNamespace(""),"granadeDistance")
+                           lessthan
+                           dup
+                           iffalse ofs00bc
+                           pop
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_owner")
+                           callproperty QName(PackageNamespace(""),"canRetreat"), 0
+                           convert_b
+                  ofs00bc:
+                           iffalse ofs00de
+                           getlex QName(PackageNamespace(""),"Math")
+                           callproperty QName(PackageNamespace(""),"random"), 0
+                           pushdouble 0.3
+                           ifnlt ofs00da
+                           getlex QName(ProtectedNamespace("com.miniclip.gameutils.statemachine:State"),"_fsm")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"fsm")
+                           getproperty QName(PackageNamespace(""),"throwingState")
+                           callpropvoid QName(PackageNamespace(""),"changeState"), 1
+                  ofs00da:
+                           jump ofs00f2
+                  ofs00de:
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.fsm:EnemyRobotState"),"_character")
+                           findpropstrict QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Walk")
+                           getlex QName(ProtectedNamespace("com.miniclip.scrapattack.actors.crazygun.states:CrazyGunState"),"_owner")
+                           getproperty QName(PackageNamespace(""),"orientation")
+                           constructprop QName(PackageNamespace("com.miniclip.box2dgame.actions"),"Walk"), 1
+                           callpropvoid QName(Namespace("com.miniclip.scrapattack.actors:Robot"),"performAction"), 1
+                  ofs00f2:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+            }
+         }
+         
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 1
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  findpropstrict Multiname("Following",[PackageNamespace("com.miniclip.scrapattack.actors.crazygun.states")])
+                  getlex QName(PackageNamespace(""),"Object")
+                  pushscope
+                  getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"State")
+                  pushscope
+                  getlex QName(PackageNamespace("com.miniclip.gameutils.statemachine"),"Transition")
+                  pushscope
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.fsm"),"EnemyRobotState")
+                  pushscope
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.crazygun.states"),"CrazyGunState")
+                  pushscope
+                  getlex QName(PackageNamespace("com.miniclip.scrapattack.actors.crazygun.states"),"CrazyGunState")
+                  newclass 458
+                  popscope
+                  popscope
+                  popscope
+                  popscope
+                  popscope
+                  initproperty QName(PackageNamespace("com.miniclip.scrapattack.actors.crazygun.states"),"Following")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+         

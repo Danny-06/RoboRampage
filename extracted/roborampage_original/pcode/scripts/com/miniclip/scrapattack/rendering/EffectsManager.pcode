@@ -1,0 +1,289 @@
+package com.miniclip.scrapattack.rendering
+{
+   import com.miniclip.scrapattack.particles.core.EmitterManager;
+   import com.miniclip.scrapattack.utils.Shaker;
+   import flash.events.TimerEvent;
+   import flash.utils.Timer;
+   
+   public class EffectsManager
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private const EFFECTS_DISABLE_FPS:int = 40;
+      
+      private var _shaker:Shaker;
+      
+      private var _emitterManager:EmitterManager;
+      
+      private var _frameCount:uint = 0;
+      
+      private var _frameTimer:Timer;
+      
+      private var _latestTS:Number;
+      
+      private var _averageFPS:Number = 100;
+      
+      public function EffectsManager()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Date")
+                  constructprop QName(PackageNamespace(""),"Date"), 0
+                  callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getTime"), 0
+                  initproperty QName(PrivateNamespace(null,"144"),"_latestTS")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Shaker")
+                  constructprop QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Shaker"), 0
+                  initproperty QName(PrivateNamespace(null,"144"),"_shaker")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"EmitterManager")
+                  constructprop QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"EmitterManager"), 0
+                  initproperty QName(PrivateNamespace(null,"144"),"_emitterManager")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"144"),"_emitterManager")
+                  pushtrue
+                  setproperty QName(PackageNamespace(""),"enabled")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function update() : void
+      {
+         trait method QName(PackageNamespace(""),"update")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"144"),"_emitterManager")
+                     callpropvoid QName(PackageNamespace(""),"update"), 0
+                     getlocal0
+                     dup
+                     setlocal1
+                     getproperty QName(PrivateNamespace(null,"144"),"_frameCount")
+                     increment
+                     setlocal2
+                     getlocal1
+                     getlocal2
+                     setproperty QName(PrivateNamespace(null,"144"),"_frameCount")
+                     kill 2
+                     kill 1
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"144"),"_frameCount")
+                     pushbyte 60
+                     ifngt ofs002a
+                     getlocal0
+                     callpropvoid QName(PrivateNamespace(null,"144"),"handleFPSTimerEvent"), 0
+            ofs002a:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get shaker() : Shaker
+         {
+            trait getter QName(PackageNamespace(""),"shaker")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("com.miniclip.scrapattack.utils"),"Shaker")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"144"),"_shaker")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get emitterManager() : EmitterManager
+            {
+               trait getter QName(PackageNamespace(""),"emitterManager")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("com.miniclip.scrapattack.particles.core"),"EmitterManager")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"144"),"_emitterManager")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function handleFPSTimerEvent(param1:TimerEvent = null) : void
+               {
+                  trait method QName(PrivateNamespace(null,"144"),"handleFPSTimerEvent")
+                     dispid 0
+                     method
+                        name null
+                        flag HAS_OPTIONAL
+                        param QName(PackageNamespace("flash.events"),"TimerEvent")
+                        optional Null()
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 4
+                           localcount 5
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace(""),"Date")
+                              constructprop QName(PackageNamespace(""),"Date"), 0
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getTime"), 0
+                              convert_d
+                              setlocal2
+                              getlocal2
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"144"),"_latestTS")
+                              subtract
+                              convert_d
+                              setlocal3
+                              getlex QName(PackageNamespace(""),"Math")
+                              pushshort 1000
+                              getlocal3
+                              divide
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"144"),"_frameCount")
+                              multiply
+                              callproperty QName(PackageNamespace(""),"round"), 1
+                              convert_i
+                              dup
+                              setlocal 4
+                              pushbyte 0
+                              ifngt ofs0069
+                              getlocal0
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"144"),"_averageFPS")
+                              getlocal 4
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"144"),"_averageFPS")
+                              subtract
+                              pushdouble 0.25
+                              multiply
+                              add
+                              initproperty QName(PrivateNamespace(null,"144"),"_averageFPS")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"144"),"_emitterManager")
+                              getproperty QName(PackageNamespace(""),"enabled")
+                              convert_b
+                              dup
+                              iffalse ofs005d
+                              pop
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"144"),"_averageFPS")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"144"),"EFFECTS_DISABLE_FPS")
+                              lessthan
+                     ofs005d:
+                              iffalse ofs0069
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"144"),"_emitterManager")
+                              pushfalse
+                              setproperty QName(PackageNamespace(""),"enabled")
+                     ofs0069:
+                              getlocal0
+                              pushbyte 0
+                              initproperty QName(PrivateNamespace(null,"144"),"_frameCount")
+                              getlocal0
+                              getlocal2
+                              initproperty QName(PrivateNamespace(null,"144"),"_latestTS")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 3
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("EffectsManager",[PackageNamespace("com.miniclip.scrapattack.rendering")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace(""),"Object")
+                     newclass 255
+                     popscope
+                     initproperty QName(PackageNamespace("com.miniclip.scrapattack.rendering"),"EffectsManager")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            
