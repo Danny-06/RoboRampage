@@ -4,15 +4,26 @@ import { reportError } from '../errors';
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
+let page: GainNode | null = null;
+let pageGain = 1;
 
 /** The context every sound plays in, created on first use. Browsers start it suspended until a user gesture. */
 export function audioContext(): AudioContext {
   if (!ctx) {
     ctx = new AudioContext();
     master = ctx.createGain();
-    master.connect(ctx.destination);
+    page = ctx.createGain();
+    page.gain.value = pageGain;
+    master.connect(page);
+    page.connect(ctx.destination);
   }
   return ctx;
+}
+
+/** The page's volume control (runtime/volume.ts, docs/deviations.md DV5): a gain after everything the game plays. */
+export function setPageGain(gain: number): void {
+  pageGain = gain;
+  if (page) page.gain.value = gain;
 }
 
 /** Where every channel connects (SoundMixer's level). */

@@ -24,5 +24,7 @@ export class MorphShape extends Shape {
     this._clearQuads();
     for (const q of quads) this._addQuad(q.sprite, q.bounds);
     this._ratio = r;
+    // A mask layer masks with its quad (flashMask.ts): the parent's mask group takes the new one.
+    if (this._clipDepth > 0) this._parent?._syncViews();
   }
 }

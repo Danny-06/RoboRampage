@@ -51,7 +51,7 @@ export function attachInput(
   canvas: HTMLCanvasElement,
   stageSize: () => { width: number; height: number },
 ): () => void {
-  const toStage = (e: PointerEvent) => {
+  const toStage = (e: MouseEvent) => {
     const r = canvas.getBoundingClientRect();
     const { width, height } = stageSize();
     return { x: ((e.clientX - r.left) * width) / r.width, y: ((e.clientY - r.top) * height) / r.height };
@@ -75,6 +75,16 @@ export function attachInput(
     const p = toStage(e);
     queue.push((s) => s._pointerUp(p.x, p.y));
   };
+  // Flash on Windows reports a wheel notch as delta 3 (lines, positive away from the user). Browsers report
+  // pixels, lines or pages depending on device and settings, so only the direction is taken: every wheel event
+  // becomes one Flash event of delta +3 or -3. The game reads only the sign (MouseScrollDispatcher).
+  const onWheel = (e: WheelEvent) => {
+    e.preventDefault();
+    if (e.deltaY === 0) return;
+    const delta = e.deltaY < 0 ? 3 : -3;
+    const p = toStage(e);
+    queue.push((s) => s._pointerWheel(p.x, p.y, delta));
+  };
   const onKey = (e: KeyboardEvent) => {
     unlockAudio();
     const code = flashKeyCode(e);
@@ -86,12 +96,14 @@ export function attachInput(
   };
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('pointerup', onUp);
   window.addEventListener('keydown', onKey);
   window.addEventListener('keyup', onKey);
   return () => {
     canvas.removeEventListener('pointermove', onMove);
     canvas.removeEventListener('pointerdown', onDown);
+    canvas.removeEventListener('wheel', onWheel);
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('keydown', onKey);
     window.removeEventListener('keyup', onKey);

@@ -24,6 +24,14 @@ export default defineConfig([
     },
   },
   {
+    // Ported ActionScript writes out every local's ActionScript default before the code assigns it
+    // (`let _loc5_ = NaN;`, docs/port-conventions.md, "Values"), which this rule reports.
+    files: ['src/game/**/*.ts', 'src/fl/**/*.ts', 'src/lib/**/*.ts'],
+    rules: {
+      'no-useless-assignment': 'off',
+    },
+  },
+  {
     files: ['**/*.js', '**/*.mjs'],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },

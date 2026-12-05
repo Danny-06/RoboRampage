@@ -762,9 +762,127 @@ so a missing piece is never silent.
 **Gate:** you play it. Movement speed, jump height, fire rate and camera are compared with the reference.
 What this phase teaches goes back into this plan and the trap list **before** the bulk of the port starts.
 
+**Result, 3 December 2026: built, gate open** (waiting for you to play it). `npm run check` passes: typecheck,
+lint, format, import cycles (4 cycles, the largest of 4 modules, none used while loading; 351 modules), 132 unit
+tests, 2 smoke tests.
+
+- **What runs** (`npm run dev`, then `http://127.0.0.1:5317/`): the loading bar, the main menu with title music,
+  Play, RoboMe walking, jumping and flying on the terrain with the camera and the parallax background, the
+  minigun with its reload, the bazooka with its homing rockets, InsaneSaw and blimp waves, damage, smoke and
+  explosions, the HUD (health, power, height, score, messages), the game-over sequence, and back to the main menu. Checked in the development build with sound off;
+  no errors on the overlay.
+- **Ported:** 253 game classes and interfaces, and 11 asset classes, under `game/src/game/` (`Main` and the
+  screens, `GameWrapper`, the actor, physics, terrain, rendering, HUD, wave and statistics classes the slice
+  needs, and since 5 December the bazooka, the blimp, the CrazyGun, the DroneBopper and the junk robots).
+- **Stubs** (log once and show on the overlay): the flamethrower and tazer (`perform`, `upgradeToLevel`);
+  creating the boss (`RobotFactory`, `WaveManager`); `GameWrapper.initDebugDraw`;
+  `YoMeLoader.load`; the portal services (`saveHighscore`, `giveAward` and the rest, Phase 7). The branches that
+  would create the cut projectiles are left out with a comment, and the boss tests in `GameWrapper` and
+  `Statistics` are dropped until the boss is ported.
+- **Start-up path:** the projector is a standalone player (`Capabilities.playerType = 'StandAlone'`), so `Main`
+  makes no `YoMeLoader`, adds the game screen at once and shows the main menu; the game screen's
+  `AssetsProgressBar` is the loading screen. The port takes the same branch.
+- **Audio** starts on the first key or click (browsers allow sound only after one, trap 16); the title music
+  starts then.
+- **What the port taught** (now in the trap list and `docs/port-conventions.md`):
+  - trap 21: the runtime's own underscore fields clashed with game fields (`ScrollingBackground._depth`,
+    `ModalTrap._stage`); renamed in the runtime;
+  - trap 22: an override of only a getter or only a setter; three in the game (`UpgradeableGun.ammunition`,
+    `TerrainSpriteCtrl.actor`, `BazookaAimCursorSprCtrl.actor`), all ported, and a scan of the decompile found no
+    others;
+  - trap 23: private names a base class uses too (`Explosion._radius`, `_velocity`);
+  - trap 24: linked bitmaps ignore their constructor's size (`new TerrainTexture01(0, 0)` threw "Invalid
+    BitmapData"); the asset registry now records each image's size;
+  - trap 14 changed: the state machines (`RoboMeStateMachine` and its states) need import cycles, so the cycle
+    check now allows cycles and fails only when something that runs while modules load joins two modules of one
+    (tested with fixtures). Where a cast would close such a cycle, a type-only import and an unchecked cast;
+  - statics read from assets (`ExplosionEmitter`, `SmokeEmitter`) are filled on first construction;
+  - listeners added while a base constructor runs follow the `MainMenu` pattern (field set in `preSuper`, body in
+    a method);
+  - symbols the game extends or creates get a class in `game/src/game/assets/`; the HUD font is looked up by
+    name.
+- **Runtime additions:** mouse wheel (`MOUSE_WHEEL`, delta 3 per notch), `Capabilities.os`, `ExternalInterface`
+  (not available, DV4 proposed in `docs/deviations.md`), linked bitmap sizes. `cast()` no longer turns the object
+  into text for its error message; reads of the terrain surface check the index as a Flash `Vector` does.
+- **Lint:** `no-useless-assignment` is off for the ported code, which writes ActionScript's defaults out on
+  purpose. Locals the original computes and never reads stay, with a disable comment saying so.
+- **Smoke tests** now run headless Chromium muted and on the GPU: in software rendering (SwiftShader) one menu
+  frame took about 0.6 s and the page answered too slowly for the tests.
+- **Development hook:** the development build puts the player on `window.__player`, so a test can step ticks
+  when the page is in the background and gets no animation frames. Not in the production build.
+- **Found when you played it (5 December):**
+  - **The slice ends at wave 2.** The original's second wave (`waves.json`, difficulty 2) already brings
+    blimps and the bazooka. The blimp stub creates nothing, but the wave still waits for its blimps
+    (`WaveManager.removeRequiredActor` only counts actors that exist), so the game never moves on: a softlock.
+    The bazooka is picked up and selected, and firing it reaches its stub. Both are the slice's limits, not
+    port errors.
+  - **Ported the same day, on your word:** the bazooka (`Bazooka`, `Rocket`, `RocketFollowingMouse`,
+    `MiniMissileFollowingRocket`, `RocketSpCtrl`, `RocketSmokeEmitter`) and the blimp (`Blimp`, its builder,
+    navigator, state machine and seven states, `Granade`, `BlimpSpCtrl`). Checked in the development build with
+    sound off, the enemies killed from the page to get through the waves quickly: blimps spawn in wave 2 and go
+    through travelling, deploying, attacking, retracting and the hatch states, and shoot; waves 2 and 3 finish;
+    the bazooka fires (level 1, and level 3 with its two mini missiles), explodes on the ground and uses up
+    its ammunition at level 3 (5 rockets, then 4). No errors besides the stubs. Not checked: the grenades
+    (no blimp of level 1 or more came up), the bonus a blimp can carry, a blimp's debris.
+  - **The slice now ends at wave 4** (difficulty 3), which brings CrazyGuns and a DroneBopper: the same
+    softlock, until they are ported in Phase 6.
+  - **Seen while checking, as in the original:** wave 2's blimps are level 0, so they drop no grenades
+    (`Bombing` gets `2 × aggressiveness` = 0 bombs); a rocket that touches the cage wall is removed without
+    exploding (`Rocket.onCollision`), and the level 3 and 4 rockets turn slowly enough to circle into it;
+    `BlimpBuilder.getShieldFromBody` returns null, so a blimp has no shield fixture. A click shorter than one
+    tick does not fire, because the game reads the button state on its tick (Flash does the same).
+  - **The weapon bar read "∞ BAZOOKA"** where the reference shows "BAZOOKA ∞". Cause: in Flash,
+    `autoSize = "center"` moves the field's `x` as it shrinks the field, and does it at once; the runtime moved
+    the box inside the field instead, so `PowerBar` put the ∞ on the wrong side. Fixed in `TextField`, with
+    unit tests (`tests/unit/flash/text.test.ts`); the bar now matches the reference.
+- **Found on your second play (5 December):**
+  - **The energy bar stayed full.** `HealthBar` sets the right frame (port and original match), but the bar's
+    fill is masked by a morph shape, and PixiJS masks with a Container by stencil: every quad counts as its
+    whole rectangle, and a rasterised shape's quad covers the shape's bounds at every ratio. Fixed in the
+    runtime (`flash/display/flashMask.ts`): a mask whose view is one quad masks with that Sprite, by alpha, and a
+    morph mask rebuilds its parent's mask group when its quad changes. PixiJS's render-to-texture alpha mask for
+    a Container drew nothing here, so masks of several quads still mask by rectangles (trap 25). Checked: the
+    bar shows 70 % green and 20 % red at those energies, and the weapon bar is unchanged.
+  - **The pause button did nothing.** HUD's full-screen danger overlay (alpha 0, `mouseEnabled = false`) lies
+    over the pause and sound buttons. The runtime's hit test ended at the first object hit and gave the click
+    to the HUD. Flash keeps looking below an object that takes no mouse events, so the button gets it (it works
+    in the projector). Fixed in `Stage`'s hit test; the unit test that assumed the other rule is changed
+    (trap 26). Checked: the button pauses (overlay shown, the robot does not move) and a click continues.
+  - **Waves:** with the enemies killed from the page, waves 0 to 3 run as `waves.json` says: the welcome, five
+    InsaneSaws at 0, 2.1, 7.2, 7.4 and 12 s, then the bazooka with blimps and saws, the bazooka upgrade, the
+    minigun upgrade with blimps. Wave 4 waits forever for a CrazyGun and a DroneBopper (the
+    `WaveManager.addDroneBopper` error you saw is that stub), so nothing comes after it. In the reference the
+    red robots arrive about 63 s into the game and a boss about 108 s in: those need Phase 6.
+  - **Volume control** (you asked): a slider at the top right of the page, outside the game, kept in the
+    browser's storage, starting at 50 % (DV5 in `docs/deviations.md`).
+  - **Ported the same day, on your word:** the CrazyGun (`CrazyGun`, its builder and state machine, the
+    states `Following`, `Turning`, `Cocking`, `Attacking`, `Cackling`, `Throwing`, `CrazyGunSpriteCtrl`) and
+    the DroneBopper (`DroneBopperActor`, its builder and state machine, the states `CargoState`, `DropState`,
+    `FlyState`, `DroneBopperSpCtrl`). The head fixture's `-0` is ported as `-0`
+    (decompiler deviation 1). Checked the same way, enemies killed from the page after 10 s: waves 4 and 5
+    bring DroneBoppers, which carry an InsaneSaw down, drop it and fly off, and a CrazyGun, which walks,
+    cocks, shoots and cackles. Both draw whole (wheels, body and gun; propeller). No errors besides the stubs.
+    Not checked: the CrazyGun's grenade throw (it came up only at random, 30 % when in range, and was not
+    seen), its debris, a drone shot down with its cargo, and the look against the reference (no frame of the
+    recording shows either one clearly).
+  - **The slice now ended at wave 5** in that run: it requires a junk robot (`junkAgeOfSpeed`), then a stub,
+    so the wave waited. What a wave brings varied between my two runs, so where it stops can vary.
+  - **Ported the same day, on your word:** the junk robots (`JunkRobot`, `JunkBuilder`, `JunkType`;
+    `RobotFactory.createJunk`, `WaveManager.addJunk`). The HUD's junk arrow was already ported, the junk art
+    is in the start-up asset list, and the renderer gives junk its default sprite controller, as the original
+    does. The shape table was checked against the original by script (96 points, 38 shapes, 6 types).
+    Checked with sound off: each of the six junk types, dropped from the page, falls with the arrow shown,
+    explodes on the ground and leaves its debris (20 pieces in all, as the types list); a full run with the
+    enemies killed from the page finishes wave 5 and starts wave 6. No errors besides the stubs.
+    Not checked: a junk robot hitting RoboMe (the test robot took no damage), shooting one down, and the look
+    against the reference.
+  - **The slice now ends at wave 6**, which requires the boss, still a stub.
+- **Not verified yet:** feel against the reference (speed, jump height, fire rate, camera), which is the gate;
+  sound played aloud; any browser but Chromium.
+
 ### Phase 6: port the rest
 
-In batches by subsystem, taken from the port map: remaining weapons, junk, InsaneSaw, CrazyGun, blimps, the boss
+In batches by subsystem, taken from the port map: remaining weapons, the boss
 with its state machine and weapons, bonuses, particles and effects, wave system, awards, statistics.
 
 For every class: port, check against its trap census, run `npm run check`, run the structural parity lint, do the
@@ -836,13 +954,19 @@ These are the places where a line-for-line translation compiles and still behave
 | 11 | `BitmapData.draw/copyPixels/merge/applyFilter/fillRect`, `Graphics.beginBitmapFill`, even-odd fills | No direct equivalent | Every call site is in the API census and ported against a tested helper |
 | 12 | `getTimer`, `Timer`, `setTimeout` follow the wall clock | Pausing and background tabs break timing | All three run on the game clock (deliberate deviation, 4.3) |
 | 13 | The release player swallows an exception per event handler and carries on | A port that throws may stop, or hide the same error | Dispatch catches per handler and logs; the dev overlay makes errors impossible to miss |
-| 14 | Static initialisers run lazily per class | ES modules run them at import time; circular imports see `undefined` | No cross-class references in static initialisers; base classes never import subclasses; lint rule on import cycles |
+| 14 | Static initialisers run lazily per class | ES modules run them at import time; circular imports see `undefined` | No cross-class references in static initialisers; statics read from assets are filled on first construction; base classes never import subclasses; import cycles only where nothing that runs while modules load (`extends`, static code, top-level statements) joins two of their modules, checked by `npm run cycles` (changed in Phase 5: the state machines need cycles) |
 | 15 | `getDefinitionByName`, `getQualifiedClassName`, `describeType` find classes by string | Minifiers rename classes | Explicit name-to-class registry. Never `constructor.name` |
 | 16 | `Sound.play()` returns a channel or null; embedded MP3 loops are seamless; no autoplay limits | Gaps in loops, silence until a click | Wrapper mirrors the API; loops trimmed by sample count; unlock on first click |
 | 17 | Number formatting, `Math.round` on negatives, `%` on negatives | Nearly identical, not guaranteed | Unit tests on the helpers that format score and height |
 | 18 | Flash key codes; the page does not scroll | Arrows, space and wheel scroll the browser page | Map to the key codes the game's `InputManager` uses; prevent default for game keys |
 | 19 | Decompiler output: `_loc1_` locals, some methods unstructured or missing | Misread logic | P-code sits beside the AS3 for every class; flagged methods are ported from P-code and reviewed twice |
 | 20 | Field initialisers (`var a:int = 10;`) are compiled into the constructor and run **before** the `super()` call. **Confirmed in Phase 1** from the bytecode (`reports/decompile-health/constructor-init-order.md`): in `b2Body` the four `= new ...()` initialisers come before `constructsuper` and the first statement of the constructor after it (checked against the Box2DFlash 2.1a source: `b2Body.as` declares these four fields with `= new ...()`, and `m_flags = 0;` is the first statement of its constructor); a plain constant sits in the field itself and is set earlier still (270 of 1,990 fields). 63 constructors have nothing but such initialisations before the super call, 26 of them in derived classes. **The same was also written by hand:** in 54 more constructors (51 in derived classes, among them many actors, boss states and sprite controllers) the programmer's own statements use `this` before `super(...)`, directly or through an unqualified name, for example `_builder = param3; _cage = param2; super(...)` in `CrazyGun` | In JavaScript field initialisers run **after** `super()` returns. If a base constructor calls a method the subclass overrides, that method sees `undefined` fields, and anything it stores in a subclass field is overwritten by the initialiser afterwards. And `this` cannot be used before `super()` at all, so a statement that sets a field before `super(...)` cannot be carried over as it stands | The port map flags every base constructor that calls an overridable method. In those class families the initial values are assigned in a hook that runs first, not in field initialisers; the hook also takes the statements the original runs before `super(...)`. The report lists the 77 derived classes concerned. The convention and the compiler setting for class fields are fixed in Phase 2, with a test |
+| 21 | A subclass may reuse any name the Flash runtime keeps internally | The port's own runtime keeps its state in underscore fields on display objects; a game class with a field of the same name overwrites it | Runtime internals get names no game class uses (`_displayDepth`, `_stageRef`). Found in Phase 5 (`_depth`, `_stage`) |
+| 22 | `override function get x()` alone keeps the base class's setter (and the other way round) | A JavaScript accessor with one half has no other half: the assignment fails or the read gives `undefined` | Write the missing half out, calling `super` (`docs/port-conventions.md`, "Accessors and private names"). Found in Phase 5 |
+| 23 | Each class's `private` members are separate, so a subclass may use a private name its base class uses | TypeScript refuses it (TS2415) | Rename the subclass's field to `<class>_<field>` (`explosion_velocity`); the compiler finds every case |
+| 24 | A linked bitmap class is made at the library image's size; its constructor's width and height are ignored (`new TerrainTexture01(0, 0)`) | A plain `BitmapData(0, 0)` throws "Invalid BitmapData" | The runtime makes linked bitmaps at the image's size (`linkAssetSize`). Found in Phase 5 |
+| 25 | A mask clips to its shape's coverage | PixiJS masks with a Container by stencil, so each rasterised quad clips as its whole rectangle | A mask of one quad masks with that Sprite (by alpha); a morph mask refreshes its parent's mask group (`flash/display/flashMask.ts`). Masks of several quads still clip as rectangles: watch for them. Found in Phase 5 (energy bar) |
+| 26 | An object with `mouseEnabled = false` does not stop the mouse: the objects below it are still tried, and only when none takes the event does its parent get it | A hit test that ends at the first object hit gives the click to the parent, and the button underneath never gets it | `Stage`'s hit test goes on below such an object (unit tests in `tests/unit/flash/display.test.ts`). Found in Phase 5 (pause button under HUD's danger overlay) |
 
 ---
 

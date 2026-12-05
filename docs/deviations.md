@@ -42,3 +42,30 @@ with the reason and who decided it.
   been collected, so the only alternatives are "never stops" or "stops when removed".
 - **Effect:** none found so far. A ported class that keeps a clip off the list and relies on it advancing has to
   move it itself (`nextFrame`, `gotoAndStop`); the port map review watches for it.
+
+## DV4. No page scripts and no helper SWF for the mouse wheel
+
+- **Decided:** proposed 3 December 2026 in Phase 5, waiting for the owner.
+- **Original:** the game asks the hosting web page for mouse-wheel events through `ExternalInterface`
+  (`MacMouseWheelHandler`, `MouseScrollDispatcher`: page scripts injected by the SWF) and listens for global mouse
+  events from a helper SWF over `LocalConnection` (`ru.etcs` `GlobalMouse`). In the standalone projector neither
+  is there: `ExternalInterface.available` is false and the helper SWF is not shipped, so the game uses Flash's own
+  `MouseEvent.MOUSE_WHEEL` alone.
+- **Port:** `ExternalInterface.available` is false, so the game takes the standalone branch, as in the
+  projector. The page scripts and the helper SWF are not carried over. The browser's wheel events reach the stage
+  as `MOUSE_WHEEL` with a delta of 3 per notch, with the sign of the browser's delta (`game/src/runtime/input.ts`).
+- **Effect:** none expected: the browser page does not scroll under the game (trap 18), so the page scripts have
+  nothing left to do. A wheel with fine steps (touchpads) gives a whole notch per event.
+
+## DV5. A volume slider on the page
+
+- **Decided:** asked for by the owner, 5 December 2026, in Phase 5 ("the volume is too high").
+- **Original:** the game has only its own sound on/off button. The projector and the browser plugin leave the
+  level to the system.
+- **Port:** a slider at the top right of the page, outside the game's stage, sets a gain after everything the
+  game plays (`game/src/runtime/volume.ts`, `setPageGain` in `game/src/runtime/audio/audio.ts`). The level is
+  squared (the middle of the slider is a quarter of the gain), starts at 50 % and is kept in the browser's local
+  storage under `roborampage:volume`, apart from the game's saved data. The game's own sound button is unchanged.
+  The slider keeps its arrow keys from the game.
+- **Effect:** the game sounds as in the original at 100 %. In a window exactly as wide as it is tall, the slider
+  sits over the top right of the stage, where the weapon bar is.

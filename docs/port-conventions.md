@@ -92,12 +92,48 @@ without a game class gets a generic one.
   initialiser (`= null`) would run after that and undo it (tested in `game/tests/unit/runtime.test.ts`).
 - The class needs a constructor without required parameters: a timeline that places the symbol constructs it
   with none, as Flash does.
+- Such classes live in `game/src/game/assets/` (one per symbol the game extends or creates with `new`; 11 in the
+  Phase 5 slice). They register themselves when their module loads, so they are imported before the SWF loads.
+- A linked bitmap class is made at the library image's size whatever its constructor passes on, as in Flash
+  (`new TerrainTexture01(0, 0)` in `TerrainSpriteCtrl`; trap 24).
+- An embedded font (`HUD_font0`) is not a game class: the asset registry makes its class when the SWF loads. Code
+  that needs it looks it up by name (`getDefinitionByName`).
+
+### Listeners set up during a base constructor
+
+A handler that is added while a base constructor runs (from an overridden method or setter, or a tween made in
+`setDisplayObject`) must exist before `super(...)`. Declare it as a field without initialiser, set it in
+`preSuper` to an arrow that calls a method, and keep the body in that method (`MainMenu.handleClick`,
+`TerrainSpriteCtrl`). A handler added after `super(...)` returns stays an ordinary arrow field.
+
+## Accessors and private names (traps 22, 23)
+
+- An ActionScript `override` of only the getter (or only the setter) keeps the other half from the base class.
+  A JavaScript accessor defined with one half has no other half at all. Write the missing half out, calling
+  `super` (`UpgradeableGun.ammunition`, `TerrainSpriteCtrl.actor`, `BazookaAimCursorSprCtrl.actor`). A scan of
+  the whole decompile in Phase 5 found no others: the remaining one-sided overrides (`BossShoulderSaw.turnedOn`,
+  `Animator3D.initialPosition`, `GlobalMouseEvent.stageX`/`stageY`) override an accessor that has only that half
+  in the base class too.
+- ActionScript keeps each class's private members apart; TypeScript refuses a private name that a base class
+  already uses (TS2415). The subclass's private is renamed to its class name with a lowercase first letter, `_`
+  and the field name: `Explosion._velocity` becomes `explosion_velocity`. The compiler finds every case.
+- A local the original works out and never reads stays, with
+  `// eslint-disable-next-line @typescript-eslint/no-unused-vars -- ...` saying so.
 
 ## Statics and imports (traps 14, 15)
 
 - Static initialisers do not use other classes of the game: ES modules run them at import time, not on first use.
-- No import cycle between modules that run code (`npm run cycles`, part of `npm run check`). Type-only imports
-  (`import type`) do not count. Base classes never import their subclasses at run time.
+- A static that the original fills from an asset (`ExplosionEmitter`'s shrapnel bitmaps, `SmokeEmitter`'s
+  templates) is filled by an `initStatics()` that the constructor calls first, once: assets exist only after their
+  SWF has loaded, which is later than the module.
+- Import cycles are allowed, as the game's state machines need them (`RoboMeStateMachine` and its states), but
+  nothing that runs while modules load may join two modules of one cycle: `extends`, a static initialiser or
+  block, a top-level statement (`implement(...)`), a decorator or a computed member name. `npm run cycles` (part
+  of `npm run check`) fails on such a use. Type-only imports (`import type`) do not count. Base classes never
+  import their subclasses at run time.
+- Where the only value use is a cast to a class inside such a cycle (`renderer as ScrapAttackRenderer` in
+  `RobotSpCtrl`, the state machine in `InsaneSawState`), the import is type-only and the cast unchecked, with a
+  comment saying why.
 - Classes found by name (`getDefinitionByName`, `ApplicationDomain.getDefinition`) are registered by name in the
   asset registry. `constructor.name` is never used: a minifier changes it.
 

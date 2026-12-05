@@ -8,7 +8,11 @@ import { AS3Object } from '../as3';
 import { reportError } from '../../runtime/errors';
 import { Event, EventPhase } from './Event';
 
-export type Listener = (event: Event) => void;
+/**
+ * A listener. Flash takes any function, and game handlers declare the event class they expect (`MouseEvent`,
+ * `TimerEvent`): the parameter is bivariant (a method signature), so such a handler is accepted.
+ */
+export type Listener = { bivarianceHack(event: Event): void }['bivarianceHack'];
 
 interface Entry {
   fn: Listener;

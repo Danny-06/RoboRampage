@@ -175,12 +175,31 @@ describe('pointer target', () => {
     stage.addChild(button);
     expect(stage._hitTarget(15, 15)).toBe(button); // a Shape is not interactive: its parent takes the event
     expect(stage._hitTarget(50, 50)).toBe(back);
-    // A container that takes no mouse events, over a shape: the event goes to its parent, not to the object
-    // below. Assumed, not checked against Flash.
+    // A container that takes no mouse events lets the objects below it take the event; only when none does it go
+    // to the parent. The original's HUD depends on it: an alpha-0 overlay with mouseEnabled false covers the pause
+    // button, and the button works in the projector.
     button.mouseEnabled = false;
-    expect(stage._hitTarget(15, 15)).toBe(stage);
+    expect(stage._hitTarget(15, 15)).toBe(back);
     back.mouseEnabled = false;
+    expect(stage._hitTarget(15, 15)).toBe(stage);
     expect(stage._hitTarget(50, 50)).toBe(stage);
+  });
+
+  it('a shape over an object belongs to its mouse-enabled parent and stops the search', () => {
+    const stage = new Stage(100, 100);
+    const parent = new Sprite();
+    const below = new Sprite();
+    below.graphics.beginFill(0);
+    below.graphics.drawRect(0, 0, 50, 50);
+    below.graphics.endFill();
+    const cover = new Shape();
+    cover.graphics.beginFill(0);
+    cover.graphics.drawRect(0, 0, 50, 50);
+    cover.graphics.endFill();
+    parent.addChild(below);
+    parent.addChild(cover);
+    stage.addChild(parent);
+    expect(stage._hitTarget(10, 10)).toBe(parent);
   });
 
   it('mouseChildren off makes the container the target', () => {

@@ -13,6 +13,7 @@ import { Rectangle } from '../geom/Rectangle';
 import { Transform } from '../geom/Transform';
 import type { BitmapFilter } from '../filters/BitmapFilter';
 import { blendNameFromFlash, colorTransformFilter } from '../../runtime/render/effects';
+import { setFlashMask } from './flashMask';
 import type { DisplayObjectContainer } from './DisplayObjectContainer';
 import type { Stage } from './Stage';
 
@@ -33,9 +34,9 @@ export class DisplayObject extends EventDispatcher {
   /** @internal */
   _parent: DisplayObjectContainer | null = null;
   /** @internal */
-  _stage: Stage | null = null;
+  _stageRef: Stage | null = null;
   /** Depth in the parent's timeline, or the order it was added in by code. @internal */
-  _depth = 0;
+  _displayDepth = 0;
   /** Set when code changed the transform: the timeline stops moving this object (as in Flash). @internal */
   _scriptedTransform = false;
   /** The clip depth of a timeline mask layer, or 0. @internal */
@@ -70,7 +71,7 @@ export class DisplayObject extends EventDispatcher {
     return this._parent;
   }
   get stage(): Stage | null {
-    return this._stage;
+    return this._stageRef;
   }
   /** The top of the tree this object is in. */
   get root(): DisplayObject {
@@ -84,14 +85,14 @@ export class DisplayObject extends EventDispatcher {
 
   /** Called when the object joins or leaves a stage, for it and everything below it. @internal */
   _setStage(stage: Stage | null): void {
-    if (stage === this._stage) return;
-    const leaving = this._stage !== null;
+    if (stage === this._stageRef) return;
+    const leaving = this._stageRef !== null;
     if (leaving && stage === null) {
       this.dispatchEvent(new Event(Event.REMOVED_FROM_STAGE));
-      this._stage = null;
+      this._stageRef = null;
       this._forEachChild((c) => c._setStage(null));
     } else if (stage) {
-      this._stage = stage;
+      this._stageRef = stage;
       this.dispatchEvent(new Event(Event.ADDED_TO_STAGE));
       this._forEachChild((c) => c._setStage(stage));
     }
@@ -235,7 +236,7 @@ export class DisplayObject extends EventDispatcher {
   }
   set mask(m: DisplayObject | null) {
     this._mask = m;
-    this.view.mask = m ? m.view : null;
+    setFlashMask(this.view, m ? m.view : null);
   }
 
   private _colorFilter: Filter | null = null;
@@ -350,7 +351,7 @@ export class DisplayObject extends EventDispatcher {
     return this.globalToLocal(this._stageMouse()).y;
   }
   private _stageMouse(): Point {
-    const s = this._stage;
+    const s = this._stageRef;
     return s ? new Point(s._mouseX, s._mouseY) : new Point();
   }
 

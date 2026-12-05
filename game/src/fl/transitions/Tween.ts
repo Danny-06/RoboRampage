@@ -33,7 +33,7 @@ export class Tween extends EventDispatcher {
   private _timer: Timer | null = null;
 
   constructor(
-    obj?: object,
+    obj?: object | null, // TerrainSpriteCtrl passes null with an empty prop: a timer that moves nothing
     prop?: string,
     func?: EaseFunction | null,
     begin?: number,

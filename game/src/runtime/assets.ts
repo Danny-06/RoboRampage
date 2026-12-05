@@ -17,7 +17,7 @@ import { Sound } from '../flash/media/Sound';
 import { Font } from '../flash/text/Font';
 import { decodeFlashSound } from './audio/audio';
 import { reportError } from './errors';
-import { findClass, linkAsset, registerClass } from './registry';
+import { findClass, linkAsset, linkAssetSize, registerClass } from './registry';
 import { SwfLibrary } from './timeline/library';
 
 type AnyClass = abstract new (...args: never[]) => unknown;
@@ -108,6 +108,7 @@ export async function registerLibrarySymbols(lib: SwfLibrary): Promise<string[]>
             },
             name,
           );
+        linkAssetSize(cls, w, h);
         linkAsset(cls as abstract new () => BitmapData, (bd) => {
           if (tex) {
             const p = lib.texturePixels(tex);

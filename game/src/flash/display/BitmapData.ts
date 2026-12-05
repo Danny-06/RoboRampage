@@ -16,7 +16,7 @@ import type { ColorTransform } from '../geom/ColorTransform';
 import type { Matrix } from '../geom/Matrix';
 import type { Point } from '../geom/Point';
 import { Rectangle } from '../geom/Rectangle';
-import { initLinkedAsset } from '../../runtime/registry';
+import { initLinkedAsset, linkedAssetSize } from '../../runtime/registry';
 import { prepareForRender } from '../../runtime/render/prepare';
 import { renderer } from '../../runtime/render/renderer';
 import { stub } from '../../runtime/stub';
@@ -65,8 +65,10 @@ export class BitmapData extends AS3Object {
 
   constructor(width: number, height: number, transparent = true, fillColor = 0xffffffff) {
     super();
-    const w = Math.trunc(width);
-    const h = Math.trunc(height);
+    // An embedded bitmap's class is made at the library image's size; the arguments are ignored (runtime/registry).
+    const linked = linkedAssetSize(new.target, BitmapData);
+    const w = linked ? linked.w : Math.trunc(width);
+    const h = linked ? linked.h : Math.trunc(height);
     if (!(w > 0 && h > 0)) throw invalid();
     this._w = w;
     this._h = h;

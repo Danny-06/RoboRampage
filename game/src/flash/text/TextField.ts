@@ -218,6 +218,9 @@ export class TextField extends InteractiveObject {
   private _invalidate(): void {
     this._dirty = true;
     pending.add(this);
+    // Flash resizes an auto-sized field as soon as its text or settings change, so its position and size read
+    // right after are already the new ones (and setting autoSize back to "none" keeps them).
+    if (this._autoSize !== 'none') this._layout();
   }
 
   private _family(f: TextFormat): string | null {
@@ -322,8 +325,20 @@ export class TextField extends InteractiveObject {
       const w = this._wordWrap ? this._boxW : this._textW + 2 * GUTTER;
       const h = this._textH + 2 * GUTTER;
       if (!this._wordWrap) {
-        if (this._autoSize === 'center') this._boxX += (this._boxW - w) / 2;
-        else if (this._autoSize === 'right') this._boxX += this._boxW - w;
+        // Flash moves the field itself, so `x` reads the new left edge (PowerBar places its infinity sign from
+        // `x + width` right after setting "center"); the box keeps its offset inside the field.
+        const dx =
+          this._autoSize === 'center'
+            ? (this._boxW - w) / 2
+            : this._autoSize === 'right'
+              ? this._boxW - w
+              : 0;
+        if (dx !== 0) {
+          const m = this._getMatrix();
+          m.tx += m.a * dx;
+          m.ty += m.b * dx;
+          this._setMatrix(m, true);
+        }
         this._boxW = w;
       }
       this._boxH = h;
