@@ -93,7 +93,12 @@ All of these are listed, with the reasons, in [`docs/deviations.md`](docs/deviat
   ammunition, infinite jetpack, full health, all weapons at the top level. Games played in cheat mode, or on the
   test level, save no scores (DV8).
 - **The saved record height only goes up**; the original overwrote it with every game's height (DV1).
+- **MAIN MENU on the pause screen**, to leave a game without waiting for game over (DV10).
 - No browser menu on a right click over the game (DV9).
+- **A loading indicator** while the page downloads the game (about 14 MB), with the amount loaded so far, and a
+  message if loading fails.
+- **Link previews:** shared links show a card with the title screen (Open Graph and Twitter tags in
+  `game/index.html`; the picture is made by `game/scripts/social-preview.mjs`).
 
 Settings and scores are kept in the browser's local storage. Nothing leaves the page: no login, no tracking.
 

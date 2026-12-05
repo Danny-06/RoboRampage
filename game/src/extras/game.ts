@@ -31,6 +31,9 @@ import type Box2D from '../vendor/box2dweb/box2d.js';
 import type { World } from '../game/com/miniclip/box2dgame/World';
 import type { WaveItem } from '../game/com/miniclip/gameutils/waves/WaveItem';
 import { GameWrapper } from '../game/com/miniclip/scrapattack/GameWrapper';
+import { Event } from '../flash/events/Event';
+import { InputManager } from '../game/InputManager';
+import type { ScreenContainer } from '../game/com/miniclip/gameutils/gamemenus/ScreenContainer';
 import { ScrapAttackMainMenu } from '../game/com/miniclip/scrapattack/screens/ScrapAttackMainMenu';
 import { TopLayerClass } from '../game/com/miniclip/scrapattack/screens/TopLayerClass';
 import type { AwardsManager } from '../game/com/miniclip/scrapattack/awards/AwardsManager';
@@ -113,6 +116,48 @@ function findByName(o: DisplayObject | null, name: string, depth = 0): DisplayOb
 /** A button of the main menu's art (MainMenuScreen), by instance name, while the menu shows. */
 export function mainMenuButton(root: DisplayObject, name: string): DisplayObject | null {
   return findByName(findOnStage(root, ScrapAttackMainMenu), name);
+}
+
+/** GameWrapper's private members that quitting uses (gamePaused, quitToMainMenu). */
+interface QuitInternals {
+  _running: boolean;
+  _newHUD: { _pausedOverlay?: { visible: boolean } } | null;
+  resume(): void;
+  handleEnterFrame: (e: Event) => void;
+  unHookStageEvents(): void;
+  removeEventListener(type: string, listener: (e: Event) => void): void;
+}
+
+/** Whether the game in progress shows its PAUSED screen (HUD.paused shows the overlay). */
+export function gamePaused(g: GameWrapperInternals): boolean {
+  const w = g as unknown as QuitInternals;
+  return !w._running && w._newHUD?._pausedOverlay?.visible === true;
+}
+
+/**
+ * Leaves the game in progress for the main menu (docs/deviations.md DV10). The original has no way out but game
+ * over; this does what GameWrapper.finishGame does to stop a game, without saving a score or dispatching COMPLETE
+ * (which would open the high-score box), then shows the menu. ScrapAttackGameScreen.hide, which the screen switch
+ * calls, destroys the game as it does after game over.
+ * - A paused game is resumed first: resume() turns the game's sounds back on (pause() paused them, and the menu's
+ *   music would stay silent) and removes the PAUSED screen's click handler from the stage.
+ * - GameWrapper.destroy leaves the stage's ACTIVATE and DEACTIVATE handlers in place, which would call resume() on
+ *   the destroyed game; unHookStageEvents removes them, as finishGame does.
+ * - The game screen's Statistics samples the weapon in hand every second until its finish(), which the screen calls
+ *   at game over; without it the sampling reads the destroyed RoboMe. It is called here the same way. No play is
+ *   counted and no score is saved: those follow game over only.
+ */
+export function quitToMainMenu(main: DisplayObject, g: GameWrapperInternals): void {
+  const w = g as unknown as QuitInternals;
+  if (!w._running) w.resume();
+  w._running = false;
+  w.removeEventListener(Event.ENTER_FRAME, w.handleEnterFrame);
+  InputManager.disable();
+  w.unHookStageEvents();
+  // The game's screen (ScrapAttackGameScreen) holds the session's Statistics.
+  const screen = (g as unknown as DisplayObject).parent as { _stats?: { finish(): void } | null } | null;
+  screen?._stats?.finish();
+  (main as unknown as ScreenContainer).showScreen('MainMenu');
 }
 
 /** The MINICLIP logo of the top layer (TopLayerClass `miniclip`), over the menus and the game. */

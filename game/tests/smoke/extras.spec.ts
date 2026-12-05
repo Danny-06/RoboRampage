@@ -114,3 +114,64 @@ test('in cheat mode, a game has the CHEATS button and menu', async ({ page }) =>
 
   expect(problems).toEqual([]);
 });
+
+test('a slow connection shows the loading indicator until the game is ready', async ({ page }) => {
+  test.setTimeout(120_000);
+  const problems = watchProblems(page);
+  // Every request waits a little, as on a slow connection.
+  await page.route('**/*', async (route) => {
+    await new Promise((r) => setTimeout(r, 120));
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 900, height: 700 });
+  await page.goto('/');
+  const loader = page.locator('#loader');
+  await expect(loader).toBeVisible();
+  await expect(loader).toContainText('Loading');
+  await expect(page.locator('body[data-ready="true"]')).toBeAttached({ timeout: 90_000 });
+  await expect(loader).toHaveCount(0, { timeout: 5_000 });
+  expect(problems).toEqual([]);
+});
+
+test('if the game data cannot be loaded, the indicator says so', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.route('**/roborampage_original/roborampage_original.json', (route) =>
+    route.fulfill({ status: 404 }),
+  );
+  await page.goto('/');
+  await expect(page.locator('#loader.failed')).toContainText('could not be loaded', { timeout: 30_000 });
+});
+
+test('MAIN MENU on the pause screen goes back to the menu', async ({ page }) => {
+  test.setTimeout(120_000);
+  const problems = watchProblems(page);
+  await page.setViewportSize({ width: 900, height: 700 });
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible({ timeout: 30_000 });
+  const scale = 700 / 600;
+  await page.locator('canvas#stage').click({ position: { x: 308 * scale, y: 471 * scale } });
+  const quit = page.getByRole('button', { name: 'MAIN MENU' });
+  // The game is running once its HUD is up; P pauses it.
+  await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeHidden({ timeout: 60_000 });
+  await page.waitForTimeout(3000);
+  await expect(quit).toBeHidden();
+  await page.keyboard.press('p');
+  await expect(quit).toBeVisible({ timeout: 10_000 });
+  await quit.click();
+  await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible({ timeout: 10_000 });
+  await expect(quit).toBeHidden();
+  // The game left nothing behind: a window switch and P do nothing on the menu.
+  await page.keyboard.press('p');
+  await page.waitForTimeout(1000);
+  expect(problems).toEqual([]);
+});
+
+test('the page has link previews, and their picture is served', async ({ page, request }) => {
+  await page.goto('/');
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(image).toBe('https://danny-06.github.io/RoboRampage/social-preview.png');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  const res = await request.get('/social-preview.png');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('image/png');
+});

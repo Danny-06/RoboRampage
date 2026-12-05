@@ -7,7 +7,14 @@ let master: GainNode | null = null;
 let page: GainNode | null = null;
 let pageGain = 1;
 
-/** The context every sound plays in, created on first use. Browsers start it suspended until a user gesture. */
+/** Work that needs the context, waiting for it to be made (sounds started before the first user gesture). */
+const waiting: (() => void)[] = [];
+
+/**
+ * The context every sound plays in. The game makes it at the player's first gesture (unlockAudio), since a browser
+ * starts a context made earlier suspended and warns in the console ("The AudioContext was not allowed to start").
+ * Called earlier, it makes the context then, suspended, and starts the waiting sounds in it.
+ */
 export function audioContext(): AudioContext {
   if (!ctx) {
     ctx = new AudioContext();
@@ -16,8 +23,26 @@ export function audioContext(): AudioContext {
     page.gain.value = pageGain;
     master.connect(page);
     page.connect(ctx.destination);
+    for (const fn of waiting.splice(0)) fn();
   }
   return ctx;
+}
+
+/** Whether the context has been made yet. */
+export function audioStarted(): boolean {
+  return ctx != null;
+}
+
+/** Runs `fn` once the context exists: now, or when the first user gesture makes it. */
+export function whenAudioStarts(fn: () => void): void {
+  if (ctx) fn();
+  else waiting.push(fn);
+}
+
+/** Drops work queued with whenAudioStarts that has not run yet. */
+export function cancelWhenAudioStarts(fn: () => void): void {
+  const i = waiting.indexOf(fn);
+  if (i >= 0) waiting.splice(i, 1);
 }
 
 /** The page's volume control (runtime/volume.ts, docs/deviations.md DV5): a gain after everything the game plays. */
@@ -32,9 +57,17 @@ export function audioOut(): GainNode {
   return master!;
 }
 
-/** Called from a user gesture (the player's first pointer or key event): lets the context play. */
+/**
+ * Called from a user gesture (a pointer or key event): makes the context there, so the browser lets it play, and
+ * starts the sounds that were waiting; a context made earlier is resumed.
+ */
 export function unlockAudio(): void {
-  if (ctx && ctx.state === 'suspended') void ctx.resume();
+  if (!hasAudio()) return;
+  if (!ctx) {
+    audioContext();
+    return;
+  }
+  if (ctx.state === 'suspended') void ctx.resume();
 }
 
 export function hasAudio(): boolean {

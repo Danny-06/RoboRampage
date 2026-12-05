@@ -1136,6 +1136,21 @@ comparison of feel against the reference). The work committed before it is `fbd1
     - the tips, the three bosses (saw at difficulty 5, bazooka at 9, flamethrower at 14) and the "AWESOME!"
       waves came in order;
     - from wave 21 on, the generated waves had every enemy at level 5 and three weapon upgrades each.
+- **Website additions, on your word (5 December), with the site public on GitHub Pages:**
+  - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
+    browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key
+    press. Sounds asked for before then wait and start at it, as they did in the suspended context, so what is
+    heard is the same. Checked: no context and no warning before the click; one channel playing after it.
+  - **Loading indicator** (`game/index.html`): shown before any script arrives, with the megabytes loaded so far,
+    until the game is ready. It shows a message instead if loading fails. A smoke test slows every request; another
+    removes the game data and checks the message.
+    - The smoke test also found that the byte counter kept running after the indicator was removed and threw on
+      every later download. Fixed.
+  - **MAIN MENU on the pause screen** (DV10). On first use, quitting left the session statistics sampling a
+    destroyed RoboMe every second; the quit now stops them, as game over does.
+  - **Link previews:** Open Graph and Twitter tags, and a 1200×630 card of the title screen
+    (`game/scripts/social-preview.mjs`, `game/public/social-preview.png`). A smoke test checks the tags and that the
+    picture is served.
 - **Fixed on your word (5 December):**
   - **DV1 in the code:** `GameWrapper.finishGame` writes the record only when nothing is saved yet or the height is
     higher (inside DV8's check).

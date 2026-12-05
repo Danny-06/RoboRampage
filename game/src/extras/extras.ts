@@ -5,12 +5,21 @@
 // - the settings box: hide the MINICLIP logo during play, and cheat mode;
 // - in cheat mode, a CHEATS button during play opens a menu with god mode, endless ammunition and an infinite
 //   jetpack, and a CHEATS badge stays on the stage, on the menu and in the game. A game started in cheat mode saves
-//   no scores; neither does a game on the test level (`settings.ts`, `setScoresOff`).
+//   no scores; neither does a game on the test level (`settings.ts`, `setScoresOff`);
+// - on the game's PAUSED screen, MAIN MENU leaves the game for the menu (DV10).
 // Everything runs after each rendered frame (Player.onRender) and reads the game through `game.ts`.
 import type { Main } from '../game/Main';
 import type { Player } from '../runtime/player';
 import { applyCheats, fillHealth, maxWeapons } from './cheats';
-import { findGame, mainMenuButton, mainMenuShown, miniclipLogo, type GameWrapperInternals } from './game';
+import {
+  findGame,
+  gamePaused,
+  mainMenuButton,
+  mainMenuShown,
+  miniclipLogo,
+  quitToMainMenu,
+  type GameWrapperInternals,
+} from './game';
 import { cheatSwitches, loadSettings, saveSettings, setScoresOff, type CheatSwitches } from './settings';
 
 const STAGE = 600;
@@ -50,6 +59,11 @@ const CSS = `
   text-shadow: -2px 0 #000, 2px 0 #000, 0 -2px #000, 0 2px #000, -1px -1px #000, 1px 1px #000, 0 3px 2px #000; }
 #rr-extras .menu-button:hover { filter: brightness(1.18); }
 #rr-extras .menu-button:active { transform: translateY(1px); }
+#rr-extras .quit-button { position: absolute; padding: 4px 0 0; font-size: 20px; letter-spacing: 1px; color: #fff;
+  background: rgba(0, 0, 0, 0.35); border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 22px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6); transition: background 0.12s, color 0.12s; }
+#rr-extras .quit-button:hover { background: #fff; color: #1a1712; text-shadow: none; }
+#rr-extras .quit-button:active { transform: translateY(1px); }
 #rr-extras .badge { position: absolute; left: 8px; top: 44px; padding: 2px 6px 0; font-size: 12px;
   letter-spacing: 1px; color: #1a0d00; background: #ffcc33; border: 2px solid #000; border-radius: 4px;
   box-shadow: 0 2px 0 rgba(0,0,0,0.6); pointer-events: none; }
@@ -230,6 +244,16 @@ export function attachExtras(player: Player, main: Main, canvas: HTMLElement, op
   };
 
   // The cheat button and menu during play (cheat mode, game page only), over the bottom right.
+  // MAIN MENU on the PAUSED screen, below its "CLICK TO CONTINUE" (DV10). The click stays on this button: the
+  // layer keeps pointer events from the stage, so it does not also resume the game.
+  // White text in an outlined pill, as the PAUSED screen's own white text, not a menu tile.
+  const quitButton = button('quit-button', 'MAIN MENU', () => {
+    if (game) quitToMainMenu(main, game);
+  });
+  Object.assign(quitButton.style, { left: '205px', top: '462px', width: '190px', height: '42px' });
+  quitButton.hidden = true;
+  layer.append(quitButton);
+
   const cheatButton = button('cheat-button', 'CHEATS', () => toggleCheatMenu());
   cheatButton.hidden = true;
   layer.append(cheatButton);
@@ -307,6 +331,8 @@ export function attachExtras(player: Player, main: Main, canvas: HTMLElement, op
     const cheatsOn = options.page === 'game' && settings.cheats;
     badge.hidden = options.page === 'test' ? !game : !(cheatsOn && (onMenu || game));
     cheatButton.hidden = !(cheatsOn && game);
+    // Paused by the player, not by the cheat menu (which has its own way back).
+    quitButton.hidden = !(game && !cheatMenu && gamePaused(game));
     if (game && cheatsOn) applyCheats(game, cheatSwitches);
     const logo = miniclipLogo(main);
     if (logo) {

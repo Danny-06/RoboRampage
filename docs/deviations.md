@@ -161,3 +161,21 @@ with the reason and who decided it.
   `game/src/extras/extras.ts`). The game gets no right-click events, as in the original. The high-score box keeps
   the browser's menu, so a name can be pasted.
 - **Effect:** none on play. The Flash player's menu items had no counterpart in the port anyway.
+
+## DV10. MAIN MENU on the pause screen
+
+- **Decided:** asked for by the owner, 5 December 2026 ("Give a way to get out of the game to come back to the
+  main menu").
+- **Original:** a game ends only at game over. The PAUSED screen offers only "click to continue".
+- **Port:** while the game shows its PAUSED screen, a MAIN MENU button (page HTML over the stage, in the screen's
+  white lettering) sits under "CLICK TO CONTINUE". It leaves the game for the main menu (`quitToMainMenu` in
+  `game/src/extras/game.ts`):
+  - it does what `GameWrapper.finishGame` does to stop a game, but saves no score, counts no play and opens no
+    high-score box;
+  - it resumes the paused game first, so the game's sounds are on again for the menu's music;
+  - it removes the stage's activate and deactivate handlers, which `GameWrapper.destroy` leaves in place;
+  - it stops the session's `Statistics` sampling, as the game screen does at game over;
+  - then it shows the main menu; the screen switch destroys the game as after game over.
+- **Checked:** two rounds of play, pause, quit, then window focus changes, P and a click on the stage, with 0
+  errors; a new game starts after each. A smoke test does the same.
+- **Effect:** none unless the button is pressed.
