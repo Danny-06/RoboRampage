@@ -5,10 +5,15 @@ plugin. The code is a new TypeScript code base translated class by class from th
 the art and sound are converted from the original SWF files. The goal is a game that plays like the Flash build
 (v1.0.9). Every intended difference is listed in [`docs/deviations.md`](docs/deviations.md).
 
+**Play it in the browser: <https://danny-06.github.io/RoboRampage/>** (built from this repository by
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push).
+
 > **Rights.** Robo Rampage, its art, sound and code belong to their owners (the game was published by Miniclip).
-> This repository holds the original game files (`original/`), what was extracted and decompiled from them
-> (`extracted/`) and assets converted from them, for study and preservation. It is kept private. Do not publish
-> it or redistribute those files.
+> The game was made for the Flash plugin, which no browser runs any more. This repository exists to preserve it:
+> it holds the original game files (`original/`), what was extracted and decompiled from them (`extracted/`),
+> and the art and sound converted from them, so the game can be studied and played again. It is a
+> non-commercial preservation project, not affiliated with or endorsed by Miniclip. If you hold rights to the
+> game and want something changed or removed, please open an issue.
 
 ## Status
 
@@ -56,7 +61,7 @@ Then open:
 
 The address is fixed (port 5317; `npm run preview` serves the build on 5318), because the smoke tests rely on it.
 
-To build the static site into `game/dist/`:
+To build the static site into `game/dist/` (what GitHub Pages serves):
 
 ```powershell
 npm run build
