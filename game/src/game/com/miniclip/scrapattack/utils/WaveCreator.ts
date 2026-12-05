@@ -97,6 +97,9 @@ export class WaveCreator {
   }
 
   createBossWave(param1: number, param2: string, param3: number, param4 = false): Wave {
+    // The original's parameters are int and uint: coerced at the call, before the budget is worked out (trap 1).
+    param1 = int(param1);
+    param3 = uint(param3);
     const _loc5_ = 200 + param1 * 40;
     const _loc6_ = new Wave(WaveTypes.NORMAL, 0, [], 0);
     _loc6_.items!.push(new WaveItem(0, WaveItem.TYPE_SOUND, { id: 'BossFightTheme' }, false));
@@ -132,13 +135,13 @@ export class WaveCreator {
         {
           actor: ActorIDs.BOSS,
           x: 0.5,
-          level: int(param1),
+          level: param1,
           weapons: param2,
         },
         true,
       ),
     );
-    this.addRandomWeaponsToWave(_loc6_, param1, _loc5_, 3, uint(param3), true, 3);
+    this.addRandomWeaponsToWave(_loc6_, param1, _loc5_, 3, param3, true, 3);
     return _loc6_;
   }
 

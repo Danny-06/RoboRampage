@@ -1119,6 +1119,23 @@ comparison of feel against the reference). The work committed before it is `fbd1
     batches still read every assignment.
   - **Played** with sound off on the test level, with no errors: explosions, a minigun burst (up to 4 casings and
     ricochets, none left after 4 s) and the bazooka.
+- **Batch 3, the wave system: done 5 December.** 10 classes reviewed: `WaveItem`, `WaveTypes`, `Wave`,
+  `WavePlayerEvent`, `WavePlayer`, `WaveLoader`, `LevelLoader`, `WaveFlags`, `WaveCreator` and `WaveManager`.
+  - **No real bug.** Two coercions were added so the classes match their originals on their own; neither changes
+    play, since the callers pass whole numbers:
+    - `WaveFlags` stores its `uint` parameters through `uint()`;
+    - `WaveCreator.createBossWave` coerces its `int` and `uint` parameters before working out the weapon budget.
+  - **Kept as in the original:** the unused random draw in `createJunkWave`, and `addJunk` reading the lowest
+    elevation for its side effect.
+  - **A difference that cannot show in play:** `WaveManager`'s required lists start empty, where the original's
+    are null until the first wave. An actor removed before then would throw in the original, but the waves start
+    with the game.
+  - **Played** with sound off on the test level, with waves on and the enemies destroyed after every second:
+    - 23 waves in 7 minutes of game time, with no errors;
+    - every wave spawned what `waves.json` says, at the levels in its digit strings;
+    - the tips, the three bosses (saw at difficulty 5, bazooka at 9, flamethrower at 14) and the "AWESOME!"
+      waves came in order;
+    - from wave 21 on, the generated waves had every enemy at level 5 and three weapon upgrades each.
 - **Fixed on your word (5 December):**
   - **DV1 in the code:** `GameWrapper.finishGame` writes the record only when nothing is saved yet or the height is
     higher (inside DV8's check).

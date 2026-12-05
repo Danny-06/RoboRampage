@@ -1,4 +1,6 @@
 // com.miniclip.scrapattack.utils.WaveFlags
+import { uint } from '../../../../../flash/as3';
+
 export class WaveFlags {
   static readonly WEAPONS_BITS_MINIGUN = 1;
 
@@ -33,13 +35,14 @@ export class WaveFlags {
   healthPack = false;
 
   constructor(param1 = 63, param2: number[] | null = null, param3 = 15, param4 = false) {
-    this.enemyBits = param1;
+    // The original's parameters are uint: coerced at the call (trap 1).
+    this.enemyBits = uint(param1);
     if (param2) {
       this.enemyLevels = param2;
     } else {
       this.enemyLevels = this.getDefaultEnemyLevels();
     }
-    this.weaponsBits = param3;
+    this.weaponsBits = uint(param3);
     this.healthPack = param4;
   }
 
