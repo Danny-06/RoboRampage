@@ -109,6 +109,64 @@
         color: #a9a39a;
         font-variant-numeric: tabular-nums;
       }
+      /* Once loaded, the indicator becomes the start screen over the dimmed title screen: browsers allow sound
+         only after a click or key press, so that first press starts the game's music (src/main.ts). */
+      #loader.ready {
+        background: rgba(0, 0, 0, 0.6);
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+        cursor: pointer;
+      }
+      #loader .start {
+        display: none;
+        margin-top: 4px;
+        padding: 12px 34px 10px;
+        font:
+          900 28px/1 Impact,
+          'Arial Black',
+          sans-serif;
+        letter-spacing: 2px;
+        color: #1a1305;
+        background: linear-gradient(#ffd75a, #ffb02e);
+        border: 3px solid #000;
+        border-radius: 10px;
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.5),
+          0 6px 0 #6b4a0a,
+          0 10px 24px rgba(0, 0, 0, 0.6);
+        cursor: pointer;
+        animation: start-pulse 1.4s ease-in-out infinite;
+      }
+      #loader .start:hover,
+      #loader .start:focus-visible {
+        filter: brightness(1.08);
+        outline: none;
+      }
+      #loader .start:active {
+        transform: translateY(3px);
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.5),
+          0 3px 0 #6b4a0a,
+          0 6px 16px rgba(0, 0, 0, 0.6);
+      }
+      @keyframes start-pulse {
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #loader .start {
+          animation: none;
+        }
+      }
+      /* The title screen shows through: its logo replaces the indicator's title. */
+      #loader.ready .bar,
+      #loader.ready .title {
+        display: none;
+      }
+      #loader.ready .start {
+        display: block;
+      }
       #loader.failed .bar {
         display: none;
       }
@@ -124,6 +182,7 @@
     <div id="loader" role="status" aria-live="polite">
       <div class="title">ROBO RAMPAGE</div>
       <div class="bar"><i></i></div>
+      <button class="start" type="button">▶ CLICK TO PLAY</button>
       <div class="text">Loading…</div>
     </div>
     <script>
@@ -134,8 +193,8 @@
         try {
           var observer = new PerformanceObserver(function (list) {
             var loader = document.getElementById('loader');
-            // The indicator is gone once the game is ready: stop counting.
-            if (!loader) {
+            // Loaded (the start screen shows its own words), failed, or gone: stop counting.
+            if (!loader || loader.classList.contains('ready') || loader.classList.contains('failed')) {
               observer.disconnect();
               return;
             }
@@ -143,7 +202,7 @@
               bytes += e.transferSize || e.encodedBodySize || 0;
             });
             var text = loader.querySelector('.text');
-            if (text && bytes > 0 && !loader.classList.contains('failed')) {
+            if (text && bytes > 0) {
               text.textContent = 'Loading… ' + (bytes / 1048576).toFixed(1) + ' MB';
             }
           });

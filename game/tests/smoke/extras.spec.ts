@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { watchProblems } from './problems';
+import { pressStart } from './start';
 
 // The page's additions (docs/deviations.md DV7, DV8): the main menu's DEBUG LEVEL and SETTINGS in place of the
 // portal buttons, cheat mode kept in the settings, and no scores from the test level. Each test has its own
@@ -13,7 +14,7 @@ test('the menu links the game page and the test level, and keeps cheat mode in t
 
   await page.setViewportSize({ width: 900, height: 700 });
   await page.goto('/');
-  await expect(page.locator('body[data-ready="true"]')).toBeAttached({ timeout: 30_000 });
+  await pressStart(page);
   const settings = page.getByRole('button', { name: 'SETTINGS' });
   await expect(settings).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole('button', { name: 'DEBUG LEVEL' })).toBeVisible();
@@ -32,7 +33,7 @@ test('the menu links the game page and the test level, and keeps cheat mode in t
     JSON.stringify({ hideMiniclip: false, cheats: true }),
   );
   await page.reload();
-  await expect(page.locator('body[data-ready="true"]')).toBeAttached({ timeout: 30_000 });
+  await pressStart(page);
   await expect(badge).toBeVisible({ timeout: 30_000 });
 
   // DEBUG LEVEL opens the test level; its menu's NORMAL GAME comes back.
@@ -76,6 +77,7 @@ test('in cheat mode, a game has the CHEATS button and menu', async ({ page }) =>
 
   await page.setViewportSize({ width: 900, height: 700 });
   await page.goto('/');
+  await pressStart(page);
   await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible({ timeout: 30_000 });
 
   // PLAY on the menu's art (stage pixels 308, 471), on the 700-pixel stage of a 900x700 window.
@@ -129,7 +131,10 @@ test('a slow connection shows the loading indicator until the game is ready', as
   await expect(loader).toBeVisible();
   await expect(loader).toContainText('Loading');
   await expect(page.locator('body[data-ready="true"]')).toBeAttached({ timeout: 90_000 });
-  await expect(loader).toHaveCount(0, { timeout: 5_000 });
+  // Loaded: the indicator is now the start screen, and a click starts the game.
+  await expect(loader.locator('.start')).toBeVisible();
+  await expect(loader).toContainText('first click');
+  await pressStart(page);
   expect(problems).toEqual([]);
 });
 
@@ -147,6 +152,7 @@ test('MAIN MENU on the pause screen goes back to the menu', async ({ page }) => 
   const problems = watchProblems(page);
   await page.setViewportSize({ width: 900, height: 700 });
   await page.goto('/');
+  await pressStart(page);
   await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible({ timeout: 30_000 });
   const scale = 700 / 600;
   await page.locator('canvas#stage').click({ position: { x: 308 * scale, y: 471 * scale } });
@@ -174,4 +180,15 @@ test('the page has link previews, and their picture is served', async ({ page, r
   const res = await request.get('/social-preview.png');
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('image/png');
+});
+
+test('a key press on the start screen starts the game and does not reach it', async ({ page }) => {
+  test.setTimeout(60_000);
+  const problems = watchProblems(page);
+  await page.goto('/');
+  await expect(page.locator('#loader .start')).toBeVisible({ timeout: 60_000 });
+  await page.keyboard.press('Space');
+  await expect(page.locator('#loader')).toHaveCount(0, { timeout: 5_000 });
+  await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible({ timeout: 30_000 });
+  expect(problems).toEqual([]);
 });

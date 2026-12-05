@@ -1146,6 +1146,14 @@ comparison of feel against the reference). The work committed before it is `fbd1
     removes the game data and checks the message.
     - The smoke test also found that the byte counter kept running after the indicator was removed and threw on
       every later download. Fixed.
+  - **Start screen, on your word (6 December):** once loaded, the indicator becomes a CLICK TO PLAY screen over
+    the dimmed title screen. The click, a press anywhere on it, or a key starts the sound inside that gesture, so
+    the menu's music plays from its start with the menu instead of at some later click. The starting key does not
+    reach the game. Browsers that report sound as already allowed (`navigator.getAutoplayPolicy`, Firefox) skip
+    it. Checked: no audio before the click; after it, the context running and the title music playing. The smoke
+    tests press it, and one starts with a key.
+    - Found while testing: a download finishing after load could overwrite the start screen's words with the
+      byte count; the counter now stops at the start screen.
   - **MAIN MENU on the pause screen** (DV10). On first use, quitting left the session statistics sampling a
     destroyed RoboMe every second; the quit now stops them, as game over does.
   - **Link previews:** Open Graph and Twitter tags, and a 1200×630 card of the title screen
