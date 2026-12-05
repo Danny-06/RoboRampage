@@ -997,8 +997,11 @@ tests, 2 smoke tests.
     lying on him for 2 s and fill a pit he cannot leave up to its lower rim. With the switch on, he walked 4 m
     each way through the same pile-up, and again after a second one. With it off he was stuck, and the button
     freed him. A unit test checks the pit rule.
-  - **Spawn level, on your word (5 December):** the level box went from 0 to 10. The game uses 1 to 5 (0 means
-    the kind is left out, and reload times reach nothing at 7 or 8). The boss reads its level divided by 10, so
+  - **Spawn level, on your word (5 December):** the level box went from 0 to 10. The game uses 0 to 5 (reload
+    times reach nothing at 7 or 8). This entry first said 1 to 5, taking a 0 digit in `waves.json` to mean "left
+    out". On 6 December, on your question, that turned out wrong: the original reads each kind's level one digit to
+    the left of its on/off bit, so its first waves send InsaneSaws and blimps at level 0 (a level-0 blimp drops no
+    bombs). Level 0 was added to the list then, for every robot but the boss. The boss reads its level divided by 10, so
     every panel boss had strength 1. The box is now a list from 1 to 5: a strength for the boss (sent times 10),
     the cargo's level for a drone, and hidden for junk. Checked with sound off: each kind got the aggressiveness
     chosen, and a drone's InsaneSaw landed at the cargo level.

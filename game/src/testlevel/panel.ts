@@ -378,12 +378,14 @@ export class TestPanel {
       ActorIDs.JUNK,
       ActorIDs.BOSS,
     ]);
-    // The game's waves give each robot a level from 1 to 5 (waves.json, a digit per kind; 5 in the endless waves);
-    // 0 there means the kind is left out. Higher levels are never used: CrazyGun and Blimp reload times reach
-    // nothing at 7 or 8. The boss reads its level divided by 10, kept between 1 and 5 (RobotFactory.createBoss),
+    // The game's waves give each robot a level from 0 to 5 (5 in the endless waves). waves.json has a digit per kind,
+    // read twice: as on/off bits, and as levels one digit to the left of each kind's own bit (WaveCreator), so the
+    // first waves send InsaneSaws and blimps at level 0. Higher levels are never used: CrazyGun and Blimp reload times
+    // reach nothing at 7 or 8. The boss reads its level divided by 10, kept between 1 and 5 (RobotFactory.createBoss),
     // so the panel offers a boss strength of 1 to 5 and sends it times 10. Junk has no level, and a drone's level
     // goes to the robot it carries (the drone itself does not read it).
-    const level = select(['1', '2', '3', '4', '5']);
+    const level = select(['0', '1', '2', '3', '4', '5']);
+    level.value = '1';
     const levelName = el('span', 'level');
     const levelField = el('label', '', 'field');
     levelField.append(levelName, level);
@@ -443,6 +445,10 @@ export class TestPanel {
       junkRow.hidden = kind.value !== ActorIDs.JUNK;
       bossRow.hidden = kind.value !== ActorIDs.BOSS;
       levelField.hidden = kind.value === ActorIDs.JUNK;
+      // No strength 0 for the boss: a level under 20 is strength 1.
+      const boss = kind.value === ActorIDs.BOSS;
+      level.options[0].hidden = boss;
+      if (boss && level.value === '0') level.value = '1';
       levelName.textContent =
         kind.value === ActorIDs.BOSS
           ? 'strength'
