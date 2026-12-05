@@ -4,8 +4,7 @@
 // value, as the original does: the getter also finds the lowest point, which it reads next.
 // The wave file's `details` objects are untyped: `x is Number` is a typeof test, `bonus is Object` is true for any
 // value but null and undefined. `_requiredActors`, a Dictionary keyed by actor, is a Map.
-// `param1.data is Actor`: BaseActor is the only class that implements Actor, so it is an instanceof test. The
-// original also skips TazerRay, which is cut from the slice and cannot exist yet.
+// `param1.data is Actor`: BaseActor is the only class that implements Actor, so it is an instanceof test.
 import { int, isA, uint } from '../../../../../flash/as3';
 import { Event } from '../../../../../flash/events/Event';
 import { EventDispatcher } from '../../../../../flash/events/EventDispatcher';
@@ -37,6 +36,7 @@ import type { DroneBopperActor } from '../actors/dronebopper/DroneBopperActor';
 import type { InsaneSaw } from '../actors/insanesaw/InsaneSaw';
 import type { JunkRobot } from '../actors/junk/JunkRobot';
 import type { RoboMe } from '../actors/robome/RoboMe';
+import { TazerRay } from '../gadgets/TazerRay';
 import type { HUD } from '../hud/HUD';
 import type { RobotFactory } from './RobotFactory';
 import { NumberUtils } from './NumberUtils';
@@ -553,6 +553,7 @@ export class WaveManager extends EventDispatcher {
         if (
           param1.data instanceof BaseActor &&
           !(param1.data instanceof Projectile) &&
+          !(param1.data instanceof TazerRay) &&
           !(param1.data instanceof Debris)
         ) {
           this.removeRequiredActor(param1.data);

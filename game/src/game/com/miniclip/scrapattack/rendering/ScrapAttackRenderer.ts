@@ -1,8 +1,7 @@
 // com.miniclip.scrapattack.rendering.ScrapAttackRenderer
 //
-// Phase 5 slice: the tazer's projectile is cut, so its class and sprite controller are absent and no such actor is
-// ever created. Its branch in getSpriteController is left out; an actor of an unknown kind still falls through to
-// the last branch (a plain ActorSpriteCtrl), as in the original. The original's order of the other tests is kept.
+// getSpriteController keeps the original's order of tests; an actor of an unknown kind falls through to the last
+// branch (a plain ActorSpriteCtrl), as in the original.
 // drawWindow and `_windowSprite` are never used, as in the original.
 import { asClass, cast } from '../../../../../flash/as3';
 import type { BitmapData } from '../../../../../flash/display/BitmapData';
@@ -32,6 +31,7 @@ import { BazookaAimCursor } from '../gadgets/BazookaAimCursor';
 import { Bullet } from '../gadgets/Bullet';
 import { FlamethrowerBullet } from '../gadgets/FlamethrowerBullet';
 import { Rocket } from '../gadgets/Rocket';
+import { TazerRay } from '../gadgets/TazerRay';
 import { EffectsManager } from './EffectsManager';
 import { BazookaAimCursorSprCtrl } from './spritecontrollers/BazookaAimCursorSprCtrl';
 import { BlimpSpCtrl } from './spritecontrollers/BlimpSpCtrl';
@@ -47,6 +47,7 @@ import { ProjectileSpCtrl } from './spritecontrollers/ProjectileSpCtrl';
 import { RoboMeDefeatedSpCtrl } from './spritecontrollers/RoboMeDefeatedSpCtrl';
 import { RoboMeSpCtrl } from './spritecontrollers/RoboMeSpCtrl';
 import { RocketSpCtrl } from './spritecontrollers/RocketSpCtrl';
+import { TazerRaySpCtrl } from './spritecontrollers/TazerRaySpCtrl';
 import { TerrainSpriteCtrl } from './spritecontrollers/TerrainSpriteCtrl';
 
 export class ScrapAttackRenderer extends Renderer {
@@ -137,6 +138,8 @@ export class ScrapAttackRenderer extends Renderer {
       _loc2_ = new FlamethrowerBulletSpCtrl(this, this._layerFX, this.scale, param1);
     } else if (param1 instanceof Bullet) {
       _loc2_ = new BulletSpCtrl(this, this._layerBullets, this.scale, param1);
+    } else if (param1 instanceof TazerRay) {
+      _loc2_ = new TazerRaySpCtrl(this, this._layerFX, this.scale, param1);
     } else if (param1 instanceof Rocket) {
       _loc2_ = new RocketSpCtrl(this, this._layerBullets, this.scale, param1);
     } else if (param1 instanceof Projectile) {

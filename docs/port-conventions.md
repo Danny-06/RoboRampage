@@ -59,6 +59,9 @@ compiler is set to `useDefineForClassFields: false`, so a field declared without
     In a family whose root does neither, `preSuper` code never runs: when the base constructor calls nothing
     overridden, set the fields after `super()` instead (`DroneBopperBuilder`). `tests/unit/presuper.test.ts`
     checks every class that uses it.
+  - A method that such an overridden call passes on as a callback stays a method (called through an arrow at
+    the call site), not an arrow-function field: fields do not exist yet while the base constructor runs
+    (`DelayedTween.delayedstart`).
 - Statements before `super(...)` that do not use `this` (preparing an argument) stay where they are: TypeScript
   allows them.
 - Everywhere else, field initialisers stay on the field, as in the original.

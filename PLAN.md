@@ -763,7 +763,7 @@ so a missing piece is never silent.
 What this phase teaches goes back into this plan and the trap list **before** the bulk of the port starts.
 
 **Result, 3 December 2026: built, gate open** (waiting for you to play it). `npm run check` passes: typecheck,
-lint, format, import cycles (4 cycles, the largest of 4 modules, none used while loading; 393 modules), 145 unit
+lint, format, import cycles (4 cycles, the largest of 4 modules, none used while loading; 399 modules), 147 unit
 tests, 2 smoke tests.
 
 - **What runs** (`npm run dev`, then `http://127.0.0.1:5317/`): the loading bar, the main menu with title music,
@@ -773,11 +773,11 @@ tests, 2 smoke tests.
   no errors on the overlay.
 - **Ported:** 294 game classes and interfaces, and 11 asset classes, under `game/src/game/` (`Main` and the
   screens, `GameWrapper`, the actor, physics, terrain, rendering, HUD, wave and statistics classes the slice
-  needs, and since 5 December the bazooka, the blimp, the CrazyGun, the DroneBopper, the junk robots, the boss and the
-  flamethrower).
-- **Stubs** (log once and show on the overlay): the tazer (`perform`, `upgradeToLevel`);
-  `GameWrapper.initDebugDraw`; `YoMeLoader.load`. The portal services are the local stand-ins (high scores since
-  5 December, DV6; `giveAward` as the game's offline `MiniclipServices`). The branch that would create the tazer's projectile is left out with a comment.
+  needs, and since 5 December the bazooka, the blimp, the CrazyGun, the DroneBopper, the junk robots, the boss, the
+  flamethrower and the tazer).
+- **Stubs** (log once and show on the overlay): `GameWrapper.initDebugDraw`; `YoMeLoader.load`. The portal
+  services are the local stand-ins (high scores since 5 December, DV6; `giveAward` as the game's offline
+  `MiniclipServices`). Every weapon is ported.
 - **Start-up path:** the projector is a standalone player (`Capabilities.playerType = 'StandAlone'`), so `Main`
   makes no `YoMeLoader`, adds the game screen at once and shows the main menu; the game screen's
   `AssetsProgressBar` is the loading screen. The port takes the same branch.
@@ -935,12 +935,29 @@ tests, 2 smoke tests.
     request answers SUCCESS without data, a second one in the game AWARD_NOT_GIVEN. No errors, no stubs. Not
     checked: the flames against the reference, damage to enemies, and the downgrade when a level's ammunition
     runs out.
+- **The tazer, on your word (5 December):** `Tazer`, `TazerRay`, `TazerTargetFinder`, `TazerRaySpCtrl`,
+  `TazerRayMasked`, `TazerRayTiling` and `DelayedTween`; the renderer's `TazerRay` branch and the wave manager's
+  `TazerRay` test are back, as in the original.
+  - **Trap 20:** `DelayedTween` sets its delay before `super(...)`, and `Tween`'s constructor calls the overridden
+    `start()`: the delay is set in preSuper, and `delayedstart` is a method, not a bound field, because a field
+    would not exist yet when `start()` runs. `TazerRaySpCtrl`'s fields are read by `update()` during
+    `SpriteController`'s constructor: set in preSuper too. Unit tests for the delayed start
+    (`tests/unit/tazer.test.ts`).
+  - **Kept as in the original:** a ray keeps the gun level it was made with while it links the same two actors;
+    switching to another weapon removes the rays without calling `stopShooting`.
+  - **Checked with sound off** in a separate tab: aimed into the air, one faint ray of 8.3 m (250 px) with a
+    lightning ball at the gun; aimed at four InsaneSaws, the rays link the gun to the nearest saw and that saw to
+    the next two, until the reach runs out (the fourth, 7 m away, is not linked), and each linked saw takes 0.5
+    damage points a step (26 in 52 steps). At level 4 the reach is 25 m and the fourth saw is linked; the saws
+    die in 29 steps; the rays go back to one ray into the air, and releasing the button or switching weapons
+    removes them; ammunition 500 a level, used while firing. No errors, no stubs. Not checked: the look against
+    the reference, the ray's grow-in animation between enemies, and the sounds.
 - **Not verified yet:** feel against the reference (speed, jump height, fire rate, camera), which is the gate;
   sound played aloud; any browser but Chromium.
 
 ### Phase 6: port the rest
 
-In batches by subsystem, taken from the port map: remaining weapons (the tazer), bonuses, particles and effects, wave system, awards, statistics.
+In batches by subsystem, taken from the port map: bonuses, particles and effects, wave system, awards, statistics.
 
 For every class: port, check against its trap census, run `npm run check`, run the structural parity lint, do the
 second-pass review against the AS3, update the port map, commit.
