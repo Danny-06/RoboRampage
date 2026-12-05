@@ -7,7 +7,10 @@ import type { Page } from '@playwright/test';
  */
 const HEADLESS_NOISE = /GL Driver Message \(OpenGL, Performance, [^)]*\): GPU stall due to ReadPixels/;
 
-/** Collects console errors and warnings, uncaught errors and failed requests of a page. */
+/**
+ * Collects console errors and warnings, uncaught errors and failed requests of a page. A failed request names the
+ * browser's reason: a page that navigates away aborts its downloads in progress (`net::ERR_ABORTED`).
+ */
 export function watchProblems(page: Page): string[] {
   const problems: string[] = [];
   page.on('console', (message) => {
@@ -16,7 +19,9 @@ export function watchProblems(page: Page): string[] {
     problems.push(`console ${message.type()}: ${message.text()}`);
   });
   page.on('pageerror', (error) => problems.push(`uncaught error: ${error.message}`));
-  page.on('requestfailed', (request) => problems.push(`request failed: ${request.url()}`));
+  page.on('requestfailed', (request) =>
+    problems.push(`request failed (${request.failure()?.errorText ?? 'unknown'}): ${request.url()}`),
+  );
   page.on('response', (response) => {
     if (response.status() >= 400) problems.push(`HTTP ${response.status()}: ${response.url()}`);
   });

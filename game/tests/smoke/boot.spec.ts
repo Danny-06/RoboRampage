@@ -16,6 +16,12 @@ test('boots with a 600x600 stage that fits the window, without errors', async ({
   const stage = page.locator('canvas#stage');
   await expect(stage).toBeVisible();
 
+  // A right click over the game opens no browser menu: the page cancels the event.
+  const menuCancelled = await stage.evaluate(
+    (canvas) => !canvas.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })),
+  );
+  expect(menuCancelled).toBe(true);
+
   // The drawing surface keeps the original stage size whatever the window size is.
   const surface = await stage.evaluate((canvas: HTMLCanvasElement) => [canvas.width, canvas.height]);
   expect(surface).toEqual([600, 600]);

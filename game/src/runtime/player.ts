@@ -34,6 +34,8 @@ export interface PlayerOptions {
   height: number;
   /** Background colour, RGB (the SWF's background). */
   background?: number;
+  /** Input only while the canvas has the focus (runtime/input.ts; the test level). */
+  requireFocus?: boolean;
 }
 
 export class Player {
@@ -42,6 +44,11 @@ export class Player {
   fps = 0;
   /** Called after each animation frame that rendered (the development overlay). */
   onRender: (() => void) | null = null;
+  /**
+   * Game time per real time; 1 everywhere but the test level's speed control. At most MAX_CATCH_UP ticks run per
+   * animation frame, so above that many times 60 frames a second the game runs slower than asked.
+   */
+  timeScale = 1;
   private running = false;
   private rafId = 0;
   private last = -1;
@@ -73,7 +80,9 @@ export class Player {
     });
     setRenderer(renderer);
     const p = new Player(o.canvas, renderer, o.width, o.height);
-    p.detachInput = attachInput(o.canvas, () => ({ width: o.width, height: o.height }));
+    p.detachInput = attachInput(o.canvas, () => ({ width: o.width, height: o.height }), {
+      requireFocus: o.requireFocus,
+    });
     return p;
   }
 
@@ -103,7 +112,7 @@ export class Player {
         this.last = now;
         this.fpsSince = now;
       }
-      this.owed += now - this.last;
+      this.owed += (now - this.last) * this.timeScale;
       this.last = now;
       let ran = 0;
       while (this.owed >= MS_PER_TICK - 0.5 && ran < MAX_CATCH_UP) {
@@ -125,6 +134,11 @@ export class Player {
       }
     };
     this.rafId = requestAnimationFrame(frame);
+  }
+
+  /** Whether start() is in effect (the test level's freeze). */
+  get isRunning(): boolean {
+    return this.running;
   }
 
   stop(): void {

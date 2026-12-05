@@ -211,6 +211,9 @@ The game uses two local SharedObjects, with names that differ only in case:
   `roborampage:highscores`, a JSON array of `{ score, name, date }` (height in feet as the game passes it, an
   optional name, an ISO 8601 date), best first, at most 100; `roborampage:highscore-name` holds the last name
   typed. Both are apart from the `roboRampage` shared object.
+- The page's settings (`docs/deviations.md` DV8) are under `roborampage:settings`: `{ hideMiniclip, cheats }`, two
+  booleans. A game started with `cheats` on, or on the test level, writes no high score and no
+  `playerHighscore`.
 
 ## 3. Awards (`AwardsManager`)
 

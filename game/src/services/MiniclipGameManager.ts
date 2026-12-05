@@ -13,6 +13,7 @@ import { EventDispatcher } from '../flash/events/EventDispatcher';
 import { queueForTick } from '../runtime/later';
 import { AwardsEvent, GameManagerEvent, HighscoreEvent } from './events';
 import { showHighscoreBox } from './highscoreBox';
+import { scoresOffReason } from '../extras/settings';
 
 export class GameServices extends EventDispatcher {
   validateLocation(): boolean {
@@ -24,15 +25,18 @@ export class GameServices extends EventDispatcher {
   }
 
   saveHighscore(param1: number, _param2 = 0): void {
-    this.openBox(param1);
+    // DV8: a game played in cheat mode, or on the test level, saves no score; the table shows, with why.
+    const off = scoresOffReason();
+    if (off) this.openBox(null, `NO SCORE SAVED: ${off === 'cheats' ? 'CHEATS WERE ON' : 'TEST LEVEL'}`);
+    else this.openBox(param1);
   }
 
-  private openBox(score: number | null): void {
+  private openBox(score: number | null, notice?: string): void {
     const closed = () =>
       queueForTick(() => this.dispatchEvent(new HighscoreEvent(HighscoreEvent.CLOSE)), 'highscores');
     // Without a page (unit tests) there is nothing to show: the box closes at once.
     if (typeof document === 'undefined') closed();
-    else showHighscoreBox(score, { onClose: closed });
+    else showHighscoreBox(score, { onClose: closed, notice });
   }
 
   giveAward(param1: number): void {

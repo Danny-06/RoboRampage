@@ -952,6 +952,91 @@ tests, 2 smoke tests.
     die in 29 steps; the rays go back to one ray into the air, and releasing the button or switching weapons
     removes them; ammunition 500 a level, used while firing. No errors, no stubs. Not checked: the look against
     the reference, the ray's grow-in animation between enemies, and the sounds.
+- **A test level, on your word (5 December):** `game/test-level.html` (`docs/test-level.md`), the game with a
+  debug panel: start a game with waves off and god mode, pause, freeze and step frames, game speed, game over,
+  the high-score boxes, next wave, destroy all enemies, remove debris, full energy, endless ammunition, weapon
+  upgrades and selection, spawning each enemy (level, side, count, drone cargo, junk kind, boss weapons) and each
+  pick-up, awards and their voices, every sound, on-screen messages, the original's physics view
+  (`GameWrapper.initDebugDraw`, compiled in but switched off) and hiding the HUD, with live counts of the actors
+  and the errors. The game's own code is unchanged; the game page and the test level now both start the game
+  through `src/boot.ts`, and the player has a speed factor. A smoke test starts a game from the panel and spawns
+  each enemy (`tests/smoke/test-level.spec.ts`).
+  - **Checked with sound off** in a separate tab: every control above, each with the result it names. No errors
+    came up, and the high scores were left as they were.
+  - **Two limits found:** a Start game click before the menu shows is lost, so the button waits for the menu. A
+    DroneBopper spawned without cargo fails when it drops it, so the panel always gives it one.
+  - **Found on your first use (5 December):** the frame-rate line and the volume control covered the stage (now
+    in a bar above the panel); the title music went on in the game, because with waves off wave 1's sound item,
+    which starts the game music, never plays (the panel now asks for it); and RoboMe could not move after god
+    mode was ticked, because the focused checkbox kept the arrow keys (checkboxes and lists now give the keys
+    back). Checked with sound off: the stage is clear, GameTheme01 is the only music playing after Start game,
+    and RoboMe moves both ways with god mode on, off and on again.
+  - **A nicer panel, on your word (5 December):** a dark theme with cards for the sections, a status light in a
+    sticky header, labelled rows, switches for the checkboxes, a highlighted speed, red buttons for the
+    destructive actions, an energy bar, level pips per weapon with the one in hand marked, and the awards in
+    columns. Only the page's look changed; every control does what it did. Checked with sound off, narrow and
+    wide: the layout, the pips, the bar and the held weapon after upgrades, and the drone, junk and boss options
+    showing only for their kind.
+  - **Found on your second use (5 December):**
+    - A boss spawned at a side stayed out of view. The game's waves drop it in the middle (x 0.5); at a wall it
+      lands outside the cage and walks away. The panel now drops it in the middle, or a little inside the walls.
+    - The subtitle field showed nothing: the HUD has one line, which shows the title (the subtitle only without a
+      title), as in the original. The field is gone, with a note.
+    - Weapon and Upgrade pick-ups: explained in the docs (level 1, or one level up).
+  - **On your word (5 December):**
+    - The test level takes input only while the stage has the focus. The click that gives it the focus does not
+      fire, and held keys are let go when it goes. This is an input-layer option that only the test level sets.
+    - An infinite jetpack switch, which uses the jetpack's own top-up.
+    - A smoke test checks both: Up does nothing before a click on the stage and burns fuel after it, and the fuel
+      stays at 100 % with the switch on. Boss positions were checked with sound off in a separate tab: from the
+      middle, left and right it stays inside the cage.
+  - **Stuck under junk, found on your third use (5 December):** reproduced with sound off by breaking 24 junk
+    robots over RoboMe. The terrain does not merge debris over him (protectActor), so loose pieces pinned him,
+    and pieces merged on both sides walled him into a pit 6 m deep: he could not walk, and a jump wedged him.
+    The game is unchanged. A **keep RoboMe free** switch (on at first) and a **Free RoboMe** button remove debris
+    lying on him for 2 s and fill a pit he cannot leave up to its lower rim. With the switch on, he walked 4 m
+    each way through the same pile-up, and again after a second one. With it off he was stuck, and the button
+    freed him. A unit test checks the pit rule.
+  - **Spawn level, on your word (5 December):** the level box went from 0 to 10. The game uses 1 to 5 (0 means
+    the kind is left out, and reload times reach nothing at 7 or 8). The boss reads its level divided by 10, so
+    every panel boss had strength 1. The box is now a list from 1 to 5: a strength for the boss (sent times 10),
+    the cargo's level for a drone, and hidden for junk. Checked with sound off: each kind got the aggressiveness
+    chosen, and a drone's InsaneSaw landed at the cargo level.
+  - **Menu, settings and cheats, on your word (5 December):** `docs/deviations.md` DV7 and DV8.
+    - The menu's DOWNLOAD WALLPAPERS and PLAY MORE GAMES are hidden. DEBUG LEVEL (NORMAL GAME on the test level)
+      and SETTINGS take their places.
+    - The settings box has "Hide MINICLIP logo in game" and "Cheat mode".
+    - In cheat mode, a CHEATS button in the game opens a small menu: god mode, endless ammo and infinite jetpack,
+      plus fill health and max weapons (added on your word the same day, when you also asked for smaller, cleaner
+      boxes).
+    - A "CHEATS ON · NO SCORES" badge shows on the menu and in the game.
+    - Games started in cheat mode, and all games on the test level, save no high score and no record height. The
+      table shows why.
+    - **Code:** in `game/src/extras/`. The test level's helpers moved there from `game/src/testlevel/game.ts`.
+    - **Checked with sound off in a tab of my own:** the buttons, the box and the hidden logo; the cheat menu
+      pausing and resuming; god mode stopping a hit; max weapons (all at level 4) and fill health. Game over in
+      cheat mode showed the table with the notice and changed nothing in storage.
+    - **Smoke tests:** three new ones. They check the links both ways, cheat mode kept after a reload, the CHEATS
+      menu in a game, and no score from the test level.
+    - **Found on your use (5 December):** the Max weapons button ran past the menu's right edge, and resuming
+      from the PAUSED screen left the menu open. The buttons now shrink to fit, and the menu closes when the game
+      resumes. The smoke test checks both: no label outside its button or the menu, and a click on the PAUSED
+      screen closes it.
+  - **Frame rate and volume, a new look (5 December):** both are rounded, translucent chips at the top corners
+    (`game/src/runtime/chips.ts`). The frame rate has a dot (green at full speed, amber when frames drop, red at
+    half speed or less) and bold values, and errors turn red. The volume has a speaker icon that follows the level
+    and an amber slider. On the test level they sit plainly in the side bar. Checked on both pages. The tick count
+    was then dropped from the chip on your word; errors keep their tick stamps, and the test level's header still
+    shows it.
+  - **Enemy health and level, on your word (5 December):** a View switch on the test level draws a health bar over
+    each enemy. It shows the enemy's level (the boss's strength) and its health out of its kind's starting health.
+    Checked with sound off: the boss, blimp, saw and CrazyGun each showed the level spawned, and damage showed in
+    the bar's length and colour. The boss's label stays on the stage below the HUD. The test-level smoke test turns
+    it on and expects labels.
+  - **No right-click menu, on your word (5 December):** `docs/deviations.md` DV9. The boot smoke test checks that
+    the stage cancels the menu.
+  - **Not checked:** Freeze and Speed with the page in front (the test tab was in the background and was ticked
+    by hand), and the panel in browsers other than Chromium.
 - **Not verified yet:** feel against the reference (speed, jump height, fire rate, camera), which is the gate;
   sound played aloud; any browser but Chromium.
 

@@ -5,7 +5,9 @@
 // keys the game reads (letters, digits, arrows, space, shift, control, delete, page down), with `code` as a
 // fallback. Held keys repeat their keyDown, as in Flash. Keys the game uses are kept from scrolling the page.
 // Pointer: positions in stage pixels (the canvas may be scaled by CSS); a release outside the canvas still ends
-// a press that started on it.
+// a press that started on it. A right click opens no browser menu over the canvas.
+// Focus (an option, the test level's): the game takes no input while the canvas does not have the focus, and the
+// click that gives it the focus is not passed on. Keys and a press held when the focus goes are released then.
 import { KeyboardEvent as FlashKeyboardEvent } from '../flash/events/KeyboardEvent';
 import type { Stage } from '../flash/display/Stage';
 import { unlockAudio } from './audio/audio';
@@ -46,26 +48,49 @@ export function flashCharCode(e: Pick<KeyboardEvent, 'key'>): number {
   return e.key.length === 1 ? e.key.charCodeAt(0) : e.key === 'Enter' ? 13 : 0;
 }
 
+export interface InputOptions {
+  /**
+   * Input reaches the game only while the canvas has the focus (and the page has it): a click on the canvas gives
+   * it the focus and goes no further. The canvas says which in `data-focused`.
+   */
+  requireFocus?: boolean;
+}
+
 /** Starts listening on the canvas and the window. Returns a function that stops it. */
 export function attachInput(
   canvas: HTMLCanvasElement,
   stageSize: () => { width: number; height: number },
+  options: InputOptions = {},
 ): () => void {
   const toStage = (e: MouseEvent) => {
     const r = canvas.getBoundingClientRect();
     const { width, height } = stageSize();
     return { x: ((e.clientX - r.left) * width) / r.width, y: ((e.clientY - r.top) * height) / r.height };
   };
+  const requireFocus = options.requireFocus ?? false;
+  const focused = () => !requireFocus || (document.activeElement === canvas && document.hasFocus());
   let pressed = false;
+  let lastPointer = { x: 0, y: 0 };
+  /** Keys down, by Flash keyCode: released if the focus goes while they are held. */
+  const held = new Map<number, { char: number; shiftKey: boolean; ctrlKey: boolean; altKey: boolean }>();
   const onMove = (e: PointerEvent) => {
+    if (!focused()) return;
     const p = toStage(e);
+    lastPointer = p;
     queue.push((s) => s._pointerMove(p.x, p.y));
   };
   const onDown = (e: PointerEvent) => {
     if (e.button !== 0) return;
     unlockAudio();
+    if (!focused()) {
+      // This click only gives the game the focus.
+      canvas.focus();
+      e.preventDefault();
+      return;
+    }
     pressed = true;
     const p = toStage(e);
+    lastPointer = p;
     queue.push((s) => s._pointerDown(p.x, p.y));
     e.preventDefault();
   };
@@ -79,6 +104,7 @@ export function attachInput(
   // pixels, lines or pages depending on device and settings, so only the direction is taken: every wheel event
   // becomes one Flash event of delta +3 or -3. The game reads only the sign (MouseScrollDispatcher).
   const onWheel = (e: WheelEvent) => {
+    if (!focused()) return;
     e.preventDefault();
     if (e.deltaY === 0) return;
     const delta = e.deltaY < 0 ? 3 : -3;
@@ -86,14 +112,46 @@ export function attachInput(
     queue.push((s) => s._pointerWheel(p.x, p.y, delta));
   };
   const onKey = (e: KeyboardEvent) => {
+    if (!focused()) return;
     unlockAudio();
     const code = flashKeyCode(e);
     if (KEEP.has(code)) e.preventDefault();
     const type = e.type === 'keydown' ? FlashKeyboardEvent.KEY_DOWN : FlashKeyboardEvent.KEY_UP;
     const char = flashCharCode(e);
     const { shiftKey, ctrlKey, altKey } = e;
+    if (type === FlashKeyboardEvent.KEY_DOWN) held.set(code, { char, shiftKey, ctrlKey, altKey });
+    else held.delete(code);
     queue.push((s) => s._key(type, code, char, shiftKey, ctrlKey, altKey));
   };
+  // When the focus goes, what is held is let go, so RoboMe does not keep running or firing.
+  let wasFocused = focused();
+  const onFocusChange = () => {
+    const now = focused();
+    canvas.dataset.focused = String(now);
+    if (now === wasFocused) return;
+    wasFocused = now;
+    if (now) return;
+    for (const [code, k] of held) {
+      queue.push((s) => s._key(FlashKeyboardEvent.KEY_UP, code, k.char, k.shiftKey, k.ctrlKey, k.altKey));
+    }
+    held.clear();
+    if (pressed) {
+      pressed = false;
+      const p = lastPointer;
+      queue.push((s) => s._pointerUp(p.x, p.y));
+    }
+  };
+  if (requireFocus) {
+    if (canvas.tabIndex < 0) canvas.tabIndex = 0;
+    canvas.dataset.focused = String(wasFocused);
+    canvas.addEventListener('focus', onFocusChange);
+    canvas.addEventListener('blur', onFocusChange);
+    window.addEventListener('focus', onFocusChange);
+    window.addEventListener('blur', onFocusChange);
+  }
+  // No browser menu on a right click over the game (the Flash player showed its own short menu there).
+  const onContextMenu = (e: Event) => e.preventDefault();
+  canvas.addEventListener('contextmenu', onContextMenu);
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerdown', onDown);
   canvas.addEventListener('wheel', onWheel, { passive: false });
@@ -101,12 +159,17 @@ export function attachInput(
   window.addEventListener('keydown', onKey);
   window.addEventListener('keyup', onKey);
   return () => {
+    canvas.removeEventListener('contextmenu', onContextMenu);
     canvas.removeEventListener('pointermove', onMove);
     canvas.removeEventListener('pointerdown', onDown);
     canvas.removeEventListener('wheel', onWheel);
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('keydown', onKey);
     window.removeEventListener('keyup', onKey);
+    canvas.removeEventListener('focus', onFocusChange);
+    canvas.removeEventListener('blur', onFocusChange);
+    window.removeEventListener('focus', onFocusChange);
+    window.removeEventListener('blur', onFocusChange);
   };
 }
 

@@ -320,6 +320,15 @@ A copy is in `reference/projector/RoboRampage-after-play-01.sol`.
 - the high-score screen and the pause screen;
 - a second game, which would show the record message and DV1's case (a score below the saved one).
 
+## Playing the original (5 December 2026)
+
+`play-original.cmd` at the project root starts the projector with
+`original\site\games\robo-rampage\es\roborampage_original.swf`, the one copy the trust file covers. It checks for
+the projector, the SWF and the trust file first, and says which is missing. Any other copy of the SWF, and
+`gameloader.swf` (the portal's loader), stays on a black screen, as in the second run. After game over the game waits
+on "PREPARING"; close the window and start again. The side effects are those of the runs above: `settings.sol`, the
+save file, and a recent-files entry in the registry. The firewall rule keeps the projector offline.
+
 ## Routes that remain (each needs your word)
 
 1. **Your Flash Player projector** (PLAN.md question 5). A projector reports `"StandAlone"`, so `Main.init` skips

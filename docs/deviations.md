@@ -89,3 +89,63 @@ with the reason and who decided it.
   in the box stay out of the game.
 - **Effect:** after game over and from the menu, the game goes on as with the portal's box. The look of the box is
   new: there is no reference for it.
+
+## DV7. DEBUG LEVEL and SETTINGS in place of the portal buttons
+
+- **Decided:** asked for by the owner, 5 December 2026 ("Remove the buttons download wallpapers and play more
+  games", add "Debug Level" and a settings button).
+- **Original:** the main menu has DOWNLOAD WALLPAPERS (a zip on miniclip.com) and PLAY MORE GAMES (miniclip.com),
+  next to HIGH SCORES. In the port they opened nothing (`navigateToURL` is a stub).
+- **Port:** both are hidden (their art is in the SWF with the text drawn in, so they are made invisible, which also
+  takes them out of the hit test). In their places, page HTML over the stage, styled like the menu's camouflage
+  buttons: DEBUG LEVEL opens the test level (`test-level.html`, `docs/test-level.md`), and SETTINGS opens the
+  settings box (DV8). On the test level the first button is NORMAL GAME and goes back; the panel's header has a
+  "Normal game" link too. The menu's own code is unchanged: `game/src/extras/extras.ts` does this after each
+  frame while the menu shows.
+- **Effect:** the menu has the same number of buttons in the same places. The new ones are page HTML and look
+  close to the art, not identical.
+
+## DV8. Settings and cheat mode; no scores from cheat games or the test level
+
+- **Decided:** asked for by the owner, 5 December 2026: a setting to hide the MINICLIP text during play, and
+  cheats (god mode, infinite ammunition, jetpack; then filling health and the top weapon level) behind a button
+  in the game. The game must say that the mode is on, and games with cheats must not register scores.
+- **Original:** no settings and no cheats. The MINICLIP logo (the top layer's `miniclip`) is on the stage on the
+  menus and in the game.
+- **Port:** `game/src/extras/`:
+  - **Settings box:** SETTINGS on the menu. It has two switches, kept in the browser's local storage under
+    `roborampage:settings` (`{ hideMiniclip, cheats }`, `settings.ts`):
+    - "Hide MINICLIP logo in game" hides the logo while a game is in progress; the menus keep it.
+    - "Cheat mode".
+  - **In a game started in cheat mode:**
+    - A CHEATS button sits left of the pause button. It opens a small menu and pauses the game with the game's own
+      pause; closing it resumes, and the game's own resume (a click on its PAUSED
+      screen, the pause button) closes it.
+    - The menu has three switches: god mode (RoboMe takes no damage), endless ammunition, and an infinite
+      jetpack.
+    - It has two actions: fill health, and every weapon to level 4 (through the guns' own `upgradeToLevel`,
+      with one message instead of a voice per step).
+    - The switches hold from game to game for the visit, and are applied after every frame (`cheats.ts`, shared
+      with the test level's panel).
+  - **The badge:** "CHEATS ON · NO SCORES" shows under the energy bar while cheat mode is on, on the menu and in
+    the game.
+  - **Test level badge:** on the test level, "TEST LEVEL · NO SCORES" shows during a game.
+  - **Scores:** whether a game saves scores is fixed when it starts. A game started in cheat mode, or any game
+    on the test level, saves none:
+    - `GameServices.saveHighscore` shows the table only, with "NO SCORE SAVED" and the reason, and no name field.
+    - `GameWrapper.finishGame` does not write the record height to the `roboRampage` shared object (marked DV8
+      in the file).
+    - The test level's "Save-score box" button still opens the save box, as a test of the box.
+- **Effect:** with cheat mode off, the game plays and scores as before; the only visible change is the two menu
+  buttons (DV7). The look of the new boxes is new: there is no reference for it.
+
+## DV9. No browser menu on a right click over the game
+
+- **Decided:** asked for by the owner, 5 December 2026 ("Dont allow context menu in game").
+- **Original:** a right click over a Flash game opens the Flash player's own short menu (zoom, quality, settings,
+  about); the game does not change it.
+- **Port:** a right click over the stage, and over the page's buttons and boxes laid on it (DV7, DV8), opens no
+  menu: the page cancels the browser's `contextmenu` event (`game/src/runtime/input.ts`,
+  `game/src/extras/extras.ts`). The game gets no right-click events, as in the original. The high-score box keeps
+  the browser's menu, so a name can be pasted.
+- **Effect:** none on play. The Flash player's menu items had no counterpart in the port anyway.

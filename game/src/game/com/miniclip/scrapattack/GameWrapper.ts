@@ -52,6 +52,7 @@ import { Shaker } from './utils/Shaker';
 import { WaveCreator } from './utils/WaveCreator';
 import { WaveManager } from './utils/WaveManager';
 import type { YoMeLoader } from './utils/YoMeLoader';
+import { scoresOffReason } from '../../../../extras/settings';
 
 export class GameWrapper extends Sprite {
   private _robotFactory: RobotFactory | null;
@@ -599,8 +600,11 @@ export class GameWrapper extends Sprite {
     this.removeEventListener(Event.ENTER_FRAME, this.handleEnterFrame);
     InputManager.disable();
     this.unHookStageEvents();
-    this._sharedObject!.data.playerHighscore = this._playerScore;
-    this._sharedObject!.flush();
+    // DV8 (docs/deviations.md): a game played in cheat mode or on the test level keeps no record height.
+    if (scoresOffReason() == null) {
+      this._sharedObject!.data.playerHighscore = this._playerScore;
+      this._sharedObject!.flush();
+    }
     this.dispatchEvent(new Event(Event.COMPLETE));
   }
 

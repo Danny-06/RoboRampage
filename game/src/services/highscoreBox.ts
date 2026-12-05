@@ -31,6 +31,8 @@ export interface HighscoreBoxOptions {
   onClose: () => void;
   /** Where the box goes; the page's canvas is found by id `stage` when left out. */
   canvas?: HTMLElement | null;
+  /** A line under the title (DV8: why a game saved no score). */
+  notice?: string;
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -131,7 +133,13 @@ export function showHighscoreBox(score: number | null, options: HighscoreBoxOpti
     alignItems: 'center',
     gap: '12px',
   });
-  panel.append(title, body);
+  panel.append(title);
+  if (options.notice) {
+    const notice = el('div', { font: `18px ${FONT}`, color: '#ff8a5a', textAlign: 'center' }, options.notice);
+    notice.dataset.notice = 'true';
+    panel.append(notice);
+  }
+  panel.append(body);
   layer.append(panel);
 
   // Keys and clicks in the box are the box's: the game listens on the window.
