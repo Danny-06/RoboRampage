@@ -205,7 +205,8 @@ The game uses two local SharedObjects, with names that differ only in case:
 - `GameWrapper.showGameOverSequence` passes "is this a new record" to `GameOverSequence`.
 - Quirk: `GameWrapper.finishGame` writes `playerHighscore = playerScore` even when the score is lower than the stored
   record. The record therefore holds the last game's score, while "NEW HEIGHT RECORD!" compares against it. The
-  owner decided to fix this in the port: `docs/deviations.md` DV1.
+  owner decided to fix this in the port: `docs/deviations.md` DV1. In the port's code since 5 December 2026: the record
+  is written only when nothing is saved yet or the new height is higher.
 - Online high scores go through the portal (`ScreenContainer.saveHighscore`, `services.saveHighscore` and
   `showHighscores`). The port keeps them in the browser instead (`docs/deviations.md` DV6): local storage key
   `roborampage:highscores`, a JSON array of `{ score, name, date }` (height in feet as the game passes it, an

@@ -13,8 +13,8 @@ from a read-only inventory of the SWF files; what Phase 1 measured is under Phas
 | 2 | Understand the game, decide the stack | Gate passed 3 December 2026: you confirmed the architecture notes, the port map and the stack (`docs/decisions.md` D1). Step 1, the reference run: blocked in Ruffle by the portal, but the original runs in your Flash projector once its folder is trusted; first captures in `reference/projector/` (`docs/reference-run.md`). Results under Phase 2 in section 7 |
 | 3 | Asset pipeline | Gate passed 3 December 2026 (results under Phase 3 in section 7, details in `docs/asset-pipeline.md`) |
 | 4 | Runtime foundation | Gate passed 3 December 2026: unit tests green, test page `game/asset-test.html` played (results under Phase 4 in section 7) |
-| 5 | Vertical slice (first playable) | Started 3 December 2026 |
-| 6 | Port the rest | Not started |
+| 5 | Vertical slice (first playable) | Built 3 December 2026; gate open (your feel comparison against the reference). Phase 6 started on your word with it open |
+| 6 | Port the rest | Started 5 December 2026 on your word. All 307 classes to port are ported; the work is the second-pass review in batches (results under Phase 6 in section 7) |
 | 7 | Portal replacements and screens | Not started |
 | 8 | Parity QA and hardening | Not started |
 | 9 | Package | Not started |
@@ -1048,6 +1048,70 @@ For every class: port, check against its trap census, run `npm run check`, run t
 second-pass review against the AS3, update the port map, commit.
 
 **Gate per batch:** every class at "reviewed", a play-through of the feature, no unexplained lint findings.
+
+**Started 5 December 2026, on your word ("Commit and start phase 6"), with Phase 5's gate still open** (your
+comparison of feel against the reference). The work committed before it is `fbd1ce8`.
+
+- **Where it starts:** the code is already ported. Of the 309 classes to port, 307 have their TypeScript file.
+  The other two (`HUD_font0` and its base class `FontAsset`) are an embedded font that the asset library makes
+  when the SWF loads, so they count as replaced. So this phase is the second pass: every class read beside the
+  original with its trap census (section 8, rule 6), and each feature played.
+- **Progress record:** `tools/port_status.py` writes the `status` column of `docs/port-map.csv`:
+  - `ported`, `todo`, `replaced` or `dropped`, worked out from the files;
+  - `reviewed` or `verified` from `docs/port-reviews.csv`, which keeps the reviews apart from the map, since
+    re-running the census would reset the map.
+  - It also corrects the census's targets for the `fl` classes (`game/src/fl/fl/` to `game/src/fl/`).
+  - `--check` fails when the map is out of date.
+- **Structural parity lint** (section 8, rule 7): `tools/parity_lint.py` writes
+  `reports/parity/parity-lint.md` and `.json`. Per class, it lists the numbers, strings and member names of the
+  decompiled original that the TypeScript lacks, and the other way round. It skips the original's `package` and
+  `import` lines, and 0 and 1.
+  - **First run:** 307 classes compared, 27 with something missing. Every one is explained:
+    - left out on purpose: the page scripts (DV4), and the stubs `YoMeLoader` and debug draw;
+    - the clock (DV2): `getTime` became the game clock;
+    - renames for traps 21 and 23: `_radius`, `_velocity`, `_elapsed`;
+    - object keys the original writes in quotes;
+    - the SWF header's values in `Main`;
+    - unused locals: `HUD.redraw`, `WaveCreator`'s `_loc10_ = 20`;
+    - a static list built with a literal (`SmokeEmitter`);
+    - `substr` written as `slice` (`Statistics`);
+    - an empty `if` (`SpriteController`).
+  - So no real mistake was found at class level. The lint compares sets per class, not per method, so a value
+    in the wrong method does not show.
+- **Batches:** the five subsystems named above first, then the rest by package:
+  1. bonuses: 5 classes;
+  2. particles and effects: 19 classes in `particles`, and the effects of `rendering`;
+  3. the wave system: `gameutils.waves`, `WaveManager`, `WaveCreator`, `WaveFlags`;
+  4. awards: `AwardsManager`;
+  5. statistics: `Statistics`;
+  6. and on: actors by kind, the gadgets, sound, rendering, the HUD, the screens and menus, the box2dgame and
+     terraingame bases, the library code.
+- **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
+  `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
+  - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
+    `preSuper` (trap 20). In `HealthBonusCommand` the order cannot be seen.
+  - The `int` and `uint` parameters are coerced (trap 1). `BonusActor`'s own `_radius` has a name of its own
+    (trap 23).
+  - Played with sound off on the test level, with no errors:
+    - a health pack took energy from 1500 to 5000, with "ENERGY RESTORED";
+    - the weapon pick-up gave the flamethrower at level 1 and selected it, with no message, as in the
+      original;
+    - the upgrade raised it to level 2, with "Flamethrower upgrade";
+    - a weapon pick-up for a weapon already owned changed nothing.
+- **Fixed on your word (5 December):**
+  - **DV1 in the code:** `GameWrapper.finishGame` writes the record only when nothing is saved yet or the height is
+    higher (inside DV8's check).
+    - Checked in memory, with the real record put back and the save caught by a counter: saved 500 and game 100
+      kept 500; saved 50 and game 100 gave 100; nothing saved gave 100; a cheat game kept 50.
+  - **Cheat games and the record:** a cheat or test-level game that passed the stored record mid-play still saved
+    it. Now `setPlayerScore` neither saves nor announces a record in such a game, and the game-over screen shows
+    none (DV8).
+    - Checked in memory with the real value put back: in a test-level game, passing a low record gave no message
+      and changed nothing in memory or in storage.
+    - With scores on (the save replaced by a counter) it still gave "NEW HEIGHT RECORD!" and one save.
+  - **The test level's boss:** it has presets for the bosses the game sends: saw, bazooka and flamethrower at
+    strength 1, and later bosses with all five weapons. The first boss is the default, replacing the guns-only
+    one the game never sends. Spawns checked against the waves' weapon strings: `00001`, `00010`, `11111`.
 
 ### Phase 7: portal replacements and screens
 

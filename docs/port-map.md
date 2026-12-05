@@ -10,7 +10,9 @@ Each row holds:
 - its size, base class, dependency level and cycle group;
 - what it depends on, and how many classes use it;
 - its trap counts (PLAN.md section 9);
-- a `status` column for Phase 3, `not started` for every row now.
+- a `status` column. Since Phase 6 it is written by `tools/port_status.py`: `ported`, `todo`, `replaced` or
+  `dropped` from the files, and `reviewed` or `verified` from `docs/port-reviews.csv`, which keeps the review
+  records apart from the map. Run it again after the census is refreshed, since the census resets the column.
 
 ## What happens to the 572 classes
 

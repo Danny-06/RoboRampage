@@ -423,7 +423,13 @@ export class GameWrapper extends Sprite {
     if (this._playerScore > this._playerHighscore) {
       if (this._playerHighscore != 0) {
         const data = this._sharedObject!.data;
-        if (data.playerHighscore != null && this._playerScore > (data.playerHighscore as number)) {
+        // DV8 (docs/deviations.md): a game played in cheat mode or on the test level sets no record, so it neither
+        // saves one nor announces one.
+        if (
+          scoresOffReason() == null &&
+          data.playerHighscore != null &&
+          this._playerScore > (data.playerHighscore as number)
+        ) {
           if (!this._newHeightRecordPlayed) {
             this._soundManager!.play(ScrapAttackAudio.VOICE_NEW_HEIGHT_RECORD);
             this._world!.requestMessage(new TextMessage(2, 'NEW HEIGHT RECORD!', ''));
@@ -591,7 +597,11 @@ export class GameWrapper extends Sprite {
 
   private showGameOverSequence(): void {
     const data = this._sharedObject!.data;
-    const _loc1_ = data.playerHighscore != null && this._playerScore > (data.playerHighscore as number);
+    // DV8: no record flag on the game-over screen for a game that keeps no record.
+    const _loc1_ =
+      scoresOffReason() == null &&
+      data.playerHighscore != null &&
+      this._playerScore > (data.playerHighscore as number);
     this._gameOverSeq = new GameOverSequence(this, _loc1_);
   }
 
@@ -602,7 +612,12 @@ export class GameWrapper extends Sprite {
     this.unHookStageEvents();
     // DV8 (docs/deviations.md): a game played in cheat mode or on the test level keeps no record height.
     if (scoresOffReason() == null) {
-      this._sharedObject!.data.playerHighscore = this._playerScore;
+      const data = this._sharedObject!.data;
+      // DV1 (docs/deviations.md): the original writes every game's height here, also a lower one, so the record was
+      // the last game's height. It is written only when nothing is saved yet or the height is higher.
+      if (data.playerHighscore == null || this._playerScore > (data.playerHighscore as number)) {
+        data.playerHighscore = this._playerScore;
+      }
       this._sharedObject!.flush();
     }
     this.dispatchEvent(new Event(Event.COMPLETE));

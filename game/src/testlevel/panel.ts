@@ -46,6 +46,17 @@ const BOSS_WEAPONS: [string, number][] = [
   ['flame', 8],
   ['drops enemies', 16],
 ];
+/**
+ * The bosses the game sends (waves.json: `bossweapons` of its three boss waves, then WaveManager.createRandomWaveSet's
+ * '11111'), with the strength they get: the first three come at difficulty 5, 9 and 14, strength 1 (level / 10, at
+ * least 1). The later ones come from difficulty 28 on, strength 2 and up.
+ */
+const BOSS_PRESETS: { label: string; bits: number[]; strength: number | null }[] = [
+  { label: 'first boss: saw', bits: [1], strength: 1 },
+  { label: 'second boss: bazooka', bits: [2], strength: 1 },
+  { label: 'third boss: flamethrower', bits: [8], strength: 1 },
+  { label: 'later bosses: all five', bits: [1, 2, 4, 8, 16], strength: null },
+];
 const AWARDS = Object.entries(AwardsManager)
   .filter(([k, v]) => k.startsWith('AWARD_') && typeof v === 'number')
   .map(([k, v]) => [k.slice(6).toLowerCase().replace(/_/g, ' '), v as number] as const);
@@ -391,13 +402,40 @@ export class TestPanel {
     const cargoRow = labelled(spawn, 'Drone', cargo);
     const junk = select(JUNK_TYPES);
     const junkRow = labelled(spawn, 'Junk', junk);
-    const bossBits = new Set<number>([4]);
-    const bossRow = labelled(spawn, 'Boss');
+    // The weapons start as the first boss's (a saw). A guns-only boss, the old default, is one the game never
+    // sends, and it only drifts, which made standing on it far easier than in play.
+    const bossBits = new Set<number>(BOSS_PRESETS[0].bits);
+    const preset = select([
+      ...BOSS_PRESETS.map((b, i) => [b.label, String(i)] as const),
+      ['custom', 'custom'] as const,
+    ]);
+    const bossRow = labelled(spawn, 'Boss', preset);
+    const bossInputs = new Map<number, HTMLInputElement>();
     for (const [name, bit] of BOSS_WEAPONS) {
-      bossRow.append(
-        checkbox(name, (on) => (on ? bossBits.add(bit) : bossBits.delete(bit)), bossBits.has(bit)),
+      const box = checkbox(
+        name,
+        (on) => {
+          if (on) bossBits.add(bit);
+          else bossBits.delete(bit);
+          // A preset whose weapons these are, or custom.
+          const same = BOSS_PRESETS.findIndex(
+            (b) => b.bits.length === bossBits.size && b.bits.every((x) => bossBits.has(x)),
+          );
+          preset.value = same < 0 ? 'custom' : String(same);
+        },
+        bossBits.has(bit),
       );
+      bossInputs.set(bit, box.querySelector('input')!);
+      bossRow.append(box);
     }
+    preset.addEventListener('change', () => {
+      const chosen = BOSS_PRESETS[Number(preset.value)];
+      if (!chosen) return;
+      bossBits.clear();
+      for (const bit of chosen.bits) bossBits.add(bit);
+      for (const [bit, input] of bossInputs) input.checked = bossBits.has(bit);
+      if (chosen.strength != null) level.value = String(chosen.strength);
+    });
     const showOptions = () => {
       // The boss comes in the middle unless a side is chosen (see Spawn below).
       side.options[0].text = kind.value === ActorIDs.BOSS ? 'middle' : 'random side';

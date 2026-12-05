@@ -17,8 +17,14 @@ with the reason and who decided it.
   - the voice line and message;
   - the game-over flag;
   - the first game's save.
-- **Where:** `GameWrapper.finishGame`, one condition. Mark the line in the ported file with a comment that names
-  DV1.
+- **Where:** `GameWrapper.finishGame`, one condition, marked DV1 in the file. **In the code since 5 December 2026**
+  (decided on 3 December, but the code had kept the original's write until then). It sits inside DV8's check, so a
+  game that saves no scores writes no record at all.
+- **Checked** (5 December, in memory, with the real record put back and the save replaced by a counter):
+  - saved 500, game 100: stays 500;
+  - saved 50, game 100: 100;
+  - nothing saved, game 100: 100;
+  - a cheat game, saved 50, game 100: stays 50.
 - **Parity tests:** a test that compares with the original's saved data (PLAN.md 4.8) must expect this
   difference after a game that scores below the record.
 
@@ -135,6 +141,9 @@ with the reason and who decided it.
     - `GameServices.saveHighscore` shows the table only, with "NO SCORE SAVED" and the reason, and no name field.
     - `GameWrapper.finishGame` does not write the record height to the `roboRampage` shared object (marked DV8
       in the file).
+    - During play, `GameWrapper.setPlayerScore` neither writes the record nor announces "NEW HEIGHT RECORD!", and
+      the game-over screen shows no record (marked DV8 in the file). Fixed 5 December: before that, a cheat game
+      that passed the stored record mid-play still saved it.
     - The test level's "Save-score box" button still opens the save box, as a test of the box.
 - **Effect:** with cheat mode off, the game plays and scores as before; the only visible change is the two menu
   buttons (DV7). The look of the new boxes is new: there is no reference for it.
