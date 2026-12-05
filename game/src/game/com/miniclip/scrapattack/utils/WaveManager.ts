@@ -1,8 +1,6 @@
 // com.miniclip.scrapattack.utils.WaveManager
 //
-// Phase 5 slice: addBoss reports through stub() and returns null
-// (spawnWaveItem skips a null actor, as when the original has no terrain or hero yet). A wave that requires the
-// boss therefore never finishes until it is ported. addJunk reads the terrain's lowest elevation and drops the
+// addJunk reads the terrain's lowest elevation and drops the
 // value, as the original does: the getter also finds the lowest point, which it reads next.
 // The wave file's `details` objects are untyped: `x is Number` is a typeof test, `bonus is Object` is true for any
 // value but null and undefined. `_requiredActors`, a Dictionary keyed by actor, is a Map.
@@ -13,7 +11,6 @@ import { Event } from '../../../../../flash/events/Event';
 import { EventDispatcher } from '../../../../../flash/events/EventDispatcher';
 import { Point } from '../../../../../flash/geom/Point';
 import type { Rectangle } from '../../../../../flash/geom/Rectangle';
-import { stub } from '../../../../../runtime/stub';
 import type { Actor } from '../../box2dgame/actors/Actor';
 import { BaseActor } from '../../box2dgame/actors/BaseActor';
 import { Projectile } from '../../box2dgame/actors/Projectile';
@@ -30,11 +27,11 @@ import { WaveTypes } from '../../gameutils/waves/WaveTypes';
 import type { TerrainActor } from '../../terraingame/actors/TerrainActor';
 import { ActorIDs } from '../actors/ActorIDs';
 import type { BonusActor } from '../actors/BonusActor';
-import type { BaseRobot } from '../actors/BaseRobot';
 import type { CageActor } from '../actors/CageActor';
 import { Debris } from '../actors/Debris';
 import { EnemyRobot } from '../actors/EnemyRobot';
 import type { Blimp } from '../actors/blimps/Blimp';
+import type { BossActor } from '../actors/bosses/BossActor';
 import type { CrazyGun } from '../actors/crazygun/CrazyGun';
 import type { DroneBopperActor } from '../actors/dronebopper/DroneBopperActor';
 import type { InsaneSaw } from '../actors/insanesaw/InsaneSaw';
@@ -42,6 +39,7 @@ import type { JunkRobot } from '../actors/junk/JunkRobot';
 import type { RoboMe } from '../actors/robome/RoboMe';
 import type { HUD } from '../hud/HUD';
 import type { RobotFactory } from './RobotFactory';
+import { NumberUtils } from './NumberUtils';
 import type { WaveCreator } from './WaveCreator';
 import { WaveFlags } from './WaveFlags';
 
@@ -442,13 +440,24 @@ export class WaveManager extends EventDispatcher {
   }
 
   private addBoss(
-    _param1: number,
-    _param2: string,
-    _param3: number,
-    _param4: Actor | null = null,
-  ): BaseRobot | null {
-    stub('WaveManager.addBoss');
-    return null;
+    param1: number,
+    param2: string,
+    param3: number,
+    param4: Actor | null = null,
+  ): BossActor | null {
+    if (!this.terrain || !this.heroRobot) {
+      return null;
+    }
+    const cage = this.cage!;
+    const _loc5_ = int(param1 == 0 ? 1 : -1);
+    param1 = cage.rectangle.left - cage.blockWidth + (cage.rectangle.width + cage.blockWidth * 2) * param1;
+    const _loc6_ = uint(NumberUtils.bin2uint(param2));
+    const _loc7_ = this._robotFactory!.createBoss(this.terrain, cage, _loc6_, param3, param4);
+    const _loc8_ = this.terrain.position.y + this.terrain.surface.highestElevation - 20;
+    _loc7_.setPosition(new Point(param1, _loc8_));
+    _loc7_.target = this.heroRobot;
+    _loc7_.orientation = _loc5_;
+    return _loc7_;
   }
 
   private addBlimp(param1: number, param2: number, param3: Actor | null = null): Blimp | null {

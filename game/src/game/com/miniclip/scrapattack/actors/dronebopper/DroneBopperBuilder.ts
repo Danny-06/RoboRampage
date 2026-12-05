@@ -1,9 +1,9 @@
 // com.miniclip.scrapattack.actors.dronebopper.DroneBopperBuilder
 //
-// The original sets `_factory` before super(...); ActorBuilder's constructor calls nothing overridden, but the
-// order is kept with preSuper. getDebris passes the same fixture list to both pieces, the second with both
+// The original sets `_factory` before super(...). ActorBuilder's constructor calls nothing overridden, so setting it
+// after super() gives the same result. (preSuper would not work here: ActorBuilder's family has no root that runs
+// pre-super code, so it would never run, trap 20.) getDebris passes the same fixture list to both pieces, the second with both
 // polygons in it, as the original does. RobotFactory is imported for its type only: it imports this class.
-import { preSuper } from '../../../../../../flash/as3';
 import { Point } from '../../../../../../flash/geom/Point';
 import Box2D from '../../../../../../vendor/box2dweb/box2d.js';
 import type { Actor } from '../../../box2dgame/actors/Actor';
@@ -19,13 +19,11 @@ const { b2Body, b2BodyDef } = Box2D.Dynamics;
 type b2FixtureDef = Box2D.Dynamics.b2FixtureDef;
 
 export class DroneBopperBuilder extends ActorBuilder {
-  private _factory!: RobotFactory | null;
+  private _factory: RobotFactory | null;
 
   constructor(param1: World, param2: RobotFactory) {
-    preSuper(new.target, (self) => {
-      self._factory = param2;
-    });
     super(param1, 1);
+    this._factory = param2;
   }
 
   override destroy(): void {

@@ -56,9 +56,18 @@ compiler is set to `useDefineForClassFields: false`, so a field declared without
     `preSuper(new.target, (self) => { ... })` right before the `super(...)` call, with `self` for `this`;
   - the family's root class extends `AS3Object` (or a Flash class, which does the same) and so runs the
     registered code first. The result is ActionScript's order: the most derived class's pre-super code first.
+    In a family whose root does neither, `preSuper` code never runs: when the base constructor calls nothing
+    overridden, set the fields after `super()` instead (`DroneBopperBuilder`). `tests/unit/presuper.test.ts`
+    checks every class that uses it.
 - Statements before `super(...)` that do not use `this` (preparing an argument) stay where they are: TypeScript
   allows them.
 - Everywhere else, field initialisers stay on the field, as in the original.
+- A field whose start value is a plain constant (a number, string, boolean or null) needs no code in
+  ActionScript: the value is stored with the field and set when the object is created, before any constructor.
+  When a subclass sets such a field of its base class before `super(...)`, an initialiser in the base class
+  would undo it. Declare the field without initialiser and put the start value on the prototype after the class
+  (`Object.assign(BossState.prototype, { _navTargetID: 'center', ... })`): an object reads it until it sets
+  its own (`BossState` and `BazookaRetractingState`, tested in `tests/unit/boss.test.ts`).
 
 Example, `CrazyGun` (the original sets `_builder` and `_cage` before `super(...)`, and `LandRobot`'s constructor
 chain calls `initialize`, which `CrazyGun` overrides and which reads them):

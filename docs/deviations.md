@@ -69,3 +69,23 @@ with the reason and who decided it.
   The slider keeps its arrow keys from the game.
 - **Effect:** the game sounds as in the original at 100 %. In a window exactly as wide as it is tall, the slider
   sits over the top right of the stage, where the weapon bar is.
+
+## DV6. A local high-score box instead of the portal's
+
+- **Decided:** asked for by the owner, 5 December 2026 ("implement GameServices.showHighscores"): save scores
+  too, and always let the player add an optional name, with the date.
+- **Original:** the game calls the Miniclip portal (`services.showHighscores`, `services.saveHighscore`). The portal
+  loads its own online box from the web over the game's `Highscores` screen, which shows the "PREPARING" graphic,
+  and dispatches `HighscoreEvent.CLOSE` when the box closes; the game then goes back to the main menu. The box is
+  not part of the game, and offline it never appears (the projector stays on "PREPARING",
+  `docs/reference-run.md`). Scores were tied to the player's portal login.
+- **Port:** `GameServices` (`game/src/services/MiniclipGameManager.ts`) shows a box of its own over the stage
+  (`game/src/services/highscoreBox.ts`), page HTML in the HUD's font, scaled with the canvas. After a game it shows
+  the height reached and a name field (optional; the last name typed is already in it); Save or Enter adds the
+  score and shows the table. HIGH SCORES on the menu shows the table: the top ten with name, height and date, the
+  new score highlighted, and shown under the ten when it is lower. Close dispatches `HighscoreEvent.CLOSE` on the
+  next tick, as the game expects. The scores stay in the browser's local storage (`game/src/services/highscores.ts`,
+  `docs/data-formats.md`); nothing leaves the page. The level argument is ignored: there is one table. Keys typed
+  in the box stay out of the game.
+- **Effect:** after game over and from the menu, the game goes on as with the portal's box. The look of the box is
+  new: there is no reference for it.

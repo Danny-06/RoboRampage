@@ -207,7 +207,10 @@ The game uses two local SharedObjects, with names that differ only in case:
   record. The record therefore holds the last game's score, while "NEW HEIGHT RECORD!" compares against it. The
   owner decided to fix this in the port: `docs/deviations.md` DV1.
 - Online high scores go through the portal (`ScreenContainer.saveHighscore`, `services.saveHighscore` and
-  `showHighscores`). That is dropped or replaced in the port.
+  `showHighscores`). The port keeps them in the browser instead (`docs/deviations.md` DV6): local storage key
+  `roborampage:highscores`, a JSON array of `{ score, name, date }` (height in feet as the game passes it, an
+  optional name, an ISO 8601 date), best first, at most 100; `roborampage:highscore-name` holds the last name
+  typed. Both are apart from the `roboRampage` shared object.
 
 ## 3. Awards (`AwardsManager`)
 

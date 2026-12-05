@@ -1,7 +1,8 @@
 // com.miniclip.scrapattack.awards.AwardsManager
 //
-// The portal's award service is the local stand-in (services/MiniclipGameManager.ts), whose giveAward is a stub
-// until Phase 7, so no SUCCESS/FAIL event arrives yet. The Dictionaries keyed by award id are Maps.
+// The portal's award service is the local stand-in (services/MiniclipGameManager.ts). Like the game's offline
+// MiniclipServices it answers SUCCESS without data, which this class ignores. The Dictionaries keyed by award id
+// are Maps.
 import type { World } from '../../box2dgame/World';
 import { GameEvent } from '../../box2dgame/events/GameEvent';
 import { MiniclipGameManager } from '../../../../../services/MiniclipGameManager';

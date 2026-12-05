@@ -763,7 +763,7 @@ so a missing piece is never silent.
 What this phase teaches goes back into this plan and the trap list **before** the bulk of the port starts.
 
 **Result, 3 December 2026: built, gate open** (waiting for you to play it). `npm run check` passes: typecheck,
-lint, format, import cycles (4 cycles, the largest of 4 modules, none used while loading; 351 modules), 132 unit
+lint, format, import cycles (4 cycles, the largest of 4 modules, none used while loading; 393 modules), 145 unit
 tests, 2 smoke tests.
 
 - **What runs** (`npm run dev`, then `http://127.0.0.1:5317/`): the loading bar, the main menu with title music,
@@ -771,14 +771,13 @@ tests, 2 smoke tests.
   minigun with its reload, the bazooka with its homing rockets, InsaneSaw and blimp waves, damage, smoke and
   explosions, the HUD (health, power, height, score, messages), the game-over sequence, and back to the main menu. Checked in the development build with sound off;
   no errors on the overlay.
-- **Ported:** 253 game classes and interfaces, and 11 asset classes, under `game/src/game/` (`Main` and the
+- **Ported:** 294 game classes and interfaces, and 11 asset classes, under `game/src/game/` (`Main` and the
   screens, `GameWrapper`, the actor, physics, terrain, rendering, HUD, wave and statistics classes the slice
-  needs, and since 5 December the bazooka, the blimp, the CrazyGun, the DroneBopper and the junk robots).
-- **Stubs** (log once and show on the overlay): the flamethrower and tazer (`perform`, `upgradeToLevel`);
-  creating the boss (`RobotFactory`, `WaveManager`); `GameWrapper.initDebugDraw`;
-  `YoMeLoader.load`; the portal services (`saveHighscore`, `giveAward` and the rest, Phase 7). The branches that
-  would create the cut projectiles are left out with a comment, and the boss tests in `GameWrapper` and
-  `Statistics` are dropped until the boss is ported.
+  needs, and since 5 December the bazooka, the blimp, the CrazyGun, the DroneBopper, the junk robots, the boss and the
+  flamethrower).
+- **Stubs** (log once and show on the overlay): the tazer (`perform`, `upgradeToLevel`);
+  `GameWrapper.initDebugDraw`; `YoMeLoader.load`. The portal services are the local stand-ins (high scores since
+  5 December, DV6; `giveAward` as the game's offline `MiniclipServices`). The branch that would create the tazer's projectile is left out with a comment.
 - **Start-up path:** the projector is a standalone player (`Capabilities.playerType = 'StandAlone'`), so `Main`
   makes no `YoMeLoader`, adds the game screen at once and shows the main menu; the game screen's
   `AssetsProgressBar` is the loading screen. The port takes the same branch.
@@ -876,14 +875,72 @@ tests, 2 smoke tests.
     enemies killed from the page finishes wave 5 and starts wave 6. No errors besides the stubs.
     Not checked: a junk robot hitting RoboMe (the test robot took no damage), shooting one down, and the look
     against the reference.
-  - **The slice now ends at wave 6**, which requires the boss, still a stub.
+  - **The slice then ended at wave 6**, which requires the boss.
+  - **Ported the same day, on your word:** the boss (`BossActor`, `BossBuilder`, `BossConfig`, `BossWeapons`,
+    `BossSaw`, `BossShoulderSaw`, `BossBazooka`, `BossFlamethrower`, `BossStateMachine` and its 21 states,
+    `BossSpCtrl` and the four weapon controllers in `bossweapon/`), and what it needs that was not ported yet:
+    `FlamethrowerBullet` with `FlamethrowerBulletSpCtrl`, `Pulse`, `PointOscillator` and `Oscillation`. The boss
+    tests in `GameWrapper` (the "big wreckage" award and the music after a boss) and `Statistics` (boss level and
+    type) are back. The debris vertex table was transcribed by script from the original.
+    - **Trap 20, a new case:** a field whose start value is a plain constant is set when the object is created,
+      before any constructor. `BossState`'s `_navTargetID`, `_navElevation` and `_navSpeed` are such fields, and
+      `BazookaRetractingState` sets two of them before `super(...)`; a TypeScript initialiser in `BossState` would
+      undo them. They are prototype defaults instead (`docs/port-conventions.md`), with unit tests
+      (`tests/unit/boss.test.ts`).
+    - **Kept as in the original:** `getGunBulletPrototype` tests the rocket where it means the bullet (it cannot
+      go wrong in the game: guns are made first, one builder per boss); `deployWeapon` makes a saw from the
+      bazooka's fixture too; the flame state's `exit` skips `super.exit()`; `BazookaRetractingState` keeps
+      the navigation it sets before `super(...)`, as in Flash.
+    - **Checked with sound off:** a boss with each single weapon (saw, bazooka, guns, flame, dropping enemies),
+      level 3, went through all its states for 40 s each: the saw boss deploys, charges and retracts its saw
+      with the shoulder saws out, the bazooka fires rockets (36), the guns fire 134 bullets, the flamethrower 152
+      flames, and the hatch opened once (the waves were adding robots at the same time, so its drop was not told
+      apart). Killed, it breaks into 7 debris pieces and 4 explosions. It draws like the reference (about
+      3 min 10 s into the recording): hull, side propellers, pipes and saw underneath, guns with muzzle flashes,
+      smoke from half health. A full run with the enemies killed from the page went through waves 1 to 13,
+      with the first boss in wave 6 and a second one later, and no errors besides the portal stubs.
+    - **Not checked:** the boss hurting RoboMe (the test robot took no damage), the red flash when it is hit,
+      the music change after a boss, and the bazooka, flame and poop poses side by side with the reference.
+  - **The slice then ended where the flamethrower is picked up** (`Flamethrower.upgradeToLevel`, then a stub,
+    came up by wave 13 in that run; ported since).
+- **Found on your third play (5 December):** shooting down a DroneBopper raised an error 50 times
+  (`Cannot read properties of undefined (reading 'createDebris')`). A port mistake from the DroneBopper port, not
+  the boss: `DroneBopperBuilder` set its factory with `preSuper`, but `ActorBuilder` is a plain class whose family
+  has no root that runs pre-super code, so the factory was never set. The original sets it before `super(...)` and
+  `ActorBuilder`'s constructor calls nothing overridden, so it is now set after `super()`. All 50 other classes
+  that use `preSuper` were checked: their root runs it (`AS3Object`, which `EventDispatcher` and `BitmapData`
+  extend, or `FixtureDefinition`). A unit test now checks that for every class (`tests/unit/presuper.test.ts`).
+  Checked with sound off: drones shot down without cargo, with an InsaneSaw and with a CrazyGun break into two
+  debris pieces and an explosion, with no errors besides the portal stub `GameServices.giveAward`.
+- **High scores, on your word (5 December), ahead of Phase 7:** `GameServices.showHighscores` and
+  `saveHighscore` show a local box over the stage in place of the portal's (`docs/deviations.md` DV6): after a
+  game, the height and an optional name; from the menu, the top ten with name, height and date. Scores stay in
+  the browser's local storage. Unit tests for the table (`tests/unit/highscores.test.ts`). Checked with sound off
+  in a separate tab: HIGH SCORES shows the empty table and Close goes back to the menu; a game over shows the
+  save view with the height, a typed name and Enter save it, a score below the ten shows under them highlighted,
+  keys typed in the box do not reach the game, no errors. The test scores were removed afterwards. Not checked:
+  resizing the window while the box is open, and names outside the font's characters.
+- **Found on your fourth play (5 December):** three stub reports, which the overlay counts as errors:
+  `Flamethrower.upgradeToLevel` and `Flamethrower.perform` (the game now gets as far as the flamethrower) and
+  `GameServices.giveAward` (drones shot down now count towards awards). No other errors.
+  - **Ported:** `Flamethrower` in full (levels, ammunition, sounds, the two flames of each shot, "flamethrower on
+    max" with its award), with the `FlamethrowerBullet` the boss port brought.
+  - **`giveAward`** now does what the game's own offline stand-in does (`MiniclipServices`, which the projector
+    reference ran): SUCCESS without data for an award id above 0, FAIL otherwise. `AwardsManager` ignores a
+    SUCCESS without data, so no award voice plays, as in the reference; an award asked for twice in one game plays
+    the "not given" sound, as before. Local awards with their voices stay a Phase 7 choice (question 3).
+  - **Checked with sound off** in a separate tab: picked up and selected, the flamethrower fires a stream of
+    flames from the gun and the HUD shows FLAMETHROWER; upgraded to level 4 it has 85 rounds, fires level-4
+    flames (16 damage points) with the invisible ones (5), and uses ammunition (82 to 73 in 1.5 s); the award
+    request answers SUCCESS without data, a second one in the game AWARD_NOT_GIVEN. No errors, no stubs. Not
+    checked: the flames against the reference, damage to enemies, and the downgrade when a level's ammunition
+    runs out.
 - **Not verified yet:** feel against the reference (speed, jump height, fire rate, camera), which is the gate;
   sound played aloud; any browser but Chromium.
 
 ### Phase 6: port the rest
 
-In batches by subsystem, taken from the port map: remaining weapons, the boss
-with its state machine and weapons, bonuses, particles and effects, wave system, awards, statistics.
+In batches by subsystem, taken from the port map: remaining weapons (the tazer), bonuses, particles and effects, wave system, awards, statistics.
 
 For every class: port, check against its trap census, run `npm run check`, run the structural parity lint, do the
 second-pass review against the AS3, update the port map, commit.
@@ -960,7 +1017,7 @@ These are the places where a line-for-line translation compiles and still behave
 | 17 | Number formatting, `Math.round` on negatives, `%` on negatives | Nearly identical, not guaranteed | Unit tests on the helpers that format score and height |
 | 18 | Flash key codes; the page does not scroll | Arrows, space and wheel scroll the browser page | Map to the key codes the game's `InputManager` uses; prevent default for game keys |
 | 19 | Decompiler output: `_loc1_` locals, some methods unstructured or missing | Misread logic | P-code sits beside the AS3 for every class; flagged methods are ported from P-code and reviewed twice |
-| 20 | Field initialisers (`var a:int = 10;`) are compiled into the constructor and run **before** the `super()` call. **Confirmed in Phase 1** from the bytecode (`reports/decompile-health/constructor-init-order.md`): in `b2Body` the four `= new ...()` initialisers come before `constructsuper` and the first statement of the constructor after it (checked against the Box2DFlash 2.1a source: `b2Body.as` declares these four fields with `= new ...()`, and `m_flags = 0;` is the first statement of its constructor); a plain constant sits in the field itself and is set earlier still (270 of 1,990 fields). 63 constructors have nothing but such initialisations before the super call, 26 of them in derived classes. **The same was also written by hand:** in 54 more constructors (51 in derived classes, among them many actors, boss states and sprite controllers) the programmer's own statements use `this` before `super(...)`, directly or through an unqualified name, for example `_builder = param3; _cage = param2; super(...)` in `CrazyGun` | In JavaScript field initialisers run **after** `super()` returns. If a base constructor calls a method the subclass overrides, that method sees `undefined` fields, and anything it stores in a subclass field is overwritten by the initialiser afterwards. And `this` cannot be used before `super()` at all, so a statement that sets a field before `super(...)` cannot be carried over as it stands | The port map flags every base constructor that calls an overridable method. In those class families the initial values are assigned in a hook that runs first, not in field initialisers; the hook also takes the statements the original runs before `super(...)`. The report lists the 77 derived classes concerned. The convention and the compiler setting for class fields are fixed in Phase 2, with a test |
+| 20 | Field initialisers (`var a:int = 10;`) are compiled into the constructor and run **before** the `super()` call. **Confirmed in Phase 1** from the bytecode (`reports/decompile-health/constructor-init-order.md`): in `b2Body` the four `= new ...()` initialisers come before `constructsuper` and the first statement of the constructor after it (checked against the Box2DFlash 2.1a source: `b2Body.as` declares these four fields with `= new ...()`, and `m_flags = 0;` is the first statement of its constructor); a plain constant sits in the field itself and is set earlier still (270 of 1,990 fields). 63 constructors have nothing but such initialisations before the super call, 26 of them in derived classes. **The same was also written by hand:** in 54 more constructors (51 in derived classes, among them many actors, boss states and sprite controllers) the programmer's own statements use `this` before `super(...)`, directly or through an unqualified name, for example `_builder = param3; _cage = param2; super(...)` in `CrazyGun` | In JavaScript field initialisers run **after** `super()` returns. If a base constructor calls a method the subclass overrides, that method sees `undefined` fields, and anything it stores in a subclass field is overwritten by the initialiser afterwards. And `this` cannot be used before `super()` at all, so a statement that sets a field before `super(...)` cannot be carried over as it stands | The port map flags every base constructor that calls an overridable method. In those class families the initial values are assigned in a hook that runs first, not in field initialisers; the hook also takes the statements the original runs before `super(...)`. The report lists the 77 derived classes concerned. The convention and the compiler setting for class fields are fixed in Phase 2, with a test. Found in Phase 5 with the boss: a base field with a plain constant start value that a subclass sets before `super(...)` gets its start value on the prototype instead (`BossState`, `docs/port-conventions.md`). Found on your third play: pre-super code runs only in a family whose root runs it (`AS3Object` or `FixtureDefinition`); `DroneBopperBuilder` used it under `ActorBuilder` and its factory was never set. `tests/unit/presuper.test.ts` now checks every class |
 | 21 | A subclass may reuse any name the Flash runtime keeps internally | The port's own runtime keeps its state in underscore fields on display objects; a game class with a field of the same name overwrites it | Runtime internals get names no game class uses (`_displayDepth`, `_stageRef`). Found in Phase 5 (`_depth`, `_stage`) |
 | 22 | `override function get x()` alone keeps the base class's setter (and the other way round) | A JavaScript accessor with one half has no other half: the assignment fails or the read gives `undefined` | Write the missing half out, calling `super` (`docs/port-conventions.md`, "Accessors and private names"). Found in Phase 5 |
 | 23 | Each class's `private` members are separate, so a subclass may use a private name its base class uses | TypeScript refuses it (TS2415) | Rename the subclass's field to `<class>_<field>` (`explosion_velocity`); the compiler finds every case |

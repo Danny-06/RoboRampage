@@ -1,14 +1,18 @@
 // The local stand-in for the Miniclip portal (`com.miniclip.MiniclipGameManager`, PLAN.md question 3 and the port
-// map's portal rows): no login, no tracking, no outbound links. High scores and awards are Phase 7; until then
-// they are stubs that report once, and the high-score box closes itself so the game's flow goes on.
+// map's portal rows): no login, no tracking, no outbound links. High scores are local (`highscores.ts`): the box
+// (`highscoreBox.ts`, docs/deviations.md DV6) takes the place of the portal's and dispatches HighscoreEvent.CLOSE
+// on the next tick after it closes, as the game expects. The level argument is ignored: one table. giveAward is
+// the game's own offline stand-in (`com.miniclip.gamemanager.MiniclipServices`, which the projector reference ran):
+// SUCCESS without data for any award id above 0, so AwardsManager plays no award voice, and FAIL otherwise. Its
+// log lines are dropped. Local awards with their voices are a Phase 7 choice (PLAN.md question 3).
 //
 // The original's manager loads its services, then dispatches READY and GAME_READY; here both come on the next
 // tick after init().
 import type { DisplayObjectContainer } from '../flash/display/DisplayObjectContainer';
 import { EventDispatcher } from '../flash/events/EventDispatcher';
 import { queueForTick } from '../runtime/later';
-import { stub } from '../runtime/stub';
-import { GameManagerEvent, HighscoreEvent } from './events';
+import { AwardsEvent, GameManagerEvent, HighscoreEvent } from './events';
+import { showHighscoreBox } from './highscoreBox';
 
 export class GameServices extends EventDispatcher {
   validateLocation(): boolean {
@@ -16,17 +20,27 @@ export class GameServices extends EventDispatcher {
   }
 
   showHighscores(_param1 = 0): void {
-    stub('GameServices.showHighscores');
-    queueForTick(() => this.dispatchEvent(new HighscoreEvent(HighscoreEvent.CLOSE)), 'highscores');
+    this.openBox(null);
   }
 
-  saveHighscore(_param1: number, _param2 = 0): void {
-    stub('GameServices.saveHighscore');
-    queueForTick(() => this.dispatchEvent(new HighscoreEvent(HighscoreEvent.CLOSE)), 'highscores');
+  saveHighscore(param1: number, _param2 = 0): void {
+    this.openBox(param1);
   }
 
-  giveAward(_param1: number): void {
-    stub('GameServices.giveAward');
+  private openBox(score: number | null): void {
+    const closed = () =>
+      queueForTick(() => this.dispatchEvent(new HighscoreEvent(HighscoreEvent.CLOSE)), 'highscores');
+    // Without a page (unit tests) there is nothing to show: the box closes at once.
+    if (typeof document === 'undefined') closed();
+    else showHighscoreBox(score, { onClose: closed });
+  }
+
+  giveAward(param1: number): void {
+    if (param1 > 0) {
+      this.dispatchEvent(new AwardsEvent(AwardsEvent.SUCCESS));
+    } else {
+      this.dispatchEvent(new AwardsEvent(AwardsEvent.FAIL));
+    }
   }
 
   /** Tracking is dropped on purpose: nothing leaves the page. */

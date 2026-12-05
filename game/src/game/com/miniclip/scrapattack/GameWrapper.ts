@@ -1,8 +1,7 @@
 // com.miniclip.scrapattack.GameWrapper
 //
 // Every handler is registered once and nothing overrides it, so they are arrow fields (registered after super(),
-// when the fields exist). Phase 5 slice: the boss is cut, so reviewAwardsOnEnemyKilled leaves out its `is BossActor`
-// branch (no such actor is ever created). initDebugDraw is a stub: box2dweb's b2DebugDraw draws on a canvas, not a
+// when the fields exist). initDebugDraw is a stub: box2dweb's b2DebugDraw draws on a canvas, not a
 // Sprite, and the original never calls it (`_renderPhysics` is always false). `_testingStep`, `fakeDeath` and the
 // NullRenderer branch of initComposition are never reached, as in the original.
 import Box2D from '../../../../vendor/box2dweb/box2d.js';
@@ -37,6 +36,7 @@ import { GlobalSettings } from './GlobalSettings';
 import { ActorIDs } from './actors/ActorIDs';
 import { CageActor } from './actors/CageActor';
 import { EnemyRobot } from './actors/EnemyRobot';
+import { BossActor } from './actors/bosses/BossActor';
 import { RoboMe } from './actors/robome/RoboMe';
 import { RoboMeDefeated } from './actors/robomedefeated/RoboMeDefeated';
 import { AwardsManager } from './awards/AwardsManager';
@@ -557,9 +557,23 @@ export class GameWrapper extends Sprite {
     this._renderer!.stage!.removeEventListener(KeyboardEvent.KEY_UP, this.handleKeyUp);
   }
 
-  private reviewAwardsOnEnemyKilled(_param1: EnemyRobot): void {
+  private reviewAwardsOnEnemyKilled(param1: EnemyRobot): void {
+    let _loc4_ = NaN;
     const _loc2_ = int(getTimer());
     const _loc3_ = _loc2_ - this._lastRemoveActorTimestamp;
+    if (param1 instanceof BossActor) {
+      this._world!.giveAward(AwardsManager.AWARD_BIG_WRECKAGE);
+      _loc4_ = Math.round(
+        (this._zeroGround - this._terrain!.surface.highestElevation) * GlobalSettings.realityDistortionRatio,
+      );
+      if (_loc4_ < 2000) {
+        this._soundManager!.play('GameTheme01');
+      } else if (_loc4_ < 5000) {
+        this._soundManager!.play('GameTheme02');
+      } else {
+        this._soundManager!.play('GameTheme03');
+      }
+    }
     if (_loc3_ < 1500) {
       this._simultaneousDeathsCount = uint(this._simultaneousDeathsCount + 1);
       if (this._simultaneousDeathsCount == 3) {

@@ -1,9 +1,8 @@
 // com.miniclip.scrapattack.rendering.ScrapAttackRenderer
 //
-// Phase 5 slice: the boss enemy and the flamethrower and tazer projectiles are cut, so
-// their classes and sprite controllers are absent and no such actor is ever created. Their branches in
-// getSpriteController are left out; an actor of an unknown kind still falls through to the last branch (a plain
-// ActorSpriteCtrl), as in the original. The original's order of the remaining tests is kept.
+// Phase 5 slice: the tazer's projectile is cut, so its class and sprite controller are absent and no such actor is
+// ever created. Its branch in getSpriteController is left out; an actor of an unknown kind still falls through to
+// the last branch (a plain ActorSpriteCtrl), as in the original. The original's order of the other tests is kept.
 // drawWindow and `_windowSprite` are never used, as in the original.
 import { asClass, cast } from '../../../../../flash/as3';
 import type { BitmapData } from '../../../../../flash/display/BitmapData';
@@ -20,6 +19,7 @@ import type { RendererCamera } from '../../box2dgame/rendering/RendererCamera';
 import type { World } from '../../box2dgame/World';
 import { TerrainActor } from '../../terraingame/actors/TerrainActor';
 import { BonusActor } from '../actors/BonusActor';
+import { BossActor } from '../actors/bosses/BossActor';
 import { Debris } from '../actors/Debris';
 import { Blimp } from '../actors/blimps/Blimp';
 import { CrazyGun } from '../actors/crazygun/CrazyGun';
@@ -30,15 +30,18 @@ import { RoboMe } from '../actors/robome/RoboMe';
 import { RoboMeDefeated } from '../actors/robomedefeated/RoboMeDefeated';
 import { BazookaAimCursor } from '../gadgets/BazookaAimCursor';
 import { Bullet } from '../gadgets/Bullet';
+import { FlamethrowerBullet } from '../gadgets/FlamethrowerBullet';
 import { Rocket } from '../gadgets/Rocket';
 import { EffectsManager } from './EffectsManager';
 import { BazookaAimCursorSprCtrl } from './spritecontrollers/BazookaAimCursorSprCtrl';
 import { BlimpSpCtrl } from './spritecontrollers/BlimpSpCtrl';
+import { BossSpCtrl } from './spritecontrollers/BossSpCtrl';
 import { BulletSpCtrl } from './spritecontrollers/BulletSpCtrl';
 import { CrazyGunSpriteCtrl } from './spritecontrollers/CrazyGunSpriteCtrl';
 import { DebrisSpriteCtrl } from './spritecontrollers/DebrisSpriteCtrl';
 import { DroneBopperSpCtrl } from './spritecontrollers/DroneBopperSpCtrl';
 import { ExplosionSpCtrl } from './spritecontrollers/ExplosionSpCtrl';
+import { FlamethrowerBulletSpCtrl } from './spritecontrollers/FlamethrowerBulletSpCtrl';
 import { InsaneSawSpriteCtrl } from './spritecontrollers/InsaneSawSpriteCtrl';
 import { ProjectileSpCtrl } from './spritecontrollers/ProjectileSpCtrl';
 import { RoboMeDefeatedSpCtrl } from './spritecontrollers/RoboMeDefeatedSpCtrl';
@@ -130,6 +133,8 @@ export class ScrapAttackRenderer extends Renderer {
       _loc2_ = new CrazyGunSpriteCtrl(this, this._layerEnemies, this.scale, param1);
     } else if (param1 instanceof Blimp) {
       _loc2_ = new BlimpSpCtrl(this, this._layerEnemies, this.scale, param1);
+    } else if (param1 instanceof FlamethrowerBullet) {
+      _loc2_ = new FlamethrowerBulletSpCtrl(this, this._layerFX, this.scale, param1);
     } else if (param1 instanceof Bullet) {
       _loc2_ = new BulletSpCtrl(this, this._layerBullets, this.scale, param1);
     } else if (param1 instanceof Rocket) {
@@ -140,6 +145,8 @@ export class ScrapAttackRenderer extends Renderer {
       _loc2_ = new ExplosionSpCtrl(this, this._layerFX, this.scale, param1);
     } else if (param1 instanceof BonusActor) {
       _loc2_ = new ActorSpriteCtrl(this, this._layerTerrain, this.scale, param1);
+    } else if (param1 instanceof BossActor) {
+      _loc2_ = new BossSpCtrl(this, this._layerEnemies, this._layerTerrain, this.scale, param1);
     } else if (param1 instanceof DroneBopperActor) {
       _loc2_ = new DroneBopperSpCtrl(this, this._layerEnemies, this.scale, param1);
     } else if (param1 instanceof BazookaAimCursor) {

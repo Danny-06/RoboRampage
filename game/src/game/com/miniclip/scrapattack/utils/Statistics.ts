@@ -2,14 +2,14 @@
 //
 // The Object becomes a plain record with the original's keys. Dates are taken from the runtime clock (dateNow).
 // `int(Date.getTime())` wraps as in ActionScript; only the difference of two such values is used.
-// Phase 5 slice: the boss is cut, so getEnemyInfo leaves out its `is BossActor` test and the boss type and level
-// stay 0, which is what the original reports when no boss is in the world.
+// `substr(0, n)` is `slice(0, n)`.
 import { int, isA, uint } from '../../../../../flash/as3';
 import { TimerEvent } from '../../../../../flash/events/TimerEvent';
 import { dateNow } from '../../../../../flash/utils/timing';
 import { Timer } from '../../../../../flash/utils/Timer';
 import type { GameWrapper } from '../GameWrapper';
 import { EnemyRobot } from '../actors/EnemyRobot';
+import { BossActor } from '../actors/bosses/BossActor';
 
 export class Statistics {
   private _game: GameWrapper;
@@ -97,6 +97,8 @@ export class Statistics {
   }
 
   private getEnemyInfo(): { enemyCount: number; bossLevel: number; bossType: number } {
+    let _loc2_: BossActor | null = null;
+    let _loc6_: string | null = null;
     const _loc1_ = { enemyCount: uint(0), bossLevel: 0, bossType: 0 };
     const actors = this._game.world!.actors!;
     const _loc3_ = uint(actors.length);
@@ -106,7 +108,32 @@ export class Statistics {
       if (isA(_loc5_, EnemyRobot)) {
         ++_loc1_.enemyCount;
       }
+      if (_loc5_ instanceof BossActor) {
+        _loc2_ = _loc5_;
+      }
       _loc4_++;
+    }
+    if (_loc2_) {
+      _loc1_.bossLevel = _loc2_.bossConfig.aggressiveness;
+      _loc6_ = _loc2_.getPose();
+      if (_loc6_.slice(0, 3) == 'Saw') {
+        _loc1_.bossType = 1;
+      }
+      if (_loc6_.slice(0, 7) == 'Bazooka') {
+        _loc1_.bossType = 2;
+      }
+      if (_loc6_.slice(0, 3) == 'Gun') {
+        _loc1_.bossType = 3;
+      }
+      if (_loc6_.slice(0, 5) == 'Flame') {
+        _loc1_.bossType = 4;
+      }
+      if (_loc6_.slice(0, 4) == 'Poop') {
+        _loc1_.bossType = 5;
+      }
+      if (_loc6_.slice(0, 6) == 'Normal') {
+        _loc1_.bossType = 5;
+      }
     }
     return _loc1_;
   }

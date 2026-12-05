@@ -1,19 +1,15 @@
 // com.miniclip.scrapattack.utils.RobotFactory
 //
-// Phase 5 slice: RoboMe, InsaneSaw, the Blimp, the CrazyGun, the DroneBopper, debris, the jet pack and the
-// bonuses and the junk robots are ported. The boss is cut from the slice: createBoss reports through stub() and
-// returns null (WaveManager stubs addBoss too).
 // `_instance` is declared and never used, as in the original.
 import type Box2D from '../../../../../vendor/box2dweb/box2d.js';
 import type { Point } from '../../../../../flash/geom/Point';
 import type { Rectangle } from '../../../../../flash/geom/Rectangle';
-import { stub } from '../../../../../runtime/stub';
+import { int } from '../../../../../flash/as3';
 import type { Actor } from '../../box2dgame/actors/Actor';
 import { PointUtils } from '../../box2dgame/utils/PointUtils';
 import type { World } from '../../box2dgame/World';
 import type { TerrainActor } from '../../terraingame/actors/TerrainActor';
 import { GlobalSettings } from '../GlobalSettings';
-import type { BaseRobot } from '../actors/BaseRobot';
 import { BonusActor } from '../actors/BonusActor';
 import type { CageActor } from '../actors/CageActor';
 import { Debris } from '../actors/Debris';
@@ -21,6 +17,10 @@ import { Blimp } from '../actors/blimps/Blimp';
 import { BlimpBuilder } from '../actors/blimps/BlimpBuilder';
 import { BlimpConfig } from '../actors/blimps/BlimpConfig';
 import { BlimpStateMachine } from '../actors/blimps/BlimpStateMachine';
+import { BossActor } from '../actors/bosses/BossActor';
+import { BossBuilder } from '../actors/bosses/BossBuilder';
+import { BossConfig } from '../actors/bosses/BossConfig';
+import { BossStateMachine } from '../actors/bosses/BossStateMachine';
 import { CrazyGun } from '../actors/crazygun/CrazyGun';
 import { CrazyGunBuilder } from '../actors/crazygun/CrazyGunBuilder';
 import { CrazyGunConfig } from '../actors/crazygun/CrazyGunConfig';
@@ -133,14 +133,21 @@ export class RobotFactory {
   }
 
   createBoss(
-    _param1: TerrainActor,
-    _param2: CageActor | null,
-    _param3: number,
-    _param4: number,
-    _param5: Actor | null,
-  ): BaseRobot | null {
-    stub('RobotFactory.createBoss');
-    return null;
+    param1: TerrainActor,
+    param2: CageActor,
+    param3: number,
+    param4: number,
+    param5: Actor | null,
+  ): BossActor {
+    let _loc6_: BossActor | null = null;
+    const _loc7_ = new BossBuilder(param1.world, this);
+    let _loc8_ = int(Math.floor(param4 / 10));
+    _loc8_ = int(Math.max(_loc8_, 1));
+    _loc8_ = int(Math.min(_loc8_, 5));
+    const _loc9_ = new BossConfig(_loc8_);
+    _loc6_ = new BossActor(param1, param2, _loc7_, _loc9_, new BossStateMachine(param3), param5, this);
+    _loc6_.health = GlobalSettings.bossDefaultHealth;
+    return _loc6_;
   }
 
   createDroneBopper(param1: TerrainActor, param2: Actor | null, param3: Actor | null): DroneBopperActor {

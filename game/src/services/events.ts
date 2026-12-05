@@ -37,7 +37,7 @@ export class AwardsEvent extends Event {
 
   static readonly ERROR = 'awards_error';
 
-  /** The award the service answered for (`{ id }` on SUCCESS); nothing sends one before Phase 7. */
+  /** The award the service answered for (`{ id }` on SUCCESS); the offline stand-in sends none, as the original's. */
   data: unknown = null;
 }
 
