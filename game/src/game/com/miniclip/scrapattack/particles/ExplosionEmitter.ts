@@ -2,6 +2,9 @@
 //
 // The original fills `views` from the asset library in its static initialiser, which Flash runs on first use, after
 // the assets have loaded. At import time they have not (trap 14), so initStatics() fills it on first construction.
+//
+// startLife is an int field in the original, so the random life is cut to a whole number. Without int() the life
+// never reaches 0 in ParticleController.update and the particle is never removed (trap 1; found in Phase 6).
 import { as, int } from '../../../../../flash/as3';
 import { BitmapData } from '../../../../../flash/display/BitmapData';
 import type { DisplayObjectContainer } from '../../../../../flash/display/DisplayObjectContainer';
@@ -51,7 +54,7 @@ export class ExplosionEmitter extends Emitter {
     _loc1_.scale = 0.5 + Math.random() * 0.5;
     _loc1_.rotation = Math.random() * 360;
     _loc1_.deltaRotation = 8 - Math.random() * 16;
-    _loc1_.startLife = 40 + Math.random() * 10;
+    _loc1_.startLife = int(40 + Math.random() * 10);
     return _loc1_;
   }
 

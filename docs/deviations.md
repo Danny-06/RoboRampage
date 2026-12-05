@@ -38,6 +38,9 @@ with the reason and who decided it.
   slow frame delays the game as a whole instead of letting timers run ahead of the frames: the loop runs at most
   4 ticks per animation frame and drops the rest (`game/src/runtime/player.ts`).
 - **Where:** `game/src/flash/utils/`, `game/src/runtime/clock.ts`, `game/src/runtime/player.ts`.
+- **Effect found in Phase 6 (batch 2):** `EffectsManager` measures the frame rate with `new Date().getTime()` and
+  turns the particle effects off for the rest of the game when it stays under 40. On the game clock it always reads
+  60, so the port never turns them off. In the original, a slow machine loses its particles.
 
 ## DV3. A clip off the display list does not play
 

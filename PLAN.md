@@ -1098,6 +1098,27 @@ comparison of feel against the reference). The work committed before it is `fbd1
       original;
     - the upgrade raised it to level 2, with "Flamethrower upgrade";
     - a weapon pick-up for a weapon already owned changed nothing.
+- **Batch 2, particles and effects: done 5 December.** 22 classes reviewed: the 19 in `particles`,
+  `EffectsManager`, `Shaker` and `ExplosionSpCtrl`. (`Explosion`, `ExplosionRayCast` and `ExplosionResult` are blast
+  physics and go with the weapons.)
+  - **Bug found and fixed (trap 1):** `ParticleModel.startLife` and `life` are `int` fields in the original, so a
+    random life is cut to a whole number. Three emitters gave a fractional life: `ExplosionEmitter`
+    (`40 + random * 10`), `RicochetEmitter` and `ShellEjectEmitter`. `ParticleController` removes a particle when
+    `--life` reaches exactly 0, which a fraction never does, so every shrapnel piece, ricochet spark and shell
+    casing stayed on the display list, updating every frame, for the rest of the game.
+    - Seen in the game: 18 particles left 10 s after six robots were destroyed. After the fix the count peaks at
+      18 and is 0 after 10 s.
+    - `tests/unit/particles.test.ts` checks that the lives are whole numbers and that a particle leaves the stage.
+  - **The rest match line by line**, including `SmokeEmitter.setStrength` computing the interval from the old
+    strength, `TestBitmap` drawing into its parameter, and `Spark`'s `int` colour steps.
+  - **A consequence of DV2, noted there:** `EffectsManager` turns effects off when the measured frame rate is under
+    40. On the game clock it always reads 60, so the port never does; a slow machine in the original would.
+  - **Scan of the whole port for the same trap:** `int` or `uint` fields assigned `Math.random`, a division or a
+    decimal without `int()`. Seven hits, none real: other fields with the same name (`Tween.delay` and `time` are
+    `Number`s, the gadgets' `position` is a `Point`, and `_playheadDir` is ±1). It matches by name, so the later
+    batches still read every assignment.
+  - **Played** with sound off on the test level, with no errors: explosions, a minigun burst (up to 4 casings and
+    ricochets, none left after 4 s) and the bazooka.
 - **Fixed on your word (5 December):**
   - **DV1 in the code:** `GameWrapper.finishGame` writes the record only when nothing is saved yet or the height is
     higher (inside DV8's check).

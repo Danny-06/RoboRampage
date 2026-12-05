@@ -1,4 +1,8 @@
 // com.miniclip.scrapattack.particles.ShellEjectEmitter
+//
+// startLife is an int field in the original, so the random life is cut to a whole number. Without int() the life
+// never reaches 0 in ParticleController.update and the particle is never removed (trap 1; found in Phase 6).
+import { int } from '../../../../../flash/as3';
 import type { DisplayObjectContainer } from '../../../../../flash/display/DisplayObjectContainer';
 import { Rectangle } from '../../../../../flash/geom/Rectangle';
 import { Emitter } from './core/Emitter';
@@ -22,7 +26,7 @@ export class ShellEjectEmitter extends Emitter {
     _loc1_.gravity.y = 0.5;
     _loc1_.scale = 1;
     _loc1_.alpha = 0.5 + Math.random() * 0.5;
-    _loc1_.startLife = 15 + Math.random() * 5;
+    _loc1_.startLife = int(15 + Math.random() * 5);
     return _loc1_;
   }
 
