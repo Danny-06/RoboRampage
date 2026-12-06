@@ -3,7 +3,7 @@
 // One ray's graphics: the tiled lightning, masked to the ray's length by a rectangle, a lightning ball at the end
 // (smaller on a ray that hits nothing) and, on a ray from the gun, one at the origin, drawn with LIGHTEN. A ray
 // between two enemies grows from nothing with a delayed tween of the mask's scaleX.
-import { asClass } from '../../../../../../flash/as3';
+import { asClass, uint } from '../../../../../../flash/as3';
 import { BlendMode } from '../../../../../../flash/display/constants';
 import { Sprite } from '../../../../../../flash/display/Sprite';
 import { getDefinitionByName } from '../../../../../../flash/utils/getDefinitionByName';
@@ -30,6 +30,7 @@ export class TazerRayMasked extends Sprite {
 
   constructor(param1: number, param2 = false, param3 = true) {
     super();
+    param1 = uint(param1);
     this._gunLevel = param1;
     this._tilingLightning = new TazerRayTiling(param1);
     const _loc4_ = asClass<Sprite>(getDefinitionByName('assets.TaserLightningBallLevel' + param1))!;

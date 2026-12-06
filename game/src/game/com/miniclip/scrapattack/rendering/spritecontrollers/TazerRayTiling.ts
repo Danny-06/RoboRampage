@@ -3,7 +3,7 @@
 // The ray's lightning: up to three tiles of the level's `assets.TaserRayLevel<n>` clip in a row, as many as the ray
 // is long. A tile taken off is stopped. Tiles 1 and 2 do not play while off the display list (docs/deviations.md
 // DV3); in Flash they run on, so a tile put back may show another frame than it would there.
-import { asClass } from '../../../../../../flash/as3';
+import { asClass, uint } from '../../../../../../flash/as3';
 import type { MovieClip } from '../../../../../../flash/display/MovieClip';
 import { Sprite } from '../../../../../../flash/display/Sprite';
 import { getDefinitionByName } from '../../../../../../flash/utils/getDefinitionByName';
@@ -13,6 +13,7 @@ export class TazerRayTiling extends Sprite {
 
   constructor(param1: number) {
     super();
+    param1 = uint(param1);
     this._tiles = [];
     const _loc2_ = asClass<MovieClip>(getDefinitionByName('assets.TaserRayLevel' + param1))!;
     this._tiles[0] = new _loc2_();

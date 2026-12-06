@@ -1092,6 +1092,7 @@ comparison of feel against the reference). The work committed before it is `fbd1
      terraingame bases, the library code.
      - The 93 actor classes are split by kind (6 December): 6 the robot bases, `fsm`, InsaneSaw and CrazyGun;
        7 the blimps and the drone bopper; 8 the bosses; 9 RoboMe, the junk, debris, cage and explosion.
+     - Then 10 the weapons, 11 the sound, 12 the rendering.
 - **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
   `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
   - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
@@ -1360,6 +1361,29 @@ comparison of feel against the reference). The work committed before it is `fbd1
     once silent, and a fade cut short left to fade on), and pausing through the manager.
   - **Played** on the test level with sound off, no errors: 17 pools and 80 sounds loaded; the music went from the
     title theme to GameTheme01; the minigun-ready, landing and footstep sounds were asked for; saved data unchanged.
+- **Batch 12, the rendering: done 6 December.** 37 classes reviewed: the renderer and camera bases
+  (`box2dgame.rendering`: `Renderer`, `RendererCamera`, `SpriteController`, `ActorSpriteCtrl`,
+  `CharacterSpriteCtrl`, `ScrollingBackground`, `ParallaxPanelController`), `PolygonRenderer` and `Rasterizer`,
+  `ScrapAttackRenderer` and `NullRenderer`, `TerrainRenderer` and `DelayedTween`, the 20 sprite controllers of
+  `scrapattack.rendering.spritecontrollers` and the four boss weapon views.
+  - **All match.** The trap 20 work done in the first pass holds: every controller whose base constructor calls its
+    overridden `setDisplayObject`, `addToRenderer` or `actor` setter sets its fields in pre-super code, in the
+    original's order. Coercions so the classes match the original on their own (trap 1), with no change in play:
+    the uint gun level of `TazerRayTiling` and `TazerRayMasked`, and `TerrainRenderer.drawSegment`'s int index.
+  - **Kept as in the original:**
+    - `ScrollingBackground` holds the background at `-right` at its far edge, not at its right edge less the view;
+    - `CrazyGunSpriteCtrl` shows the fire nozzle whether or not the gun is shooting;
+    - `DelayedTween` in frames mode takes its delay in milliseconds;
+    - unused code: `drawWindow`, `NullRenderer` and `ParallaxPanelController` (never made by the game), and fields
+      set and never read.
+  - `tests/unit/rendering.test.ts` covers the camera (it moves just enough to bring the window into view, zooms out
+    and never back in, and takes a step under 1 pixel at once with inertia), the hit tint (duration + 1 updates,
+    then a plain colour transform) and the background scroll (1/depth, its bounds, a locked direction).
+  - **Played** on the test level with sound off, no errors: every enemy kind; the drone carrying each robot; every
+    weapon at level 4 (rockets with smoke, the aim cursor, flames, a tazer ray); 24 debris pieces rasterised into
+    the terrain (its layer grew from 600 x 100 to 618 x 276); the bosses with every pose, the flame, gun and bazooka
+    views (the launcher turning), the shoulder saws, and 3 smoke trails at 30 % health; the defeated hero's 200
+    frames, stopping on the last, with 4 smoke trails. Saved data unchanged.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

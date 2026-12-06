@@ -55,6 +55,7 @@ export class TerrainRenderer extends PolygonRenderer {
   }
 
   private drawSegment(param1: Point, param2: Point, param3: number): void {
+    param3 = int(param3);
     let _loc14_ = NaN;
     let _loc15_ = NaN;
     let _loc16_ = NaN;
