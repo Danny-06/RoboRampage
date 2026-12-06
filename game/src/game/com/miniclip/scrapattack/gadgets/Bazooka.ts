@@ -4,7 +4,7 @@
 // (trap 3); like the original they act on `_currentRocket`, not on the rocket that sent the event. RoboMe is
 // imported for its type only (RoboMe → RoboMeBuilder → Bazooka would close an import cycle), so
 // `_owner as RoboMe` is an unchecked cast; the owner is always RoboMe (only RoboMeBuilder makes a Bazooka).
-import { preSuper } from '../../../../../flash/as3';
+import { int, preSuper } from '../../../../../flash/as3';
 import type { MovieClip } from '../../../../../flash/display/MovieClip';
 import type { Event } from '../../../../../flash/events/Event';
 import { Point } from '../../../../../flash/geom/Point';
@@ -224,6 +224,7 @@ export class Bazooka extends UpgradeableGun {
   }
 
   override upgradeToLevel(param1: number): boolean {
+    param1 = int(param1);
     const _loc2_ = super.upgradeToLevel(param1);
     switch (param1) {
       case 1:

@@ -4,6 +4,7 @@
 // declared and never used, and `_lastCollisionRadiusUpdate` is set and never read, as in the original. clone()
 // does not pass the life span on, like Projectile's: a clone has none. onCollision is empty: the flame does its
 // damage through the robot it touches (BaseRobot.onCollision).
+import { uint } from '../../../../../flash/as3';
 import type { Point } from '../../../../../flash/geom/Point';
 import type Box2D from '../../../../../vendor/box2dweb/box2d.js';
 import { Projectile } from '../../box2dgame/actors/Projectile';
@@ -28,7 +29,7 @@ export class FlamethrowerBullet extends Projectile {
     _param8: Explosion | null = null,
     param9 = 1,
   ) {
-    super(param1, param2, param3, param4, param5, param6, param7, 0.3 + param9 / 20);
+    super(param1, param2, param3, param4, param5, param6, param7, 0.3 + uint(param9) / 20);
     this.damagePoints = 0;
     this._lastCollisionRadiusUpdate = 0;
   }

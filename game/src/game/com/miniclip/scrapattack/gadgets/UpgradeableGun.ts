@@ -2,7 +2,7 @@
 //
 // The original overrides only the getter of `ammunition`; ActionScript keeps BaseWeapon's setter. A JavaScript
 // accessor defined with a getter alone has no setter, so the setter is written out and calls BaseWeapon's.
-import { int } from '../../../../../flash/as3';
+import { int, uint } from '../../../../../flash/as3';
 import type { MovieClip } from '../../../../../flash/display/MovieClip';
 import type { CharacterActor } from '../../box2dgame/actors/CharacterActor';
 import { Gun } from './Gun';
@@ -33,11 +33,12 @@ export class UpgradeableGun extends Gun {
   }
 
   upgradeToLevel(param1: number): boolean {
+    param1 = int(param1);
     if (param1 >= this._ammunitionByLevel.length) {
       param1 = this._ammunitionByLevel.length - 1;
     }
     if (this._upgradeLevel <= param1) {
-      this._upgradeLevel = param1;
+      this._upgradeLevel = uint(param1);
       return true;
     }
     return false;

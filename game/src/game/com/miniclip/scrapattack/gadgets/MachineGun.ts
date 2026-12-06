@@ -1,4 +1,5 @@
 // com.miniclip.scrapattack.gadgets.MachineGun
+import { int } from '../../../../../flash/as3';
 import type { MovieClip } from '../../../../../flash/display/MovieClip';
 import { Point } from '../../../../../flash/geom/Point';
 import Box2D from '../../../../../vendor/box2dweb/box2d.js';
@@ -28,6 +29,7 @@ export class MachineGun extends UpgradeableGun {
   }
 
   override upgradeToLevel(param1: number): boolean {
+    param1 = int(param1);
     const _loc2_ = super.upgradeToLevel(param1);
     switch (param1) {
       case 1:

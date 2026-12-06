@@ -5,6 +5,7 @@
 // use ammunition. Its reach grows with the level (250 to 750 pixels at 30 pixels per metre). switchToAnotherWeapon
 // removes the rays and, unlike BaseWeapon's, does not call stopShooting, as in the original. The HUD and the
 // message call it "TASER".
+import { int } from '../../../../../flash/as3';
 import { Point } from '../../../../../flash/geom/Point';
 import type { CharacterActor } from '../../box2dgame/actors/CharacterActor';
 import { TextMessage } from '../../box2dgame/events/TextMessage';
@@ -91,6 +92,7 @@ export class Tazer extends UpgradeableGun {
   }
 
   override upgradeToLevel(param1: number): boolean {
+    param1 = int(param1);
     const _loc2_ = super.upgradeToLevel(param1);
     switch (param1) {
       case 1:

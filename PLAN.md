@@ -1300,6 +1300,38 @@ comparison of feel against the reference). The work committed before it is `fbd1
     - game over: RoboMe left its defeated body, the game-over sequence ran (it posts the total score every second,
       as the original's timer does), and the box showed "NO SCORE SAVED: TEST LEVEL";
     - the play count the game over added was put back to 7; the record and high scores were not touched.
+- **Batch 10, the weapons: done 6 December.** 22 classes reviewed:
+  - the bases `Gadget`, `Weapon`, `BaseWeapon` and `Projectile`, plus `BulletInfo` and `Materials`;
+  - `Gun`, `UpgradeableGun`, `MachineGun`, `Bazooka`, `Flamethrower`, `Tazer`;
+  - the tazer's `TazerRay` and `TazerTargetFinder`;
+  - the projectiles `Bullet`, `FlamethrowerBullet`, `Granade`, `Rocket`, `RocketFollowingMouse`,
+    `MiniMissileFollowingRocket`;
+  - `BazookaAimCursor` and `JetPack`.
+  - **No real bug.** Coercions added (trap 1), none changing play: `upgradeToLevel`'s `int` level in
+    `UpgradeableGun` and the four guns (stored as a `uint`), and `FlamethrowerBullet`'s `uint` level.
+  - **Checked and right:** the field order around `super()` in the weapon family (trap 20): `BaseWeapon`'s
+    initialisers run after its subclasses' code before `super()`, as in ActionScript; `gotoAndPlay(0)` (the
+    bazooka's nozzle) clamps to the first frame, as Flash does.
+  - **Kept as in the original:**
+    - `Rocket._exploded` is never set to true;
+    - the bazooka's rocket handlers act on the newest rocket, not the one that sent the event;
+    - the flamethrower's two flames share the first one's position (the cache);
+    - the sound constants: all four flamethrower levels play the clip "Flamethrower04", and tazer level n buzzes
+      with clip n-1 ("TazerBuzzing04" at level 1). The original's constants name them so.
+  - `tests/unit/weapons.test.ts`: an automatic weapon held down fires every `reloadTime + 1` steps, a
+    non-automatic one once per press; `upgradeToLevel` caps at 4 and never goes down; an empty level drops to the
+    highest lower level with ammunition, levels 0 and 1 being endless.
+  - **Played** on the test level with sound off, the game stepped tick by tick, firing through the game's own
+    input (the mouse button in `InputManager`, the pointer on the stage), 150 ticks per weapon and level, no errors:
+    - minigun levels 1 to 4: 19, 22, 25 and 30 shots (reload 7, 6, 5, 4), each with its invisible companion;
+      ammunition 100, 120, 120 used shot by shot;
+    - bazooka: 2 rockets per 150 ticks (reload 75), two mini-missiles each from level 3;
+    - flamethrower: 15 double flames (reload 9), 85 fuel per level;
+    - tazer: one ray into the air without enemies; at level 4 against three saws, three chained rays that
+      destroyed all three;
+    - "MINIGUN ON MAX!", "BAZOOKA ON MAX!", "FLAMETHROWER ON MAX!" and "TASER ON MAX!" at level 4, each asking
+      for its award (none kept: the test level earns none);
+    - saved data unchanged.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

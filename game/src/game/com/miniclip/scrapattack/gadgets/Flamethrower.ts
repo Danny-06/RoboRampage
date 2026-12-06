@@ -5,6 +5,7 @@
 // longer length, returns the same position, as in the original. `bulletInfo.velocity` reads the same cache.
 // bulletInfoCustom works out a random angle it never uses, as in the original. Levels 4 and 5 award
 // "flamethrower on max".
+import { int } from '../../../../../flash/as3';
 import { Point } from '../../../../../flash/geom/Point';
 import Box2D from '../../../../../vendor/box2dweb/box2d.js';
 import type { CharacterActor } from '../../box2dgame/actors/CharacterActor';
@@ -41,6 +42,7 @@ export class Flamethrower extends UpgradeableGun {
   }
 
   override upgradeToLevel(param1: number): boolean {
+    param1 = int(param1);
     const _loc2_ = super.upgradeToLevel(param1);
     switch (param1) {
       case 1:
