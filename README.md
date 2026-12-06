@@ -25,8 +25,8 @@ of [`PLAN.md`](PLAN.md)); the record is in [`docs/port-map.csv`](docs/port-map.c
 |---|---|---|
 | 0–4 | Setup, extraction, decisions, asset pipeline, runtime | Done |
 | 5 | First playable build | Done: the feel matches the original |
-| 6 | Port the rest | All classes ported and reviewed |
-| 7 | Screens and portal stand-ins | Under way: local high scores, awards, settings and cheats |
+| 6 | Port the rest | Done: all classes ported and reviewed |
+| 7 | Screens and portal stand-ins | Every item done: local high scores, awards, settings and cheats, the menus' checks |
 | 8–9 | Parity QA, packaging | Not started |
 
 ## Quick start

@@ -20,6 +20,8 @@ import { ScrapAttackMainMenu } from './com/miniclip/scrapattack/screens/ScrapAtt
 import { TopLayerClass } from './com/miniclip/scrapattack/screens/TopLayerClass';
 import { ScrapAttackAudio } from './com/miniclip/scrapattack/sound/ScrapAttackAudio';
 import { YoMeLoader } from './com/miniclip/scrapattack/utils/YoMeLoader';
+// Linked to the dropship symbol (no code names it): registered before assets.swf loads, as Flash links it.
+import './splashscreen_fla/DropShip_6';
 
 export class Main extends ScreenContainer {
   static readonly VERSION = 'v1.0.9';

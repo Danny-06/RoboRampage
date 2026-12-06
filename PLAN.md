@@ -14,8 +14,8 @@ from a read-only inventory of the SWF files; what Phase 1 measured is under Phas
 | 3 | Asset pipeline | Gate passed 3 December 2026 (results under Phase 3 in section 7, details in `docs/asset-pipeline.md`) |
 | 4 | Runtime foundation | Gate passed 3 December 2026: unit tests green, test page `game/asset-test.html` played (results under Phase 4 in section 7) |
 | 5 | Vertical slice (first playable) | Gate passed 6 December 2026 on your word: you played it against the original and the feel matches |
-| 6 | Port the rest | Review done 6 December 2026: all 307 classes ported and reviewed in 19 batches, each batch's gate met (results under Phase 6 in section 7). The phase closes on your word |
-| 7 | Portal replacements and screens | Under way: local high scores (DV6), settings and cheats (DV8), MAIN MENU (DV10), awards (DV11, 6 December); credits checked (results under Phase 7 in section 7) |
+| 6 | Port the rest | Done 6 December 2026: closed on your word, all 307 classes ported and reviewed in 19 batches, each batch's gate met (results under Phase 6 in section 7) |
+| 7 | Portal replacements and screens | Started 6 December 2026 on your word; every item done: high scores (DV6), settings and cheats (DV8), MAIN MENU (DV10), awards (DV11), credits, instructions and the sound toggle checked, the version label fixed (a dropped timeline class). Closes on your word (results under Phase 7 in section 7) |
 | 8 | Parity QA and hardening | Not started |
 | 9 | Package | Not started |
 
@@ -1511,6 +1511,7 @@ comparison of feel against the reference). The work committed before it is `fbd1
   embedded font). Every batch met its gate: each class reviewed beside the original, the feature played, and the
   parity lint's 27 findings unchanged and explained. What it changed in the game: int and uint coercions (no change
   in play), DV12 (music channels stopped when faded out) and comments; no other real bug in the port was found.
+- **Phase 6 closed on your word, 6 December 2026** ("Close phase 6 and start phase 7").
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key
@@ -1605,7 +1606,36 @@ version label, audio toggle.
     showed them with dates. The list's date column was first too narrow and is fixed.
 - **Credits screen: checked.** `BaseScreen` matches the original; the screen shows the SWF's credits art (the same
   11 names and roles as JPEXS's export of the symbol), and BACK returns to the menu, with no errors.
-- **Still to check in this phase:** instructions, the version label and the sound toggle.
+- **Phase 7 started on your word, 6 December 2026** ("Close phase 6 and start phase 7"). The three items left were
+  checked on the test level with sound off and your saved data unchanged:
+  - **Version label: a port bug, fixed.** The original paints "v1.0.9" faintly on the dropship's hull at the
+    menu's top left, tilted back (`reference/projector/01-main-menu.png`); the port showed nothing there. The menu
+    sets the text of `txtVersion` inside the dropship's `mcVersion`, and both sit left of the ship's origin, off the
+    stage. What moves the label onto the hull is `splashscreen_fla.DropShip_6`, the class Flash Professional made
+    for the dropship symbol: its constructor gives `mcVersion` a one-frame AnimatorFactory3D motion with a Matrix3D
+    (a move of about (84, 47) and a tilt back). No game code names the class, so the port map had dropped it as
+    "not used by the game code"; but Flash makes an instance of it for every dropship placed. It is the only
+    timeline class in the main SWF (the asset SWFs' frame scripts are `stop()` only).
+    - **Port:** `game/src/game/splashscreen_fla/DropShip_6.ts`, registered for the symbol before `assets.swf` loads
+      (imported by `Main`). The port's display list is 2D, so the motion becomes the 2D matrix that best matches
+      Flash's drawing of the Matrix3D with the stage's default perspective (field of view 55°, focal length 576 px,
+      centred on the stage), at the menu's dropship position: within 0.5 px over the text
+      (`tests/unit/dropship.test.ts`). The ship's bob of ±3 px changes Flash's perspective by less than 0.2 px.
+    - **Checked:** "v1.0.9" now shows on the hull where the original has it, tilted, at the same faint strength
+      (multiply at alpha 0.2, from the placement).
+    - The port map lists the class as ported and reviewed (310 to port, 308 reviewed, 2 replaced). The parity lint
+      lists it too (28 classes with something missing): its motion code is replaced by the fitted matrix, and its
+      Matrix3D numbers are in a comment, which the lint does not read.
+  - **Sound toggle: matches.** The speaker button at the bottom right (`TopLayerClass`) switches to its "off"
+    frame and sets the game's volume to 0 (the title theme went from 0.9 to 0), and back to 1 with frame 1. It stays
+    above every screen. A volume change while paused is lost, as in the original (batch 11).
+  - **Instructions: match.** The original has no instructions screen (the generic menu's INSTRUCTIONS button and
+    its screen are not in this game); its instructions are two pictures from `instructions.swf`, shown by the waves
+    with their voices: MOVE (arrow keys) and SHOOT (mouse) 4 s into the welcome wave, after WELCOME TO ROBO RAMPAGE!,
+    with "Use mouse to shoot and arrow keys to move"; and USE MOUSE WHEEL TO CHANGE WEAPONS 5 s into the fourth wave,
+    with its voice. Both showed at those times, with no errors.
+  - **So every item of this phase is done:** menu, credits, high scores and awards, game over, pause, instructions,
+    version label and sound toggle. The phase closes on your word.
 
 ### Phase 8: parity QA and hardening
 
