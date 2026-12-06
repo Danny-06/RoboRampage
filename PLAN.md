@@ -1092,7 +1092,7 @@ comparison of feel against the reference). The work committed before it is `fbd1
      terraingame bases, the library code.
      - The 93 actor classes are split by kind (6 December): 6 the robot bases, `fsm`, InsaneSaw and CrazyGun;
        7 the blimps and the drone bopper; 8 the bosses; 9 RoboMe, the junk, debris, cage and explosion.
-     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus.
+     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus, 15 the game's core.
 - **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
   `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
   - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
@@ -1422,6 +1422,23 @@ comparison of feel against the reference). The work committed before it is `fbd1
     and unchanged.
   - **On your word, the CHEATS ON · NO SCORES badge's text is centred** in its pill (`game/src/extras/extras.ts`):
     it sat low, with 8 px of yellow above the capitals and 2 below; now 5 and 5 (8 and 9 at the sides).
+- **Batch 15, the game's core: done 6 December.** 5 classes reviewed: `GameWrapper`, `GameOverSequence`,
+  `GlobalSettings`, `Main` and `InputManager`.
+  - **All match**, and nothing changed: the only differences from the original are the decided ones, DV1 (the record
+    height is kept only when beaten) and DV8 (no record from a cheat or test-level game).
+  - **Kept as in the original:** an award earned twice in one game asks for its "not given" sound, which is empty
+    for some awards; `GameOverSequence` keeps counting for 12 seconds after the game is gone and stops showing the
+    score once there is no world; the unused `_testingStep`, `fakeDeath`, debug draw and `NullRenderer` branch.
+  - `tests/unit/gamecore.test.ts` covers the game-over sequence second by second (OUT OF ENERGY at 1 s; the score
+    with its commas at 3 s for 4 s, then every second for 2 s; with a record, NEW HEIGHT RECORD! at 3 s and the score
+    from 5 s; nothing once the game is gone) and the input manager (keys, the mouse as key 999, the wheel's +3 or -3
+    read once, every key forgotten when the window loses focus, the mouse position).
+  - **Played** on the test level with sound off, no errors: the opening (the scene shown at the first step, the
+    camera's inertia from step 49); P, a mouse press, and the window losing and getting focus pause and resume, with
+    the scene frozen into one picture and PAUSED shown; the number keys pick weapons; six waves, one widening the
+    arena (window and cage) from 20 to 20.5 m; kills counted within 1.5 s and their award sounds; the game-over
+    sequence (OUT OF ENERGY at 1 s, the score at 3 s, the game over at 8 s) to the high-score box with its
+    NO SCORE SAVED: TEST LEVEL notice, and back to the menu. Saved data restored and unchanged.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key
