@@ -776,6 +776,8 @@ export class ScrapAttackAudio extends SoundManager {
   }
 
   play(param1: string, param2 = -1, param3 = -1): void {
+    param2 = int(param2);
+    param3 = int(param3);
     let _loc4_: PlayDelay | null = null;
     let _loc5_: SoundPool | null = null;
     if (param3 > 0) {
@@ -785,7 +787,7 @@ export class ScrapAttackAudio extends SoundManager {
     } else {
       _loc5_ = this._soundList.get(param1) ?? null;
       if (_loc5_ != null) {
-        _loc5_.play(param1, int(param2));
+        _loc5_.play(param1, param2);
       }
     }
   }

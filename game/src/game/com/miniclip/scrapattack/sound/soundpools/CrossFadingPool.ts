@@ -1,7 +1,8 @@
 // com.miniclip.scrapattack.sound.soundpools.CrossFadingPool
 //
 // _activeTweens, a Dictionary keyed by SoundEntity, is a Map (setVolume iterates it; every entry is handled the
-// same way, so the order does not matter).
+// same way, so the order does not matter). A theme's fade-out ends with its channel stopped (docs/deviations.md
+// DV12); the original left it playing silently.
 import { as } from '../../../../../../flash/as3';
 import { Tween } from '../../../../../../fl/transitions/Tween';
 import { TweenEvent } from '../../../../../../fl/transitions/TweenEvent';
@@ -83,6 +84,11 @@ export class CrossFadingPool extends SoundPool {
     _loc2_.removeEventListener(TweenEvent.MOTION_STOP, this.handleTweenFadeOut);
     const _loc3_ = as(_loc2_.obj, SoundPlaying)!;
     this.removeTween(_loc2_);
+    // DV12: a theme faded down to silence has its channel stopped. The original only drops it from the list, so it
+    // loops on at volume 0 and holds one of the 32 channels for good (one more at every music change). A fade cut
+    // short by the next music change (addTween stops it to start a new one) leaves the sound fading on, as in the
+    // original; it is stopped when that new fade ends. setVolume ends every fade at its finish, so silence there too.
+    if (_loc3_.volume <= 0) _loc3_.stop();
     this.removeSoundPlaying(_loc3_);
   };
 

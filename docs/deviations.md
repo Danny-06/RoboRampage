@@ -218,3 +218,23 @@ with the reason and who decided it.
     answer, so it plays no "new award" voice and shows no banner.
 - **Effect:** the voices and the award conditions are the game's; the banner, the list and their words are new.
   There is no reference for the portal's pages.
+
+## DV12. A faded-out music theme stops
+
+- **Decided:** asked for by the owner, 6 December 2026 ("Yes, fix it"), after the batch 11 review found the bug.
+- **Original:** the music pool (`CrossFadingPool`) fades the old theme out over 2 seconds when the music changes,
+  then drops it from its list, but never stops its channel. A theme loops for ever, so it goes on playing at volume
+  0. Flash plays at most 32 channels at once and `Sound.play` gives nothing past that; every music change holds one
+  more channel for good. A game changes theme about four times plus two per boss, so after some five to seven games
+  in one visit, every sound effect and the music would stop.
+- **Port:** when a theme's fade-out reaches silence, its channel is stopped
+  (`game/src/game/com/miniclip/scrapattack/sound/soundpools/CrossFadingPool.ts`, `handleTweenFadeOut`, marked DV12).
+  A fade cut short by the next music change does not stop it: the sound fades on as in the original, and stops when
+  that new fade ends. When the pool's volume changes (a pause, for one), every fade jumps to its end, so a fading theme
+  stops there too.
+- **Checked:** in the game, nine theme changes kept the channels playing at 2; before the fix six took them from 3
+  to 9. `tests/unit/sound.test.ts` covers a fade-out to silence, and one cut short.
+- **Kept:** a second quirk in the same pool. Two music changes within one fade can leave a theme playing beside the
+  new one, because restarting a fade removes a sound from the list `play` is walking and the next one is skipped. That
+  theme is audible, not silent, and fades out at the next change, so it holds no channel for good.
+- **Effect:** music sounds the same; a long session no longer goes silent.

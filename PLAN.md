@@ -1332,6 +1332,34 @@ comparison of feel against the reference). The work committed before it is `fbd1
     - "MINIGUN ON MAX!", "BAZOOKA ON MAX!", "FLAMETHROWER ON MAX!" and "TASER ON MAX!" at level 4, each asking
       for its award (none kept: the test level earns none);
     - saved data unchanged.
+- **Batch 11, the sound: done 6 December.** 11 classes reviewed: `ScrapAttackAudio`, `SoundManager`, `SoundPool`
+  and its three kinds (`LimitedPool`, `RandomPool`, `CrossFadingPool`), `SoundLoader`, `SoundEntity`,
+  `SoundPlaying`, `SoundProperties` and `PlayDelay`.
+  - **All match.** `ScrapAttackAudio` was compared by script: its 89 constants, and its 17 pools and 83 sound loads
+    in order, with their volumes, loop flags and start positions, are the same. Its `play` now coerces its two `int`
+    parameters (trap 1; no change in play).
+  - **Kept as in the original:**
+    - the sound constants that name other clips (all four flamethrower levels "Flamethrower04", tazer level n with
+      clip n-1), so 83 loads give 80 sounds;
+    - `RandomPool` reuses its name parameter as the loop variable;
+    - a volume change while paused is lost: the pools go back to the volume they had (the game's sound button
+      pressed during a pause, for one; the page's volume slider is apart and not affected);
+    - `LimitedPool` and `RandomPool` measure their interval with `new Date()`, the game clock here (DV2), but every
+      pool is made with an interval of 0, so it never counts.
+  - **An original bug found, fixed on your word as DV12: music channels that never stop.** `CrossFadingPool` fades
+    the old theme out and drops it from its list, but never stops its channel, so the theme goes on looping at volume 0. Flash, and
+    the port, play at most 32 channels, and `Sound.play` gives nothing past that. Measured in the game: six theme
+    changes took the channels playing from 3 to 9 while the music pool listed one theme. A game changes theme about
+    four times plus two per boss, so after some five to seven games in one visit every sound and the music would
+    stop. **Fixed (DV12):** a theme whose fade-out reaches silence has its channel stopped; a fade cut short by the
+    next change fades on and stops when the new fade ends. Nine theme changes now keep the channels at 2. A second
+    quirk is kept: two changes within one fade can leave a theme playing beside the new one (the loop in `play`
+    skips it), audible and faded out at the next change.
+  - `tests/unit/sound.test.ts` covers the pools with stand-in sounds: a plain pool's volumes and loops, replacing
+    and leave-old pools, the random pool, the cross-fade (a theme once; the next starts silent; the old channel stopped
+    once silent, and a fade cut short left to fade on), and pausing through the manager.
+  - **Played** on the test level with sound off, no errors: 17 pools and 80 sounds loaded; the music went from the
+    title theme to GameTheme01; the minigun-ready, landing and footstep sounds were asked for; saved data unchanged.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key
