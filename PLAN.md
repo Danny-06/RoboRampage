@@ -1092,7 +1092,7 @@ comparison of feel against the reference). The work committed before it is `fbd1
      terraingame bases, the library code.
      - The 93 actor classes are split by kind (6 December): 6 the robot bases, `fsm`, InsaneSaw and CrazyGun;
        7 the blimps and the drone bopper; 8 the bosses; 9 RoboMe, the junk, debris, cage and explosion.
-     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus, 15 the game's core.
+     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus, 15 the game's core, 16 the box2dgame bases.
 - **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
   `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
   - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
@@ -1439,6 +1439,22 @@ comparison of feel against the reference). The work committed before it is `fbd1
     arena (window and cage) from 20 to 20.5 m; kills counted within 1.5 s and their award sounds; the game-over
     sequence (OUT OF ENERGY at 1 s, the score at 3 s, the game over at 8 s) to the high-score box with its
     NO SCORE SAVED: TEST LEVEL notice, and back to the menu. Saved data restored and unchanged.
+- **Batch 16, the box2dgame bases: done 6 December.** 23 classes reviewed: `World`, `WorldStepDetails`,
+  `WorldContactListener`, the actor bases (`Actor`, `BaseActor`, `BallActor`, `CharacterActor`), the five events, the
+  nine physics types and the two utils.
+  - **All match**, and nothing changed.
+  - **Kept as in the original:**
+    - the world takes in one new actor per step (a wave's robots come in over several steps);
+    - damage dealt while the world is dealing damage (by a `takeDamage`) is dropped when the queue is cleared;
+    - `PointUtils.isValid` refuses a point only when both coordinates are NaN (it tests with `||`);
+    - `FixtureDefinition`'s `material` getter swaps restitution and density (never read by the game);
+    - `PolygonDefinition.getIndexes` and `CircleDefinition._circShape` are unused.
+  - `tests/unit/world.test.ts` covers the world's queues (one new actor a step and in order, an actor removed at
+    once and gone at the next step, one still waiting dropped from the line, damage after the physics step, an
+    actor out of health removed) and the types (`isValid`, `Material` and the getter's swap, a box's corners, a
+    regular polygon's corners).
+  - **Played** on the test level with sound off, no errors: three crazy guns came in one a step (the queue reached 3),
+    365 contacts in four seconds of fire, two guns destroyed. Saved data unchanged.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key
