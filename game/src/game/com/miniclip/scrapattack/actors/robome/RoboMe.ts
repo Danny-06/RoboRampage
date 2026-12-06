@@ -217,18 +217,22 @@ export class RoboMe extends LandRobot {
   }
 
   debugUpgradeWeapon(param1: number, param2: number): void {
+    param1 = int(param1);
+    param2 = int(param2);
     if (param1 <= this._inventory.length - 1) {
       this._inventory[param1].upgradeToLevel(param2);
     }
   }
 
   enableWeapon(param1: number): void {
+    param1 = int(param1);
     if (param1 <= this._inventory.length - 1) {
       this._inventory[param1].upgradeToLevel(1);
     }
   }
 
   upgradeWeapon(param1 = -1): boolean {
+    param1 = int(param1);
     let _loc3_: UpgradeableGun;
     let _loc4_ = 0;
     let _loc5_: string;
@@ -260,6 +264,7 @@ export class RoboMe extends LandRobot {
   }
 
   private changeWeapon(param1: number): void {
+    param1 = int(param1);
     let _loc2_ = this.activeInventory.indexOf(this._weapon!);
     _loc2_ += param1;
     if (_loc2_ < 0) {
@@ -274,6 +279,7 @@ export class RoboMe extends LandRobot {
   }
 
   selectWeapon(param1: number): void {
+    param1 = int(param1);
     let _loc3_ = 0;
     const _loc2_ = this.inventory[param1];
     if (Boolean(this._weapon) && this._weapon == _loc2_) {

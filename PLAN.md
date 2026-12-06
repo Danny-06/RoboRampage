@@ -1270,6 +1270,36 @@ comparison of feel against the reference). The work committed before it is `fbd1
     - the page ran at 1 frame a second in the background, so the last boss was stepped tick by tick with the
       panel's Freeze and Step;
     - saved data unchanged.
+- **Batch 9, RoboMe, the junk, debris, cage and explosion: done 6 December.** 14 classes reviewed: `RoboMe`, its
+  builder, state machine and four states, `RoboMeDefeated`, `Debris`, `CageActor`, `Explosion`, `JunkRobot`,
+  `JunkBuilder` and `JunkType`. With batches 6 to 8, every actor class is now reviewed.
+  - **No real bug.** RoboMe's five weapon-index methods (`debugUpgradeWeapon`, `enableWeapon`, `upgradeWeapon`,
+    `changeWeapon`, `selectWeapon`) now coerce their `int` parameters (trap 1); no change in play, since the callers
+    pass whole numbers.
+  - **Checked and right:**
+    - all 96 vertices and 26 shape names of the six junk types, compared one by one;
+    - the fields set before `super()` (trap 20) in `RoboMe`, `Debris`, `CageActor`, `Explosion`, `JunkRobot` and
+      `RoboMeDefeated`;
+    - the explosion's size-to-symbol rounding, and who it may damage (not its owner, not an enemy's fellow enemies,
+      not projectiles, each actor once).
+  - **Kept as in the original:** the trunk gets its three fixtures twice (`createTrunk` adds them and
+    `RoboMeBuilder.getTrunk` again); `Standing`'s pose is "running"; RoboMe's `_done` is set and never read.
+  - `tests/unit/robome.test.ts` covers the state machine:
+    - the landing thud plays on the first landing only;
+    - the footsteps start and stop with running;
+    - RoboMe jumps after more than 8 updates off the ground, and lands 3 updates into a jump;
+    - ducking enters once, 1.6 down, and standing goes 0.4 back up.
+  - **Played** on the test level with sound off, the game stepped tick by tick (Freeze and Step), no errors:
+    - RoboMe fell from the dropship jumping and landed running at tick 76, with the thud once and then the
+      footsteps;
+    - with the arrow keys set in `InputManager`: right and left about 5 units in 60 ticks, up jumped, down ducked,
+      and releasing stood back up;
+    - with god mode off, energy 5000 → 2000 → 800 gave "ENERGY LOW" and its voice only when it crossed 1000;
+    - each of the six junk types exploded on landing into exactly its listed pieces with a size-2 explosion, and the
+      pieces merged into the terrain within 200 ticks (the highest point rose from 15.6 to 14.2);
+    - game over: RoboMe left its defeated body, the game-over sequence ran (it posts the total score every second,
+      as the original's timer does), and the box showed "NO SCORE SAVED: TEST LEVEL";
+    - the play count the game over added was put back to 7; the record and high scores were not touched.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key
