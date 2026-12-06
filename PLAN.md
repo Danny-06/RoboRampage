@@ -1092,7 +1092,7 @@ comparison of feel against the reference). The work committed before it is `fbd1
      terraingame bases, the library code.
      - The 93 actor classes are split by kind (6 December): 6 the robot bases, `fsm`, InsaneSaw and CrazyGun;
        7 the blimps and the drone bopper; 8 the bosses; 9 RoboMe, the junk, debris, cage and explosion.
-     - Then 10 the weapons, 11 the sound, 12 the rendering.
+     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD.
 - **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
   `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
   - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
@@ -1384,6 +1384,24 @@ comparison of feel against the reference). The work committed before it is `fbd1
     the terrain (its layer grew from 600 x 100 to 618 x 276); the bosses with every pose, the flame, gun and bazooka
     views (the launcher turning), the shoulder saws, and 3 smoke trails at 30 % health; the defeated hero's 200
     frames, stopping on the last, with 4 smoke trails. Saved data unchanged.
+- **Batch 13, the HUD: done 6 December.** 6 classes reviewed: `HUD`, `HealthBar`, `PowerBar`, `Button`,
+  `ButtonEvent` and `Component`. (`HUD_font0` is the embedded font, replaced by the asset library.)
+  - **All match.** One coercion so the class matches the original on its own (trap 1), with no change in play:
+    `HealthBar.setPercentage`'s two int parameters, as `PowerBar` already had.
+  - **Kept as in the original:**
+    - at full energy the bar is sent to frame 0, which Flash shows as the first, so it is sent there again (and its
+      labels set again) every frame;
+    - a weapon level with no ammunition of none (0 / 0) shows its strip as used up;
+    - the height label beside the hero has no thousands commas, unlike the score at the top.
+  - `tests/unit/hud.test.ts` covers the energy bar (energy lost as a frame, an unchanged frame left alone) and the
+    weapon bar (the name with the endless-ammunition sign at level 1, name and level above it, the level strips, and
+    the ammunition used at each level), with stand-in clips, and `createTextFormat`.
+  - **Played** on the test level with sound off, no errors: each weapon's bar with its level and colour, and the
+    flamethrower's bar emptying as it fires (79 of 85 left: frame 7); the energy bar, the red overlay on a hit of
+    more than 100 fading by a fifth a frame, and not on a smaller one; the height score with its commas and smaller
+    "ft", shrinking from size 60 to 38 to stay within 210 pixels at 1,234,567; the height label rising and fading
+    in; the pause overlay and button; the wave title for 5 s (300 frames); the junk arrow playing once. Saved data
+    unchanged.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

@@ -43,6 +43,8 @@ export class HealthBar {
   }
 
   private setPercentage(param1: MovieClip, param2: number, param3: number): void {
+    param2 = int(param2);
+    param3 = int(param3);
     let _loc5_ = 0;
     let _loc6_ = 0;
     const _loc4_ = param1.currentFrame;
