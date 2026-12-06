@@ -1092,7 +1092,7 @@ comparison of feel against the reference). The work committed before it is `fbd1
      terraingame bases, the library code.
      - The 93 actor classes are split by kind (6 December): 6 the robot bases, `fsm`, InsaneSaw and CrazyGun;
        7 the blimps and the drone bopper; 8 the bosses; 9 RoboMe, the junk, debris, cage and explosion.
-     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus, 15 the game's core, 16 the box2dgame bases.
+     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus, 15 the game's core, 16 the box2dgame bases, 17 the controls.
 - **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
   `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
   - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
@@ -1455,6 +1455,22 @@ comparison of feel against the reference). The work committed before it is `fbd1
     regular polygon's corners).
   - **Played** on the test level with sound off, no errors: three crazy guns came in one a step (the queue reached 3),
     365 contacts in four seconds of fire, two guns destroyed. Saved data unchanged.
+- **Batch 17, the controls: done 6 December.** 22 classes reviewed: the nine box2dgame actions, the five
+  scrapattack actions, the three motion configs, `CharacterController` and `HeroController`, and the state machine
+  (`FiniteStateMachine`, `State`, `Transition`).
+  - **All match**, and nothing changed.
+  - **Kept as in the original:** in the air, a released movement key asks RoboMe to stand (the walking step runs
+    after the air step); the jetpack fires only while RoboMe falls or once it is already burning; the controller's
+    `left`, `right` and `down` flags are never used.
+  - `tests/unit/controls.test.ts` covers the hero's controller (a jump once per press of up; stand, or walk while
+    only one of left and right is held; duck and stand; the jetpack in the air; aiming at the mouse in metres,
+    shooting and the stop on release; a weapon change once per key press and one step per wheel turn) and the timed
+    transition (on to the next state after its duration, again from 0 when entered again, never with a negative
+    duration).
+  - **Played** on the test level with sound off, no errors: the arrow keys and A walk, W jumps, down ducks and
+    stands, up held while falling fires the jetpack, E and Q change weapon once per press. Saved data unchanged.
+  - The full check's first run lost the boot smoke test to a 30 s page load while the PC was busy (the other smoke
+    tests ran three to six times slower than usual); the smoke tests passed when run again.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key
