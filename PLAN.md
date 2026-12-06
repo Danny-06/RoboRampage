@@ -14,7 +14,7 @@ from a read-only inventory of the SWF files; what Phase 1 measured is under Phas
 | 3 | Asset pipeline | Gate passed 3 December 2026 (results under Phase 3 in section 7, details in `docs/asset-pipeline.md`) |
 | 4 | Runtime foundation | Gate passed 3 December 2026: unit tests green, test page `game/asset-test.html` played (results under Phase 4 in section 7) |
 | 5 | Vertical slice (first playable) | Gate passed 6 December 2026 on your word: you played it against the original and the feel matches |
-| 6 | Port the rest | Started 5 December 2026 on your word. All 307 classes to port are ported; the work is the second-pass review in batches (results under Phase 6 in section 7) |
+| 6 | Port the rest | Review done 6 December 2026: all 307 classes ported and reviewed in 19 batches, each batch's gate met (results under Phase 6 in section 7). The phase closes on your word |
 | 7 | Portal replacements and screens | Under way: local high scores (DV6), settings and cheats (DV8), MAIN MENU (DV10), awards (DV11, 6 December); credits checked (results under Phase 7 in section 7) |
 | 8 | Parity QA and hardening | Not started |
 | 9 | Package | Not started |
@@ -1092,7 +1092,7 @@ comparison of feel against the reference). The work committed before it is `fbd1
      terraingame bases, the library code.
      - The 93 actor classes are split by kind (6 December): 6 the robot bases, `fsm`, InsaneSaw and CrazyGun;
        7 the blimps and the drone bopper; 8 the bosses; 9 RoboMe, the junk, debris, cage and explosion.
-     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus, 15 the game's core, 16 the box2dgame bases, 17 the controls, 18 the terrain and utils.
+     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus, 15 the game's core, 16 the box2dgame bases, 17 the controls, 18 the terrain and utils, 19 the library code.
 - **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
   `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
   - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
@@ -1492,6 +1492,25 @@ comparison of feel against the reference). The work committed before it is `fbd1
   - **Played** on the test level with sound off, no errors: saws, crazy guns, a blimp and junk destroyed; their
     debris merged into the pile 36 times in 203 tries (the rest would have buried RoboMe), the pile rose from 16 to
     13.8 m and the score to 105 ft, and the cage's top followed it. Saved data unchanged.
+- **Batch 19, the library code: done 6 December.** 8 classes reviewed: Adobe's `Tween`, `TweenEvent` and the
+  `Regular` and `Quadratic` easings, the mouse-wheel `MouseScrollDispatcher`, `MacMouseWheelHandler`, and the
+  `GlobalMouse` and `GlobalMouseEvent` pair.
+  - **All match**, and nothing changed. The page scripts of `MacMouseWheelHandler` and `MouseScrollDispatcher`, and
+    `GlobalMouse`'s helper SWF, were already left out under DV4; as in the original, no global mouse event ever
+    arrives.
+  - **Kept as in the original:** a tween by frames reaches its end value on its last frame and says it has
+    finished one frame later; a wheel turn in the same direction as the last waits for the dispatcher's 100 ms
+    timer, and turns within 200 ms of the last taken are ignored.
+  - `tests/unit/library.test.ts` covers the easings, `Tween` (by frames, by seconds on the game clock, a timer tween
+    with no property, `continueTo`, looping, a duration of 0), `DelayedTween`'s wait and a stop during it, and the
+    scroll dispatcher's timing.
+  - **Played** on the test level with sound off, no errors: wheel turns sent to the stage changed weapon (down to
+    the previous, up to the next, the same direction through the repeat timer, two turns within 200 ms as one); the
+    HUD's height label faded in on its tween (0.25 at half time, eased in) and went at 1.5 s. Saved data unchanged.
+- **The second pass is complete: all 307 classes are reviewed** (19 batches, 6 December), with 2 replaced (the
+  embedded font). Every batch met its gate: each class reviewed beside the original, the feature played, and the
+  parity lint's 27 findings unchanged and explained. What it changed in the game: int and uint coercions (no change
+  in play), DV12 (music channels stopped when faded out) and comments; no other real bug in the port was found.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

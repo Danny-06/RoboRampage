@@ -18,15 +18,16 @@ the art and sound are converted from the original SWF files. The goal is a game 
 ## Status
 
 The game is playable from the menu to game over: every enemy, weapon and wave is ported, and the menu, credits,
-high scores and game over work. The work in progress is the review pass (Phase 6 of [`PLAN.md`](PLAN.md)): each ported class is read again beside the
-original. Progress is in [`docs/port-map.csv`](docs/port-map.csv) (the `status` column).
+high scores and game over work. Every ported class has been read again beside the original (the review pass, Phase 6
+of [`PLAN.md`](PLAN.md)); the record is in [`docs/port-map.csv`](docs/port-map.csv) (the `status` column).
 
 | Phase | What | State |
 |---|---|---|
 | 0–4 | Setup, extraction, decisions, asset pipeline, runtime | Done |
-| 5 | First playable build | Built; the final feel comparison against the original is open |
-| 6 | Port the rest | Under way: all classes ported, the second-pass review in batches |
-| 7–9 | Screens and portal stand-ins, parity QA, packaging | Not started |
+| 5 | First playable build | Done: the feel matches the original |
+| 6 | Port the rest | All classes ported and reviewed |
+| 7 | Screens and portal stand-ins | Under way: local high scores, awards, settings and cheats |
+| 8–9 | Parity QA, packaging | Not started |
 
 ## Quick start
 
