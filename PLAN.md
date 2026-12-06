@@ -1156,6 +1156,24 @@ comparison of feel against the reference). The work committed before it is `fbd1
       each silent;
     - four more saws asked again and got the "not given" answer;
     - every award from the panel, twice each, played as above.
+- **Batch 5, statistics: done 6 December.** `Statistics` is reviewed and matches line by line. Nothing changed in
+  the code.
+  - What it reports at game over goes only to the portal's tracking (`Main.trackData`), which the port drops, so
+    none of it shows in play. The game screen's calls match: start with the game; finish, "GameOver" and
+    "GameData" at its end.
+  - **Kept as in the original:** `finish()` removes the timer's listener without stopping the timer; the
+    session's start and end times go through `int` (they wrap, and only their difference is used); a boss with a
+    "Poop" or "Normal" pose is type 5.
+  - **A consequence of DV2, noted there:** the session length and the seconds with each weapon follow the game
+    clock. Seen while testing: with the browser pane in the background, frames were throttled to 6 a second and the
+    game ran at 45 ticks a second, so a session counted fewer seconds than the wall clock.
+  - `tests/unit/statistics.test.ts` checks the report: the `int` cuts towards zero, the terrain string, the
+    enemy count, the boss type from each pose, and weapon seconds counted only while all four weapons are held and
+    only until `finish()`.
+  - **Played** on the test level with sound off, no errors: bazooka for 204 ticks, then tazer to game over. The
+    report had 3 and 11 weapon seconds, matching its 14 s session, every weapon at level 4, and the terrain heights.
+    - Each game over adds one to the stored play count (`sessionCount`). My two test games took it from 7 to 9;
+      I put it back to 7. The height record and the high-score table were not touched.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

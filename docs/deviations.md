@@ -41,6 +41,9 @@ with the reason and who decided it.
 - **Effect found in Phase 6 (batch 2):** `EffectsManager` measures the frame rate with `new Date().getTime()` and
   turns the particle effects off for the rest of the game when it stays under 40. On the game clock it always reads
   60, so the port never turns them off. In the original, a slow machine loses its particles.
+- **Effect found in Phase 6 (batch 5):** `Statistics` times the session (`new Date()`) and the seconds with each
+  weapon in hand (a 1 s `Timer`) on the game clock, so on a slow machine they count less than wall time. Nothing
+  shows it: they go only to the portal's tracking, which the port drops.
 
 ## DV3. A clip off the display list does not play
 
