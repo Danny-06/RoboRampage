@@ -2,7 +2,8 @@
 //
 // The portal's award service is the local stand-in (services/MiniclipGameManager.ts). Like the game's offline
 // MiniclipServices it answers SUCCESS without data, which this class ignores. The Dictionaries keyed by award id
-// are Maps.
+// are Maps, and the Vector.<uint> an array, so what goes in it passes through uint().
+import { uint } from '../../../../../flash/as3';
 import type { World } from '../../box2dgame/World';
 import { GameEvent } from '../../box2dgame/events/GameEvent';
 import { MiniclipGameManager } from '../../../../../services/MiniclipGameManager';
@@ -109,6 +110,7 @@ export class AwardsManager {
   }
 
   getSoundForAwardGiven(param1: number): string {
+    param1 = uint(param1);
     if (this._awardGivenSounds.get(param1)) {
       return this._awardGivenSounds.get(param1)!;
     }
@@ -116,6 +118,7 @@ export class AwardsManager {
   }
 
   getSoundForAwardNotGiven(param1: number): string {
+    param1 = uint(param1);
     if (this._awardNotGivenSounds.get(param1)) {
       return this._awardNotGivenSounds.get(param1)!;
     }
@@ -123,6 +126,7 @@ export class AwardsManager {
   }
 
   giveAward(param1: number): void {
+    param1 = uint(param1);
     this._lastAwardId = param1;
     if (this._awardsAlreadyAchieved.indexOf(param1) == -1) {
       this._awardsAlreadyAchieved.push(param1);
@@ -137,7 +141,7 @@ export class AwardsManager {
     if (param1.type == AwardsEvent.SUCCESS) {
       _loc2_ = param1.data as { id?: unknown } | null;
       if (_loc2_) {
-        this._awardsAlreadyAchieved.push(Number(_loc2_.id));
+        this._awardsAlreadyAchieved.push(uint(Number(_loc2_.id)));
         this._world!.dispatchEvent(new GameEvent(GameEvent.AWARD_GIVEN, Number(_loc2_.id)));
       }
     } else if (param1.type == AwardsEvent.FAIL) {

@@ -1139,6 +1139,23 @@ comparison of feel against the reference). The work committed before it is `fbd1
     - the tips, the three bosses (saw at difficulty 5, bazooka at 9, flamethrower at 14) and the "AWESOME!"
       waves came in order;
     - from wave 21 on, the generated waves had every enemy at level 5 and three weapon upgrades each.
+- **Batch 4, awards: done 6 December.** `AwardsManager` is reviewed.
+  - **No real bug.** Its award ids are now coerced to `uint` (trap 1): in `giveAward`, both sound lookups, and
+    what goes into the list of awards already given (a `Vector.<uint>`). No change in play, since the callers
+    pass the constants.
+  - **The path around it matches too:** `World.giveAward` (already coerced), `GameWrapper`'s three award handlers
+    and its triggers (big wreckage on a boss, triple and huge kill for 3 and 4 deaths under 1.5 s apart, and
+    the three heights), and `ScrapAttackAudio.play`, which ignores the empty id an award with no voice gives.
+  - **With the local service** (the game's offline stand-in: SUCCESS without data), the first request for an
+    award in a game plays nothing; a repeat plays the weapon's "on max" voice for the four weapon awards, and
+    nothing for the others. `tests/unit/awards.test.ts` covers this, the coercion, an answer with an id (the
+    "new award" voice path), FAIL and ERROR, and `destroy`.
+  - **Played** with sound off on the test level, no errors:
+    - all weapons to level 4 asked for the four weapon awards;
+    - in a new game, four saws destroyed together asked for triple and huge kill, and a boss for big wreckage,
+      each silent;
+    - four more saws asked again and got the "not given" answer;
+    - every award from the panel, twice each, played as above.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key
