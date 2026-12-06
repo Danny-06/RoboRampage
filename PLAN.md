@@ -1092,7 +1092,7 @@ comparison of feel against the reference). The work committed before it is `fbd1
      terraingame bases, the library code.
      - The 93 actor classes are split by kind (6 December): 6 the robot bases, `fsm`, InsaneSaw and CrazyGun;
        7 the blimps and the drone bopper; 8 the bosses; 9 RoboMe, the junk, debris, cage and explosion.
-     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD.
+     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus.
 - **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
   `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
   - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
@@ -1402,6 +1402,26 @@ comparison of feel against the reference). The work committed before it is `fbd1
     "ft", shrinking from size 60 to 38 to stay within 210 pixels at 1,234,567; the height label rising and fading
     in; the pause overlay and button; the wave title for 5 s (300 frames); the junk arrow playing once. Saved data
     unchanged.
+- **Batch 14, the screens and menus: done 6 December.** 20 classes reviewed: the menu framework
+  (`gameutils.gamemenus`: `ScreenContainer`, `BaseScreen`, `GameScreen`, `MainMenu`, `Highscores`, `GameOver`,
+  `CutScene`, `GameInfo` and the two interfaces), its five placeholder graphics, and the game's screens
+  (`ScrapAttackMainMenu`, `ScrapAttackGameScreen`, `ScrapAttackGameOver`, `AssetsProgressBar`, `TopLayerClass`).
+  - **All match.** The trap 20 work holds (`BaseScreen`'s constructor calls the overridden `initGFX` and `init`).
+    Coercions so the classes match the original on their own (trap 1), with no change in play: the int parameters
+    of `ScreenContainer.startLevel`, `saveHighscore` and `showHighscores`, and of `Highscores.saveScore` and
+    `showHighscores`. Two comments that said the menu's portal links open miniclip.com now say what the port does:
+    `navigateToURL` opens nothing, and the two portal buttons are DEBUG LEVEL and SETTINGS (DV7).
+  - **Kept as in the original:** `ScreenContainer` removes its game-manager listener under the wrong event name, and
+    `BaseScreen` removes its stage listener from itself, not from the container; `GameScreen`, `CutScene`, the generic
+    `MainMenu` buttons and the placeholder graphics are never used by the game.
+  - `tests/unit/screens.test.ts` covers switching screens (the old one hidden and taken off, an unknown id thrown),
+    the top layer kept on top, starting a level, the game screen's cut-scene flow, and the generic menu's buttons.
+  - **Played** on the game page with sound off, no errors: credits and back; the version label (v1.0.9); PLAY's
+    83-frame launch, then the game screen, the game made 6 frames (100 ms) later and the progress bar taken off; a
+    game over to the Highscores screen and its box, and the box closed back to the main menu. Saved data restored
+    and unchanged.
+  - **On your word, the CHEATS ON · NO SCORES badge's text is centred** in its pill (`game/src/extras/extras.ts`):
+    it sat low, with 8 px of yellow above the capitals and 2 below; now 5 and 5 (8 and 9 at the sides).
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

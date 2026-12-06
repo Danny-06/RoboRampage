@@ -1,5 +1,5 @@
 // com.miniclip.gameutils.gamemenus.ScreenContainer
-import { as, asA, uint } from '../../../../../flash/as3';
+import { as, asA, int, uint } from '../../../../../flash/as3';
 import type { DisplayObject } from '../../../../../flash/display/DisplayObject';
 import { Sprite } from '../../../../../flash/display/Sprite';
 import { Event } from '../../../../../flash/events/Event';
@@ -78,6 +78,7 @@ export class ScreenContainer extends Sprite {
   }
 
   startLevel(param1: number): void {
+    param1 = int(param1);
     this.showScreen('GameScreen');
     const _loc2_ = asA<IGameScreen>(this._currentScreen, IGameScreen);
     if (_loc2_) {
@@ -86,6 +87,7 @@ export class ScreenContainer extends Sprite {
   }
 
   saveHighscore(param1 = 0): void {
+    param1 = int(param1);
     let _loc2_: Highscores | null;
     if (this._screens.get('Highscores')) {
       this.showScreen('Highscores');
@@ -97,6 +99,7 @@ export class ScreenContainer extends Sprite {
   }
 
   showHighscores(param1 = 0): void {
+    param1 = int(param1);
     let _loc2_: Highscores | null;
     if (this._screens.get('Highscores')) {
       this.showScreen('Highscores');

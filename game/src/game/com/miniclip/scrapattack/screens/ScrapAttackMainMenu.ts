@@ -2,8 +2,9 @@
 //
 // BaseScreen's constructor calls initGFX and init, which this class does not override, so its fields keep their
 // initialisers. The handlers are arrow fields: initMenu runs on every show and adds the same functions again, which
-// EventDispatcher ignores, as Flash does. The wallpaper and more-games buttons open miniclip.com pages, as in the
-// original (navigateToURL).
+// EventDispatcher ignores, as Flash does. The wallpaper and more-games buttons call navigateToURL for their
+// miniclip.com pages, as in the original; in the port that opens nothing (a stub), and the page's additions take the
+// two buttons over as DEBUG LEVEL and SETTINGS, without these handlers (docs/deviations.md DV7).
 import { as, uint } from '../../../../../flash/as3';
 import { Bitmap } from '../../../../../flash/display/Bitmap';
 import { MovieClip } from '../../../../../flash/display/MovieClip';

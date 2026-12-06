@@ -137,7 +137,9 @@ export function attachExtras(player: Player, main: Main, _canvas: HTMLElement, o
     }),
   );
   badgeLabel.x = 6;
-  badgeLabel.y = Math.round((20 - badgeLabel.height) / 2) + 2;
+  // The capitals (8 px high) sit low in the field's box, so the box is set 1 px from the pill's top: that leaves 5 px
+  // of yellow above and below them (measured from the drawn pixels).
+  badgeLabel.y = 1;
   badge.addChild(badgeLabel);
   badge.x = 8;
   badge.y = 44;

@@ -1,5 +1,5 @@
 // com.miniclip.gameutils.gamemenus.Highscores
-import { as, uint } from '../../../../../flash/as3';
+import { as, int, uint } from '../../../../../flash/as3';
 import { SimpleButton } from '../../../../../flash/display/SimpleButton';
 import { MouseEvent } from '../../../../../flash/events/MouseEvent';
 import { HighscoreEvent } from '../../../../../services/events';
@@ -35,11 +35,14 @@ export class Highscores extends BaseScreen {
   };
 
   saveScore(param1: number, param2 = 0): void {
+    param1 = int(param1);
+    param2 = int(param2);
     MiniclipGameManager.services.saveHighscore(param1, uint(param2));
     super.show();
   }
 
   showHighscores(param1 = 0): void {
+    param1 = int(param1);
     MiniclipGameManager.services.showHighscores(uint(param1));
     super.show();
   }
