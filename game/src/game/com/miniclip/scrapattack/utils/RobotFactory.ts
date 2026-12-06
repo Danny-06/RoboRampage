@@ -4,7 +4,7 @@
 import type Box2D from '../../../../../vendor/box2dweb/box2d.js';
 import type { Point } from '../../../../../flash/geom/Point';
 import type { Rectangle } from '../../../../../flash/geom/Rectangle';
-import { int } from '../../../../../flash/as3';
+import { int, uint } from '../../../../../flash/as3';
 import type { Actor } from '../../box2dgame/actors/Actor';
 import { PointUtils } from '../../box2dgame/utils/PointUtils';
 import type { World } from '../../box2dgame/World';
@@ -96,6 +96,7 @@ export class RobotFactory {
   }
 
   createInsaneSaw(param1: TerrainActor, _param2: number, param3: number, param4: Actor | null): InsaneSaw {
+    param3 = int(param3);
     const _loc6_ = this.getInsaneSawBuilder(param1.world);
     const _loc7_ = new MotionConfig();
     _loc7_.walkSpeed += (0.1 * param3) / 5;
@@ -110,6 +111,7 @@ export class RobotFactory {
   }
 
   createCrazyGun(param1: TerrainActor, param2: CageActor, param3: number, param4: Actor | null): CrazyGun {
+    param3 = int(param3);
     let _loc5_: CrazyGun | null = null;
     const _loc6_ = this.getCrazyGunBuilder(param1.world);
     const _loc7_ = new MotionConfig();
@@ -122,6 +124,7 @@ export class RobotFactory {
   }
 
   createBlimp(param1: TerrainActor, param2: Rectangle | null, param3: number, param4: Actor | null): Blimp {
+    param3 = int(param3);
     let _loc5_: Blimp | null = null;
     const _loc6_ = this.getBlimpBuilder(param1.world);
     const _loc7_ = new FlyingConfig();
@@ -139,6 +142,8 @@ export class RobotFactory {
     param4: number,
     param5: Actor | null,
   ): BossActor {
+    param3 = uint(param3);
+    param4 = int(param4);
     let _loc6_: BossActor | null = null;
     const _loc7_ = new BossBuilder(param1.world, this);
     let _loc8_ = int(Math.floor(param4 / 10));
@@ -203,12 +208,14 @@ export class RobotFactory {
   }
 
   createWeaponEnabler(param1: RoboMe, param2: number, param3: Point): BonusActor {
+    param2 = int(param2);
     const _loc4_ = ['BonusMiniGun', 'BonusBazooka', 'BonusFlamethrower', 'BonusTazer'];
     const _loc5_: BonusCommand = new WeaponEnablerBonusCommand(param1, param2);
     return new BonusActor(param1.terrain!, _loc5_, param3, 1, -1, _loc4_[param2]);
   }
 
   createWeaponUpgrade(param1: RoboMe, param2: number, param3: Point): BonusActor {
+    param2 = int(param2);
     let _loc4_ = 'BonusWeaponUpgrade';
     const _loc5_ = ['BonusMiniGun', 'BonusBazooka', 'BonusFlamethrower', 'BonusTazer'];
     if (param2 >= 0) {

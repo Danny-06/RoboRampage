@@ -1,5 +1,5 @@
 // com.miniclip.scrapattack.utils.RobotPartFactory
-import { as } from '../../../../../flash/as3';
+import { as, uint } from '../../../../../flash/as3';
 import { Point } from '../../../../../flash/geom/Point';
 import Box2D from '../../../../../vendor/box2dweb/box2d.js';
 import { CircleDefinition } from '../../box2dgame/types/CircleDefinition';
@@ -41,6 +41,7 @@ export class RobotPartFactory {
     param5 = false,
     param6: Material | null = null,
   ): Box2D.Dynamics.b2Body {
+    param3 = uint(param3);
     let _loc9_: FixtureDefinition | null = null;
     const _loc7_ = new b2BodyDef();
     _loc7_.type = b2Body.b2_dynamicBody;

@@ -17,6 +17,7 @@ export class PersistencyManager {
   }
 
   setPlayCount(param1: number): number {
+    param1 = uint(param1);
     this._lso.data.playCount = param1;
     return param1;
   }

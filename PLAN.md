@@ -1092,7 +1092,7 @@ comparison of feel against the reference). The work committed before it is `fbd1
      terraingame bases, the library code.
      - The 93 actor classes are split by kind (6 December): 6 the robot bases, `fsm`, InsaneSaw and CrazyGun;
        7 the blimps and the drone bopper; 8 the bosses; 9 RoboMe, the junk, debris, cage and explosion.
-     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus, 15 the game's core, 16 the box2dgame bases, 17 the controls.
+     - Then 10 the weapons, 11 the sound, 12 the rendering, 13 the HUD, 14 the screens and menus, 15 the game's core, 16 the box2dgame bases, 17 the controls, 18 the terrain and utils.
 - **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
   `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
   - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
@@ -1471,6 +1471,27 @@ comparison of feel against the reference). The work committed before it is `fbd1
     stands, up held while falling fires the jetpack, E and Q change weapon once per press. Saved data unchanged.
   - The full check's first run lost the boot smoke test to a 30 s page load while the PC was busy (the other smoke
     tests ran three to six times slower than usual); the smoke tests passed when run again.
+- **Batch 18, the terrain and the utils: done 6 December.** 18 classes reviewed: the terraingame classes
+  (`TerrainActor`, `TerrainAwareActor`, `AABB`, `TerrainSurface`, `Box2DTerrainBlender`), twelve scrapattack utils
+  (`RobotFactory`, `RobotPartFactory`, `ExplosionRayCast`, `ExplosionResult`, `PersistencyManager`, `ClassUtil`,
+  `NumberUtils`, `CategoryBits`, `Oscillation`, `Pulse`, `PointOscillator`, `YoMeLoader`) and `AssetLoader`.
+  - **All match.** Coercions so the classes match the original on their own (trap 1), with no change in play:
+    `TerrainSurface.extendLeft`, `extendRight` and `bulldoze`; `PersistencyManager.setPlayCount`;
+    `RobotPartFactory.createWheel`'s side count; and the level and index parameters of `RobotFactory`'s create
+    methods.
+  - **Kept as in the original:**
+    - the blender lowers a step of more than 1 m by 1 m once on each pass, so debris leaves a short ramp at its
+      sides, not a smooth slope;
+    - `TerrainSurface.getPolygonNodes` never adds its bottom margin (`!m == -1` is always false);
+    - `AssetLoader.load` given one URL loads `undefined` (it is never used by the game);
+    - `YoMeLoader` is a stub: the portal's avatars are absent and the standalone path never makes one (PLAN 4.7).
+  - `tests/unit/terrain.test.ts` covers the surface (the grid, interpolation, the highest and lowest points, the
+    polygon, bulldozing both ways, extending), the blender (a box raises the columns under it to one step above its
+    top, with its ramps; a blend that would bury the protected hero is refused and the surface left as it was),
+    `AABB.union`, `bin2uint`, the play count, `ClassUtil` and the robot wheels.
+  - **Played** on the test level with sound off, no errors: saws, crazy guns, a blimp and junk destroyed; their
+    debris merged into the pile 36 times in 203 tries (the rest would have buried RoboMe), the pile rose from 16 to
+    13.8 m and the score to 105 ft, and the cage's top followed it. Saved data unchanged.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

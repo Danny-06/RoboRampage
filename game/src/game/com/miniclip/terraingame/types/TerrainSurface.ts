@@ -65,6 +65,7 @@ export class TerrainSurface {
   }
 
   extendLeft(param1: number): void {
+    param1 = int(param1);
     const _loc2_ = this._surfaceNodes[0];
     let _loc3_ = 0;
     while (_loc3_ < param1) {
@@ -75,6 +76,7 @@ export class TerrainSurface {
   }
 
   extendRight(param1: number): void {
+    param1 = int(param1);
     const _loc2_ = this._surfaceNodes[this._surfaceNodes.length - 1];
     let _loc3_ = 0;
     while (_loc3_ < param1) {
@@ -85,6 +87,7 @@ export class TerrainSurface {
   }
 
   bulldoze(param1: number, param2 = 1): void {
+    param2 = int(param2);
     const _loc3_ = this.getElevationAt(param1);
     const _loc4_ = this.getIndexFor(param1);
     const _loc5_ = param2 == 1 ? int(_loc4_) : 0;
