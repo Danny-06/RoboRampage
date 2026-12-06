@@ -10,7 +10,7 @@
 // `currentState` is `_fsm.currentState as BossState`. The states import this class, so BossState is imported for
 // its type only and the cast is unchecked: the machine only ever holds BossStates (BossStateMachine.init).
 // Implements EnemyRobot, which GameWrapper, Explosion, Statistics and WaveManager test with `is`.
-import { as, implement, preSuper } from '../../../../../../flash/as3';
+import { as, implement, int, preSuper } from '../../../../../../flash/as3';
 import { Point } from '../../../../../../flash/geom/Point';
 import Box2D from '../../../../../../vendor/box2dweb/box2d.js';
 import type { Actor } from '../../../box2dgame/actors/Actor';
@@ -175,6 +175,7 @@ export class BossActor extends BaseRobot implements EnemyRobot {
   poopEnemy(): void {}
 
   deployWeapon(param1: number): b2Fixture | null {
+    param1 = int(param1);
     let _loc2_: b2Fixture | null = null;
     if (!this._weaponDictionary) {
       this._weaponDictionary = new Map();
@@ -188,6 +189,7 @@ export class BossActor extends BaseRobot implements EnemyRobot {
   }
 
   retractWeapon(param1: number): void {
+    param1 = int(param1);
     const _loc2_ = this._weaponDictionary!.get(param1) ?? null;
     if (_loc2_) {
       this._builder.removeWeapon(this._bodies[0], _loc2_);

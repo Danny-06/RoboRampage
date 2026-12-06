@@ -1,8 +1,8 @@
 // com.miniclip.scrapattack.actors.bosses.states.GunAttackState
 //
 // The original sets `_character` before super(...): it is set in preSuper. The two reload tables are built before
-// super(...) as in the original; the second is never read. An aggressiveness above 5 reads past the first table
-// and gives the guns an undefined reload time, as the original does.
+// super(...) as in the original; the second is never read. The table covers aggressiveness 0 to 5, and
+// RobotFactory.createBoss clamps a boss's to 1 to 5, so the lookup always finds a value.
 import { preSuper } from '../../../../../../../flash/as3';
 import { Point } from '../../../../../../../flash/geom/Point';
 import type { FiniteStateMachine } from '../../../../gameutils/statemachine/FiniteStateMachine';

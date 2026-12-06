@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Point } from '../../src/flash/geom/Point';
+import { Rectangle } from '../../src/flash/geom/Rectangle';
+import { BossActor } from '../../src/game/com/miniclip/scrapattack/actors/bosses/BossActor';
+import { BossState } from '../../src/game/com/miniclip/scrapattack/actors/bosses/states/BossState';
 import type { EnemyRobot } from '../../src/game/com/miniclip/scrapattack/actors/EnemyRobot';
 import { BazookaRetractingState } from '../../src/game/com/miniclip/scrapattack/actors/bosses/states/BazookaRetractingState';
 import { BazookaIdleState } from '../../src/game/com/miniclip/scrapattack/actors/bosses/states/BazookaIdleState';
@@ -48,5 +51,52 @@ describe('shoulder saw oscillation', () => {
     expect(o.currentPnt.equals(new Point(2, 0))).toBe(true);
     o.step(); // iterator 1
     expect(o.currentPnt.equals(new Point(4, -1))).toBe(true);
+  });
+});
+
+// Phase 6, batch 8: where each navigation mode sends the boss (y grows downwards; "ground" is the highest terrain).
+class NavProbe extends BossState {
+  target(id: string): Point {
+    return this.getNavigationTarget(id);
+  }
+}
+
+function bossAt(boss: Point, target: Point, groundY: number): BossActor {
+  const b = Object.create(BossActor.prototype) as BossActor;
+  Object.defineProperty(b, 'position', { get: () => boss.clone() });
+  Object.defineProperty(b, 'target', { get: () => ({ position: target.clone() }) });
+  Object.defineProperty(b, 'terrain', {
+    get: () => ({ position: new Point(0, 0), surface: { highestElevation: groundY } }),
+  });
+  Object.defineProperty(b, 'cage', { get: () => ({ rectangle: new Rectangle(10, -50, 40, 100) }) });
+  return b;
+}
+
+describe('boss navigation targets', () => {
+  const nav = (boss: Point, target: Point, groundY: number, id: string) =>
+    new NavProbe(bossAt(boss, target, groundY)).target(id);
+
+  it('hovers 12 above the target, but never lower than 12 above the ground', () => {
+    expect(nav(new Point(0, 0), new Point(20, 30), 25, 'hover_target')).toEqual(new Point(20, 18));
+    expect(nav(new Point(0, 0), new Point(20, 10), 25, 'hover_target')).toEqual(new Point(20, 13));
+  });
+
+  it('centre: the cage middle at hover height; left and right: past the walls, at the target height alone', () => {
+    expect(nav(new Point(0, 0), new Point(20, 10), 25, 'center')).toEqual(new Point(30, 13));
+    // The original works out the higher of the two heights, then uses the first anyway.
+    expect(nav(new Point(0, 0), new Point(20, 10), 25, 'left')).toEqual(new Point(8, -2));
+    expect(nav(new Point(0, 0), new Point(20, 10), 25, 'right')).toEqual(new Point(52, -2));
+  });
+
+  it('charges at ground height, or down to the target when it is below the boss', () => {
+    expect(nav(new Point(0, 20), new Point(15, 10), 25, 'charge_target')).toEqual(new Point(15, 13));
+    expect(nav(new Point(0, 0), new Point(15, 10), 25, 'charge_target')).toEqual(new Point(15, 10));
+    expect(nav(new Point(0, 0), new Point(15, 10), 25, 'charge_target_moderate')).toEqual(new Point(30, 0));
+  });
+
+  it('above the target: from above, 12 over it; from below, the hover height', () => {
+    expect(nav(new Point(0, 0), new Point(15, 30), 25, 'above_target')).toEqual(new Point(30, 18));
+    expect(nav(new Point(0, 40), new Point(15, 30), 25, 'above_target')).toEqual(new Point(30, 18));
+    expect(nav(new Point(0, 40), new Point(15, 10), 25, 'above_target')).toEqual(new Point(30, 13));
   });
 });

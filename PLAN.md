@@ -1233,6 +1233,43 @@ comparison of feel against the reference). The work committed before it is `fbd1
   - **Test fix found on the way:** two smoke tests read a switch right after clicking it, but the game handles a
     click at its next tick. Under four workers they sometimes read it too early. They now wait for the state
     (`expectUiState`).
+- **Batch 8, the bosses: done 6 December.** 31 classes reviewed:
+  - `BossActor`, its builder, config, weapon bits and state machine;
+  - `BossBazooka`, `BossFlamethrower`, `BossSaw`, `BossShoulderSaw`;
+  - the state base `BossState` and its 21 states.
+  - **No real bug.** Four `int` coercions were added (trap 1), none changing play since the callers pass constants:
+    `BossActor.deployWeapon` and `retractWeapon`, `BossBuilder.getGun` and `addWeapon`.
+  - **Kept as in the original:**
+    - `getGunBulletPrototype` tests `_rocketPrototype` where it means `_bulletPrototype`. A rocket made before any
+      bullet would make it read a null bullet and throw. It never happens: the states build their weapons in their
+      constructors, and the gun state is built before the bazooka state.
+    - NAV_LEFT and NAV_RIGHT work out the higher of two heights and then use the first (the target's alone).
+    - The enemy drop counts the boss itself, so a strength-1 boss never drops enemies.
+    - `createBodies` stores the left shoulder saw as `_shSawRight` and the right one as `_shSawLeft`.
+    - `deployWeapon` makes a `BossSaw` from any weapon's fixture, the bazooka's too.
+  - **Checked and right:**
+    - the fields set before `super()` (trap 20): `_character` in five states;
+    - BossState's start values kept on the prototype, so `BazookaRetractingState`'s values set before `super()`
+      survive;
+    - the tables read by strength: `createBoss` clamps it to 1–5, so they always have a value and the
+      default-parameter trap (an `undefined` argument taking TypeScript's default instead of becoming NaN) cannot
+      happen;
+    - `Point.normalize` on a zero-length offset leaves it at zero.
+  - A port comment in `GunAttackState` said a strength above 5 gave the guns an undefined reload time; it cannot
+    happen (see above), and the comment now says so.
+  - `tests/unit/boss.test.ts` now also covers where each navigation mode sends the boss: hover, centre, left and
+    right (with the original's quirk), charge, moderate charge, above the target.
+  - **Played** on the test level with sound off, god mode on and waves off, no errors:
+    - the first boss (saw, strength 1): normal, saw deploying, idle and attack, retracting;
+    - the second (bazooka): 16 rockets;
+    - the third (flamethrower): 114 flame bullets;
+    - a boss with all five weapons at strength 3, for 4200 ticks: every state of every weapon. It fired 3 rockets,
+      88 flame bullets and 68 boss bullets, and dropped a CrazyGun and an InsaneSaw. Then it stopped dropping:
+      with itself counted, three enemies is over its limit;
+    - each boss left the builder's seven pieces and four size-2 explosions;
+    - the page ran at 1 frame a second in the background, so the last boss was stepped tick by tick with the
+      panel's Freeze and Step;
+    - saved data unchanged.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

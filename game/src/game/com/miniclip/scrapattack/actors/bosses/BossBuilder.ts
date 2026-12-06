@@ -7,6 +7,7 @@
 // addWeapon gives other weapons than the saw and the bazooka no fixture and returns null; the game asks only for
 // those two. `_hatchBody` is declared and never used, as in the original. RobotFactory is imported for its type
 // only: it imports this class.
+import { int } from '../../../../../../flash/as3';
 import { Point } from '../../../../../../flash/geom/Point';
 import Box2D from '../../../../../../vendor/box2dweb/box2d.js';
 import type { Actor } from '../../../box2dgame/actors/Actor';
@@ -158,6 +159,7 @@ export class BossBuilder extends ActorBuilder {
   }
 
   getGun(param1: BossActor, param2: number): Gun {
+    param2 = int(param2);
     const _loc3_ = new Gun(param1);
     _loc3_.automaticRepetition = true;
     _loc3_.reloadTime = 10;
@@ -244,6 +246,7 @@ export class BossBuilder extends ActorBuilder {
   }
 
   addWeapon(param1: b2Body, param2: number): b2Fixture | null {
+    param2 = int(param2);
     let _loc3_: Point[] | null = null;
     let _loc4_: b2FixtureDef | null = null;
     let _loc5_: b2Fixture | null = null;
