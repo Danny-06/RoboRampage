@@ -12,6 +12,7 @@ import type { DisplayObject } from '../flash/display/DisplayObject';
 import type { SimpleButton } from '../flash/display/SimpleButton';
 import { Sprite } from '../flash/display/Sprite';
 import { MouseEvent } from '../flash/events/MouseEvent';
+import { TextField } from '../flash/text/TextField';
 import type { Main } from '../game/Main';
 import type { Player } from '../runtime/player';
 import { attachUi, nameWidget, uiRoot } from '../ui/root';
@@ -46,14 +47,23 @@ export interface ExtrasOptions {
 }
 
 /**
- * Gives one of the menu's portal buttons a new label in all its states: each state keeps the art's three
- * background layers (the button's records at depths 1, 3 and 5) and loses the old label (depth 7, and PLAY MORE
- * GAMES' extra mark at depth 10); the new label goes in its place, centred on the art.
+ * Gives one of the menu's portal buttons a new label in all its states. Each state keeps the layers of the
+ * button's background art (symbol 103, the same size as the hit shape) and loses the rest: the old label and PLAY
+ * MORE GAMES' extra mark. The states differ: up and over have three background layers, down (pressed) has two,
+ * with the label third. The new label goes in place of the old one, centred on the art.
  */
-function relabel(b: SimpleButton, label: string): void {
+function relabel(b: SimpleButton, label: string): () => string[][] {
+  const hit = b.hitTestState;
+  const size = hit ? hit.getBounds(hit) : null;
+  const isArt = (o: DisplayObject, state: Sprite) => {
+    const r = o.getBounds(state);
+    return !!size && Math.abs(r.width - size.width) < 1 && Math.abs(r.height - size.height) < 1;
+  };
   for (const state of [b.upState, b.overState, b.downState]) {
     if (!(state instanceof Sprite)) continue;
-    while (state.numChildren > 3) state.removeChildAt(state.numChildren - 1);
+    for (let i = state.numChildren - 1; i >= 0; i--) {
+      if (!isArt(state.getChildAt(i), state)) state.removeChildAt(i);
+    }
     const art = state.getBounds(state);
     const t = text(label, {
       size: 21,
@@ -68,6 +78,20 @@ function relabel(b: SimpleButton, label: string): void {
     t.y = art.y + Math.round((art.height - t.height) / 2) + 2;
     state.addChild(t);
   }
+  // For the smoke tests: what each state holds besides the art (only the new label).
+  return () =>
+    [b.upState, b.overState, b.downState].map((state) => {
+      if (!(state instanceof Sprite)) return [];
+      const extra: string[] = [];
+      for (let i = 0; i < state.numChildren; i++) {
+        const c = state.getChildAt(i);
+        // instanceof, not the class name: the build shortens class names.
+        // A two-line label's box can be the art's size, so text fields are counted first.
+        if (c instanceof TextField) extra.push('TextField');
+        else if (!isArt(c, state)) extra.push('other');
+      }
+      return extra;
+    });
 }
 
 export function attachExtras(player: Player, main: Main, _canvas: HTMLElement, options: ExtrasOptions): void {
@@ -93,9 +117,9 @@ export function attachExtras(player: Player, main: Main, _canvas: HTMLElement, o
       const b = takeOverMenuButton(main, name);
       if (!b || takenOver.has(b)) continue;
       takenOver.add(b);
-      relabel(b, label);
+      const layers = relabel(b, label);
       b.addEventListener(MouseEvent.CLICK, () => act());
-      nameWidget(id, b, () => label.replace('\r', ' '));
+      nameWidget(id, b, () => label.replace('\r', ' '), layers);
     }
   };
 

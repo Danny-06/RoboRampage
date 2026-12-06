@@ -1266,6 +1266,11 @@ comparison of feel against the reference). The work committed before it is `fbd1
     labels replaced and the menu's handlers taken off (`takeOverMenuButton` in `extras/game.ts`). DEBUG LEVEL and
     NORMAL GAME are on two lines, as the menu's HIGH SCORES: in the HUD font they are too wide for one, and the
     art's own label font has no V.
+    - **Fixed on your report (6 December):** the pressed state showed the old label (PLAY MORE GAMES under
+      SETTINGS). Its art has two background layers, not three, so keeping each state's first three children kept the
+      old label there. Now each state keeps the children the size of the button's hit shape (the art's layers) and
+      loses the rest. Each relabelled button reports what its states hold besides the art, and the smoke test
+      expects only the new label in all three.
   - **The settings box, cheat menu, badge, CHEATS button and MAIN MENU** keep the HTML versions' look and places.
   - **The high-score box** is drawn in the game too. Its name field (`textEntry.ts`) draws text, caret and
     selection, and takes the typing through an invisible page input laid over it, so keyboard layouts, accents,

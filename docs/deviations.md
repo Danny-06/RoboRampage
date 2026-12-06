@@ -111,8 +111,9 @@ with the reason and who decided it.
   games", add "Debug Level" and a settings button).
 - **Original:** the main menu has DOWNLOAD WALLPAPERS (a zip on miniclip.com) and PLAY MORE GAMES (miniclip.com),
   next to HIGH SCORES. In the port they opened nothing (`navigateToURL` is a stub).
-- **Port:** both keep their art and take new labels and jobs. Each state of each button keeps the art's three
-  background layers; its old label is replaced by one in the HUD's font (the art's label font, QTypeSquare Black
+- **Port:** both keep their art and take new labels and jobs. Each state of each button keeps the layers of its
+  background art (those the size of the hit shape: three in the up and over states, two in the pressed state); its
+  old label is replaced by one in the HUD's font (the art's label font, QTypeSquare Black
   Majuscles, has only the capitals its own labels use: no V for LEVEL), on two lines where one is too wide, as the
   menu's own HIGH SCORES. The menu's click handlers on them are taken off. DEBUG LEVEL opens the test level (`test-level.html`, `docs/test-level.md`), and SETTINGS opens the
   settings box (DV8). On the test level the first button is NORMAL GAME and goes back; the panel's header has a

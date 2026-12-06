@@ -19,6 +19,11 @@ test('the menu links the game page and the test level, and keeps cheat mode in t
   await pressStart(page);
   await expectUi(page, 'menu:settings');
   expect(await uiText(page, 'menu:other-page')).toBe('DEBUG LEVEL');
+  // The taken-over portal buttons hold only their art and the new label in every state: up, over and pressed
+  // (the pressed state once kept the old label, as its art has one layer fewer).
+  for (const name of ['menu:other-page', 'menu:settings']) {
+    expect((await uiWidget(page, name))?.state, name).toEqual([['TextField'], ['TextField'], ['TextField']]);
+  }
   await expectUi(page, 'badge', false);
 
   // Cheat mode: on in the settings, the badge shows on the menu, and it is still on after a reload.
