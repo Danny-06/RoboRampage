@@ -13,9 +13,9 @@ from a read-only inventory of the SWF files; what Phase 1 measured is under Phas
 | 2 | Understand the game, decide the stack | Gate passed 3 December 2026: you confirmed the architecture notes, the port map and the stack (`docs/decisions.md` D1). Step 1, the reference run: blocked in Ruffle by the portal, but the original runs in your Flash projector once its folder is trusted; first captures in `reference/projector/` (`docs/reference-run.md`). Results under Phase 2 in section 7 |
 | 3 | Asset pipeline | Gate passed 3 December 2026 (results under Phase 3 in section 7, details in `docs/asset-pipeline.md`) |
 | 4 | Runtime foundation | Gate passed 3 December 2026: unit tests green, test page `game/asset-test.html` played (results under Phase 4 in section 7) |
-| 5 | Vertical slice (first playable) | Built 3 December 2026; gate open (your feel comparison against the reference). Phase 6 started on your word with it open |
+| 5 | Vertical slice (first playable) | Gate passed 6 December 2026 on your word: you played it against the original and the feel matches |
 | 6 | Port the rest | Started 5 December 2026 on your word. All 307 classes to port are ported; the work is the second-pass review in batches (results under Phase 6 in section 7) |
-| 7 | Portal replacements and screens | Not started |
+| 7 | Portal replacements and screens | Under way: local high scores (DV6), settings and cheats (DV8), MAIN MENU (DV10), awards (DV11, 6 December); credits checked (results under Phase 7 in section 7) |
 | 8 | Parity QA and hardening | Not started |
 | 9 | Package | Not started |
 
@@ -186,7 +186,7 @@ The file is the one archived with these SWFs. Whether the live site ever served 
 |---|---|---|---|
 | 1 | Do you have `assets/waves.json`? | Wave definitions and the asset list | **Answered 3 December 2026:** found in the second copy and checked (section 2.6) |
 | 2 | Do any original sources survive (AS3 project, FLA files, source renders)? | Real source beats decompiled output: variable names, comments, higher-resolution art | We work from the SWFs as planned |
-| 3 | Which portal features should the web version keep? Highscores, the 12 awards, avatar head, "more games" and wallpaper buttons, login | Decides Phase 7 | Local highscores and awards, default avatar, no outbound links, no login |
+| 3 | Which portal features should the web version keep? Highscores, the 12 awards, avatar head, "more games" and wallpaper buttons, login | Decides Phase 7 | Local highscores and awards, default avatar, no outbound links, no login. **Awards: local, on your word (6 December), DV11** |
 | 4 | Should the publisher's logo and name stay on the screens? | Rights and look | I ask again before Phase 7 |
 | 5 | Do you still have a Flash Player projector? | The best possible reference for feel and timing | **Answered 3 December 2026:** yes, Flash Player 30 (`docs/reference-run.md`). The game runs in it with a trust file for its folder |
 | 6 | Desktop browsers only, or touch devices too? | The game needs arrow keys, mouse aim and wheel | Desktop only |
@@ -1042,6 +1042,7 @@ tests, 2 smoke tests.
     by hand), and the panel in browsers other than Chromium.
 - **Not verified yet:** feel against the reference (speed, jump height, fire rate, camera), which is the gate;
   sound played aloud; any browser but Chromium.
+- **Gate passed 6 December 2026, on your word:** "I played and overall the feel matches a lot the original".
 
 ### Phase 6: port the rest
 
@@ -1305,6 +1306,28 @@ comparison of feel against the reference). The work committed before it is `fbd1
 
 Services facade per your answers in section 3. Menu, credits, highscores, game over, pause, instructions,
 version label, audio toggle.
+
+**Results so far:**
+
+- **Already in place from earlier work:** local high scores (DV6), settings and cheat mode (DV8), MAIN MENU on the
+  pause screen (DV10), all drawn in the game since 6 December.
+- **Awards, on your word (6 December): DV11.**
+  - `game/src/services/awards.ts` keeps the awards earned in local storage (`roborampage:awards`, with dates);
+    `GameServices.giveAward` answers SUCCESS with the award for a new one and FAIL for one earned before, as the
+    portal did, so the game's own `AwardsManager` plays the "new award" and "on max" voices. A game that saves no
+    score earns none (the offline answer).
+  - A banner under the HUD shows each new award for 3.5 s (`awardBanner.ts`), one after the other.
+  - The high-score box's table view has HIGH SCORES and AWARDS tabs; the awards tab lists the 12 with a medal, the
+    name, what earns it and the date. The tab labels shrink to fit the box (the HUD font is wide).
+  - Tests: the store, the service's answers and the voice path in `tests/unit/awards.test.ts` (the earlier test
+    expected the offline answer and changed); a smoke test opens the awards tab with two awards preset.
+  - **Checked** with sound off on the game page, with cheat mode off for the test and your saved data put back:
+    awards asked for through the game's own path (World, GameWrapper, AwardsManager) were stored; a new one asked
+    for the "new award" voice and showed the banner, one earned before asked for its "not given" answer; the tab
+    showed them with dates. The list's date column was first too narrow and is fixed.
+- **Credits screen: checked.** `BaseScreen` matches the original; the screen shows the SWF's credits art (the same
+  11 names and roles as JPEXS's export of the symbol), and BACK returns to the menu, with no errors.
+- **Still to check in this phase:** instructions, the version label and the sound toggle.
 
 ### Phase 8: parity QA and hardening
 

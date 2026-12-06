@@ -12,17 +12,22 @@ import { Sprite } from '../flash/display/Sprite';
 import type { TextField } from '../flash/text/TextField';
 import { nameWidget, uiRoot, uiStage } from '../ui/root';
 import { TextEntry } from '../ui/textEntry';
+import type { DisplayObject } from '../flash/display/DisplayObject';
 import {
   actionButton,
   blocker,
+  button,
+  drawMedal,
   GOLD,
   gradientRect,
+  NOTE_FONT,
   roundRect,
   shape,
   text,
   WHITE,
   YELLOW,
 } from '../ui/widgets';
+import { AWARD_LIST, loadAwards } from './awards';
 import {
   MAX_NAME_LENGTH,
   SHOWN,
@@ -152,10 +157,137 @@ export function showHighscoreBox(score: number | null, options: HighscoreBoxOpti
   root.addChild(layer);
   nameWidget('highscores', panel, () => textsIn(panel));
 
-  const showTable = (list: HighscoreEntry[], mine: number) => {
+  const clearBody = () => {
     entry?.destroy();
     entry = null;
     while (body.numChildren > 0) body.removeChildAt(0);
+  };
+  const addClose = () => {
+    const closeButton = actionButton('CLOSE', 150, 42, 22, close);
+    closeButton.x = Math.round((BOX.width - 150) / 2);
+    closeButton.y = bodyHeight - 42;
+    body.addChild(closeButton);
+    nameWidget('highscores:close', closeButton, () => 'CLOSE');
+    window.addEventListener('keydown', onKey, true);
+  };
+
+  // The table views have two tabs in place of the title: the scores and the awards (DV11).
+  let tabs: Sprite | null = null;
+  const showTabs = (active: 'scores' | 'awards', scores: () => void) => {
+    title.visible = false;
+    if (tabs) panel.removeChild(tabs);
+    const t = new Sprite();
+    const earned = Object.keys(loadAwards()).length;
+    const items = [
+      { key: 'scores' as const, label: 'HIGH SCORES', go: scores },
+      {
+        key: 'awards' as const,
+        label: `AWARDS ${earned}/${AWARD_LIST.length}`,
+        go: () => showAwards(scores),
+      },
+    ];
+    // The HUD font is wide: the tabs get smaller until both fit in the box.
+    const gap = 26;
+    let size = 30;
+    const measure = () => items.map((i) => Math.ceil(text(i.label, { size }).textWidth) + 8);
+    let widths = measure();
+    while (size > 16 && widths[0] + widths[1] + gap > BOX.width - 40) {
+      size--;
+      widths = measure();
+    }
+    let x = Math.round((BOX.width - widths[0] - widths[1] - gap) / 2);
+    items.forEach((item, n) => {
+      const on = item.key === active;
+      const w = widths[n];
+      const b = button(
+        w,
+        44,
+        (state) => {
+          const label = text(item.label, {
+            size,
+            color: on ? YELLOW : state === 'up' ? 0x8a8170 : 0xd8cfa8,
+            width: w,
+            align: 'center',
+            outline: on,
+          });
+          const parts: DisplayObject[] = [label];
+          if (on) {
+            parts.push(
+              shape((g) => {
+                g.beginFill(GOLD);
+                g.drawRect(4, 42, w - 8, 3);
+                g.endFill();
+              }),
+            );
+          }
+          return parts;
+        },
+        () => {
+          if (!on) item.go();
+        },
+      );
+      b.x = x;
+      b.y = 18;
+      t.addChild(b);
+      nameWidget(`highscores:tab-${item.key}`, b, () => item.label);
+      x += w + gap;
+    });
+    panel.addChild(t);
+    tabs = t;
+  };
+
+  const showAwards = (scores: () => void) => {
+    showTabs('awards', scores);
+    clearBody();
+    const earned = loadAwards();
+    const list = new Sprite();
+    body.addChild(list);
+    const rowHeight = Math.min(30, Math.floor((bodyHeight - 42 - 12) / AWARD_LIST.length));
+    AWARD_LIST.forEach((a, i) => {
+      const y = i * rowHeight;
+      const date = earned[String(a.id)];
+      const row = shape((g) => {
+        if (i % 2 === 0) {
+          g.beginFill(0xffffff, 0.04);
+          g.drawRect(PAD, y, inner, rowHeight);
+          g.endFill();
+        }
+        drawMedal(g, PAD + 13, y + rowHeight / 2, 10, !!date);
+      });
+      list.addChild(row);
+      let size = 14;
+      while (size > 10 && text(a.name, { size }).textWidth > 148) size--;
+      const name = text(a.name, { size, color: date ? WHITE : 0x8a8a8a });
+      name.x = PAD + 30;
+      name.y = y + Math.round((rowHeight - name.height) / 2) + 2;
+      const what = text(a.description, {
+        size: 11,
+        color: date ? 0xcfcfcf : 0x8a8478,
+        font: NOTE_FONT,
+        width: 160,
+        wrap: true,
+      });
+      what.x = PAD + 184;
+      what.y = y + Math.round((rowHeight - what.height) / 2);
+      const when = text(date ? formatDate(date) : '', {
+        size: 11,
+        color: 0xcfcfcf,
+        width: 88,
+        align: 'right',
+      });
+      when.x = PAD + inner - 90;
+      when.y = y + Math.round((rowHeight - when.height) / 2) + 2;
+      list.addChild(name);
+      list.addChild(what);
+      list.addChild(when);
+    });
+    nameWidget('highscores:awards', list, () => textsIn(list));
+    addClose();
+  };
+
+  const showTable = (list: HighscoreEntry[], mine: number) => {
+    showTabs('scores', () => showTable(list, mine));
+    clearBody();
     const cols = [
       { x: 0, w: 36, align: 'right' as const },
       { x: 36, w: inner - 36 - 90 - 112, align: 'left' as const },
@@ -202,12 +334,7 @@ export function showHighscoreBox(score: number | null, options: HighscoreBoxOpti
         row(list[mine], mine);
       }
     }
-    const closeButton = actionButton('CLOSE', 150, 42, 22, close);
-    closeButton.x = Math.round((BOX.width - 150) / 2);
-    closeButton.y = bodyHeight - 42;
-    body.addChild(closeButton);
-    nameWidget('highscores:close', closeButton, () => 'CLOSE');
-    window.addEventListener('keydown', onKey, true);
+    addClose();
   };
 
   if (score === null) {

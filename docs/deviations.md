@@ -95,7 +95,8 @@ with the reason and who decided it.
   (`game/src/services/highscoreBox.ts`), drawn in the game on the page additions' layer (`game/src/ui/`, see DV7) in
   the HUD's font. After a game it shows the height reached and a name field (optional; the last name typed is
   already in it, selected); SAVE or Enter adds the score and shows the table. HIGH SCORES on the menu shows the table: the top ten with name, height and date, the
-  new score highlighted, and shown under the ten when it is lower. CLOSE (or Enter, Space, Escape) dispatches `HighscoreEvent.CLOSE` on the
+  new score highlighted, and shown under the ten when it is lower. The table view has a second tab with the awards
+  (DV11). CLOSE (or Enter, Space, Escape) dispatches `HighscoreEvent.CLOSE` on the
   next tick, as the game expects. The scores stay in the browser's local storage (`game/src/services/highscores.ts`,
   `docs/data-formats.md`); nothing leaves the page. The level argument is ignored: there is one table.
   - The name is typed into an invisible page input laid over the drawn field (`game/src/ui/textEntry.ts`), so the
@@ -193,3 +194,27 @@ with the reason and who decided it.
 - **Checked:** two rounds of play, pause, quit, then window focus changes, P and a click on the stage, with 0
   errors; a new game starts after each. A smoke test does the same.
 - **Effect:** none unless the button is pressed.
+
+## DV11. Local awards, with their voices and a list
+
+- **Decided:** asked for by the owner, 6 December 2026 ("Let's add the awards system"), answering plan question 3
+  (local awards).
+- **Original:** the game asks the portal for an award whenever one of its 12 conditions is met
+  (`docs/data-formats.md` section 3). Online, the portal answered SUCCESS with the award for a new one, and the game
+  played its "new award" voice; for one the player already had it answered FAIL, and the game played the weapon's
+  "on max" voice for the four weapon awards and nothing for the others. The portal's own pages listed the awards.
+  Offline the game's stand-in answers SUCCESS without the award, so nothing is ever announced; until now the port did
+  the same.
+- **Port:**
+  - `GameServices.giveAward` (`game/src/services/MiniclipGameManager.ts`) answers as the portal did, from a store in
+    the browser's local storage (`game/src/services/awards.ts`, key `roborampage:awards`, with the date each award
+    was earned). The game's own code is unchanged: `AwardsManager` plays the voices as it always could.
+  - A new award also shows a banner for 3.5 s under the HUD, "NEW AWARD" and its name, drawn in the game
+    (`game/src/services/awardBanner.ts`); awards earned close together show one after the other.
+  - The high-score box (DV6) has two tabs in its table view: HIGH SCORES and AWARDS, with the count earned. The
+    awards tab lists all 12 with a medal, the name, what earns it (from the game's own conditions) and the date
+    earned; those not earned yet are dimmed.
+  - As with scores (DV8), a game started in cheat mode, or on the test level, earns no award: it gets the offline
+    answer, so it plays no "new award" voice and shows no banner.
+- **Effect:** the voices and the award conditions are the game's; the banner, the list and their words are new.
+  There is no reference for the portal's pages.

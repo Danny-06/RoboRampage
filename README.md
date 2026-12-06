@@ -86,6 +86,8 @@ On the test level the game takes input only while the stage has the focus: click
 All of these are listed, with the reasons, in [`docs/deviations.md`](docs/deviations.md):
 
 - **Local high scores** with an optional name and the date, in place of the Miniclip portal's online box (DV6).
+- **Local awards:** the game's 12 awards are kept in the browser, announced with the game's own "new award" voices
+  and a banner, and listed in an AWARDS tab beside the high scores (DV11).
 - **A volume slider** at the top right of the page (DV5).
 - **DEBUG LEVEL and SETTINGS** on the main menu, in place of the portal links DOWNLOAD WALLPAPERS and PLAY MORE
   GAMES (DV7).
@@ -103,7 +105,7 @@ All of these are listed, with the reasons, in [`docs/deviations.md`](docs/deviat
 - **Link previews:** shared links show a card with the title screen (Open Graph and Twitter tags in
   `game/index.html`; the picture is made by `game/scripts/social-preview.mjs`).
 
-Settings and scores are kept in the browser's local storage. Nothing leaves the page: no login, no tracking.
+Settings, scores and awards are kept in the browser's local storage. Nothing leaves the page: no login, no tracking.
 
 ## Checks
 

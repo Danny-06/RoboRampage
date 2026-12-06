@@ -423,3 +423,28 @@ export function blocker(width: number, height: number, alpha: number, onClick?: 
   if (onClick) s.addEventListener(MouseEvent.CLICK, () => onClick());
   return s;
 }
+
+/** A medal: a gold disc with a star when earned, a dim grey one when not (the awards list and banner). */
+export function drawMedal(g: Graphics, cx: number, cy: number, r: number, earned: boolean): void {
+  g.lineStyle(2, earned ? 0x7a5410 : 0x2c2a26);
+  g.beginFill(earned ? 0xf2b632 : 0x4a4740);
+  g.drawCircle(cx, cy, r);
+  g.endFill();
+  g.lineStyle();
+  g.beginFill(earned ? 0xffe28a : 0x5c5850, 0.9);
+  g.drawCircle(cx, cy, r * 0.72);
+  g.endFill();
+  // A five-pointed star.
+  g.beginFill(earned ? 0xb5780f : 0x3a3833);
+  const outer = r * 0.58;
+  const inner = outer * 0.45;
+  for (let i = 0; i <= 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rr = i % 2 === 0 ? outer : inner;
+    const x = cx + Math.cos(a) * rr;
+    const y = cy + Math.sin(a) * rr;
+    if (i === 0) g.moveTo(x, y);
+    else g.lineTo(x, y);
+  }
+  g.endFill();
+}

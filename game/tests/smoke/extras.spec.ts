@@ -115,6 +115,37 @@ test('the high-score box takes a name typed in the game', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test('the high-score box has an awards tab with the awards earned', async ({ page }) => {
+  test.setTimeout(120_000);
+  const problems = watchProblems(page);
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'roborampage:awards',
+      JSON.stringify({ '538': '2026-12-01T10:00:00.000Z', '534': '2026-12-02T10:00:00.000Z' }),
+    ),
+  );
+  await page.setViewportSize({ width: 900, height: 700 });
+  await page.goto('/');
+  await pressStart(page);
+  await expectUi(page, 'menu:settings');
+  // HIGH SCORES on the menu's art (stage pixels 136, 535).
+  await clickStage(page, 136, 535);
+  await expectUi(page, 'highscores:tab-awards');
+  expect(await uiText(page, 'highscores:tab-awards')).toBe('AWARDS 2/12');
+  await clickUi(page, 'highscores:tab-awards');
+  await expectUi(page, 'highscores:awards');
+  const list = await uiText(page, 'highscores:awards');
+  for (const name of ['ROBOCITY', 'TRIPLE KILL', 'BIG WRECKAGE', 'CLOSE CALL']) expect(list).toContain(name);
+  expect(list).toContain('Destroy a boss.');
+  // Back to the scores; CLOSE goes back to the menu.
+  await clickUi(page, 'highscores:tab-scores');
+  await expectUi(page, 'highscores:awards', false);
+  await clickUi(page, 'highscores:close');
+  await expectUi(page, 'highscores', false);
+  await expectUi(page, 'menu:settings');
+  expect(problems).toEqual([]);
+});
+
 test('in cheat mode, a game has the CHEATS button and menu', async ({ page }) => {
   test.setTimeout(120_000);
   const problems = watchProblems(page);

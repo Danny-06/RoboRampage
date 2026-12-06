@@ -223,8 +223,11 @@ The game uses two local SharedObjects, with names that differ only in case:
   sends `AWARD_NOT_GIVEN` instead.
 - The portal's answer sends `GameEvent.AWARD_GIVEN` or `AWARD_NOT_GIVEN` on the `World`. `GameWrapper` plays the
   matching voice and shows the message.
-- Without the portal (offline), nothing answers, so no award is ever shown. The port needs a local award store.
-  The default would be: given the first time, kept in `localStorage`.
+- Without the portal (offline), the game's own stand-in answers SUCCESS without the award, which `AwardsManager`
+  ignores, so no award is ever announced. The port keeps awards in the browser instead (`docs/deviations.md`
+  DV11): local storage key `roborampage:awards`, a JSON object `{ "<id>": "<date earned, ISO 8601>" }`. A new award
+  is answered SUCCESS with `{ id }` (the "new award" voice), one earned before FAIL (the "not given" voice). A game
+  that saves no score (cheats, test level) earns none and gets the offline answer.
 
 | ID | constant | given by | condition |
 |---|---|---|---|
