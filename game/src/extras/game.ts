@@ -32,6 +32,8 @@ import type { World } from '../game/com/miniclip/box2dgame/World';
 import type { WaveItem } from '../game/com/miniclip/gameutils/waves/WaveItem';
 import { GameWrapper } from '../game/com/miniclip/scrapattack/GameWrapper';
 import { Event } from '../flash/events/Event';
+import { MouseEvent } from '../flash/events/MouseEvent';
+import { SimpleButton } from '../flash/display/SimpleButton';
 import { InputManager } from '../game/InputManager';
 import type { ScreenContainer } from '../game/com/miniclip/gameutils/gamemenus/ScreenContainer';
 import { ScrapAttackMainMenu } from '../game/com/miniclip/scrapattack/screens/ScrapAttackMainMenu';
@@ -116,6 +118,31 @@ function findByName(o: DisplayObject | null, name: string, depth = 0): DisplayOb
 /** A button of the main menu's art (MainMenuScreen), by instance name, while the menu shows. */
 export function mainMenuButton(root: DisplayObject, name: string): DisplayObject | null {
   return findByName(findOnStage(root, ScrapAttackMainMenu), name);
+}
+
+/** ScrapAttackMainMenu's handlers for its two portal buttons (they open miniclip.com pages). */
+interface MainMenuInternals {
+  handleClickDownloads: (e: Event) => void;
+  handleClickMoreGames: (e: Event) => void;
+}
+
+/**
+ * One of the main menu's portal buttons, DOWNLOAD WALLPAPERS or PLAY MORE GAMES, with the menu's own click handler
+ * taken off it, so the page can give it a label and a job of its own (DV7). Null when the menu is not up.
+ */
+export function takeOverMenuButton(
+  root: DisplayObject,
+  name: 'btnDownloadWallpapers' | 'btnPlayMoreGames',
+): SimpleButton | null {
+  const menu = findOnStage(root, ScrapAttackMainMenu);
+  const b = findByName(menu, name);
+  if (!menu || !(b instanceof SimpleButton)) return null;
+  const m = menu as unknown as MainMenuInternals;
+  b.removeEventListener(
+    MouseEvent.CLICK,
+    name === 'btnDownloadWallpapers' ? m.handleClickDownloads : m.handleClickMoreGames,
+  );
+  return b;
 }
 
 /** GameWrapper's private members that quitting uses (gamePaused, quitToMainMenu). */

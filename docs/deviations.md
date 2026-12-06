@@ -92,13 +92,16 @@ with the reason and who decided it.
   not part of the game, and offline it never appears (the projector stays on "PREPARING",
   `docs/reference-run.md`). Scores were tied to the player's portal login.
 - **Port:** `GameServices` (`game/src/services/MiniclipGameManager.ts`) shows a box of its own over the stage
-  (`game/src/services/highscoreBox.ts`), page HTML in the HUD's font, scaled with the canvas. After a game it shows
-  the height reached and a name field (optional; the last name typed is already in it); Save or Enter adds the
-  score and shows the table. HIGH SCORES on the menu shows the table: the top ten with name, height and date, the
-  new score highlighted, and shown under the ten when it is lower. Close dispatches `HighscoreEvent.CLOSE` on the
+  (`game/src/services/highscoreBox.ts`), drawn in the game on the page additions' layer (`game/src/ui/`, see DV7) in
+  the HUD's font. After a game it shows the height reached and a name field (optional; the last name typed is
+  already in it, selected); SAVE or Enter adds the score and shows the table. HIGH SCORES on the menu shows the table: the top ten with name, height and date, the
+  new score highlighted, and shown under the ten when it is lower. CLOSE (or Enter, Space, Escape) dispatches `HighscoreEvent.CLOSE` on the
   next tick, as the game expects. The scores stay in the browser's local storage (`game/src/services/highscores.ts`,
-  `docs/data-formats.md`); nothing leaves the page. The level argument is ignored: there is one table. Keys typed
-  in the box stay out of the game.
+  `docs/data-formats.md`); nothing leaves the page. The level argument is ignored: there is one table.
+  - The name is typed into an invisible page input laid over the drawn field (`game/src/ui/textEntry.ts`), so the
+    keyboard layout, accents, paste and a phone's keyboard all work; the field draws its text, caret and selection.
+    Its keys stay out of the game. On the test level, whose stage takes input only with the focus, the input counts
+    as the stage, so the box's buttons take the first click.
 - **Effect:** after game over and from the menu, the game goes on as with the portal's box. The look of the box is
   new: there is no reference for it.
 
@@ -108,14 +111,21 @@ with the reason and who decided it.
   games", add "Debug Level" and a settings button).
 - **Original:** the main menu has DOWNLOAD WALLPAPERS (a zip on miniclip.com) and PLAY MORE GAMES (miniclip.com),
   next to HIGH SCORES. In the port they opened nothing (`navigateToURL` is a stub).
-- **Port:** both are hidden (their art is in the SWF with the text drawn in, so they are made invisible, which also
-  takes them out of the hit test). In their places, page HTML over the stage, styled like the menu's camouflage
-  buttons: DEBUG LEVEL opens the test level (`test-level.html`, `docs/test-level.md`), and SETTINGS opens the
+- **Port:** both keep their art and take new labels and jobs. Each state of each button keeps the art's three
+  background layers; its old label is replaced by one in the HUD's font (the art's label font, QTypeSquare Black
+  Majuscles, has only the capitals its own labels use: no V for LEVEL), on two lines where one is too wide, as the
+  menu's own HIGH SCORES. The menu's click handlers on them are taken off. DEBUG LEVEL opens the test level (`test-level.html`, `docs/test-level.md`), and SETTINGS opens the
   settings box (DV8). On the test level the first button is NORMAL GAME and goes back; the panel's header has a
-  "Normal game" link too. The menu's own code is unchanged: `game/src/extras/extras.ts` does this after each
-  frame while the menu shows.
-- **Effect:** the menu has the same number of buttons in the same places. The new ones are page HTML and look
-  close to the art, not identical.
+  "Normal game" link too. The menu's own code is unchanged: `game/src/extras/extras.ts` does this once for each
+  menu that shows.
+- **All the page's additions are drawn in the game** (on the owner's word, 6 December; before, they were page
+  HTML laid over the canvas): these buttons, the settings box and cheat menu (DV8), the badges, MAIN MENU (DV10)
+  and the high-score box (DV6). They are display objects on the game's own stage, built with its display classes
+  (`game/src/ui/`: SimpleButtons, so they get over and down states and the hand cursor as the game's buttons do),
+  on one layer kept on top. A click on them stops at that layer, so it does not reach the game: it neither fires,
+  nor resumes a paused game, nor scrolls weapons. `window.__rrUi` lists them for the smoke tests.
+- **Effect:** the menu has the same buttons in the same places, with the game's own art; only their words (and
+  the words' font) are new.
 
 ## DV8. Settings and cheat mode; no scores from cheat games or the test level
 
@@ -159,10 +169,10 @@ with the reason and who decided it.
 - **Decided:** asked for by the owner, 5 December 2026 ("Dont allow context menu in game").
 - **Original:** a right click over a Flash game opens the Flash player's own short menu (zoom, quality, settings,
   about); the game does not change it.
-- **Port:** a right click over the stage, and over the page's buttons and boxes laid on it (DV7, DV8), opens no
-  menu: the page cancels the browser's `contextmenu` event (`game/src/runtime/input.ts`,
-  `game/src/extras/extras.ts`). The game gets no right-click events, as in the original. The high-score box keeps
-  the browser's menu, so a name can be pasted.
+- **Port:** a right click over the stage, and so over the page's buttons and boxes drawn in it (DV6 to DV10),
+  opens no menu: the page cancels the browser's `contextmenu` event (`game/src/runtime/input.ts`). The game gets
+  no right-click events, as in the original. A name can still be pasted into the high-score box with the keyboard
+  (Ctrl+V).
 - **Effect:** none on play. The Flash player's menu items had no counterpart in the port anyway.
 
 ## DV10. MAIN MENU on the pause screen
@@ -170,8 +180,8 @@ with the reason and who decided it.
 - **Decided:** asked for by the owner, 5 December 2026 ("Give a way to get out of the game to come back to the
   main menu").
 - **Original:** a game ends only at game over. The PAUSED screen offers only "click to continue".
-- **Port:** while the game shows its PAUSED screen, a MAIN MENU button (page HTML over the stage, in the screen's
-  white lettering) sits under "CLICK TO CONTINUE". It leaves the game for the main menu (`quitToMainMenu` in
+- **Port:** while the game shows its PAUSED screen, a MAIN MENU button (drawn in the game on the additions'
+  layer, DV7, in the screen's white lettering) sits under "CLICK TO CONTINUE". It leaves the game for the main menu (`quitToMainMenu` in
   `game/src/extras/game.ts`):
   - it does what `GameWrapper.finishGame` does to stop a game, but saves no score, counts no play and opens no
     high-score box;

@@ -68,7 +68,15 @@ export function attachInput(
     return { x: ((e.clientX - r.left) * width) / r.width, y: ((e.clientY - r.top) * height) / r.height };
   };
   const requireFocus = options.requireFocus ?? false;
-  const focused = () => !requireFocus || (document.activeElement === canvas && document.hasFocus());
+  // A text field drawn in the game (src/ui/textEntry.ts, the high-score box's name) is typed into through a page
+  // input: while it has the focus the game counts as focused, so the box's buttons take the first click. Its keys stop
+  // at the input and never reach the game.
+  const focused = () =>
+    !requireFocus ||
+    ((document.activeElement === canvas ||
+      (document.activeElement instanceof HTMLElement &&
+        document.activeElement.dataset.uiInput !== undefined)) &&
+      document.hasFocus());
   let pressed = false;
   let lastPointer = { x: 0, y: 0 };
   /** Keys down, by Flash keyCode: released if the focus goes while they are held. */
@@ -144,8 +152,9 @@ export function attachInput(
   if (requireFocus) {
     if (canvas.tabIndex < 0) canvas.tabIndex = 0;
     canvas.dataset.focused = String(wasFocused);
-    canvas.addEventListener('focus', onFocusChange);
-    canvas.addEventListener('blur', onFocusChange);
+    // Any focus move on the page: to the canvas, away from it, or to an in-game text field's input.
+    document.addEventListener('focusin', onFocusChange);
+    document.addEventListener('focusout', onFocusChange);
     window.addEventListener('focus', onFocusChange);
     window.addEventListener('blur', onFocusChange);
   }
@@ -166,8 +175,8 @@ export function attachInput(
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('keydown', onKey);
     window.removeEventListener('keyup', onKey);
-    canvas.removeEventListener('focus', onFocusChange);
-    canvas.removeEventListener('blur', onFocusChange);
+    document.removeEventListener('focusin', onFocusChange);
+    document.removeEventListener('focusout', onFocusChange);
     window.removeEventListener('focus', onFocusChange);
     window.removeEventListener('blur', onFocusChange);
   };

@@ -1,15 +1,28 @@
-// The high-score box over the stage: the local stand-in for the portal's box (docs/deviations.md DV6). In the
-// original the portal loads its own box from the web over the game's `Highscores` screen, which shows the
-// "PREPARING" graphic underneath; when the box closes, the services dispatch HighscoreEvent.CLOSE and the game
-// goes back to the main menu.
+// The high-score box: the local stand-in for the portal's box (docs/deviations.md DV6). In the original the portal
+// loads its own box from the web over the game's `Highscores` screen, which shows the "PREPARING" graphic underneath;
+// when the box closes, the services dispatch HighscoreEvent.CLOSE and the game goes back to the main menu.
 //
-// It is page HTML laid over the canvas, laid out in stage pixels (600 x 600) and scaled with the canvas. It uses the
-// HUD's font (QTypeSquare, embedded in the main SWF). Two views:
-// - save: the score just reached and a name field (optional, the last name typed already in it); Save or Enter
-//   adds the score, with or without a name, and shows the table;
+// It is drawn in the game, on the page additions' layer (src/ui), in the HUD's font. Two views:
+// - save: the score just reached and a name field (optional, the last name typed already in it, selected); SAVE or
+//   Enter adds the score, with or without a name, and shows the table;
 // - table: the top ten with name, height and date, the new score highlighted (and shown under the ten when it is
-//   below them); Close goes back.
-// Keys typed in the box stay out of the game, like the volume slider's.
+//   below them); CLOSE (or Enter, Space, Escape) goes back.
+// While it is open it covers the stage, so clicks under it do not reach the game.
+import { Sprite } from '../flash/display/Sprite';
+import type { TextField } from '../flash/text/TextField';
+import { nameWidget, uiRoot, uiStage } from '../ui/root';
+import { TextEntry } from '../ui/textEntry';
+import {
+  actionButton,
+  blocker,
+  GOLD,
+  gradientRect,
+  roundRect,
+  shape,
+  text,
+  WHITE,
+  YELLOW,
+} from '../ui/widgets';
 import {
   MAX_NAME_LENGTH,
   SHOWN,
@@ -19,51 +32,17 @@ import {
   type HighscoreEntry,
 } from './highscores';
 
-const STAGE = 600;
-const FONT = '"swf-roborampage_original-298", Impact, sans-serif';
-const YELLOW = '#ffcc33';
-const ROW_HIGHLIGHT = 'rgba(90, 160, 44, 0.55)';
+const BOX = { x: 60, y: 50, width: 480, height: 500 };
+const PAD = 24;
+const ROW_HIGHLIGHT = 0x5aa02c;
 
 let open: { close: () => void } | null = null;
 
 export interface HighscoreBoxOptions {
   /** Called once when the box closes. */
   onClose: () => void;
-  /** Where the box goes; the page's canvas is found by id `stage` when left out. */
-  canvas?: HTMLElement | null;
   /** A line under the title (DV8: why a game saved no score). */
   notice?: string;
-}
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  style: Partial<CSSStyleDeclaration> = {},
-  text = '',
-): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  Object.assign(e.style, style);
-  if (text) e.textContent = text;
-  return e;
-}
-
-function button(label: string): HTMLButtonElement {
-  const b = el(
-    'button',
-    {
-      font: `22px ${FONT}`,
-      color: '#fff',
-      padding: '6px 28px 4px',
-      border: '2px solid #1d4a08',
-      borderRadius: '6px',
-      background: 'linear-gradient(#6cbf34, #2f6b12)',
-      boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.35)',
-      cursor: 'pointer',
-      textShadow: '0 2px 0 rgba(0, 0, 0, 0.5)',
-    },
-    label,
-  );
-  b.type = 'button';
-  return b;
 }
 
 function formatDate(iso: string): string {
@@ -76,147 +55,159 @@ function formatScore(score: number): string {
   return `${Math.round(score)} ft`;
 }
 
+/** Every text in `o`, in order (the smoke tests read the box's words). */
+function textsIn(o: Sprite): string {
+  const out: string[] = [];
+  const walk = (s: Sprite) => {
+    for (let i = 0; i < s.numChildren; i++) {
+      const c = s.getChildAt(i);
+      if (c instanceof Sprite) walk(c);
+      else if ('text' in c && typeof (c as TextField).text === 'string') out.push((c as TextField).text);
+    }
+  };
+  walk(o);
+  return out.join(' ');
+}
+
+/** Shortens `t`'s text with "..." until it fits `width`. */
+function fit(t: TextField, width: number): void {
+  if (t.textWidth <= width) return;
+  let s = t.text;
+  while (s.length > 1 && t.textWidth > width) {
+    s = s.slice(0, -1);
+    t.text = `${s.trimEnd()}...`;
+  }
+}
+
 /** Shows the table, or first the name field when `score` is given. Replaces a box that is already open. */
 export function showHighscoreBox(score: number | null, options: HighscoreBoxOptions): void {
   open?.close();
-  const canvas = options.canvas ?? document.getElementById('stage');
+  const root = uiRoot();
+  const stage = uiStage();
+  if (!root || !stage) {
+    // No game on the page (unit tests): nothing to show.
+    options.onClose();
+    return;
+  }
 
-  const layer = el('div', {
-    position: 'fixed',
-    width: `${STAGE}px`,
-    height: `${STAGE}px`,
-    transformOrigin: '0 0',
-    zIndex: '5',
+  const layer = new Sprite();
+  layer.name = 'highscoreBox';
+  layer.addChild(blocker(stage.stageWidth, stage.stageHeight, 0));
+  const panel = new Sprite();
+  panel.x = BOX.x;
+  panel.y = BOX.y;
+  // A soft shadow, the panel with a lighter top, and its gold border.
+  const back = shape((g) => {
+    roundRect(g, 4, 7, BOX.width, BOX.height, 11, 0x000000, 0.45);
+    gradientRect(g, 0, 0, BOX.width, BOX.height, 10, 0x282622, 0x12110f);
+    roundRect(g, 0, 0, BOX.width, BOX.height, 10, 0, 0, { width: 3, color: GOLD });
   });
-  layer.id = 'highscore-box';
-  const place = () => {
-    const r = canvas?.getBoundingClientRect();
-    const w = r && r.width > 0 ? r.width : STAGE;
-    layer.style.left = `${r?.left ?? 0}px`;
-    layer.style.top = `${r?.top ?? 0}px`;
-    layer.style.transform = `scale(${w / STAGE})`;
-  };
-  place();
+  // The panel's background takes the clicks on it.
+  back.mouseEnabled = true;
+  panel.addChild(back);
+  layer.addChild(panel);
+  const inner = BOX.width - PAD * 2;
 
-  const panel = el('div', {
-    position: 'absolute',
-    left: '60px',
-    top: '50px',
-    width: '480px',
-    height: '500px',
-    boxSizing: 'border-box',
-    padding: '18px 24px',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '12px',
-    background: 'linear-gradient(#282622, #12110f)',
-    border: '3px solid #b88a2a',
-    borderRadius: '10px',
-    boxShadow: '0 6px 24px rgba(0, 0, 0, 0.7)',
-    font: `18px ${FONT}`,
-    color: '#fff',
-    userSelect: 'none',
+  const title = text('HIGH SCORES', {
+    size: 40,
+    color: YELLOW,
+    width: BOX.width,
+    align: 'center',
+    outline: true,
   });
-  panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', 'High scores');
-  const title = el(
-    'div',
-    { font: `40px ${FONT}`, color: YELLOW, textShadow: '0 3px 0 #000', letterSpacing: '1px' },
-    'HIGH SCORES',
-  );
-  const body = el('div', {
-    flex: '1',
-    width: '100%',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '12px',
-  });
-  panel.append(title);
+  title.y = 16;
+  panel.addChild(title);
+  let top = title.y + title.height + 4;
   if (options.notice) {
-    const notice = el('div', { font: `18px ${FONT}`, color: '#ff8a5a', textAlign: 'center' }, options.notice);
-    notice.dataset.notice = 'true';
-    panel.append(notice);
+    const notice = text(options.notice, { size: 18, color: 0xff8a5a, width: BOX.width, align: 'center' });
+    notice.y = top;
+    panel.addChild(notice);
+    nameWidget('highscores:notice', notice, () => notice.text);
+    top += notice.height + 6;
   }
-  panel.append(body);
-  layer.append(panel);
+  const body = new Sprite();
+  body.y = top;
+  panel.addChild(body);
+  const bodyHeight = BOX.height - top - 18;
 
-  // Keys and clicks in the box are the box's: the game listens on the window.
-  const keep = (e: Event) => e.stopPropagation();
-  for (const type of ['keydown', 'keyup', 'keypress', 'pointerdown', 'pointerup', 'wheel']) {
-    layer.addEventListener(type, keep);
-  }
-
+  let entry: TextEntry | null = null;
   let closed = false;
+  const onKey = (e: KeyboardEvent) => {
+    if (e.repeat || (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Escape')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    close();
+  };
   const close = () => {
     if (closed) return;
     closed = true;
-    window.removeEventListener('resize', place);
-    layer.remove();
+    entry?.destroy();
+    window.removeEventListener('keydown', onKey, true);
+    layer.parent?.removeChild(layer);
     if (open === handle) open = null;
     options.onClose();
   };
   const handle = { close };
   open = handle;
-  window.addEventListener('resize', place);
-  document.body.appendChild(layer);
+  root.addChild(layer);
+  nameWidget('highscores', panel, () => textsIn(panel));
 
   const showTable = (list: HighscoreEntry[], mine: number) => {
-    body.replaceChildren();
-    const table = el('table', {
-      width: '100%',
-      tableLayout: 'fixed',
-      borderCollapse: 'collapse',
-      font: `16px ${FONT}`,
-    });
-    const cell = (tag: 'th' | 'td', text: string, align: string, style: Partial<CSSStyleDeclaration> = {}) =>
-      el(
-        tag,
-        {
-          textAlign: align,
-          padding: '3px 5px 1px',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          fontWeight: 'normal',
-          ...style,
-        },
-        text,
-      );
-    const columns = el('colgroup');
-    for (const width of ['36px', '', '90px', '112px']) columns.append(el('col', width ? { width } : {}));
-    const head = el('tr', { color: YELLOW, fontSize: '14px' });
-    head.append(cell('th', '#', 'right'), cell('th', 'NAME', 'left'), cell('th', 'HEIGHT', 'right'));
-    head.append(cell('th', 'DATE', 'right'));
-    table.append(columns, head);
-    const row = (e: HighscoreEntry, i: number) => {
-      const tr = el('tr', { background: i === mine ? ROW_HIGHLIGHT : 'transparent' });
-      tr.append(
-        cell('td', String(i + 1), 'right'),
-        cell('td', e.name || '—', 'left', { color: e.name ? '#fff' : '#8a8a8a' }),
-        cell('td', formatScore(e.score), 'right'),
-        cell('td', formatDate(e.date), 'right', { fontSize: '13px', color: '#cfcfcf' }),
-      );
-      return tr;
+    entry?.destroy();
+    entry = null;
+    while (body.numChildren > 0) body.removeChildAt(0);
+    const cols = [
+      { x: 0, w: 36, align: 'right' as const },
+      { x: 36, w: inner - 36 - 90 - 112, align: 'left' as const },
+      { x: inner - 90 - 112, w: 90, align: 'right' as const },
+      { x: inner - 112, w: 112, align: 'right' as const },
+    ];
+    const rowHeight = 25;
+    let y = 0;
+    const cell = (s: string, col: number, size: number, color: number) => {
+      const c = cols[col];
+      const t = text(s, { size, color, width: c.w - 10, align: c.align });
+      fit(t, c.w - 14);
+      t.x = PAD + c.x + 5;
+      t.y = y + Math.round((rowHeight - t.height) / 2) + 2;
+      body.addChild(t);
     };
-    list.slice(0, SHOWN).forEach((e, i) => table.append(row(e, i)));
-    if (mine >= SHOWN) {
-      const gap = el('tr', { color: '#8a8a8a' });
-      gap.append(cell('td', '…', 'right'));
-      table.append(gap, row(list[mine], mine));
-    }
     if (list.length === 0) {
-      body.append(
-        el('div', { flex: '1', display: 'flex', alignItems: 'center', color: '#cfcfcf' }, 'NO SCORES YET'),
-      );
+      const none = text('NO SCORES YET', { size: 18, color: 0xcfcfcf, width: BOX.width, align: 'center' });
+      none.y = Math.round((bodyHeight - 60) / 2);
+      body.addChild(none);
     } else {
-      body.append(table, el('div', { flex: '1' }));
+      ['#', 'NAME', 'HEIGHT', 'DATE'].forEach((h, i) => cell(h, i, 14, YELLOW));
+      y += rowHeight;
+      const row = (e: HighscoreEntry, i: number) => {
+        if (i === mine) {
+          body.addChild(
+            shape((g) => {
+              g.beginFill(ROW_HIGHLIGHT, 0.55);
+              g.drawRect(PAD, y, inner, rowHeight);
+              g.endFill();
+            }),
+          );
+        }
+        cell(String(i + 1), 0, 16, WHITE);
+        cell(e.name || '—', 1, 16, e.name ? WHITE : 0x8a8a8a);
+        cell(formatScore(e.score), 2, 16, WHITE);
+        cell(formatDate(e.date), 3, 13, 0xcfcfcf);
+        y += rowHeight;
+      };
+      list.slice(0, SHOWN).forEach((e, i) => row(e, i));
+      if (mine >= SHOWN) {
+        cell('...', 0, 16, 0x8a8a8a);
+        y += rowHeight;
+        row(list[mine], mine);
+      }
     }
-    const closeButton = button('CLOSE');
-    closeButton.addEventListener('click', close);
-    body.append(closeButton);
-    closeButton.focus({ preventScroll: true });
+    const closeButton = actionButton('CLOSE', 150, 42, 22, close);
+    closeButton.x = Math.round((BOX.width - 150) / 2);
+    closeButton.y = bodyHeight - 42;
+    body.addChild(closeButton);
+    nameWidget('highscores:close', closeButton, () => 'CLOSE');
+    window.addEventListener('keydown', onKey, true);
   };
 
   if (score === null) {
@@ -224,50 +215,43 @@ export function showHighscoreBox(score: number | null, options: HighscoreBoxOpti
     return;
   }
 
-  const form = el('form', {
-    flex: '1',
-    width: '100%',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '14px',
-  });
-  const label = el('label', { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' });
-  const input = el('input', {
-    width: '300px',
-    font: `22px ${FONT}`,
-    color: '#fff',
-    background: '#0c0c0b',
-    border: '2px solid #b88a2a',
-    borderRadius: '4px',
-    padding: '6px 10px 4px',
-    textAlign: 'center',
-    outline: 'none',
-    userSelect: 'text',
-  });
-  input.type = 'text';
-  input.maxLength = MAX_NAME_LENGTH;
-  input.autocomplete = 'off';
-  input.spellcheck = false;
-  input.value = lastName();
-  label.append(el('span', { color: YELLOW }, 'YOUR NAME (OPTIONAL)'), input);
-  const save = button('SAVE');
-  save.type = 'submit';
-  form.append(
-    el('div', { color: '#cfcfcf' }, 'YOU REACHED'),
-    el('div', { font: `46px ${FONT}`, color: '#fff', textShadow: '0 3px 0 #000' }, formatScore(score)),
-    label,
-    save,
-  );
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const { list, index } = addHighscore(score, input.value);
+  const save = () => {
+    const { list, index } = addHighscore(score, entry?.value ?? '');
     showTable(list, index);
+  };
+  const lines = [
+    text('YOU REACHED', { size: 18, color: 0xcfcfcf, width: BOX.width, align: 'center' }),
+    text(formatScore(score), { size: 46, color: WHITE, width: BOX.width, align: 'center', outline: true }),
+    text('YOUR NAME (OPTIONAL)', { size: 18, color: YELLOW, width: BOX.width, align: 'center' }),
+  ];
+  entry = new TextEntry({
+    width: 300,
+    height: 42,
+    size: 22,
+    maxLength: MAX_NAME_LENGTH,
+    value: lastName(),
+    onEnter: save,
   });
-  body.append(form);
-  input.focus({ preventScroll: true });
-  input.select();
+  const saveButton = actionButton('SAVE', 150, 42, 22, save);
+  const gaps = [4, 14, 8, 18];
+  const items = [...lines, entry, saveButton];
+  const total = items.reduce((h, o, i) => h + o.height + (gaps[i] ?? 0), 0);
+  let y = Math.round((bodyHeight - total) / 2);
+  items.forEach((o, i) => {
+    o.x =
+      o === entry
+        ? Math.round((BOX.width - 300) / 2)
+        : o === saveButton
+          ? Math.round((BOX.width - 150) / 2)
+          : 0;
+    o.y = y;
+    body.addChild(o);
+    y += o.height + (gaps[i] ?? 0);
+  });
+  const e = entry;
+  nameWidget('highscores:name', e, () => e.value);
+  nameWidget('highscores:save', saveButton, () => 'SAVE');
+  e.focus(true);
 }
 
 /** Closes the box if one is open (its onClose runs). */

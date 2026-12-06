@@ -1,5 +1,6 @@
 // flash.display.Graphics on a PixiJS Graphics: the calls the game makes (API census): beginFill, beginBitmapFill,
-// endFill, lineStyle, moveTo, lineTo, drawRect, clear.
+// endFill, lineStyle, moveTo, lineTo, drawRect, clear. drawRoundRect and drawCircle are for the page's additions
+// drawn in the game (src/ui); the game itself does not call them.
 //
 // Flash collects the path drawn while a fill is active and fills it at endFill (or at the next beginFill or
 // clear), closing each open sub-path. Lines are drawn with the line style that was active when each segment was
@@ -128,6 +129,55 @@ export class Graphics {
     this.lineTo(x + width, y + height);
     this.lineTo(x, y + height);
     this.lineTo(x, y);
+    this.current = null;
+    this.endStroke();
+  }
+
+  /**
+   * A rectangle with rounded corners (Flash: `ellipseWidth` and `ellipseHeight` are the corner ellipse's size).
+   * Not used by the game; the page's in-game additions draw with it (src/ui). The corners are drawn as short lines.
+   */
+  drawRoundRect(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    ellipseWidth: number,
+    ellipseHeight = NaN,
+  ): void {
+    const rx = Math.min(Math.abs(width) / 2, Math.max(0, ellipseWidth / 2));
+    const ry = Math.min(
+      Math.abs(height) / 2,
+      Math.max(0, (Number.isNaN(ellipseHeight) ? ellipseWidth : ellipseHeight) / 2),
+    );
+    if (rx === 0 || ry === 0) return this.drawRect(x, y, width, height);
+    const corners: [number, number, number][] = [
+      [x + width - rx, y + ry, -Math.PI / 2],
+      [x + width - rx, y + height - ry, 0],
+      [x + rx, y + height - ry, Math.PI / 2],
+      [x + rx, y + ry, Math.PI],
+    ];
+    const steps = 6;
+    this.moveTo(x + rx, y);
+    for (const [cx, cy, start] of corners) {
+      for (let i = 0; i <= steps; i++) {
+        const a = start + (i / steps) * (Math.PI / 2);
+        this.lineTo(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry);
+      }
+    }
+    this.lineTo(x + rx, y);
+    this.current = null;
+    this.endStroke();
+  }
+
+  /** A circle, drawn as short lines. Not used by the game; the page's in-game additions draw with it (src/ui). */
+  drawCircle(x: number, y: number, radius: number): void {
+    const steps = Math.max(12, Math.ceil(radius * 1.5));
+    this.moveTo(x + radius, y);
+    for (let i = 1; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      this.lineTo(x + Math.cos(a) * radius, y + Math.sin(a) * radius);
+    }
     this.current = null;
     this.endStroke();
   }

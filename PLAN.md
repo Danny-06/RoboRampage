@@ -1226,6 +1226,32 @@ comparison of feel against the reference). The work committed before it is `fbd1
   - **Link previews:** Open Graph and Twitter tags, and a 1200×630 card of the title screen
     (`game/scripts/social-preview.mjs`, `game/public/social-preview.png`). A smoke test checks the tags and that the
     picture is served.
+- **The page's additions drawn in the game, on your word (6 December):** "make the buttons and menus we added part
+  of the game UI instead of being separate from the game as HTML", with the high-score box included. The CLICK TO
+  PLAY screen, the loading indicator, the volume and FPS chips and the test level's panel stay page HTML.
+  - **A layer on the game's stage** (`game/src/ui/root.ts`), kept as its top child. Its widgets are built from the
+    game's own display classes (`widgets.ts`): text fields in the HUD font `f0`, and SimpleButtons, so the stage
+    gives them over and down states and the hand cursor. mouseDown, click and mouseWheel stop at the layer, so a
+    click on an addition neither fires, nor resumes a paused game, nor scrolls weapons; mouseUp goes on.
+  - **The menu buttons** are the game's own DOWNLOAD WALLPAPERS and PLAY MORE GAMES, with their art kept, their
+    labels replaced and the menu's handlers taken off (`takeOverMenuButton` in `extras/game.ts`). DEBUG LEVEL and
+    NORMAL GAME are on two lines, as the menu's HIGH SCORES: in the HUD font they are too wide for one, and the
+    art's own label font has no V.
+  - **The settings box, cheat menu, badge, CHEATS button and MAIN MENU** keep the HTML versions' look and places.
+  - **The high-score box** is drawn in the game too. Its name field (`textEntry.ts`) draws text, caret and
+    selection, and takes the typing through an invisible page input laid over it, so keyboard layouts, accents,
+    paste and phone keyboards work. CLOSE also answers Enter, Space and Escape.
+  - **Runtime:** `Graphics.drawRoundRect` and `drawCircle` (Flash API the game never calls). On the test level the
+    name field's input counts as the focused stage (`runtime/input.ts`), and the focus is followed page-wide.
+  - **Tests:** `window.__rrUi` lists the named widgets with their text and stage rectangle; the smoke tests click
+    the canvas through it (`tests/smoke/ui.ts`). A new smoke test types a name into the box; a unit test covers
+    the two shapes.
+  - **Checked** with sound off in the browser: the menu buttons in the game's art, SETTINGS and its switches
+    (the setting written and put back), a click outside closing it, DEBUG LEVEL and NORMAL GAME, the CHEATS menu
+    with its switches and actions, MAIN MENU with its hover state, the save box with typing, the caret, arrow keys
+    and Enter, the table, CLOSE and Escape. Saved data was put back as it was.
+  - **Known:** on the test level the first click on an unfocused stage only focuses it, so it does not reach the
+    additions either, as you asked for the game. Screen readers no longer see these buttons as buttons.
 - **Fixed on your word (5 December):**
   - **DV1 in the code:** `GameWrapper.finishGame` writes the record only when nothing is saved yet or the height is
     higher (inside DV8's check).

@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { watchProblems } from './problems';
 import { pressStart } from './start';
+import { clickStage, clickUi, expectUi, uiText, uiWidget } from './ui';
 
-// The page's additions (docs/deviations.md DV7, DV8): the main menu's DEBUG LEVEL and SETTINGS in place of the
-// portal buttons, cheat mode kept in the settings, and no scores from the test level. Each test has its own
-// browser storage.
+// The page's additions (docs/deviations.md DV6 to DV10), drawn in the game: the main menu's DEBUG LEVEL and
+// SETTINGS on the portal buttons, cheat mode kept in the settings, the cheat menu, MAIN MENU on the pause screen,
+// the high-score box, and no scores from the test level. They are found through window.__rrUi (ui.ts). Each test
+// has its own browser storage.
 
 test('the menu links the game page and the test level, and keeps cheat mode in the settings', async ({
   page,
@@ -15,32 +17,41 @@ test('the menu links the game page and the test level, and keeps cheat mode in t
   await page.setViewportSize({ width: 900, height: 700 });
   await page.goto('/');
   await pressStart(page);
-  const settings = page.getByRole('button', { name: 'SETTINGS' });
-  await expect(settings).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('button', { name: 'DEBUG LEVEL' })).toBeVisible();
-  const badge = page.locator('#rr-extras .badge');
-  await expect(badge).toBeHidden();
+  await expectUi(page, 'menu:settings');
+  expect(await uiText(page, 'menu:other-page')).toBe('DEBUG LEVEL');
+  await expectUi(page, 'badge', false);
 
   // Cheat mode: on in the settings, the badge shows on the menu, and it is still on after a reload.
-  await settings.click();
-  const box = page.getByRole('dialog', { name: 'Settings' });
-  await box.locator('label.switch', { hasText: 'Cheat mode' }).click();
-  await box.getByRole('button', { name: 'CLOSE' }).click();
-  await expect(box).toBeHidden();
-  await expect(badge).toBeVisible();
-  await expect(badge).toContainText('CHEATS ON');
+  await clickUi(page, 'menu:settings');
+  await expectUi(page, 'settings');
+  expect((await uiWidget(page, 'settings:cheat-mode'))?.state).toBe(false);
+  await clickUi(page, 'settings:cheat-mode');
+  expect((await uiWidget(page, 'settings:cheat-mode'))?.state).toBe(true);
+  await clickUi(page, 'settings:close');
+  await expectUi(page, 'settings', false);
+  expect(await uiText(page, 'badge')).toContain('CHEATS ON');
   expect(await page.evaluate(() => localStorage.getItem('roborampage:settings'))).toBe(
     JSON.stringify({ hideMiniclip: false, cheats: true }),
   );
   await page.reload();
   await pressStart(page);
-  await expect(badge).toBeVisible({ timeout: 30_000 });
+  await expectUi(page, 'badge');
 
-  // DEBUG LEVEL opens the test level; its menu's NORMAL GAME comes back.
-  await page.getByRole('button', { name: 'DEBUG LEVEL' }).click();
+  // A click outside the settings box closes it, and reaches nothing under it.
+  await clickUi(page, 'menu:settings');
+  await expectUi(page, 'settings');
+  await clickStage(page, 40, 300);
+  await expectUi(page, 'settings', false);
+  await expectUi(page, 'menu:settings');
+
+  // DEBUG LEVEL opens the test level; its menu's NORMAL GAME comes back. The test level takes clicks once its stage
+  // has the focus.
+  await clickUi(page, 'menu:other-page');
   await expect(page).toHaveURL(/\/test-level\.html$/);
   await expect(page.locator('body[data-ready="true"]')).toBeAttached({ timeout: 30_000 });
-  await page.getByRole('button', { name: 'NORMAL GAME' }).click({ timeout: 30_000 });
+  expect(await uiText(page, 'menu:other-page')).toBe('NORMAL GAME');
+  await page.locator('canvas#stage').focus();
+  await clickUi(page, 'menu:other-page');
   await expect(page).toHaveURL(/\/$/);
 
   // Leaving a page cuts off the sounds it was still downloading; nothing else may go wrong.
@@ -56,14 +67,45 @@ test('a game on the test level saves no score', async ({ page }) => {
   await expect(page.locator('body[data-ready="true"]')).toBeAttached({ timeout: 30_000 });
   await page.getByRole('button', { name: 'Start game' }).click();
   await expect(page.locator('#panel .live').first()).toContainText('in game', { timeout: 60_000 });
-  await expect(page.locator('#rr-extras .badge')).toContainText('TEST LEVEL');
+  expect(await uiText(page, 'badge')).toContain('TEST LEVEL');
 
   await page.getByRole('button', { name: 'Game over' }).click();
-  const scores = page.locator('#highscore-box');
-  await expect(scores).toBeVisible({ timeout: 60_000 });
-  await expect(scores).toContainText('NO SCORE SAVED: TEST LEVEL');
-  await expect(scores.locator('input')).toHaveCount(0);
+  await expectUi(page, 'highscores', true, 60_000);
+  expect(await uiText(page, 'highscores:notice')).toBe('NO SCORE SAVED: TEST LEVEL');
+  await expect(page.locator('[data-ui-input]')).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem('roborampage:highscores'))).toBeNull();
+
+  expect(problems).toEqual([]);
+});
+
+test('the high-score box takes a name typed in the game', async ({ page }) => {
+  test.setTimeout(120_000);
+  const problems = watchProblems(page);
+
+  await page.setViewportSize({ width: 1100, height: 700 });
+  await page.goto('/test-level.html');
+  await expect(page.locator('body[data-ready="true"]')).toBeAttached({ timeout: 30_000 });
+  await expectUi(page, 'menu:settings');
+  // The panel's save box: the score, a name field with the focus, SAVE.
+  await page.getByRole('button', { name: 'Save-score box' }).click();
+  await expectUi(page, 'highscores:name');
+  const input = page.locator('[data-ui-input="name"]');
+  await expect(input).toBeFocused();
+  await page.keyboard.type('Robo Fan');
+  await expect.poll(async () => (await uiWidget(page, 'highscores:name'))?.text).toBe('Robo Fan');
+  // The keys stayed in the field: the game's menu is still there and nothing changed under it.
+  await expectUi(page, 'menu:settings');
+  await clickUi(page, 'highscores:save');
+  await expectUi(page, 'highscores:close');
+  await expect(input).toHaveCount(0);
+  expect(await uiText(page, 'highscores')).toContain('Robo Fan');
+  const saved = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('roborampage:highscores') ?? '[]') as { name: string }[],
+  );
+  expect(saved).toHaveLength(1);
+  expect(saved[0].name).toBe('Robo Fan');
+  await page.keyboard.press('Escape');
+  await expectUi(page, 'highscores', false);
 
   expect(problems).toEqual([]);
 });
@@ -78,41 +120,36 @@ test('in cheat mode, a game has the CHEATS button and menu', async ({ page }) =>
   await page.setViewportSize({ width: 900, height: 700 });
   await page.goto('/');
   await pressStart(page);
-  await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible({ timeout: 30_000 });
+  await expectUi(page, 'menu:settings');
 
-  // PLAY on the menu's art (stage pixels 308, 471), on the 700-pixel stage of a 900x700 window.
-  const scale = 700 / 600;
-  await page.locator('canvas#stage').click({ position: { x: 308 * scale, y: 471 * scale } });
-  const cheats = page.getByRole('button', { name: 'CHEATS', exact: true });
-  await expect(cheats).toBeVisible({ timeout: 60_000 });
-  await expect(page.locator('#rr-extras .badge')).toContainText('CHEATS ON');
+  // PLAY on the menu's art (stage pixels 308, 471).
+  await clickStage(page, 308, 471);
+  await expectUi(page, 'cheats-button', true, 60_000);
+  expect(await uiText(page, 'badge')).toContain('CHEATS ON');
 
-  await cheats.click();
-  const menu = page.getByRole('dialog', { name: 'Cheats' });
-  await expect(menu).toBeVisible();
-  await menu.locator('label.switch', { hasText: 'God mode' }).click();
-  await expect(menu.locator('label.switch', { hasText: 'God mode' }).locator('input')).toBeChecked();
-  // Every label fits inside its button and every control inside the menu (the HUD font is wide).
-  const overflow = await menu.evaluate((panel) => {
-    const box = panel.getBoundingClientRect();
-    return [...panel.querySelectorAll('button, label')]
-      .filter((e) => {
-        const r = e.getBoundingClientRect();
-        return e.scrollWidth > e.clientWidth + 1 || r.right > box.right + 0.5 || r.left < box.left - 0.5;
-      })
-      .map((e) => e.textContent);
-  });
-  expect(overflow).toEqual([]);
-  await menu.getByRole('button', { name: 'Fill health' }).click();
-  await menu.getByRole('button', { name: 'Max weapons' }).click();
-  await menu.getByRole('button', { name: 'Close' }).click();
-  await expect(menu).toBeHidden();
+  await clickUi(page, 'cheats-button');
+  await expectUi(page, 'cheats');
+  await clickUi(page, 'cheats:god-mode');
+  expect((await uiWidget(page, 'cheats:god-mode'))?.state).toBe(true);
+  // Every control lies inside the menu.
+  const menu = (await uiWidget(page, 'cheats'))!;
+  const names = ['god-mode', 'endless-ammo', 'infinite-jetpack', 'fill-health', 'max-weapons', 'close'];
+  for (const n of names) {
+    const w = (await uiWidget(page, `cheats:${n}`))!;
+    expect(w.visible, n).toBe(true);
+    expect(w.x >= menu.x && w.x + w.width <= menu.x + menu.width + 0.5, n).toBe(true);
+    expect(w.y >= menu.y && w.y + w.height <= menu.y + menu.height + 0.5, n).toBe(true);
+  }
+  await clickUi(page, 'cheats:fill-health');
+  await clickUi(page, 'cheats:max-weapons');
+  await clickUi(page, 'cheats:close');
+  await expectUi(page, 'cheats', false);
 
   // The menu pauses the game; resuming it from the game's PAUSED screen (a click on the stage) closes the menu.
-  await cheats.click();
-  await expect(menu).toBeVisible();
-  await page.locator('canvas#stage').click({ position: { x: 300 * scale, y: 250 * scale } });
-  await expect(menu).toBeHidden();
+  await clickUi(page, 'cheats-button');
+  await expectUi(page, 'cheats');
+  await clickStage(page, 300, 250);
+  await expectUi(page, 'cheats', false);
 
   expect(problems).toEqual([]);
 });
@@ -153,19 +190,17 @@ test('MAIN MENU on the pause screen goes back to the menu', async ({ page }) => 
   await page.setViewportSize({ width: 900, height: 700 });
   await page.goto('/');
   await pressStart(page);
-  await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible({ timeout: 30_000 });
-  const scale = 700 / 600;
-  await page.locator('canvas#stage').click({ position: { x: 308 * scale, y: 471 * scale } });
-  const quit = page.getByRole('button', { name: 'MAIN MENU' });
-  // The game is running once its HUD is up; P pauses it.
-  await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeHidden({ timeout: 60_000 });
+  await expectUi(page, 'menu:settings');
+  await clickStage(page, 308, 471);
+  // The game is running once the menu has gone; P pauses it.
+  await expectUi(page, 'menu:settings', false, 60_000);
   await page.waitForTimeout(3000);
-  await expect(quit).toBeHidden();
+  await expectUi(page, 'quit', false);
   await page.keyboard.press('p');
-  await expect(quit).toBeVisible({ timeout: 10_000 });
-  await quit.click();
-  await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible({ timeout: 10_000 });
-  await expect(quit).toBeHidden();
+  await expectUi(page, 'quit', true, 10_000);
+  await clickUi(page, 'quit');
+  await expectUi(page, 'menu:settings', true, 10_000);
+  await expectUi(page, 'quit', false);
   // The game left nothing behind: a window switch and P do nothing on the menu.
   await page.keyboard.press('p');
   await page.waitForTimeout(1000);
@@ -189,6 +224,6 @@ test('a key press on the start screen starts the game and does not reach it', as
   await expect(page.locator('#loader .start')).toBeVisible({ timeout: 60_000 });
   await page.keyboard.press('Space');
   await expect(page.locator('#loader')).toHaveCount(0, { timeout: 5_000 });
-  await expect(page.getByRole('button', { name: 'SETTINGS' })).toBeVisible({ timeout: 30_000 });
+  await expectUi(page, 'menu:settings');
   expect(problems).toEqual([]);
 });

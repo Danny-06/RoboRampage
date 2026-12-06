@@ -18,7 +18,12 @@ try {
   const game = await browser.newPage({ viewport: { width: 600, height: 600 } });
   await game.goto(SITE);
   await game.locator('body[data-ready="true"]').waitFor({ state: 'attached', timeout: 60_000 });
-  await game.locator('#rr-extras .menu-button').first().waitFor({ state: 'visible', timeout: 60_000 });
+  // The menu's own buttons drawn in the game (src/ui) are up.
+  await game.waitForFunction(
+    () => globalThis.__rrUi?.widgets().some((w) => w.name === 'menu:settings' && w.visible),
+    null,
+    { timeout: 60_000 },
+  );
   await game.waitForTimeout(1500);
   // The page's own chips over the stage are not part of the game.
   await game.addStyleTag({ content: '#dev-overlay, #volume-control { display: none !important; }' });
