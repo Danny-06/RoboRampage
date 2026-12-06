@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { watchProblems } from './problems';
 import { pressStart } from './start';
-import { clickStage, clickUi, expectUi, uiText, uiWidget } from './ui';
+import { clickStage, clickUi, expectUi, expectUiState, uiText, uiWidget } from './ui';
 
 // The page's additions (docs/deviations.md DV6 to DV10), drawn in the game: the main menu's DEBUG LEVEL and
 // SETTINGS on the portal buttons, cheat mode kept in the settings, the cheat menu, MAIN MENU on the pause screen,
@@ -24,9 +24,9 @@ test('the menu links the game page and the test level, and keeps cheat mode in t
   // Cheat mode: on in the settings, the badge shows on the menu, and it is still on after a reload.
   await clickUi(page, 'menu:settings');
   await expectUi(page, 'settings');
-  expect((await uiWidget(page, 'settings:cheat-mode'))?.state).toBe(false);
+  await expectUiState(page, 'settings:cheat-mode', false);
   await clickUi(page, 'settings:cheat-mode');
-  expect((await uiWidget(page, 'settings:cheat-mode'))?.state).toBe(true);
+  await expectUiState(page, 'settings:cheat-mode', true);
   await clickUi(page, 'settings:close');
   await expectUi(page, 'settings', false);
   expect(await uiText(page, 'badge')).toContain('CHEATS ON');
@@ -130,7 +130,7 @@ test('in cheat mode, a game has the CHEATS button and menu', async ({ page }) =>
   await clickUi(page, 'cheats-button');
   await expectUi(page, 'cheats');
   await clickUi(page, 'cheats:god-mode');
-  expect((await uiWidget(page, 'cheats:god-mode'))?.state).toBe(true);
+  await expectUiState(page, 'cheats:god-mode', true);
   // Every control lies inside the menu.
   const menu = (await uiWidget(page, 'cheats'))!;
   const names = ['god-mode', 'endless-ammo', 'infinite-jetpack', 'fill-health', 'max-weapons', 'close'];

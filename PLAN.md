@@ -1203,6 +1203,35 @@ comparison of feel against the reference). The work committed before it is `fbd1
     - destroyed, each saw left two wheels, its body, its blade and a size-1 explosion; the CrazyGun left four
       wheels, its base and head, and a size-2 explosion;
     - saved data unchanged; no game over, so the play count did not move.
+- **Batch 7, the blimps and the drone bopper: done 6 December.** 20 classes reviewed: `Blimp`, its builder, config,
+  navigator, state machine, the state base and six states; `DroneBopperActor`, its builder, state machine, the state
+  base and three states.
+  - **No difference found;** nothing changed in the code.
+  - **Kept as in the original:**
+    - `BlimpBuilder.getShieldFromBody` returns the loop variable after the loop, which is null by then. So a blimp
+      has no shield fixture: its Shield actions do nothing, and every collision counts as a hit on its body.
+    - `getDebris` reuses one fixture definition for both blimp halves, and passes the drone's growing fixture list
+      to both of its pieces.
+    - `Bombing.resolveAttackSingle` is never called. A level-0 blimp has no bombs (`2 * aggressiveness`), so it
+      opens and closes its hatch without bombing.
+    - The drone's state machine ticks with the step's time (`update(param1)`), the blimp's with the default 1.
+  - **Checked and right:** the fields set before `super()` (trap 20) in `Blimp` and `DroneBopperActor`; the
+    `int` cuts in `BlimpNavigator` (`_cnt` from a Number frequency) and `Bombing` (`_ammo`); `findTargetLocation`
+    relying on Flash's `Rectangle` edge setters, which the runtime has.
+  - `tests/unit/blimps.test.ts` covers the navigator's push and its cadence (every frequency + 1 updates, frequency
+    cut to an int), the target box with its bounds in either order, and the missing shield.
+  - **Played** on the test level with sound off, god mode on and waves off, for 2400 ticks, no errors:
+    - blimps at levels 0, 1 and 3 travelled, deployed the gun, attacked and retracted. The level-1 blimp bombed;
+      the level-0 one opened and closed its hatch with no bombs;
+    - drones carrying a level-1 InsaneSaw and a level-2 CrazyGun went through cargo, drop and fly, dropped their
+      cargo, and left the world;
+    - 39 bullets and 7 grenades in all;
+    - destroyed, a drone left its body, its propeller and a size-1 explosion, and its cargo saw was released and
+      destroyed at once. A blimp left its two halves and a size-2 explosion;
+    - saved data unchanged.
+  - **Test fix found on the way:** two smoke tests read a switch right after clicking it, but the game handles a
+    click at its next tick. Under four workers they sometimes read it too early. They now wait for the state
+    (`expectUiState`).
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

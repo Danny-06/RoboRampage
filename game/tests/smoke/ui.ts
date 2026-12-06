@@ -30,6 +30,18 @@ export async function expectUi(page: Page, name: string, visible = true, timeout
     .toBe(visible);
 }
 
+/** Waits until the widget's state (a switch's on/off) is `value`: the game handles a click at its next tick. */
+export async function expectUiState(
+  page: Page,
+  name: string,
+  value: unknown,
+  timeout = 10_000,
+): Promise<void> {
+  await expect
+    .poll(async () => (await uiWidget(page, name))?.state, { timeout, message: `${name} state` })
+    .toBe(value);
+}
+
 /** The widget's text, once it is shown. */
 export async function uiText(page: Page, name: string): Promise<string> {
   await expectUi(page, name);
