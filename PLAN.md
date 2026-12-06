@@ -1089,6 +1089,8 @@ comparison of feel against the reference). The work committed before it is `fbd1
   5. statistics: `Statistics`;
   6. and on: actors by kind, the gadgets, sound, rendering, the HUD, the screens and menus, the box2dgame and
      terraingame bases, the library code.
+     - The 93 actor classes are split by kind (6 December): 6 the robot bases, `fsm`, InsaneSaw and CrazyGun;
+       7 the blimps and the drone bopper; 8 the bosses; 9 RoboMe, the junk, debris, cage and explosion.
 - **Batch 1, bonuses: done 5 December.** `BonusCommand`, `HealthBonusCommand`, `WeaponEnablerBonusCommand`,
   `WeaponUpgradeBonusCommand` and `BonusActor` are reviewed; all match line by line.
   - The two field assignments the original makes before `super()` are in the right place. `BonusActor`'s are in
@@ -1174,6 +1176,33 @@ comparison of feel against the reference). The work committed before it is `fbd1
     report had 3 and 11 weapon seconds, matching its 14 s session, every weapon at level 4, and the terrain heights.
     - Each game over adds one to the stored play count (`sessionCount`). My two test games took it from 7 to 9;
       I put it back to 7. The height record and the high-score table were not touched.
+- **Batch 6, the robot bases and the ground enemies: done 6 December.** 31 classes reviewed:
+  - the bases: `ActorIDs`, `ActorBuilder`, `Robot`, `EnemyRobot`, `BaseRobot`, `LandRobot`;
+  - the state bases in `fsm`: `RobotState`, `EnemyRobotState`, `EnemyStateMachine`;
+  - InsaneSaw: the class, its builder, config, state machine, `SpinSaw` and its six states;
+  - CrazyGun: the class, its builder, config, state machine and its seven states.
+  - **No real bug.** Three `int` coercions were added so the classes match their originals on their own (trap 1);
+    none changes play, since the callers pass whole numbers:
+    - `SawConfig` coerces its level before adding it to the two thresholds;
+    - `InsaneSawBuilder.positionSawBlade` coerces its side;
+    - `InsaneSaw.turn` coerces its orientation.
+  - **Checked and right:** the fields set before `super()` (trap 20) in `BaseRobot`, `LandRobot`, `InsaneSaw`,
+    `CrazyGun`, `SpinSaw` and the state bases. `CrazyGun`'s plain field initialisers run after `super()`, but nothing
+    during construction reads them.
+  - **Kept as in the original:** `InsaneSaw.alignToTerrain` clamps at -0.755 but sets -0.75; CrazyGun's unused
+    `_inclinationInertia`, `getTerrainNormal`, `Cocking._orientation` and `Following.calculate`; the CrazyGun's
+    bullets use the blimp's bullet symbol.
+  - `tests/unit/actors.test.ts` checks both configs: the whole level and the random spread.
+  - **Played** on the test level with sound off, god mode on and waves off, no errors:
+    - two saws at level 1 and two at level 4 for 1500 ticks went through following, turning, excited and
+      charging;
+    - CrazyGuns at levels 1 and 4 went through walking, turning, cocking, attacking, cackling and throwing, with
+      22 bullets and 2 grenades;
+    - hit while following, a level-4 saw switched to defending and a level-1 saw kept following; both then went
+      excited and, 48 ticks later, charging;
+    - destroyed, each saw left two wheels, its body, its blade and a size-1 explosion; the CrazyGun left four
+      wheels, its base and head, and a size-2 explosion;
+    - saved data unchanged; no game over, so the play count did not move.
 - **Website additions, on your word (5 December), with the site public on GitHub Pages:**
   - **No audio warning:** the page made its `AudioContext` when the menu's music started, before any click, and the
     browser warned ("The AudioContext was not allowed to start"). The context is now made at the first click or key

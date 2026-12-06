@@ -299,6 +299,7 @@ export class InsaneSaw extends LandRobot implements EnemyRobot {
   }
 
   private turn(param1: number): void {
+    param1 = int(param1);
     if (param1 != this.orientation) {
       this.orientation = param1;
       as(this._sawBlade!.GetShape(), b2CircleShape)!.SetLocalPosition(new b2Vec2(param1 * 1.1, -1.7));

@@ -11,7 +11,8 @@ export class SawConfig {
   aggressiveness = 0;
 
   constructor(param1: number) {
-    this.aggressiveness = int(param1);
+    param1 = int(param1);
+    this.aggressiveness = param1;
     this.followingThreshold *= 1 + Math.random() * 0.2 - 0.1;
     this.chargingThreshold *= 1 + Math.random() * 0.2 - 0.1;
     this.followingThreshold += param1;

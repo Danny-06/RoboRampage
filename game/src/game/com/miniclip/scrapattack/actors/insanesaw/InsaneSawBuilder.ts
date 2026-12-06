@@ -1,4 +1,5 @@
 // com.miniclip.scrapattack.actors.insanesaw.InsaneSawBuilder
+import { int } from '../../../../../../flash/as3';
 import { Point } from '../../../../../../flash/geom/Point';
 import Box2D from '../../../../../../vendor/box2dweb/box2d.js';
 import type { Actor } from '../../../box2dgame/actors/Actor';
@@ -69,6 +70,7 @@ export class InsaneSawBuilder extends ActorBuilder {
   }
 
   positionSawBlade(param1: b2Fixture, param2: number): void {
+    param2 = int(param2);
     const _loc3_ = param1.GetShape();
     if (_loc3_ instanceof b2CircleShape) {
       _loc3_.SetLocalPosition(new b2Vec2(param2 * 1.1, -1.7));
